@@ -1,1 +1,295 @@
-{}
+{
+  "252561": {
+    "name": "Living Crown",
+    "quality": "Epic",
+    "item_level": 61,
+    "required_level": 56,
+    "slot": "Head",
+    "armor_type": "Leather",
+    "armor": 152,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 18
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 25
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 73
+      },
+      {
+        "type": "SPIRIT",
+        "value": 14
+      }
+    ],
+    "effects": [],
+    "set_name": null
+  },
+  "14140": {
+    "name": "Mooncloth Circlet",
+    "quality": "Rare",
+    "item_level": 62,
+    "required_level": 57,
+    "slot": "Head",
+    "armor_type": "Cloth",
+    "armor": 71,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 13
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 17
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 51
+      },
+      {
+        "type": "SPIRIT",
+        "value": 15
+      }
+    ],
+    "effects": [],
+    "set_name": null
+  },
+  "14139": {
+    "name": "Mooncloth Shoulders",
+    "quality": "Rare",
+    "item_level": 61,
+    "required_level": 56,
+    "slot": "Shoulder",
+    "armor_type": "Cloth",
+    "armor": 65,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 9
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 13
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 37
+      },
+      {
+        "type": "SPIRIT",
+        "value": 11
+      }
+    ],
+    "effects": [],
+    "set_name": null
+  },
+  "18510": {
+    "name": "Hide of the Wild",
+    "quality": "Epic",
+    "item_level": 62,
+    "required_level": 57,
+    "slot": "Back",
+    "armor_type": "Cloth",
+    "armor": 48,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 10
+      },
+      {
+        "type": "STAMINA",
+        "value": 8
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 14
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 42
+      }
+    ],
+    "effects": [],
+    "set_name": null
+  },
+  "272413": {
+    "name": "Drape of Recovery",
+    "quality": "Rare",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Back",
+    "armor_type": "Cloth",
+    "armor": 46,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 8
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 10
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 31
+      },
+      {
+        "type": "MANA_REGENERATION",
+        "value": 4
+      }
+    ],
+    "effects": [],
+    "set_name": null
+  },
+  "252551": {
+    "name": "Mender's Leather Gauntlets",
+    "quality": "Rare",
+    "item_level": 55,
+    "required_level": 50,
+    "slot": "Hands",
+    "armor_type": "Leather",
+    "armor": 99,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 9
+      },
+      {
+        "type": "STAMINA",
+        "value": 6
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 10
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 31
+      },
+      {
+        "type": "SPIRIT",
+        "value": 9
+      }
+    ],
+    "effects": [],
+    "set_name": null
+  },
+  "272398": {
+    "name": "Caretaker's Cord",
+    "quality": "Epic",
+    "item_level": 60,
+    "required_level": 60,
+    "slot": "Waist",
+    "armor_type": "Leather",
+    "armor": 104,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 14
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 8
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 23
+      },
+      {
+        "type": "SPIRIT",
+        "value": 24
+      }
+    ],
+    "effects": [],
+    "set_name": null
+  },
+  "19047": {
+    "name": "Wisdom of the Timbermaw",
+    "quality": "Rare",
+    "item_level": 58,
+    "required_level": 53,
+    "slot": "Waist",
+    "armor_type": "Cloth",
+    "armor": 46,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 14
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 11
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 31
+      },
+      {
+        "type": "SPIRIT",
+        "value": 9
+      }
+    ],
+    "effects": [],
+    "set_name": null
+  },
+  "15802": {
+    "name": "Mooncloth Boots",
+    "quality": "Rare",
+    "item_level": 56,
+    "required_level": 51,
+    "slot": "Feet",
+    "armor_type": "Cloth",
+    "armor": 55,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 14
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 8
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 24
+      },
+      {
+        "type": "SPIRIT",
+        "value": 13
+      }
+    ],
+    "effects": [],
+    "set_name": null
+  },
+  "272429": {
+    "name": "Idol of Synthesis",
+    "quality": "Rare",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Relic",
+    "armor_type": "Idol",
+    "armor": null,
+    "stats": [],
+    "effects": [
+      "Equip: Each of your heal over time effects on the target reduces the remaining cooldown on Swiftmend by 1 sec when you cast it."
+    ],
+    "set_name": null
+  },
+  "249396": {
+    "name": "Mystic Mushroom",
+    "quality": "Rare",
+    "item_level": 25,
+    "required_level": 20,
+    "slot": "Relic",
+    "armor_type": "Idol",
+    "armor": null,
+    "stats": [],
+    "effects": [
+      "Equip: Increases Spirit by 5%."
+    ],
+    "set_name": null
+  }
+}

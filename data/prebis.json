@@ -193,7 +193,7 @@
         "odds": "Pattern ~1 in 16",
         "difficulty": "Medium",
         "notes": null,
-        "item_id": null
+        "item_id": 252561
       },
       "alternatives": [
         {
@@ -339,7 +339,7 @@
           "odds": "75 Reals",
           "difficulty": "Easy",
           "notes": null,
-          "item_id": null
+          "item_id": 272413
         },
         {
           "item": "Amplifying Cloak",
@@ -494,7 +494,7 @@
         "odds": "100 Reals",
         "difficulty": "Easy",
         "notes": null,
-        "item_id": null
+        "item_id": 272398
       },
       "alternatives": [
         {
@@ -913,7 +913,7 @@
         "odds": "50 Reals",
         "difficulty": "Easy",
         "notes": null,
-        "item_id": null
+        "item_id": 272429
       },
       "alternatives": [
         {
@@ -930,7 +930,7 @@
           "odds": "Craft",
           "difficulty": "Easy",
           "notes": null,
-          "item_id": null
+          "item_id": 249396
         }
       ]
     }
