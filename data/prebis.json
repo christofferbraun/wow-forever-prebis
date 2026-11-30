@@ -1,0 +1,1084 @@
+{
+  "meta": {
+    "title": "Tauren Resto Druid Pre-Raid BiS — WoW Forever",
+    "character": "Chris",
+    "class": "Druid",
+    "spec": "Restoration",
+    "race": "Tauren",
+    "updated": "2026-11-30",
+    "raid_open": "2026-12-09",
+    "summary": "This is the set to chase. It's built from six Forever guides (Nov 13–29) and my own judgement where they split. Seven slots come from the Tier 0.5 chain or Pix Xizzix, so those two carry most of the work."
+  },
+  "difficulty_legend": {
+    "intro": "Difficulty: Easy = quest or vendor, done in a day or two · Medium = one dungeon drop at 15%+ or a buyable craft · Hard = a long chain, under 15%, or expensive · Very hard = under 2%, don't count on it.",
+    "levels": [
+      {
+        "key": "easy",
+        "label": "Easy",
+        "description": "quest or vendor, done in a day or two"
+      },
+      {
+        "key": "medium",
+        "label": "Medium",
+        "description": "one dungeon drop at 15%+ or a buyable craft"
+      },
+      {
+        "key": "hard",
+        "label": "Hard",
+        "description": "a long chain, under 15%, or expensive"
+      },
+      {
+        "key": "very_hard",
+        "label": "Very hard",
+        "description": "under 2%, don't count on it"
+      }
+    ]
+  },
+  "reals_note": "Reals = Tarnished Undermine Real. They drop from level 55+ dungeon bosses, roughly one per boss, so a daily loop earns about 60 of them.",
+  "slots_intro": "The first row in each table is the pick. The others are within about 1% healing of it, so take whichever drops first. Where two sites give different drop rates, both are shown. Forever hasn't confirmed most loot tables yet.",
+  "at_a_glance": [
+    {
+      "slot": "Head",
+      "slot_id": "head",
+      "pick": "Living Crown",
+      "where": "Leatherworking 300 (pattern: Warpwood Treant, Dire Maul)",
+      "odds": "Pattern ~1 in 16 kills; item is BoE",
+      "difficulty": "Medium"
+    },
+    {
+      "slot": "Neck",
+      "slot_id": "neck",
+      "pick": "Animated Chain Necklace",
+      "where": "Ramstein the Gorger, Stratholme (Undead side)",
+      "odds": "12–15%",
+      "difficulty": "Medium"
+    },
+    {
+      "slot": "Shoulders",
+      "slot_id": "shoulders",
+      "pick": "Feralheart Mantle",
+      "where": "Tier 0.5 chain, Restoration version",
+      "odds": "Quest",
+      "difficulty": "Hard"
+    },
+    {
+      "slot": "Back",
+      "slot_id": "back",
+      "pick": "Hide of the Wild",
+      "where": "Leatherworking 300 (pattern: Knot Thimblejack's Cache, Dire Maul North)",
+      "odds": "Pattern ~1–3%; item is BoE",
+      "difficulty": "Hard"
+    },
+    {
+      "slot": "Chest",
+      "slot_id": "chest",
+      "pick": "Robes of the Exalted → Embrace of the Wind Serpent",
+      "pick_parts": ["Robes of the Exalted", "Embrace of the Wind Serpent"],
+      "where": "Baron Rivendare, Stratholme → Avatar of Hakkar, Sunken Temple",
+      "odds": "~14% → ~0.15%",
+      "difficulty": "Medium → Very hard"
+    },
+    {
+      "slot": "Wrists",
+      "slot_id": "wrists",
+      "pick": "Feralheart Bindings",
+      "where": "Tier 0.5 chain",
+      "odds": "Quest",
+      "difficulty": "Hard"
+    },
+    {
+      "slot": "Hands",
+      "slot_id": "hands",
+      "pick": "Feralheart Gauntlets",
+      "where": "Tier 0.5 chain",
+      "odds": "Quest",
+      "difficulty": "Hard"
+    },
+    {
+      "slot": "Waist",
+      "slot_id": "waist",
+      "pick": "Caretaker's Cord",
+      "where": "Pix Xizzix, Booty Bay",
+      "odds": "100 Tarnished Undermine Real",
+      "difficulty": "Easy"
+    },
+    {
+      "slot": "Legs",
+      "slot_id": "legs",
+      "pick": "Devout Skirt",
+      "where": "Baron Rivendare, Stratholme",
+      "odds": "~10%",
+      "difficulty": "Hard"
+    },
+    {
+      "slot": "Feet",
+      "slot_id": "feet",
+      "pick": "Feralheart Sandals",
+      "where": "Tier 0.5 chain",
+      "odds": "Quest",
+      "difficulty": "Hard"
+    },
+    {
+      "slot": "Ring 1",
+      "slot_id": "ring-1",
+      "pick": "Fordring's Seal",
+      "where": "Quest \"In Dreams\", Western Plaguelands",
+      "odds": "Quest",
+      "difficulty": "Easy"
+    },
+    {
+      "slot": "Ring 2",
+      "slot_id": "ring-2",
+      "pick": "Emerald Flame Ring",
+      "where": "Prince Tortheldrin, Dire Maul West",
+      "odds": "~18%",
+      "difficulty": "Medium"
+    },
+    {
+      "slot": "Trinket 1",
+      "slot_id": "trinket-1",
+      "pick": "Royal Seal of Eldre'Thalas",
+      "where": "Druid quest \"The Emerald Dream...\", Dire Maul",
+      "odds": "Quest",
+      "difficulty": "Easy"
+    },
+    {
+      "slot": "Trinket 2",
+      "slot_id": "trinket-2",
+      "pick": "Second Wind",
+      "where": "Golem Lord Argelmach, Blackrock Depths",
+      "odds": "8–25% (sites differ)",
+      "difficulty": "Medium"
+    },
+    {
+      "slot": "Main hand",
+      "slot_id": "main-hand",
+      "pick": "Gift of the Elven Magi",
+      "where": "Balnazzar, Stratholme (also trash)",
+      "odds": "~17% boss, ~15% trash",
+      "difficulty": "Medium"
+    },
+    {
+      "slot": "Off hand",
+      "slot_id": "off-hand",
+      "pick": "Penelope's Rose",
+      "where": "Quest \"Kirtonos the Herald\", Scholomance",
+      "odds": "Quest",
+      "difficulty": "Easy"
+    },
+    {
+      "slot": "Relic",
+      "slot_id": "relic",
+      "pick": "Idol of Synthesis",
+      "where": "Pix Xizzix, Booty Bay",
+      "odds": "50 Tarnished Undermine Real",
+      "difficulty": "Easy"
+    }
+  ],
+  "slots": [
+    {
+      "id": "head",
+      "name": "Head",
+      "section": "head",
+      "section_title": "Head",
+      "blurb": "Living Crown is the top pick on five of six lists. It's BoE, so you can buy one from a leatherworker.",
+      "table": true,
+      "group": null,
+      "pick": {
+        "item": "Living Crown",
+        "where": "Leatherworking 300; pattern from Warpwood Treant, Dire Maul",
+        "odds": "Pattern ~1 in 16",
+        "difficulty": "Medium",
+        "notes": null,
+        "item_id": null
+      },
+      "alternatives": [
+        {
+          "item": "Feralheart Headdress",
+          "where": "Tier 0.5 chain",
+          "odds": "Quest",
+          "difficulty": "Hard",
+          "notes": null,
+          "item_id": null
+        },
+        {
+          "item": "Wildheart Cowl",
+          "where": "Darkmaster Gandling, Scholomance",
+          "odds": "~9%",
+          "difficulty": "Hard",
+          "notes": null,
+          "item_id": 16720
+        },
+        {
+          "item": "Mooncloth Circlet",
+          "where": "Tailoring 280",
+          "odds": "Craft",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 14140
+        }
+      ]
+    },
+    {
+      "id": "neck",
+      "name": "Neck",
+      "section": "neck",
+      "section_title": "Neck",
+      "blurb": "Four lists now rank the necklace above Dragon's Eye, and MythicSim puts Dragon's Eye about 1.2% behind.",
+      "table": true,
+      "group": null,
+      "pick": {
+        "item": "Animated Chain Necklace",
+        "where": "Ramstein the Gorger, Stratholme (Undead)",
+        "odds": "12–15%",
+        "difficulty": "Medium",
+        "notes": null,
+        "item_id": 18723
+      },
+      "alternatives": [
+        {
+          "item": "Heart of the Fiend",
+          "where": "Kirtonos the Herald, Scholomance",
+          "odds": "~20%",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 13960
+        },
+        {
+          "item": "Jeweled Amulet of Cainwyn",
+          "where": "World drop, BoE (Auction House)",
+          "odds": "Buy",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 1443
+        },
+        {
+          "item": "Dragon's Eye",
+          "where": "Shade of Eranikus, Sunken Temple",
+          "odds": "26–32%",
+          "difficulty": "Easy",
+          "notes": null,
+          "item_id": 10829
+        }
+      ]
+    },
+    {
+      "id": "shoulders",
+      "name": "Shoulders",
+      "section": "shoulders",
+      "section_title": "Shoulders",
+      "blurb": "Keep the Feralheart piece. Three Feralheart pieces give 8 mana per 5 sec, and this is one of your four.",
+      "table": true,
+      "group": null,
+      "pick": {
+        "item": "Feralheart Mantle",
+        "where": "Tier 0.5 chain",
+        "odds": "Quest",
+        "difficulty": "Hard",
+        "notes": null,
+        "item_id": null
+      },
+      "alternatives": [
+        {
+          "item": "Wildheart Spaulders",
+          "where": "Gizrul the Slavener, Lower Blackrock Spire",
+          "odds": "~19%",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 16718
+        },
+        {
+          "item": "Mooncloth Shoulders",
+          "where": "Tailoring 275",
+          "odds": "Craft",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 14139
+        },
+        {
+          "item": "Grovekeeper Pauldrons",
+          "where": "Leatherworking 300 (crafted tier piece)",
+          "odds": "Craft",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": null
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "name": "Back",
+      "section": "back",
+      "section_title": "Back",
+      "blurb": "Hide of the Wild is the best cloak on four lists, but the pattern is rare and expensive. The Horde Warsong cloak is a close, cheap stand-in.",
+      "table": true,
+      "group": null,
+      "pick": {
+        "item": "Hide of the Wild",
+        "where": "Leatherworking 300; pattern from Knot Thimblejack's Cache, Dire Maul North",
+        "odds": "Pattern ~1–3%; BoE",
+        "difficulty": "Hard",
+        "notes": null,
+        "item_id": 18510
+      },
+      "alternatives": [
+        {
+          "item": "Battle Healer's Cloak",
+          "where": "Warsong Outriders (Horde WSG rep), Honored",
+          "odds": "Rep",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": null
+        },
+        {
+          "item": "Drape of Recovery",
+          "where": "Pix Xizzix, Booty Bay",
+          "odds": "75 Reals",
+          "difficulty": "Easy",
+          "notes": null,
+          "item_id": null
+        },
+        {
+          "item": "Amplifying Cloak",
+          "where": "Magister Kalendris, Dire Maul West",
+          "odds": "14–25%",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 18350
+        }
+      ]
+    },
+    {
+      "id": "chest",
+      "name": "Chest",
+      "section": "chest",
+      "section_title": "Chest",
+      "blurb": "Wear Robes of the Exalted. Embrace of the Wind Serpent is only marginally different and drops about once in 650 kills.",
+      "table": true,
+      "group": null,
+      "pick": {
+        "item": "Robes of the Exalted",
+        "where": "Baron Rivendare, Stratholme (Undead)",
+        "odds": "~14%",
+        "difficulty": "Medium",
+        "notes": null,
+        "item_id": 13346
+      },
+      "alternatives": [
+        {
+          "item": "Embrace of the Wind Serpent",
+          "where": "Avatar of Hakkar, Sunken Temple",
+          "odds": "~0.15%",
+          "difficulty": "Very hard",
+          "notes": null,
+          "item_id": 12462
+        },
+        {
+          "item": "Feralheart Embrace",
+          "where": "Tier 0.5 chain",
+          "odds": "Quest",
+          "difficulty": "Hard",
+          "notes": null,
+          "item_id": null
+        },
+        {
+          "item": "Forest's Embrace",
+          "where": "Quest \"A Better Ingredient\"",
+          "odds": "Quest",
+          "difficulty": "Easy",
+          "notes": null,
+          "item_id": 22272
+        }
+      ]
+    },
+    {
+      "id": "wrists",
+      "name": "Wrists",
+      "section": "wrists",
+      "section_title": "Wrists",
+      "blurb": "Bleak Howler Armguards sim about 0.24% higher, but the Feralheart piece counts toward the 3-piece mana bonus.",
+      "table": true,
+      "group": null,
+      "pick": {
+        "item": "Feralheart Bindings",
+        "where": "Tier 0.5 chain",
+        "odds": "Quest",
+        "difficulty": "Hard",
+        "notes": null,
+        "item_id": null
+      },
+      "alternatives": [
+        {
+          "item": "Bleak Howler Armguards",
+          "where": "Gizrul the Slavener, Lower Blackrock Spire",
+          "odds": "~24%",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 13208
+        },
+        {
+          "item": "Bracers of Prosperity",
+          "where": "King Gordok, Dire Maul North",
+          "odds": "~20%",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 18525
+        },
+        {
+          "item": "Wyrmthalak's Shackles",
+          "where": "Quest \"Warlord's Command\", Lower Blackrock Spire",
+          "odds": "Quest",
+          "difficulty": "Easy",
+          "notes": null,
+          "item_id": 13958
+        }
+      ]
+    },
+    {
+      "id": "hands",
+      "name": "Hands",
+      "section": "hands",
+      "section_title": "Hands",
+      "blurb": null,
+      "table": true,
+      "group": null,
+      "pick": {
+        "item": "Feralheart Gauntlets",
+        "where": "Tier 0.5 chain",
+        "odds": "Quest",
+        "difficulty": "Hard",
+        "notes": null,
+        "item_id": null
+      },
+      "alternatives": [
+        {
+          "item": "Hands of the Exalted Herald",
+          "where": "Princess Moira Bronzebeard, Blackrock Depths",
+          "odds": "~25%",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 12554
+        },
+        {
+          "item": "Wildheart Gloves",
+          "where": "The Unforgiven, Stratholme (Live); BoE",
+          "odds": "—",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 16717
+        },
+        {
+          "item": "Mender's Leather Gauntlets",
+          "where": "Leatherworking",
+          "odds": "Craft",
+          "difficulty": "Easy",
+          "notes": null,
+          "item_id": 252551
+        }
+      ]
+    },
+    {
+      "id": "waist",
+      "name": "Waist",
+      "section": "waist",
+      "section_title": "Waist",
+      "blurb": null,
+      "table": true,
+      "group": null,
+      "pick": {
+        "item": "Caretaker's Cord",
+        "where": "Pix Xizzix, Booty Bay (Druid only)",
+        "odds": "100 Reals",
+        "difficulty": "Easy",
+        "notes": null,
+        "item_id": null
+      },
+      "alternatives": [
+        {
+          "item": "Sash of Mercy",
+          "where": "World drop, BoE (Auction House)",
+          "odds": "Buy",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 14553
+        },
+        {
+          "item": "Eyestalk Cord",
+          "where": "Immol'thar, Dire Maul West",
+          "odds": "~20%",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 18391
+        },
+        {
+          "item": "Wisdom of the Timbermaw",
+          "where": "Tailoring 255",
+          "odds": "Craft",
+          "difficulty": "Easy",
+          "notes": null,
+          "item_id": 19047
+        }
+      ]
+    },
+    {
+      "id": "legs",
+      "name": "Legs",
+      "section": "legs",
+      "section_title": "Legs",
+      "blurb": "Devout Skirt is a 10% drop. If you're already doing the Tier 0.5 chain, Feralheart Pants are essentially tied and guaranteed.",
+      "table": true,
+      "group": null,
+      "pick": {
+        "item": "Devout Skirt",
+        "where": "Baron Rivendare, Stratholme (Undead)",
+        "odds": "~10%",
+        "difficulty": "Hard",
+        "notes": null,
+        "item_id": 16694
+      },
+      "alternatives": [
+        {
+          "item": "Feralheart Pants",
+          "where": "Tier 0.5 chain",
+          "odds": "Quest",
+          "difficulty": "Hard",
+          "notes": null,
+          "item_id": null
+        },
+        {
+          "item": "Elderwild Pants",
+          "where": "Leatherworking 300",
+          "odds": "Craft",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": null
+        },
+        {
+          "item": "Padre's Trousers",
+          "where": "Illyanna Ravenoak, Dire Maul East",
+          "odds": "~25%",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 18386
+        }
+      ]
+    },
+    {
+      "id": "feet",
+      "name": "Feet",
+      "section": "feet",
+      "section_title": "Feet",
+      "blurb": "Choose the Restoration version, Sandals, at the turn-in.",
+      "table": true,
+      "group": null,
+      "pick": {
+        "item": "Feralheart Sandals",
+        "where": "Tier 0.5 chain",
+        "odds": "Quest",
+        "difficulty": "Hard",
+        "notes": null,
+        "item_id": null
+      },
+      "alternatives": [
+        {
+          "item": "Wildheart Boots",
+          "where": "Mother Smolderweb, Lower Blackrock Spire",
+          "odds": "~14%",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 16715
+        },
+        {
+          "item": "Ogreseer Tower Boots",
+          "where": "Spirestone Lord Magus (rare spawn), Lower Blackrock Spire",
+          "odds": "~33% when up",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 13282
+        },
+        {
+          "item": "Mooncloth Boots",
+          "where": "Tailoring",
+          "odds": "Craft",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 15802
+        }
+      ]
+    },
+    {
+      "id": "ring-1",
+      "name": "Ring 1",
+      "section": "rings",
+      "section_title": "Rings",
+      "blurb": "Fordring's Seal is the ring most lists agree on, and it's a quest. Emerald Flame Ring is MythicSim's top ring. Take the rest in whatever order they drop.",
+      "table": true,
+      "group": "rings",
+      "pick": {
+        "item": "Fordring's Seal",
+        "where": "Quest \"In Dreams\", Western Plaguelands",
+        "odds": "Quest",
+        "difficulty": "Easy",
+        "notes": null,
+        "item_id": 16058
+      },
+      "alternatives": [
+        {
+          "item": "Emerald Flame Ring",
+          "where": "Prince Tortheldrin, Dire Maul West",
+          "odds": "~18%",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 18395
+        },
+        {
+          "item": "Blessed Band of Light",
+          "where": "Pix Xizzix, Booty Bay",
+          "odds": "75 Reals",
+          "difficulty": "Easy",
+          "notes": null,
+          "item_id": null
+        },
+        {
+          "item": "Ring of Nature's Cycles",
+          "where": "Quest \"Work Well Done\" (Ketharas, Mount Hyjal)",
+          "odds": "Quest",
+          "difficulty": "Easy",
+          "notes": null,
+          "item_id": null
+        },
+        {
+          "item": "High Clerist's Seal",
+          "where": "Scarlet High Clerist (rare elite), Western Plaguelands",
+          "odds": "~31% when up",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": null
+        }
+      ]
+    },
+    {
+      "id": "ring-2",
+      "name": "Ring 2",
+      "section": "rings",
+      "section_title": "Rings",
+      "blurb": null,
+      "table": false,
+      "group": "rings",
+      "pick": {
+        "item": "Emerald Flame Ring",
+        "where": "Prince Tortheldrin, Dire Maul West",
+        "odds": "~18%",
+        "difficulty": "Medium",
+        "notes": null,
+        "item_id": 18395
+      },
+      "alternatives": [
+        {
+          "item": "Fordring's Seal",
+          "where": "Quest \"In Dreams\", Western Plaguelands",
+          "odds": "Quest",
+          "difficulty": "Easy",
+          "notes": null,
+          "item_id": 16058
+        },
+        {
+          "item": "Blessed Band of Light",
+          "where": "Pix Xizzix, Booty Bay",
+          "odds": "75 Reals",
+          "difficulty": "Easy",
+          "notes": null,
+          "item_id": null
+        },
+        {
+          "item": "Ring of Nature's Cycles",
+          "where": "Quest \"Work Well Done\" (Ketharas, Mount Hyjal)",
+          "odds": "Quest",
+          "difficulty": "Easy",
+          "notes": null,
+          "item_id": null
+        },
+        {
+          "item": "High Clerist's Seal",
+          "where": "Scarlet High Clerist (rare elite), Western Plaguelands",
+          "odds": "~31% when up",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": null
+        }
+      ]
+    },
+    {
+      "id": "trinket-1",
+      "name": "Trinket 1",
+      "section": "trinkets",
+      "section_title": "Trinkets",
+      "blurb": "No two lists agree on trinkets. Royal Seal is a free Druid quest and nearly every list includes it. Pair it with whichever of the others you get first.",
+      "table": true,
+      "group": "trinkets",
+      "pick": {
+        "item": "Royal Seal of Eldre'Thalas",
+        "where": "Druid quest \"The Emerald Dream...\", Dire Maul",
+        "odds": "Quest",
+        "difficulty": "Easy",
+        "notes": null,
+        "item_id": 18470
+      },
+      "alternatives": [
+        {
+          "item": "Second Wind",
+          "where": "Golem Lord Argelmach, Blackrock Depths",
+          "odds": "8–25%",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 11819
+        },
+        {
+          "item": "Mindtap Talisman",
+          "where": "Magister Kalendris, Dire Maul West",
+          "odds": "—",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 18371
+        },
+        {
+          "item": "Serenity Field",
+          "where": "Pix Xizzix, Booty Bay",
+          "odds": "125 Reals",
+          "difficulty": "Easy",
+          "notes": null,
+          "item_id": null
+        },
+        {
+          "item": "Heart of the Primeval",
+          "where": "Primeval Elemental, The Drowned City",
+          "odds": "~36%",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": null
+        }
+      ]
+    },
+    {
+      "id": "trinket-2",
+      "name": "Trinket 2",
+      "section": "trinkets",
+      "section_title": "Trinkets",
+      "blurb": null,
+      "table": false,
+      "group": "trinkets",
+      "pick": {
+        "item": "Second Wind",
+        "where": "Golem Lord Argelmach, Blackrock Depths",
+        "odds": "8–25%",
+        "difficulty": "Medium",
+        "notes": null,
+        "item_id": 11819
+      },
+      "alternatives": [
+        {
+          "item": "Royal Seal of Eldre'Thalas",
+          "where": "Druid quest \"The Emerald Dream...\", Dire Maul",
+          "odds": "Quest",
+          "difficulty": "Easy",
+          "notes": null,
+          "item_id": 18470
+        },
+        {
+          "item": "Mindtap Talisman",
+          "where": "Magister Kalendris, Dire Maul West",
+          "odds": "—",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 18371
+        },
+        {
+          "item": "Serenity Field",
+          "where": "Pix Xizzix, Booty Bay",
+          "odds": "125 Reals",
+          "difficulty": "Easy",
+          "notes": null,
+          "item_id": null
+        },
+        {
+          "item": "Heart of the Primeval",
+          "where": "Primeval Elemental, The Drowned City",
+          "odds": "~36%",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": null
+        }
+      ]
+    },
+    {
+      "id": "main-hand",
+      "name": "Main hand",
+      "section": "main-hand",
+      "section_title": "Main hand",
+      "blurb": "Stay with a one-hander plus off-hand: you get two enchants instead of one. The staff route is covered under Notes.",
+      "table": true,
+      "group": null,
+      "pick": {
+        "item": "Gift of the Elven Magi",
+        "where": "Balnazzar, Stratholme (Live); also trash",
+        "odds": "17–20% boss, ~15% trash",
+        "difficulty": "Medium",
+        "notes": null,
+        "item_id": 13360
+      },
+      "alternatives": [
+        {
+          "item": "Masterwork Crimson Hammer",
+          "where": "Crimson Hammersmith, Stratholme (Live)",
+          "odds": "~33%",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": null
+        },
+        {
+          "item": "Hammer of Revitalization",
+          "where": "Isalien, Dire Maul East (summoned)",
+          "odds": "~17%",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 22315
+        },
+        {
+          "item": "Lorespinner",
+          "where": "Quest \"Lethtendris's Web\", Dire Maul",
+          "odds": "Quest",
+          "difficulty": "Easy",
+          "notes": null,
+          "item_id": 18491
+        }
+      ]
+    },
+    {
+      "id": "off-hand",
+      "name": "Off hand",
+      "section": "off-hand",
+      "section_title": "Off hand",
+      "blurb": "Lei of the Lifegiver tops some lists, but it needs Exalted with Stormpike Guard, so it's Alliance only.",
+      "table": true,
+      "group": null,
+      "pick": {
+        "item": "Penelope's Rose",
+        "where": "Quest \"Kirtonos the Herald\", Scholomance",
+        "odds": "Quest",
+        "difficulty": "Easy",
+        "notes": null,
+        "item_id": 15805
+      },
+      "alternatives": [
+        {
+          "item": "Thaurissan's Royal Scepter",
+          "where": "Emperor Dagran Thaurissan, Blackrock Depths",
+          "odds": "~20%",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 11928
+        },
+        {
+          "item": "Brightly Glowing Stone",
+          "where": "King Gordok, Dire Maul North",
+          "odds": "~23%",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 18523
+        },
+        {
+          "item": "Tome of Divine Right",
+          "where": "Mor Grayhoof, Lower Blackrock Spire (summoned)",
+          "odds": "~14%",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 22319
+        }
+      ]
+    },
+    {
+      "id": "relic",
+      "name": "Relic",
+      "section": "relic",
+      "section_title": "Relic",
+      "blurb": "Idol of Synthesis cuts 2 seconds off Swiftmend's cooldown each time you cast it with Rejuvenation and Regrowth on the target.",
+      "table": true,
+      "group": null,
+      "pick": {
+        "item": "Idol of Synthesis",
+        "where": "Pix Xizzix, Booty Bay",
+        "odds": "50 Reals",
+        "difficulty": "Easy",
+        "notes": null,
+        "item_id": null
+      },
+      "alternatives": [
+        {
+          "item": "Idol of Rejuvenation",
+          "where": "Mor Grayhoof, Lower Blackrock Spire (summoned)",
+          "odds": "—",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 22398
+        },
+        {
+          "item": "Mystic Mushroom",
+          "where": "Enchanting 130 (trainer)",
+          "odds": "Craft",
+          "difficulty": "Easy",
+          "notes": null,
+          "item_id": null
+        }
+      ]
+    }
+  ],
+  "farming_plan": {
+    "intro": "Start the quests and the Tier 0.5 chain on day one. Every dungeon run then feeds three things at once: your gear, Wildheart (Tier 0) pieces for the chain, and Reals.",
+    "steps": [
+      "Quests first. Do Penelope's Rose (Scholomance), Royal Seal of Eldre'Thalas (Dire Maul) and Fordring's Seal (Western Plaguelands). That's three slots done with no luck involved.",
+      "Start the Tier 0.5 chain with Mokvar in Orgrimmar. Each turn-in swaps Wildheart pieces for Feralheart, so you can start with just the bracers. Hang on to every Wildheart drop. The chain ends at Lord Valthalak in Upper Blackrock Spire.",
+      "Stratholme Undead: Ramstein for the neck, and Baron Rivendare for Robes of the Exalted and Devout Skirt. Rivendare also drops Wildheart Kilt for the chain.",
+      "Stratholme Live: Balnazzar and the trash for Gift of the Elven Magi, the Crimson Hammersmith for a backup weapon, and The Unforgiven for Wildheart Gloves.",
+      "Dire Maul: Tortheldrin (ring) and Kalendris (Mindtap Talisman) in West. Watch for Warpwood Treant (the Living Crown pattern) and Knot's Cache (the Hide of the Wild pattern).",
+      "Blackrock Depths: Argelmach for Second Wind, Moira for backup gloves, and the Emperor for a backup off hand.",
+      "Blackrock Spire: Gizrul and Mother Smolderweb drop Wildheart pieces and close alternatives. UBRS finishes the chain.",
+      "Spend Reals in this order: Idol of Synthesis (50), then Caretaker's Cord (100), then Serenity Field (125) or Blessed Band of Light (75) if you want them. The cap is 250, so spend as you earn."
+    ]
+  },
+  "enchants": {
+    "intro": "Go for healing power on the hands, wrists and weapon, and Spirit everywhere else. Spirit is worth more in Forever because Bloom scales with it. Sites disagree on some slots, so the right-hand column is a fine swap.",
+    "rows": [
+      {
+        "slot": "Head",
+        "enchant": "Lesser Arcanum of Voracity (+8 Spirit)",
+        "also_fine": "Arcanum of Focus"
+      },
+      {
+        "slot": "Neck",
+        "enchant": "Enchant Necklace – Healing Power",
+        "also_fine": "—"
+      },
+      {
+        "slot": "Chest",
+        "enchant": "Greater Stats (+4 all stats)",
+        "also_fine": "Mystic Rugged Armor Kit"
+      },
+      {
+        "slot": "Wrists",
+        "enchant": "Healing Power (+24 healing)",
+        "also_fine": "Superior Spirit"
+      },
+      {
+        "slot": "Hands",
+        "enchant": "Healing Power (+35 healing)",
+        "also_fine": "Mystic Rugged Armor Kit"
+      },
+      {
+        "slot": "Legs",
+        "enchant": "Lesser Arcanum of Voracity (+8 Spirit)",
+        "also_fine": "Arcanum of Focus"
+      },
+      {
+        "slot": "Feet",
+        "enchant": "Spirit (+5)",
+        "also_fine": "Mystic Rugged Armor Kit"
+      },
+      {
+        "slot": "Main hand",
+        "enchant": "Healing Power (+55 healing)",
+        "also_fine": "Mighty Spirit"
+      },
+      {
+        "slot": "Off hand",
+        "enchant": "Wisdom (+6 Int, +5 Spirit)",
+        "also_fine": "Excellent Spirit"
+      }
+    ]
+  },
+  "notes": [
+    "Most lists are written for Alliance. You'll do the Tier 0.5 chain through Mokvar in Orgrimmar. Skip anything that needs Stormpike Guard or Silverwing Sentinels rep, such as Lei of the Lifegiver or Caretaker's Cape.",
+    "Horde rep options: Battle Healer's Cloak (Warsong Outriders, Honored) is a cheap, close cloak. Royal Seal of Alexis is a Horde quest ring that sits one tier below the rings above.",
+    "Staff route: Two sites rank Glowing Brightwood Staff (a world drop, possibly from Anvilrage Medics in BRD) as the best weapon. It's roughly even with the one-hander plus off-hand, but you lose an enchant. Use one if it drops.",
+    "Crafted tier pieces like the Grovekeeper set have an equip limit right now. Count on wearing just one.",
+    "Data is provisional. Most drop rates come from Classic data or early Forever logs, and raids open Dec 9. Check tooltips in game before you farm a piece."
+  ],
+  "sources_intro": "All pages were read Nov 30, 2026.",
+  "sources": [
+    {
+      "name": "ConquestCapped, Resto Druid pre-raid BiS",
+      "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-druid-bis/",
+      "updated": "Nov 22, 2026",
+      "read_on": "2026-11-30"
+    },
+    {
+      "name": "ConquestCapped, Tarnished Undermine Real",
+      "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-tarnished-undermine-real/",
+      "updated": null,
+      "read_on": "2026-11-30"
+    },
+    {
+      "name": "ConquestCapped, Tier 0.5 questline",
+      "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-tier-0-5-questline/",
+      "updated": null,
+      "read_on": "2026-11-30"
+    },
+    {
+      "name": "MythicSim, Resto Druid BiS",
+      "url": "https://mythicsim.com/wow-forever/bis/restoration-druid",
+      "updated": "engine Nov 29, 2026",
+      "read_on": "2026-11-30"
+    },
+    {
+      "name": "wowforeverbislist, Resto Druid pre-BiS",
+      "url": "https://wowforeverbislist.com/preraid/druid/restoration/",
+      "updated": "Nov 29, 2026",
+      "read_on": "2026-11-30"
+    },
+    {
+      "name": "wow4ever, Resto Druid BiS",
+      "url": "https://wow4ever.quest/en/bis/druid-restoration",
+      "updated": "Nov 19, 2026",
+      "read_on": "2026-11-30"
+    },
+    {
+      "name": "timesaver.gg, Resto Druid pre-raid BiS",
+      "url": "https://timesaver.gg/tools/wow-forever/bis/druid/restoration",
+      "updated": null,
+      "read_on": "2026-11-30"
+    },
+    {
+      "name": "ForeverSpec, Resto Druid pre-raid BiS",
+      "url": "https://foreverspec.com/pre-raid-bis/druid/restoration/",
+      "updated": null,
+      "read_on": "2026-11-30"
+    },
+    {
+      "name": "wowtbc.gg, Resto Druid BiS",
+      "url": "https://wowtbc.gg/warcraftforever/bis-list/restoration-druid/",
+      "updated": null,
+      "read_on": "2026-11-30"
+    },
+    {
+      "name": "Warcraft Wiki, Pattern: Hide of the Wild",
+      "url": "https://warcraft.wiki.gg/wiki/Pattern:_Hide_of_the_Wild",
+      "updated": null,
+      "read_on": "2026-11-30"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-11-30",
+      "title": "Mender's Leather Gauntlets item id",
+      "changes": [
+        "Set Mender's Leather Gauntlets to item id 252551, from the character equipment sync."
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Initial import",
+      "changes": [
+        "Imported the full Tauren Restoration Druid pre-raid BiS guide: the at-a-glance list, every slot table, the farming plan, enchants, Tauren notes, and the sources list."
+      ]
+    }
+  ]
+}
