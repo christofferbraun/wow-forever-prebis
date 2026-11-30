@@ -2,7 +2,7 @@
 
 Static Restoration Druid pre-raid list for World of Warcraft: Forever. GitHub Pages serves this repo from the **main** branch, root directory: [christofferbraun.github.io/wow-forever-prebis](https://christofferbraun.github.io/wow-forever-prebis/).
 
-There is no build step. `index.html` loads `assets/app.js`, which renders the page from `data/prebis.json`, `data/character.json`, and `data/items.json`.
+There is no build step. `index.html` loads `assets/stats.js`, `assets/score.js`, and `assets/app.js`, which renders the page from `data/prebis.json`, `data/character.json`, and `data/items.json`.
 
 ## Data
 
@@ -15,6 +15,22 @@ There is no build step. `index.html` loads `assets/app.js`, which renders the pa
 `.github/workflows/sync-character.yml` uses the repo secrets `BLIZZARD_CLIENT_ID` and `BLIZZARD_CLIENT_SECRET` and never prints them. If the secrets are missing, the script logs that and exits successfully. It runs at minute 17 of every hour and on demand, and commits `data/character.json` only when level, gear, or specs change. It does not fetch item stats. Blizzard updates equipped gear on logout.
 
 Item stats are not synced by Actions. A daily research job writes Forever-only rows in `data/items.json`. Rules for that job are in `data/README.md`.
+
+## Layout
+
+The page opens with an **At a glance** table: one row per `at_a_glance[]` entry with fill status, pick, source and odds, difficulty, and the best-scoring alternative with its % of BiS. Everything else is folded: "How to read this list" (summary, slot notes, the % of BiS method, difficulty legend, Reals note), one fold per slot section with the full pick and alternatives table, and folds for the farming plan, set bonuses, enchants, Horde notes, sources, and changes. A link to `#<id>` (for example `#slot-wrists` or `#sets`) opens that fold. Open folds stay open when a checkbox re-renders the page. No schema field was added for the layout; the glance rows still come from `at_a_glance[]`.
+
+## % of BiS
+
+Every alternative shows its score as a percentage of the slot pick's score. Rings and trinkets compare with the Ring 1 and Trinket 1 pick, so the same item shows the same % in the table, on the phone cards, and in the glance row. The pick itself shows no badge. The code is `assets/score.js`; the numbers live in `prebis.json` under `scoring`.
+
+- **Weights** (per point, healing = 1): Spirit 2.94, Intellect 2.29, mp5 1.09, 1% crit 12.8. Source: [Swing Timer, WoW Forever stat weights](https://swingtimer.com/wow-forever/stat-weights/), level-60 Restoration Druid row, WoWSims Forever, computed Nov 29, 2026 (one target, 120 s, mana-limited). Cross-checks: ConquestCapped's stat priority (Nov 26, 2026) says one Spirit is worth about one healing for a Druid keeping Rejuvenation up through Bloom; the Mobalytics Forever guide's 5-minute sim puts Spirit at about 3.4 healing and 1% crit at about 11.8 healing.
+- **Counted:** +healing, spell power that raises healing, Intellect, Spirit, mp5, crit %. Stamina, resistances, armor, hp5, and the damage half of healing items count zero.
+- **Use effects** are averaged over one use per `fight_seconds` (300). Mana gained becomes mp5 (`mana / (fight_seconds / 5)`). Burst of Knowledge assumes `casts_per_second` (0.5) casts in its window. Mindtap Talisman's Intellect loss counts as lost crit only. These items show ≈.
+- **Not priced:** an item with no record in `items.json`, or an effect the model cannot read (the idols' Swiftmend and Regrowth effects, Mystic Mushroom's 5% Spirit), shows —. A zone-limited effect (Royal Seal's Spirit in Forest and Grassland areas) counts zero and marks the slot ≈.
+- **Set bonuses** are not in the main %. When the pick is a piece of a set the list wears, each non-set alternative shows the bonus tier it would turn off: a priced bonus (mana per 5, +healing, +Spirit) gives a second "after set loss" %, and an unpriced one shows "drops N-pc" (the Feralheart 4-piece mana proc has no published rate). An extra piece of a worn set shows "with N-pc" when the next tier is priced, or "at N-pc" with half of the tier after that when it takes two extra pieces (the Feralheart 6-piece, +23 healing).
+
+When the research job changes weights or the fight assumption, edit `scoring` in `prebis.json`, add a changelog entry, and keep the README line above in step. New effect wording that the parser does not know shows — until `assets/score.js` learns it; that is deliberate.
 
 ## Progress
 

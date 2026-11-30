@@ -1,0 +1,135 @@
+var PrebisScore = (function () {
+  "use strict";
+
+  function num(value) {
+    var n = Number(value);
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  function config(guide) {
+    var s = guide && guide.scoring;
+    if (!s || !s.weights) return null;
+    var w = s.weights;
+    return {
+      healing: num(w.healing),
+      spirit: num(w.spirit),
+      intellect: num(w.intellect),
+      mp5: num(w.mp5),
+      crit: num(w.crit_pct),
+      fight: num(s.fight_seconds) || 300,
+      casts: num(s.casts_per_second) || 0.5
+    };
+  }
+
+  function blank() {
+    return { heal: 0, int: 0, spi: 0, mp5: 0, crit: 0, mana: 0, estimate: false, unscored: false, healFromStats: false };
+  }
+
+  function absorbStat(t, type, value) {
+    var kind = String(type || "").toUpperCase();
+    if (!value) return;
+    if (kind === "INTELLECT") t.int += value;
+    else if (kind === "SPIRIT") t.spi += value;
+    else if (kind === "MANA_REGEN" || kind.indexOf("MP5") !== -1) t.mp5 += value;
+    else if (kind.indexOf("SPELL_HEAL") !== -1 || kind === "SPELL_POWER") {
+      t.heal += value;
+      t.healFromStats = true;
+    } else if (kind.indexOf("CRIT") !== -1) t.crit += value;
+  }
+
+  // One effect sentence. Use effects are averaged over one use per fight.
+  function absorbEffect(t, text, cfg) {
+    var line = String(text || "");
+    var lower = line.toLowerCase();
+    var m;
+    if (/^\s*use:/i.test(line)) {
+      t.estimate = true;
+      var used = false;
+      if ((m = /increases spirit by (\d+) for (\d+) sec/i.exec(line))) {
+        t.spi += (num(m[1]) * num(m[2])) / cfg.fight;
+        used = true;
+      }
+      if ((m = /healing done[^.]*?by up to (\d+) for (\d+) sec/i.exec(line))) {
+        t.heal += (num(m[1]) * num(m[2])) / cfg.fight;
+        used = true;
+      }
+      if ((m = /restores (\d+) mana every (\d+) sec for (\d+) sec/i.exec(line))) {
+        t.mana += num(m[1]) * (num(m[3]) / Math.max(1, num(m[2])));
+        used = true;
+      }
+      if ((m = /restoring (\d+) mana over/i.exec(line))) {
+        t.mana += num(m[1]);
+        used = true;
+      }
+      if ((m = /reducing intellect by (\d+) for (\d+) min/i.exec(line))) {
+        // Lost Intellect counts only as lost crit (60 Intellect = 1% spell crit); spent mana stays spent.
+        t.crit -= (num(m[1]) / 60) * Math.min(1, (num(m[2]) * 60) / cfg.fight);
+        used = true;
+      }
+      if ((m = /reduces the mana cost of all spells by (\d+) for (\d+) sec/i.exec(line))) {
+        t.mana += num(m[1]) * num(m[2]) * cfg.casts;
+        used = true;
+      }
+      if (!used) t.unscored = true;
+      return;
+    }
+    if (/ in [a-z ]+ areas/i.test(line)) {
+      t.estimate = true;
+      return;
+    }
+    if ((m = /(\d+) mana per 5/i.exec(line))) {
+      t.mp5 += num(m[1]);
+      return;
+    }
+    if ((m = /critical strike[^.%]*?by (\d+)%/i.exec(line))) {
+      t.crit += num(m[1]);
+      return;
+    }
+    if (lower.indexOf("healing") !== -1 && (m = /healing done[^0-9]*?by up to (\d+)/i.exec(line) || /healing[^0-9]*?(\d+)/i.exec(line))) {
+      if (!t.healFromStats) t.heal += num(m[1]);
+      return;
+    }
+    if (lower.trim()) t.unscored = true;
+  }
+
+  function total(t, cfg) {
+    var mp5 = t.mp5 + t.mana / (cfg.fight / 5);
+    return t.heal * cfg.healing + t.spi * cfg.spirit + t.int * cfg.intellect + mp5 * cfg.mp5 + t.crit * cfg.crit;
+  }
+
+  // Returns {value, estimate} or null when the record is missing or has an effect the model cannot price.
+  function score(record, cfg) {
+    if (!record || !cfg) return null;
+    var t = blank();
+    (record.stats || []).forEach(function (stat) {
+      absorbStat(t, stat && stat.type, num(stat && stat.value));
+    });
+    (record.effects || []).forEach(function (effect) {
+      String(effect || "")
+        .split(/\.\s+(?=(?:Equip|Use):)/)
+        .forEach(function (part) { absorbEffect(t, part, cfg); });
+    });
+    if (t.unscored) return null;
+    var value = total(t, cfg);
+    if (!(value > 0)) return null;
+    return { value: value, estimate: t.estimate };
+  }
+
+  // Value of one set bonus line, or null when it cannot be priced (procs without a published rate, resistances).
+  function bonusValue(text, cfg) {
+    if (!cfg) return null;
+    var line = String(text || "");
+    var m;
+    var heal = /\+(\d+) (?:damage and )?healing/i.exec(line);
+    var mp5 = /(\d+) mana per 5/i.exec(line);
+    var spi = /\+(\d+) spirit/i.exec(line);
+    if (!heal && !mp5 && !spi) return null;
+    var value = 0;
+    if (heal) value += num(heal[1]) * cfg.healing;
+    if (mp5) value += num(mp5[1]) * cfg.mp5;
+    if ((m = spi)) value += num(m[1]) * cfg.spirit;
+    return value;
+  }
+
+  return { config: config, score: score, bonusValue: bonusValue };
+})();

@@ -26,10 +26,16 @@ var PrebisStats = (function () {
     else if (kind === "STAMINA") profile.sta += value;
     else if (kind.indexOf("CRIT") !== -1) profile.crit += value;
     else if (kind.indexOf("MANA") !== -1 && (kind.indexOf("REGEN") !== -1 || kind.indexOf("MP5") !== -1)) profile.mp5 += value;
-    else if (kind === "SPELL_HEALING" || kind === "HEALING" || kind === "HEALTH_REGEN" || kind.indexOf("SPELL_HEAL") !== -1) {
+    else if (kind === "HEALTH_REGEN") addExtra(profile, "hp5", value, value + " hp5");
+    else if (kind === "SPELL_HEALING" || kind === "HEALING" || kind.indexOf("SPELL_HEAL") !== -1) {
       profile.heal += value;
       profile.healFromStats = true;
-    } else if (kind === "SPELL_DAMAGE" || kind === "SPELL_POWER" || kind.indexOf("SPELL_DAMAGE") !== -1) {
+    } else if (kind === "SPELL_POWER") {
+      profile.heal += value;
+      profile.dmg += value;
+      profile.healFromStats = true;
+      profile.dmgFromStats = true;
+    } else if (kind === "SPELL_DAMAGE" || kind.indexOf("SPELL_DAMAGE") !== -1) {
       profile.dmg += value;
       profile.dmgFromStats = true;
     }

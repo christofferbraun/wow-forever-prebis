@@ -36,6 +36,23 @@
   },
   "reals_note": "Reals are Tarnished Undermine Reals. They drop from level 55+ dungeon bosses, about one per boss. A daily boss loop yields about 60.",
   "slots_intro": "The first row of each slot is the pick. The other rows are within about 1% healing of that pick. Where two sources list different drop rates, both are shown. Most Forever loot tables are unconfirmed.",
+  "scoring": {
+    "weights": {
+      "healing": 1,
+      "spirit": 2.94,
+      "intellect": 2.29,
+      "mp5": 1.09,
+      "crit_pct": 12.8
+    },
+    "fight_seconds": 300,
+    "casts_per_second": 0.5,
+    "source": {
+      "name": "Swing Timer, WoW Forever stat weights",
+      "url": "https://swingtimer.com/wow-forever/stat-weights/",
+      "date": "2026-11-29"
+    },
+    "note": "Each alternative's score is shown as a share of the slot pick's; rings and trinkets use the Ring 1 and Trinket 1 pick. ≈ marks use effects averaged over one use in a 5-minute fight. — means the item has no stats on file or an effect the model cannot price. \"drops 4-pc\" marks a swap that turns off the Feralheart 4-piece mana proc, which has no published rate and is not in the %. \"at 6-pc\" credits half of the Feralheart 6-piece bonus (+23 healing) to a fifth Feralheart piece."
+  },
   "at_a_glance": [
     {
       "slot": "Head",
@@ -1365,9 +1382,26 @@
       "url": "https://us.api.blizzard.com/data/wow/item-set/1667?namespace=static-forever-us&locale=en_US",
       "updated": null,
       "read_on": "2026-11-30"
+    },
+    {
+      "name": "Swing Timer, WoW Forever stat weights (% of BiS)",
+      "url": "https://swingtimer.com/wow-forever/stat-weights/",
+      "updated": "Nov 29, 2026",
+      "read_on": "2026-11-30"
     }
   ],
   "changelog": [
+    {
+      "date": "2026-11-30",
+      "title": "% of BiS and a compact layout",
+      "changes": [
+        "Each alternative shows its weighted score as a percentage of the slot pick. Weights per point, healing 1: Spirit 2.94, Intellect 2.29, mp5 1.09, 1% crit 12.8, from the Swing Timer level-60 Restoration Druid simulation dated Nov 29, 2026.",
+        "Trinket use effects are averaged over one use in a 5-minute fight and marked ≈. Items without stats or with an effect that has no value, including all three idols, show —.",
+        "Alternatives in the Feralheart pick slots are marked when the swap turns off the 4-piece bonus. Fifth Feralheart pieces also show the share with half of the 6-piece bonus.",
+        "Health per 5 sec is shown as hp5 instead of being added to healing (Ring of Nature's Cycles). Spell power that raises both damage and healing (Amplifying Cloak) now counts as healing too.",
+        "The page opens with an At a glance table (status, pick, source, difficulty, best alternative with its %). Slot details, the reading notes, and every lower section are folded and open on click or from a #link."
+      ]
+    },
     {
       "date": "2026-11-30",
       "title": "Set bonus review",

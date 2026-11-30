@@ -165,6 +165,16 @@ h2 { font-size: 1rem; font-weight: 600; }
 .sep { color: var(--faint); }
 
 .tag.set { color: var(--muted); font-weight: 500; }
+.pct, .pct-set {
+  margin-left: 0.35rem;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pct { color: var(--text); font-weight: 600; }
+.pct.hi { color: var(--up); }
+.pct.none { color: var(--faint); font-weight: 500; }
+.pct-set { color: var(--muted); font-weight: 500; }
 .set { padding: 0.6rem 0; border-top: 1px solid var(--line); }
 .set:first-of-type { border-top: 0; }
 .set h3 { margin: 0; font-size: 1rem; }
@@ -185,17 +195,8 @@ details.alts summary {
   padding: 0.4rem 0;
 }
 
-.srow {
-  display: grid;
-  grid-template-columns: 3.1rem minmax(0, 1fr);
-  gap: 0.08rem 0.5rem;
-  padding: 0.4rem 0;
-  border-top: 1px solid var(--line);
-}
-.srow .sitem { font-weight: 600; }
-.srow .swhere, .srow .sodds { color: var(--muted); }
 
-.fold, .char-compact, .cards { display: none; }
+.char-compact, .cards { display: none; }
 
 .card-head h3, .pick-name, .stack-name, .where, .odds, .worn { margin: 0; }
 
@@ -234,6 +235,78 @@ button.linkish {
 
 .loading, .error { margin: 2rem auto; width: min(1080px, calc(100% - 1.4rem)); color: var(--muted); }
 
+/* Folds: slot rows and lower sections open on demand. */
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+.fold-block > summary, .slot-group > summary { cursor: pointer; }
+.fold-block > summary::before, .slot-group > summary::before {
+  content: "";
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-right: 0.55rem;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: rotate(-45deg);
+  transition: transform 0.12s;
+  flex: none;
+}
+.fold-block[open] > summary::before, .slot-group[open] > summary::before { transform: rotate(45deg); }
+.fold-block > summary { display: flex; align-items: center; min-height: 2rem; }
+.fold-block > summary h2 { display: inline; }
+.fold-block[open] > summary { margin-bottom: 0.2rem; }
+
+.intro-meta { margin-top: 0.45rem; }
+
+.glance { margin-top: 0.45rem; }
+.grow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "slot state"
+    "pick pick"
+    "alt diff";
+  gap: 0.1rem 0.6rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--line);
+  align-items: baseline;
+}
+.grow > .state { grid-area: state; justify-self: end; }
+.gdiff { justify-self: end; }
+.gslot {
+  grid-area: slot;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.gpick { grid-area: pick; font-weight: 600; min-width: 0; overflow-wrap: break-word; }
+.gwhere { display: none; }
+.gdiff { grid-area: diff; font-size: 0.88rem; }
+.galt { grid-area: alt; min-width: 0; color: var(--muted); font-size: 0.9rem; }
+.galt a { color: var(--muted); }
+.galt .pct { margin-left: 0.35rem; }
+.grow.ghead { display: none; }
+
+.slot-tools { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.85rem 0 0.35rem; }
+.tools { display: flex; gap: 1rem; }
+.slot-group { border-top: 1px solid var(--line); }
+.slot-group:last-child { border-bottom: 1px solid var(--line); }
+.slot-sum {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.25rem 0;
+}
+.ss-name { flex: none; width: 6.2rem; font-weight: 600; }
+.ss-pick { flex: 1; min-width: 0; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slot-sum .state { flex: none; }
+.slot.desk { padding: 0 0 0.7rem; }
+.slot.desk > .note:first-child { margin-top: 0; }
+
 @media (min-width: 900px) {
   .row, .row.head {
     display: grid;
@@ -242,6 +315,8 @@ button.linkish {
     align-items: baseline;
     column-gap: 0.7rem;
   }
+  .row .pcts { display: block; }
+  .row .pcts > .pct:first-child { margin-left: 0; }
   .row.head {
     color: var(--faint);
     font-size: 0.75rem;
@@ -249,20 +324,30 @@ button.linkish {
     border-top: 0;
     padding-bottom: 0.15rem;
   }
+  .grow, .grow.ghead {
+    display: grid;
+    grid-template-columns: 3.6rem 5.4rem minmax(0, 1.25fr) minmax(0, 1.5fr) 6.4rem minmax(0, 1.35fr);
+    grid-template-areas: "state slot pick where diff alt";
+    column-gap: 0.7rem;
+    padding: 0.3rem 0;
+  }
+  .grow.ghead { color: var(--faint); font-size: 0.75rem; font-weight: 600; border-top: 0; padding-bottom: 0.15rem; }
+  .gslot { color: var(--text); font-size: inherit; font-weight: 500; letter-spacing: 0; text-transform: none; }
+  .gwhere { display: block; grid-area: where; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gpick, .galt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gdiff { font-size: inherit; justify-self: start; }
+  .galt-label { display: none; }
+  .grow > .state { justify-self: start; }
   body.wide details.alts { border-top: 0; }
   body.wide details.alts > summary { display: none; }
 
-  .srow {
-    grid-template-columns: 3.1rem 5.2rem minmax(8rem, 1.1fr) minmax(10rem, 1.5fr) minmax(6rem, 0.8fr) 6.4rem;
-    align-items: baseline;
-  }
 }
 
 @media (max-width: 640px) {
   body { font-size: 16px; line-height: 1.45; }
   .wrap { width: min(100% - 1.25rem, 1080px); }
   .desk-intro, .desk, .desk-only, .char-full { display: none; }
-  .fold, .char-compact, .cards { display: block; }
+  .char-compact, .cards { display: block; }
 
   .top-line { align-items: flex-start; }
   h1 { line-height: 1.3; }
@@ -274,48 +359,14 @@ button.linkish {
   .char-line { display: flex; flex-wrap: wrap; gap: 0.15rem 0.45rem; align-items: baseline; }
   .char-name { font-weight: 650; color: var(--text); }
 
-  details.fold > summary,
   details.alts > summary,
-  #clear-checks {
+  .tools .linkish {
     min-height: 44px;
     display: flex;
     align-items: center;
   }
-  details.fold > summary { font-weight: 600; cursor: pointer; }
 
-  .srow {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      "slot state"
-      "item item"
-      "where where"
-      "odds odds"
-      "diff diff";
-    gap: 0.15rem 0.75rem;
-    padding: 0.75rem 0;
-  }
-  .srow .state { grid-area: state; }
-  .srow > span:nth-child(2) {
-    grid-area: slot;
-    color: var(--muted);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-  .srow .sitem { grid-area: item; font-size: 1.05rem; }
-  .srow .swhere {
-    grid-area: where;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .srow .sodds { grid-area: odds; color: var(--text); }
-  .srow > span:nth-child(6) { grid-area: diff; }
 
-  .slot-help { padding-bottom: 0; border-bottom: 0; }
-  .slot-tools { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 44px; }
   .card {
     padding: 0.2rem 0 0.45rem;
     border-bottom: 1px solid var(--line);
@@ -358,7 +409,7 @@ button.linkish {
     word-break: normal;
   }
   .stack-name { flex: 1; min-width: 0; padding-top: 0.55rem; }
-  .card .where, .stack .where, .srow .swhere {
+  .card .where, .stack .where {
     margin-top: 0.15rem;
     color: var(--muted);
     overflow-wrap: break-word;

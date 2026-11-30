@@ -76,7 +76,8 @@ Dates are `YYYY-MM-DD` unless a source's own update line is not a plain date (`s
 | `difficulty_legend` | object | `intro` is the legend sentence. `levels[]` is `{key, label, description}`. Keys: `easy`, `medium`, `hard`, `very_hard`. |
 | `reals_note` | string | Note under the glance table defining Tarnished Undermine Reals. |
 | `slots_intro` | string | Paragraph above the slot-by-slot tables. |
-| `at_a_glance` | array | One row per equipment slot in the summary table. |
+| `scoring` | object | % of BiS model. See `scoring` below. Omit it to hide the badges. |
+| `at_a_glance` | array | One row per equipment slot in the At a glance table at the top of the page. |
 | `slots` | array | One object per equipment slot (17: two rings, two trinkets). |
 | `farming_plan` | object | `{intro, steps[]}`. `steps` are the numbered plan, without the numbers. |
 | `sets_intro` | string | Line above the Set bonuses section. |
@@ -88,6 +89,20 @@ Dates are `YYYY-MM-DD` unless a source's own update line is not a plain date (`s
 | `changelog` | array | Newest first. `{date, title, changes[]}`. Add an entry whenever the guide data changes. |
 
 `meta.raid_open` is `2026-12-09` because the notes say raids open Dec 9 and the guide date is Nov 30, 2026. If that date moves, change `meta.raid_open` and leave the notes sentence as the sources wrote it unless you are editing the note itself.
+
+## `scoring`
+
+```json
+{
+  "weights": { "healing": 1, "spirit": 2.94, "intellect": 2.29, "mp5": 1.09, "crit_pct": 12.8 },
+  "fight_seconds": 300,
+  "casts_per_second": 0.5,
+  "source": { "name": "Swing Timer, WoW Forever stat weights", "url": "https://swingtimer.com/wow-forever/stat-weights/", "date": "2026-11-29" },
+  "note": "Sentence shown after the weights in How to read this list."
+}
+```
+
+Weights are healing-equivalents per point (`crit_pct` per 1% crit). Change them only from a Forever source, update `source`, the README "% of BiS" section, and the changelog. The page computes every % from `items.json` at load, so a stat refresh updates the badges with no other edit. Method details are in the top-level README.
 
 ## `sets[]`
 
@@ -104,7 +119,7 @@ Dates are `YYYY-MM-DD` unless a source's own update line is not a plain date (`s
 ```
 
 - `pieces` are the set items as named on the Forever source; names that appear in a slot table are linked on the page.
-- `picks` are the pieces that are slot picks. The page marks bonuses with `count` at or below `picks.length` as active.
+- `picks` are the pieces that are slot picks. The page marks bonuses with `count` at or below `picks.length` as active. The % of BiS badges read `picks` and `bonuses` too: a bonus is priced only when its text has `N mana per 5`, `+N healing` / `+N damage and healing`, or `+N Spirit`.
 - `bonuses` come from a Forever source (ForeverDB set page, Forever Wowhead tooltip, or the `static-forever-us` item-set endpoint). Never Classic Era or Season of Discovery set text.
 - `decision` states the outcome and the numbers behind it in neutral copy.
 

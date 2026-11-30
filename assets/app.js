@@ -4,6 +4,7 @@
   var STORAGE_KEY = "wow-forever-prebis:have";
   var app = document.getElementById("app");
   var WIDE = window.matchMedia("(min-width: 900px)");
+  var scoring = { cfg: null, sets: new Map() };
 
   var BLIZZARD_SLOT = {
     HEAD: "head",
@@ -271,6 +272,98 @@
     return '<span class="tag set">' + esc(record.set_name) + "</span>";
   }
 
+  function setIndex(guide) {
+    var map = new Map();
+    (guide.sets || []).forEach(function (set) {
+      if (!set.picks || !set.picks.length) return;
+      (set.pieces || []).forEach(function (name) { map.set(norm(name), set); });
+    });
+    return map;
+  }
+
+  function fmtPct(value) {
+    return Math.round(value * 100) + "%";
+  }
+
+  function setNote(item, ref, alt, base) {
+    var refSet = scoring.sets.get(norm(ref.item));
+    var altSet = scoring.sets.get(norm(item.item));
+    return lossNote(item, ref, alt, base, refSet, altSet) + gainNote(alt, base, refSet, altSet);
+  }
+
+  function lossNote(item, ref, alt, base, refSet, altSet) {
+    if (refSet && altSet !== refSet && (refSet.picks || []).map(norm).indexOf(norm(ref.item)) !== -1) {
+      var have = refSet.picks.length;
+      var lost = (refSet.bonuses || []).filter(function (bonus) { return bonus.count === have; });
+      if (!lost.length) return "";
+      var priced = 0;
+      var unpriced = [];
+      lost.forEach(function (bonus) {
+        var value = PrebisScore.bonusValue(bonus.text, scoring.cfg);
+        if (value == null) unpriced.push(bonus.text);
+        else priced += value;
+      });
+      var title = "Swapping drops " + refSet.name + " from " + have + " to " + (have - 1) + " pieces and turns off the " + have + "-piece bonus: " + lost.map(function (b) { return b.text; }).join(" ");
+      if (priced) {
+        return '<span class="pct-set" title="' + esc(title + " Its value is taken off this figure.") + '">' + fmtPct((alt.value - priced) / base.value) + " after set loss</span>";
+      }
+      return '<span class="pct-set" title="' + esc(title + " It has no published rate and is not in the %.") + '">drops ' + have + "-pc</span>";
+    }
+    return "";
+  }
+
+  function gainNote(alt, base, refSet, altSet) {
+    if (altSet && altSet !== refSet) {
+      var picks = altSet.picks.length;
+      var next = (altSet.bonuses || []).filter(function (bonus) { return bonus.count === picks + 1; });
+      var gain = 0;
+      next.forEach(function (bonus) { gain += PrebisScore.bonusValue(bonus.text, scoring.cfg) || 0; });
+      if (gain) {
+        return '<span class="pct-set" title="' + esc("Adds the " + (picks + 1) + "-piece " + altSet.name + " bonus.") + '">' + fmtPct((alt.value + gain) / base.value) + " with " + (picks + 1) + "-pc</span>";
+      }
+      var after = (altSet.bonuses || []).filter(function (bonus) { return bonus.count === picks + 2; });
+      var share = 0;
+      after.forEach(function (bonus) { share += PrebisScore.bonusValue(bonus.text, scoring.cfg) || 0; });
+      if (share) {
+        var text = after.map(function (b) { return b.text; }).join(" ");
+        return '<span class="pct-set" title="' + esc("Needs a second extra " + altSet.name + " piece. Half of the " + (picks + 2) + "-piece bonus (" + text + ") is credited to this item.") + '">' + fmtPct((alt.value + share / 2) / base.value) + " at " + (picks + 2) + "-pc</span>";
+      }
+    }
+    return "";
+  }
+
+  function pctBadge(item, ref, db) {
+    if (!scoring.cfg || !ref || norm(item.item) === norm(ref.item)) return "";
+    var base = PrebisScore.score(lookupRecord(ref, db), scoring.cfg);
+    var alt = PrebisScore.score(lookupRecord(item, db), scoring.cfg);
+    if (!base || !alt) {
+      return '<span class="pcts"><span class="pct none" title="No % of BiS: stats are missing or an effect has no value in the model.">—</span></span>';
+    }
+    var ratio = alt.value / base.value;
+    var estimate = alt.estimate || base.estimate;
+    var title = "Score " + alt.value.toFixed(1) + " vs " + base.value.toFixed(1) + " for " + ref.item + (estimate ? ". Includes estimated effects." : ".");
+    return (
+      '<span class="pcts"><span class="pct' + (ratio >= 0.995 ? " hi" : "") + '" title="' + esc(title) + '">' +
+      (estimate ? "≈" : "") + fmtPct(ratio) +
+      "</span>" +
+      setNote(item, ref, alt, base) +
+      "</span>"
+    );
+  }
+
+  function scoringNote(guide) {
+    var s = guide.scoring;
+    if (!s || !s.weights) return "";
+    var w = s.weights;
+    var src = s.source && s.source.url
+      ? ' (<a href="' + esc(s.source.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.source.name) + "</a>)"
+      : "";
+    return (
+      '<p class="note">% of BiS: score per point, healing 1, Spirit ' + esc(w.spirit) + ", Intellect " + esc(w.intellect) +
+      ", mp5 " + esc(w.mp5) + ", 1% crit " + esc(w.crit_pct) + src + ". " + esc(s.note || "") + "</p>"
+    );
+  }
+
   function checkbox(item, owned) {
     var key = norm(item.item);
     return (
@@ -284,7 +377,7 @@
     );
   }
 
-  function rowHtml(item, owned, index, db, pickParts, isPick) {
+  function rowHtml(item, owned, index, db, pickParts, isPick, ref) {
     var tag = isEquipped(item, index) ? '<span class="tag">equipped</span>' : "";
     return (
       '<div class="row' +
@@ -297,6 +390,7 @@
       itemLink(item) +
       tag +
       setTag(item, db) +
+      (isPick ? "" : pctBadge(item, ref, db)) +
       "</div>" +
       '<div class="where">' +
       esc(item.where) +
@@ -382,9 +476,34 @@
     );
   }
 
-  function renderSummary(guide, assignment, catalog, anchor) {
+  function fold(id, title, inner, extraClass) {
+    return (
+      '<details class="block fold-block' + (extraClass ? " " + extraClass : "") + '" id="' + esc(id) + '"><summary><h2>' +
+      title +
+      "</h2></summary>" +
+      inner +
+      "</details>"
+    );
+  }
+
+  function scoredAlts(slot, ref, groupPicks, db) {
+    var base = scoring.cfg ? PrebisScore.score(lookupRecord(ref, db), scoring.cfg) : null;
+    return slotItems(slot)
+      .filter(function (item) { return !groupPicks.has(norm(item.item)); })
+      .map(function (item) {
+        var s = scoring.cfg ? PrebisScore.score(lookupRecord(item, db), scoring.cfg) : null;
+        return { item: item, ratio: base && s ? s.value / base.value : null, estimate: !!(base && s && (s.estimate || base.estimate)) };
+      })
+      .sort(function (a, b) { return (b.ratio == null ? -1 : b.ratio) - (a.ratio == null ? -1 : a.ratio); });
+  }
+
+  function renderGlance(guide, assignment, catalog, db) {
+    var bySlot = new Map();
+    guide.slots.forEach(function (slot) { bySlot.set(slot.id, slot); });
+    var groupRank = {};
     var rows = guide.at_a_glance
       .map(function (row) {
+        var slot = bySlot.get(row.slot_id);
         var on = assignment.has(row.slot_id);
         var pickHtml;
         if (row.pick_parts && row.pick_parts.length) {
@@ -392,41 +511,59 @@
         } else {
           pickHtml = itemLink(catalog.get(norm(row.pick)) || { item: row.pick });
         }
+        var altHtml = '<span class="muted">—</span>';
+        if (slot) {
+          var members = groupOf(slot, guide.slots);
+          var tableSlot = members.filter(function (m) { return m.table; })[0] || members[0];
+          var groupPicks = new Set(members.map(function (m) { return norm(m.pick.item); }));
+          var key = slot.group || slot.id;
+          var rank = groupRank[key] || 0;
+          groupRank[key] = rank + 1;
+          (row.pick_parts || []).forEach(function (name) { groupPicks.add(norm(name)); });
+          var alts = scoredAlts(slot, tableSlot.pick, groupPicks, db);
+          var best = alts[rank];
+          if (best) {
+            var badge = best.ratio == null
+              ? '<span class="pct none">—</span>'
+              : '<span class="pct' + (best.ratio >= 0.995 ? " hi" : "") + '">' + (best.estimate ? "≈" : "") + fmtPct(best.ratio) + "</span>";
+            altHtml = '<span class="galt-label">Best alternative: </span>' + itemLink(best.item) + badge;
+          }
+        }
+        var section = slot ? slot.section : row.slot_id;
         return (
-          '<div class="srow"><span class="state' +
-          (on ? " on" : "") +
-          '">' +
-          (on ? "Filled" : "Open") +
-          '</span><span>' +
-          esc(row.slot) +
-          '</span><span class="sitem">' +
-          pickHtml +
-          '</span><span class="swhere">' +
-          esc(row.where) +
-          '</span><span class="sodds">' +
-          esc(row.odds) +
-          '</span><span>' +
-          diffMarkup(row.difficulty) +
-          "</span></div>"
+          '<div class="grow"><span class="state' + (on ? " on" : "") + '">' + (on ? "Filled" : "Open") + "</span>" +
+          '<a class="gslot" href="#slot-' + esc(section) + '">' + esc(row.slot) + "</a>" +
+          '<span class="gpick">' + pickHtml + "</span>" +
+          '<span class="gwhere" title="' + esc(row.where + " · " + row.odds) + '">' + esc(row.where) + ' <span class="muted">· ' + esc(row.odds) + "</span></span>" +
+          '<span class="gdiff">' + diffMarkup(row.difficulty) + "</span>" +
+          '<span class="galt">' + altHtml + "</span></div>"
         );
       })
       .join("");
+    return (
+      '<section class="block" id="glance"><h2>At a glance</h2>' +
+      '<div class="glance"><div class="grow ghead" aria-hidden="true"><span></span><span>Slot</span><span>Pick</span><span>Source</span><span>Difficulty</span><span>Best alternative</span></div>' +
+      rows +
+      "</div></section>"
+    );
+  }
+
+  function renderAbout(guide) {
     var legend = (guide.difficulty_legend.levels || [])
       .map(function (level) {
         var key = String(level.key || "").replace(/_/g, "-");
         return "<li><span class=\"diff\"><i class=\"" + esc(key) + "\"></i>" + esc(level.label) + "</span> " + esc(level.description) + "</li>";
       })
       .join("");
-    return (
-      '<section class="block"' + (anchor === false ? "" : ' id="summary"') + '><h2>Summary</h2><p class="note">' +
-      esc(guide.difficulty_legend.intro) +
-      '</p><ul class="legend">' +
-      legend +
-      "</ul>" +
-      rows +
-      '<p class="note">' +
-      esc(guide.reals_note) +
-      "</p></section>"
+    return fold(
+      "about",
+      "How to read this list",
+      '<p class="note">' + esc(guide.meta.summary) + "</p>" +
+        '<p class="note">' + esc(guide.slots_intro) + "</p>" +
+        '<p class="note">A slot is filled when the pick or an alternative is checked or equipped. Rings and trinkets need two different items. A higher stat on an alternative is marked in green.</p>' +
+        scoringNote(guide) +
+        '<p class="note">' + esc(guide.difficulty_legend.intro) + '</p><ul class="legend">' + legend + "</ul>" +
+        '<p class="note">' + esc(guide.reals_note) + "</p>"
     );
   }
 
@@ -440,7 +577,7 @@
     return count + " alternative" + (count === 1 ? "" : "s");
   }
 
-  function stackHtml(item, owned, index, db, pickParts) {
+  function stackHtml(item, owned, index, db, pickParts, ref) {
     var equipped = isEquipped(item, index);
     return (
       '<div class="stack">' +
@@ -448,6 +585,7 @@
       itemLink(item) +
       (equipped ? '<span class="tag">Equipped</span>' : "") +
       setTag(item, db) +
+      pctBadge(item, ref, db) +
       '</div><div class="stack-check">' +
       checkbox(item, owned) +
       "</div></div>" +
@@ -463,7 +601,7 @@
     );
   }
 
-  function slotCard(slot, owned, index, wearing, db) {
+  function slotCard(slot, owned, index, wearing, db, ref) {
     var items = slotItems(slot);
     var pick = items[0];
     var pickParts = PrebisStats.parts(lookupRecord(pick, db));
@@ -472,7 +610,7 @@
       ? '<p class="worn">Worn: ' + itemLink({ item: worn.name, item_id: worn.item_id }) + "</p>"
       : "";
     var alts = items.slice(1).map(function (item) {
-      return stackHtml(item, owned, index, db, pickParts);
+      return stackHtml(item, owned, index, db, pickParts, ref);
     }).join("");
     var pickEquipped = isEquipped(pick, index);
     return (
@@ -486,6 +624,7 @@
       '<p class="pick-name">' +
       itemLink(pick) +
       setTag(pick, db) +
+      pctBadge(pick, ref, db) +
       "</p>" +
       '<p class="where">' +
       esc(pick.where) +
@@ -516,7 +655,7 @@
         var items = slotItems(slot);
         var pickParts = PrebisStats.parts(lookupRecord(items[0], db));
         var alts = items.slice(1).map(function (item) {
-          return rowHtml(item, owned, index, db, pickParts, false);
+          return rowHtml(item, owned, index, db, pickParts, false, items[0]);
         }).join("");
         var worn = section.slots
           .map(function (entrySlot) {
@@ -527,18 +666,22 @@
         var state = got === section.slots.length ? "Filled" : got > 0 ? got + "/" + section.slots.length : "Open";
         var stateClass = got === section.slots.length ? " on" : "";
         var cards = section.slots.map(function (entrySlot) {
-          return slotCard(entrySlot, owned, index, wearing, db);
+          return slotCard(entrySlot, owned, index, wearing, db, items[0]);
         }).join("");
+        var picks = section.slots.map(function (entrySlot) { return esc(entrySlot.pick.item); }).join(" + ");
         return (
-          '<div class="slot-group" id="slot-' +
+          '<details class="slot-group" id="slot-' +
           esc(section.id) +
-          '"><section class="block slot desk"><h2>' +
+          '"><summary class="slot-sum"><span class="ss-name">' +
           esc(section.title) +
-          ' <span class="state' +
+          '</span><span class="ss-pick">' +
+          picks +
+          '</span><span class="state' +
           stateClass +
           '">' +
           state +
-          "</span></h2>" +
+          "</span></summary>" +
+          '<section class="slot desk">' +
           (section.blurb ? '<p class="note">' + esc(section.blurb) + "</p>" : "") +
           worn +
           headerRow() +
@@ -552,7 +695,7 @@
             : "") +
           '</section><div class="cards">' +
           cards +
-          "</div></div>"
+          "</div></details>"
         );
       })
       .join("");
@@ -614,12 +757,7 @@
         );
       })
       .join("");
-    return (
-      '<section class="block" id="sets"><h2>Set bonuses</h2>' +
-      (guide.sets_intro ? '<p class="note">' + esc(guide.sets_intro) + "</p>" : "") +
-      body +
-      "</section>"
-    );
+    return fold("sets", "Set bonuses", (guide.sets_intro ? '<p class="note">' + esc(guide.sets_intro) + "</p>" : "") + body);
   }
 
   function renderEnchants(enchants) {
@@ -636,12 +774,13 @@
         );
       })
       .join("");
-    return (
-      '<section class="block" id="enchants"><h2>Enchants</h2><p class="note">' +
-      esc(enchants.intro) +
-      '</p><table class="enchants"><thead><tr><th>Slot</th><th>Enchant</th><th>Also fine</th></tr></thead><tbody>' +
-      rows +
-      "</tbody></table></section>"
+    return fold(
+      "enchants",
+      "Enchants",
+      '<p class="note">' + esc(enchants.intro) +
+        '</p><table class="enchants"><thead><tr><th>Slot</th><th>Enchant</th><th>Also fine</th></tr></thead><tbody>' +
+        rows +
+        "</tbody></table>"
     );
   }
 
@@ -649,8 +788,15 @@
     document.body.classList.toggle("wide", WIDE.matches);
     if (WIDE.matches) {
       document.querySelectorAll(".desk details.alts").forEach(function (node) { node.open = true; });
-      var fold = document.getElementById("guide-details");
-      if (fold) fold.open = true;
+    }
+  }
+
+  function openFromHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var node = id ? document.getElementById(id) : null;
+    if (node && node.tagName === "DETAILS") {
+      node.open = true;
+      node.scrollIntoView();
     }
   }
 
@@ -659,6 +805,7 @@
     var wearing = wearingBySlot(character);
     var catalog = buildCatalog(guide);
     var db = indexItems(itemDb);
+    scoring = { cfg: typeof PrebisScore === "undefined" ? null : PrebisScore.config(guide), sets: setIndex(guide) };
     var assignment = assignmentFor(guide, owned, index);
     var filled = assignment.size;
     var total = guide.slots.length;
@@ -681,10 +828,13 @@
       })
       .join("");
 
-    var detailsWasOpen = true;
-    var existingDetails = document.getElementById("guide-details");
-    if (existingDetails) detailsWasOpen = existingDetails.open;
-    else if (window.matchMedia("(max-width: 640px)").matches) detailsWasOpen = false;
+    var openIds = [];
+    app.querySelectorAll("details[id]").forEach(function (node) { if (node.open) openIds.push(node.id); });
+    var firstRender = !app.querySelector("details[id]");
+
+    var navLinks = [["glance", "Glance"], ["slots", "Slots"], ["sets", "Sets"], ["plan", "Plan"], ["enchants", "Enchants"], ["notes", "Notes"], ["sources", "Sources"], ["changelog", "Changes"]]
+      .map(function (link) { return '<a href="#' + link[0] + '">' + link[1] + "</a>"; })
+      .join('<span class="dot"> · </span>');
 
     app.className = "";
     app.innerHTML =
@@ -701,57 +851,32 @@
       '" aria-label="Slots filled"><span style="width:' +
       pct +
       '%"></span></div></header>' +
-      '<div class="wrap"><p class="nav"><a href="#summary">Summary</a><span class="dot"> · </span><a href="#slots">Slots</a><span class="dot"> · </span><a href="#plan">Plan</a><span class="dot"> · </span><a href="#sets">Sets</a><span class="dot"> · </span><a href="#enchants">Enchants</a><span class="dot"> · </span><a href="#notes">Notes</a><span class="dot"> · </span><a href="#sources">Sources</a><span class="dot"> · </span><a href="#changelog">Changes</a></p>' +
-      '<div class="desk-intro"><p class="lead note">' +
-      esc(guide.meta.summary) +
-      "</p><ul class=\"meta\"><li>Updated " +
-      esc(formatDate(guide.meta.updated)) +
-      "</li><li>Raids open " +
-      esc(formatDate(guide.meta.raid_open)) +
-      "</li></ul></div>" +
-      renderCharacter(character) +
-      '<div class="desk-intro">' +
-      renderSummary(guide, assignment, catalog) +
-      "</div>" +
-      '<details class="fold" id="guide-details"' +
-      (detailsWasOpen ? " open" : "") +
-      '><summary>Details</summary><p class="lead note">' +
-      esc(guide.meta.summary) +
-      "</p><ul class=\"meta\"><li>Updated " +
+      '<div class="wrap"><p class="nav">' + navLinks + "</p>" +
+      '<ul class="meta intro-meta"><li>Updated ' +
       esc(formatDate(guide.meta.updated)) +
       "</li><li>Raids open " +
       esc(formatDate(guide.meta.raid_open)) +
       "</li></ul>" +
-      renderSummary(guide, assignment, catalog, false) +
-      '<p class="note">' +
-      esc(guide.slots_intro) +
-      "</p><p class=\"note\">A slot is filled when the pick or an alternative is checked or equipped. Rings and trinkets need two different items. A higher stat on an alternative is marked in green.</p></details>" +
+      renderCharacter(character) +
+      renderGlance(guide, assignment, catalog, db) +
+      renderAbout(guide) +
       '<div id="slots">' +
-      '<section class="block slot-help"><div class="slot-tools"><h2>Slots</h2><button type="button" class="linkish" id="clear-checks">Clear checkmarks</button></div><div class="desk-only"><p class="note">' +
-      esc(guide.slots_intro) +
-      "</p><p class=\"note\">A slot is filled when the pick or an alternative is checked or equipped. Rings and trinkets need two different items. A higher stat on an alternative is marked in green.</p></div>" +
-      "</section>" +
+      '<div class="slot-tools"><h2>Slots</h2><span class="tools"><button type="button" class="linkish" id="toggle-slots">Open all</button><button type="button" class="linkish" id="clear-checks">Clear checkmarks</button></span></div>' +
       renderSlots(guide, owned, index, wearing, db, assignment) +
       "</div>" +
-      '<section class="block" id="plan"><h2>Farming plan</h2><p class="note">' +
-      esc(guide.farming_plan.intro) +
-      "</p><ol>" +
-      plan +
-      "</ol></section>" +
+      fold("plan", "Farming plan", '<p class="note">' + esc(guide.farming_plan.intro) + "</p><ol>" + plan + "</ol>") +
       renderSets(guide, owned, index, catalog) +
       renderEnchants(guide.enchants) +
-      '<section class="block" id="notes"><h2>Horde notes</h2><ul class="plain">' +
-      notes +
-      "</ul></section>" +
-      '<section class="block" id="sources"><h2>Sources</h2><p class="note">' +
-      esc(guide.sources_intro) +
-      '</p><ul class="plain">' +
-      sources +
-      "</ul></section>" +
-      '<section class="block changelog" id="changelog"><h2>Changes</h2>' +
-      changes +
-      "</section>" +
+      fold("notes", "Horde notes", '<ul class="plain">' + notes + "</ul>") +
+      fold("sources", "Sources", '<p class="note">' + esc(guide.sources_intro) + '</p><ul class="plain">' + sources + "</ul>") +
+      fold("changelog", "Changes", changes, "changelog") +
       '<p class="foot">Checkmarks stay in this browser. Item stats come from data/items.json.</p></div>';
+
+    openIds.forEach(function (id) {
+      var node = document.getElementById(id);
+      if (node) node.open = true;
+    });
+    if (firstRender) openFromHash();
 
     app.querySelectorAll('input[type="checkbox"][data-item]').forEach(function (input) {
       input.addEventListener("change", function () {
@@ -760,11 +885,25 @@
         render(guide, character, itemDb, owned);
       });
     });
-    var summaryLink = app.querySelector('a[href="#summary"]');
-    if (summaryLink) {
-      summaryLink.addEventListener("click", function () {
-        var fold = document.getElementById("guide-details");
-        if (fold && window.matchMedia("(max-width: 640px)").matches) fold.open = true;
+    app.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      link.addEventListener("click", function () {
+        var node = document.getElementById(link.getAttribute("href").slice(1));
+        if (node && node.tagName === "DETAILS") node.open = true;
+      });
+    });
+    var toggle = document.getElementById("toggle-slots");
+    if (toggle) {
+      var slotFolds = app.querySelectorAll("details.slot-group");
+      var syncLabel = function () {
+        var allOpen = Array.prototype.every.call(slotFolds, function (node) { return node.open; });
+        toggle.textContent = allOpen ? "Close all" : "Open all";
+      };
+      slotFolds.forEach(function (node) { node.addEventListener("toggle", syncLabel); });
+      syncLabel();
+      toggle.addEventListener("click", function () {
+        var open = toggle.textContent === "Open all";
+        slotFolds.forEach(function (node) { node.open = open; });
+        syncLabel();
       });
     }
     var clear = document.getElementById("clear-checks");
@@ -784,6 +923,7 @@
   }
 
   WIDE.addEventListener("change", applyWide);
+  window.addEventListener("hashchange", openFromHash);
 
   Promise.all([
     fetchJson("data/prebis.json").then(function (response) {
