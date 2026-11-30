@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "data/prebis.json"
+      - "scripts/sync_items.py"
   schedule:
     - cron: "17 5 * * *"
   workflow_dispatch:

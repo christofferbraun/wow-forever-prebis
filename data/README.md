@@ -25,7 +25,8 @@ Keyed by item id string. The page shows — when an id is missing or the file ha
       { "type": "SPIRIT", "value": 6 }
     ],
     "effects": ["Increases healing done by spells and effects by up to 33."],
-    "set_name": null
+    "set_name": null,
+    "ns": "static-classic-us"
   }
 }
 ```
@@ -42,6 +43,7 @@ Keyed by item id string. The page shows — when an id is missing or the file ha
 | `stats` | Nonzero `{type, value}` rows from the preview stats. `type` is the API enum (`INTELLECT`, `SPIRIT`, `STAMINA`, …). |
 | `effects` | Spell or equip description strings, including healing and mana per 5. |
 | `set_name` | Set name, or null. |
+| `ns` | Namespace that resolved the item: `static-forever-us`, `static-classic-us`, or `static-classic1x-us`. The page marks `static-classic-us` with †. |
 
 The page condenses a record to one line, healer stats first: item level, +healing, Intellect, Spirit, mana per 5, crit, Stamina, then any other nonzero stat. A stat on an alternative that is higher than the pick is highlighted. The sync also writes resolved ids back onto `item_id` in `prebis.json`.
 

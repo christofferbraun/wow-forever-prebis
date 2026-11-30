@@ -26,8 +26,13 @@ var PrebisStats = (function () {
     else if (kind === "STAMINA") profile.sta += value;
     else if (kind.indexOf("CRIT") !== -1) profile.crit += value;
     else if (kind.indexOf("MANA") !== -1 && (kind.indexOf("REGEN") !== -1 || kind.indexOf("MP5") !== -1)) profile.mp5 += value;
-    else if (kind === "SPELL_HEALING" || kind === "HEALING" || kind === "HEALTH_REGEN" || kind.indexOf("SPELL_HEAL") !== -1) profile.heal += value;
-    else if (kind === "SPELL_DAMAGE" || kind === "SPELL_POWER" || kind.indexOf("SPELL_DAMAGE") !== -1) profile.dmg += value;
+    else if (kind === "SPELL_HEALING" || kind === "HEALING" || kind === "HEALTH_REGEN" || kind.indexOf("SPELL_HEAL") !== -1) {
+      profile.heal += value;
+      profile.healFromStats = true;
+    } else if (kind === "SPELL_DAMAGE" || kind === "SPELL_POWER" || kind.indexOf("SPELL_DAMAGE") !== -1) {
+      profile.dmg += value;
+      profile.dmgFromStats = true;
+    }
     else if (kind === "AGILITY") addExtra(profile, "Agi", value);
     else if (kind === "STRENGTH") addExtra(profile, "Str", value);
     else if (kind.indexOf("HIT") !== -1) addExtra(profile, "hit", value);
@@ -59,16 +64,16 @@ var PrebisStats = (function () {
       if (lower.indexOf("healing") !== -1 && lower.indexOf("damage") !== -1) {
         var heal = part.match(/healing[^0-9]*(\d+)/i);
         var dmg = part.match(/damage[^0-9]*(\d+)/i);
-        if (heal) profile.heal += num(heal[1]);
-        if (dmg) profile.dmg += num(dmg[1]);
+        if (heal && !profile.healFromStats) profile.heal += num(heal[1]);
+        if (dmg && !profile.dmgFromStats) profile.dmg += num(dmg[1]);
         return;
       }
       if (lower.indexOf("healing") !== -1) {
-        profile.heal += lastNumber(part);
+        if (!profile.healFromStats) profile.heal += lastNumber(part);
         return;
       }
-      if (lower.indexOf("damage") !== -1) {
-        profile.dmg += lastNumber(part);
+      if (lower.indexOf("damage") !== -1 || lower.indexOf("spell power") !== -1) {
+        if (!profile.dmgFromStats) profile.dmg += lastNumber(part);
       }
     });
   }

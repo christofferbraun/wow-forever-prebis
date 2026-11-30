@@ -4,9 +4,12 @@
 Reads BLIZZARD_CLIENT_ID and BLIZZARD_CLIENT_SECRET. Those values are never
 printed. If either secret is missing, the script logs that and exits 0.
 
-Namespaces are tried in order: static-forever-us, static-classic1x-us,
-static-classic-us. The first namespace that accepts an item-class index
-request is used for every item lookup.
+Each item is resolved on its own, stopping at the first success:
+known id in static-forever-us, then that same id in static-classic-us,
+then an exact name match in static-forever-us, then static-classic-us
+(lowest id), then static-classic1x-us (lowest id). Detail is read from
+the namespace that resolved the item. Item ids that are null in
+prebis.json are always searched again.
 """
 
 from __future__ import annotations
@@ -29,7 +32,9 @@ ITEMS_PATH = ROOT / "data" / "items.json"
 TOKEN_URL = "https://oauth.battle.net/token"
 API_HOST = "https://us.api.blizzard.com"
 LOCALE = "en_US"
-NAMESPACES = ("static-forever-us", "static-classic1x-us", "static-classic-us")
+NS_FOREVER = "static-forever-us"
+NS_CLASSIC = "static-classic-us"
+NS_CLASSIC1X = "static-classic1x-us"
 
 
 def log(message: str) -> None:
@@ -106,23 +111,6 @@ def api_get(token: str, path: str, namespace: str, params: dict | None = None) -
     return request_json(url, {"Authorization": f"Bearer {token}"})
 
 
-def namespace_is_valid(token: str, namespace: str) -> bool:
-    try:
-        api_get(token, "/data/wow/item-class/index", namespace)
-    except ApiError as exc:
-        log(f"Namespace {namespace} rejected ({exc.status}).")
-        return False
-    log(f"Using namespace {namespace}.")
-    return True
-
-
-def choose_namespace(token: str) -> str | None:
-    for namespace in NAMESPACES:
-        if namespace_is_valid(token, namespace):
-            return namespace
-    return None
-
-
 def display_name(value) -> str:
     if isinstance(value, dict):
         if isinstance(value.get("en_US"), str):
@@ -134,36 +122,62 @@ def display_name(value) -> str:
     return str(value or "")
 
 
-def search_exact_ids(token: str, namespace: str, name: str) -> list[int]:
-    payload = api_get(
-        token,
-        "/data/wow/search/item",
-        namespace,
-        {"name.en_US": name, "orderby": "id", "_pageSize": "50"},
-    )
+def result_name_and_id(result: dict) -> tuple[str, int | None]:
+    data = result.get("data") if isinstance(result.get("data"), dict) else result
+    item_name = display_name(data.get("name"))
+    item_id = data.get("id")
+    if item_id is None and isinstance(data.get("key"), dict):
+        href = str(data["key"].get("href") or "")
+        tail = href.rstrip("/").split("/")[-1].split("?")[0]
+        if tail.isdigit():
+            item_id = int(tail)
+    if item_id is None:
+        return item_name, None
+    return item_name, int(item_id)
+
+
+def exact_ids_from_results(results: list, name: str) -> list[int]:
     target = norm_name(name)
     found: list[int] = []
-    for result in payload.get("results") or []:
+    for result in results:
         if not isinstance(result, dict):
             continue
-        data = result.get("data") if isinstance(result.get("data"), dict) else result
-        item_name = display_name(data.get("name"))
-        item_id = data.get("id")
-        if item_id is None and isinstance(data.get("key"), dict):
-            href = str(data["key"].get("href") or "")
-            tail = href.rstrip("/").split("/")[-1]
-            if tail.isdigit():
-                item_id = int(tail)
-        if item_id is None:
+        item_name, item_id = result_name_and_id(result)
+        if item_id is None or norm_name(item_name) != target:
             continue
-        if norm_name(item_name) == target:
-            found.append(int(item_id))
-    # Preserve order, drop duplicates.
-    unique: list[int] = []
-    for item_id in found:
-        if item_id not in unique:
-            unique.append(item_id)
-    return unique
+        if item_id not in found:
+            found.append(item_id)
+    return found
+
+
+def search_exact_ids(token: str, namespace: str, name: str) -> list[int]:
+    """Every exact name match across search pages. Fuzzy hits are ignored."""
+    found: list[int] = []
+    page = 1
+    page_size = 100
+    while page <= 25:
+        payload = api_get(
+            token,
+            "/data/wow/search/item",
+            namespace,
+            {
+                "name.en_US": name,
+                "orderby": "id",
+                "_page": str(page),
+                "_pageSize": str(page_size),
+            },
+        )
+        batch = payload.get("results") or []
+        for item_id in exact_ids_from_results(batch, name):
+            if item_id not in found:
+                found.append(item_id)
+        page_count = payload.get("pageCount", payload.get("page_count"))
+        if isinstance(page_count, int) and page >= page_count:
+            break
+        if len(batch) < page_size:
+            break
+        page += 1
+    return found
 
 
 def named(value) -> str | None:
@@ -203,6 +217,10 @@ def effect_rows(preview: dict) -> list[str]:
         if not isinstance(spell, dict):
             continue
         description = spell.get("description")
+        if not isinstance(description, str) or not description.strip():
+            nested = spell.get("spell")
+            if isinstance(nested, dict):
+                description = nested.get("description")
         if isinstance(description, str) and description.strip():
             effects.append(description.strip())
     return effects
@@ -230,7 +248,7 @@ def armor_value(preview: dict):
     return None
 
 
-def simplify_item(payload: dict) -> dict:
+def simplify_item(payload: dict, namespace: str) -> dict:
     preview = payload.get("preview_item") if isinstance(payload.get("preview_item"), dict) else {}
     required = payload.get("required_level")
     if required is None:
@@ -251,8 +269,9 @@ def simplify_item(payload: dict) -> dict:
         "armor_type": subclass,
         "armor": armor_value(preview),
         "stats": stat_rows(preview) or stat_rows(payload),
-        "effects": effect_rows(preview),
+        "effects": effect_rows(preview) or effect_rows(payload),
         "set_name": set_name(preview),
+        "ns": namespace,
     }
 
 
@@ -294,16 +313,58 @@ def collect_names(guide: dict) -> dict[str, dict]:
     return by_name
 
 
-def resolve_id(token: str, namespace: str, name: str, known_id: int | None) -> int | None:
+def fetch_item(token: str, namespace: str, item_id: int) -> dict | None:
+    try:
+        return api_get(token, f"/data/wow/item/{item_id}", namespace)
+    except ApiError as exc:
+        if exc.status == 404:
+            return None
+        raise
+
+
+def first_existing(token: str, namespace: str, ids: list[int]) -> tuple[int, dict] | None:
+    for item_id in sorted(ids):
+        payload = fetch_item(token, namespace, item_id)
+        if payload is not None:
+            return item_id, payload
+    return None
+
+
+def resolve_item(token: str, name: str, known_id: int | None) -> tuple[int, str, dict] | None:
+    """Stop at the first namespace that returns the item.
+
+    A null known id always falls through to name search. A known id that
+    404s in both Forever and Classic Era also falls through, so a stale id
+    does not block a later exact name match.
+    """
     if isinstance(known_id, int):
-        return known_id
-    matches = search_exact_ids(token, namespace, name)
-    if len(matches) == 1:
-        return matches[0]
-    if not matches:
-        log(f"No exact name match for {name}.")
-        return None
-    log(f"Ambiguous exact matches for {name}: {', '.join(str(item_id) for item_id in matches)}. Left unresolved.")
+        for namespace in (NS_FOREVER, NS_CLASSIC):
+            payload = fetch_item(token, namespace, known_id)
+            if payload is not None:
+                return known_id, namespace, payload
+        log(f"{name}: id {known_id} returned 404 in {NS_FOREVER} and {NS_CLASSIC}.")
+
+    searches = (
+        (NS_FOREVER, "exact name"),
+        (NS_CLASSIC, "exact name, lowest id"),
+        (NS_CLASSIC1X, "exact name, lowest id"),
+    )
+    for namespace, how in searches:
+        try:
+            matches = search_exact_ids(token, namespace, name)
+        except ApiError as exc:
+            log(f"{name}: search in {namespace} failed (HTTP {exc.status}).")
+            continue
+        if not matches:
+            continue
+        if len(matches) > 1:
+            log(
+                f"{name}: {len(matches)} exact matches in {namespace} "
+                f"({', '.join(str(item_id) for item_id in sorted(matches))}); {how}."
+            )
+        hit = first_existing(token, namespace, matches)
+        if hit is not None:
+            return hit[0], namespace, hit[1]
     return None
 
 
@@ -340,11 +401,6 @@ def main() -> int:
 
     try:
         token = get_token(client_id, client_secret)
-        namespace = choose_namespace(token)
-        if not namespace:
-            log("No static namespace accepted the item-class index. Tried: " + ", ".join(NAMESPACES))
-            log(f"last_checked: {checked}")
-            return 1
     except Exception as exc:  # noqa: BLE001 — report the failure without secrets
         log(f"Item sync failed before lookups: {exc}")
         log(f"last_checked: {checked}")
@@ -355,30 +411,40 @@ def main() -> int:
         existing = {}
     items_out: dict[str, dict] = {}
     ids_by_name: dict[str, int] = {}
+    unresolved: list[str] = []
     fetched = 0
     kept = 0
+    re_searched = 0
 
-    for record in collect_names(guide).values():
+    names = sorted(collect_names(guide).values(), key=lambda record: record["name"])
+    for record in names:
         name = record["name"]
+        known = record["item_id"] if isinstance(record["item_id"], int) else None
+        if known is None:
+            re_searched += 1
+            log(f"{name}: item id is null; resolving by name.")
         try:
-            item_id = resolve_id(token, namespace, name, record["item_id"])
+            resolved = resolve_item(token, name, known)
         except ApiError as exc:
-            log(f"Search failed for {name}: HTTP {exc.status}")
-            item_id = record["item_id"] if isinstance(record["item_id"], int) else None
-        if item_id is None:
-            continue
-        ids_by_name[norm_name(name)] = item_id
-        key = str(item_id)
-        try:
-            payload = api_get(token, f"/data/wow/item/{item_id}", namespace)
-            items_out[key] = simplify_item(payload)
-            fetched += 1
-        except ApiError as exc:
-            log(f"Item {item_id} ({name}) was not returned: HTTP {exc.status}")
-            if isinstance(existing.get(key), dict):
+            log(f"{name}: lookup failed (HTTP {exc.status}).")
+            key = str(known) if known is not None else ""
+            if key and isinstance(existing.get(key), dict):
                 items_out[key] = existing[key]
+                ids_by_name[norm_name(name)] = known
                 kept += 1
+            else:
+                unresolved.append(name)
+            continue
+        if resolved is None:
+            unresolved.append(name)
+            continue
+        item_id, namespace, payload = resolved
+        ids_by_name[norm_name(name)] = item_id
+        items_out[str(item_id)] = simplify_item(payload, namespace)
+        fetched += 1
+        log(f"{name}: {item_id} ({namespace})")
 
+    items_out = dict(sorted(items_out.items(), key=lambda item: int(item[0]) if item[0].isdigit() else item[0]))
     id_changes = apply_ids(guide, ids_by_name)
     items_changed = items_out != existing
     if items_changed:
@@ -387,8 +453,14 @@ def main() -> int:
         write_json(PREBIS_PATH, guide)
     log(
         f"Fetched {fetched} items, kept {kept} previous records, "
-        f"updated {id_changes} item ids in prebis.json."
+        f"re-searched {re_searched} null ids, updated {id_changes} ids in prebis.json."
     )
+    if unresolved:
+        log(f"Unresolved ({len(unresolved)}):")
+        for name in unresolved:
+            log(f"  {name}")
+    else:
+        log("Unresolved: none.")
     if not items_changed and not id_changes:
         log("No change in data/items.json or item ids.")
     log(f"last_checked: {checked}")
