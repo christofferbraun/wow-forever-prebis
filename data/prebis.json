@@ -7,7 +7,7 @@
     "race": "Tauren",
     "updated": "2026-11-30",
     "raid_open": "2026-12-09",
-    "summary": "Compiled from six Forever guides dated Nov 13–29, 2026. Where those guides disagree, the row marked as the pick is the one used in this list. Seven slots come from the Tier 0.5 chain or Pix Xizzix."
+    "summary": "Compiled from eleven Forever guides dated Nov 16–30, 2026. Where those guides disagree, the row marked as the pick is the one used in this list. Seven slots come from the Tier 0.5 chain or Pix Xizzix."
   },
   "difficulty_legend": {
     "intro": "Easy: quest or vendor, typically a day or two. Medium: one dungeon drop at 15% or higher, or a buyable craft. Hard: a long chain, a drop under 15%, or an expensive craft. Very hard: drop rate under 2%.",
@@ -77,17 +77,17 @@
         "Robes of the Exalted",
         "Embrace of the Wind Serpent"
       ],
-      "where": "Baron Rivendare, Stratholme → Avatar of Hakkar, Sunken Temple",
-      "odds": "~14% → ~0.15%",
+      "where": "Baron Rivendare, Stratholme → Avatar of Hakkar (ConquestCapped) / Shade of Hakkar (Wowhead Forever, wowtbc.gg), Sunken Temple",
+      "odds": "~14% → ~0.15% (ConquestCapped) / 1.70% (Wowhead Forever)",
       "difficulty": "Medium → Very hard"
     },
     {
       "slot": "Wrists",
       "slot_id": "wrists",
-      "pick": "Feralheart Bindings",
-      "where": "Tier 0.5 chain",
-      "odds": "Quest",
-      "difficulty": "Hard"
+      "pick": "Bleak Howler Armguards",
+      "where": "Gizrul the Slavener, Lower Blackrock Spire",
+      "odds": "~24% / 23.78% Wowhead Forever",
+      "difficulty": "Medium"
     },
     {
       "slot": "Hands",
@@ -148,10 +148,10 @@
     {
       "slot": "Trinket 2",
       "slot_id": "trinket-2",
-      "pick": "Second Wind",
-      "where": "Golem Lord Argelmach, Blackrock Depths",
-      "odds": "8–25% (sites differ)",
-      "difficulty": "Medium"
+      "pick": "Serenity Field",
+      "where": "Pix Xizzix, Booty Bay",
+      "odds": "125 Tarnished Undermine Real",
+      "difficulty": "Easy"
     },
     {
       "slot": "Main hand",
@@ -304,7 +304,15 @@
           "odds": "Craft",
           "difficulty": "Medium",
           "notes": null,
-          "item_id": null
+          "item_id": 273894
+        },
+        {
+          "item": "Living Shoulders",
+          "where": "Leatherworking",
+          "odds": "Craft",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 15061
         }
       ]
     },
@@ -370,8 +378,8 @@
       "alternatives": [
         {
           "item": "Embrace of the Wind Serpent",
-          "where": "Avatar of Hakkar, Sunken Temple",
-          "odds": "~0.15%",
+          "where": "Avatar of Hakkar (ConquestCapped) / Shade of Hakkar (Wowhead Forever, wowtbc.gg), Sunken Temple",
+          "odds": "~0.15% (ConquestCapped) / 1.70% (Wowhead Forever)",
           "difficulty": "Very hard",
           "notes": null,
           "item_id": 12462
@@ -399,25 +407,25 @@
       "name": "Wrists",
       "section": "wrists",
       "section_title": "Wrists",
-      "blurb": "Bleak Howler Armguards simulate about 0.24% higher. Feralheart Bindings count toward the 3-piece mana bonus.",
+      "blurb": "Bleak Howler Armguards is the pick on three lists. Feralheart Bindings counts toward the 3-piece mana bonus. Wowhead Forever describes the wrist options as very close.",
       "table": true,
       "group": null,
       "pick": {
-        "item": "Feralheart Bindings",
-        "where": "Tier 0.5 chain",
-        "odds": "Quest",
-        "difficulty": "Hard",
+        "item": "Bleak Howler Armguards",
+        "where": "Gizrul the Slavener, Lower Blackrock Spire",
+        "odds": "~24% / 23.78% Wowhead Forever",
+        "difficulty": "Medium",
         "notes": null,
-        "item_id": null
+        "item_id": 13208
       },
       "alternatives": [
         {
-          "item": "Bleak Howler Armguards",
-          "where": "Gizrul the Slavener, Lower Blackrock Spire",
-          "odds": "~24%",
-          "difficulty": "Medium",
+          "item": "Feralheart Bindings",
+          "where": "Tier 0.5 chain",
+          "odds": "Quest",
+          "difficulty": "Hard",
           "notes": null,
-          "item_id": 13208
+          "item_id": null
         },
         {
           "item": "Bracers of Prosperity",
@@ -559,7 +567,7 @@
         {
           "item": "Padre's Trousers",
           "where": "Illyanna Ravenoak, Dire Maul East",
-          "odds": "~25%",
+          "odds": "~25% (ForeverSpec) / 18.27% (Wowhead Forever)",
           "difficulty": "Medium",
           "notes": null,
           "item_id": 18386
@@ -614,7 +622,7 @@
       "name": "Ring 1",
       "section": "rings",
       "section_title": "Rings",
-      "blurb": "Fordring's Seal is the quest ring shared by most lists. Emerald Flame Ring is MythicSim's top ring. The remaining rings are interchangeable.",
+      "blurb": "Fordring's Seal is the quest ring shared by most lists. Emerald Flame Ring is MythicSim's top ring. Band of Mending is the BiS ring on Wowhead Forever and wowforeverbislist. It requires the Brazier of Invocation. The remaining rings are interchangeable.",
       "table": true,
       "group": "rings",
       "pick": {
@@ -653,10 +661,26 @@
         {
           "item": "High Clerist's Seal",
           "where": "Scarlet High Clerist (rare elite), Western Plaguelands",
-          "odds": "~31% when up",
+          "odds": "~31% (ConquestCapped) / 22.73% (Wowhead Forever)",
           "difficulty": "Medium",
           "notes": null,
-          "item_id": null
+          "item_id": 284079
+        },
+        {
+          "item": "Band of Mending",
+          "where": "Sothos and Jarien, Stratholme (Live), requires Brazier of Invocation",
+          "odds": "1.99% (Wowhead Forever)",
+          "difficulty": "Hard",
+          "notes": "Wowhead Forever tooltip lists Grand Crusader Dathrohan.",
+          "item_id": 22334
+        },
+        {
+          "item": "Rosewine Circle",
+          "where": "Urok Doomhowl, Lower Blackrock Spire",
+          "odds": "24.98% (Wowhead Forever)",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 13178
         }
       ]
     },
@@ -704,10 +728,26 @@
         {
           "item": "High Clerist's Seal",
           "where": "Scarlet High Clerist (rare elite), Western Plaguelands",
-          "odds": "~31% when up",
+          "odds": "~31% (ConquestCapped) / 22.73% (Wowhead Forever)",
           "difficulty": "Medium",
           "notes": null,
-          "item_id": null
+          "item_id": 284079
+        },
+        {
+          "item": "Band of Mending",
+          "where": "Sothos and Jarien, Stratholme (Live), requires Brazier of Invocation",
+          "odds": "1.99% (Wowhead Forever)",
+          "difficulty": "Hard",
+          "notes": "Wowhead Forever tooltip lists Grand Crusader Dathrohan.",
+          "item_id": 22334
+        },
+        {
+          "item": "Rosewine Circle",
+          "where": "Urok Doomhowl, Lower Blackrock Spire",
+          "odds": "24.98% (Wowhead Forever)",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 13178
         }
       ]
     },
@@ -716,7 +756,7 @@
       "name": "Trinket 1",
       "section": "trinkets",
       "section_title": "Trinkets",
-      "blurb": "The lists do not agree on trinkets. Royal Seal of Eldre'Thalas is a Druid quest reward included on nearly every list. The second trinket is whichever other row in this table is obtained first.",
+      "blurb": "Royal Seal of Eldre'Thalas is Trinket 1, a Druid quest reward included on nearly every list. Serenity Field is the Trinket 2 pick on four lists. Second Wind is the pick only on MythicSim.",
       "table": true,
       "group": "trinkets",
       "pick": {
@@ -731,7 +771,7 @@
         {
           "item": "Second Wind",
           "where": "Golem Lord Argelmach, Blackrock Depths",
-          "odds": "8–25%",
+          "odds": "8–25%; 22.92% Wowhead Forever",
           "difficulty": "Medium",
           "notes": null,
           "item_id": 11819
@@ -739,7 +779,7 @@
         {
           "item": "Mindtap Talisman",
           "where": "Magister Kalendris, Dire Maul West",
-          "odds": "—",
+          "odds": "16.81% (Wowhead Forever) / 20% (ForeverSpec)",
           "difficulty": "Medium",
           "notes": null,
           "item_id": 18371
@@ -758,7 +798,15 @@
           "odds": "~36%",
           "difficulty": "Medium",
           "notes": null,
-          "item_id": null
+          "item_id": 274615
+        },
+        {
+          "item": "Burst of Knowledge",
+          "where": "Ambassador Flamelash, Blackrock Depths",
+          "odds": "22.58% (Wowhead Forever)",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 11832
         }
       ]
     },
@@ -771,12 +819,12 @@
       "table": false,
       "group": "trinkets",
       "pick": {
-        "item": "Second Wind",
-        "where": "Golem Lord Argelmach, Blackrock Depths",
-        "odds": "8–25%",
-        "difficulty": "Medium",
+        "item": "Serenity Field",
+        "where": "Pix Xizzix, Booty Bay",
+        "odds": "125 Reals",
+        "difficulty": "Easy",
         "notes": null,
-        "item_id": 11819
+        "item_id": 272439
       },
       "alternatives": [
         {
@@ -788,20 +836,20 @@
           "item_id": 18470
         },
         {
+          "item": "Second Wind",
+          "where": "Golem Lord Argelmach, Blackrock Depths",
+          "odds": "8–25%; 22.92% Wowhead Forever",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 11819
+        },
+        {
           "item": "Mindtap Talisman",
           "where": "Magister Kalendris, Dire Maul West",
-          "odds": "—",
+          "odds": "16.81% (Wowhead Forever) / 20% (ForeverSpec)",
           "difficulty": "Medium",
           "notes": null,
           "item_id": 18371
-        },
-        {
-          "item": "Serenity Field",
-          "where": "Pix Xizzix, Booty Bay",
-          "odds": "125 Reals",
-          "difficulty": "Easy",
-          "notes": null,
-          "item_id": 272439
         },
         {
           "item": "Heart of the Primeval",
@@ -809,7 +857,15 @@
           "odds": "~36%",
           "difficulty": "Medium",
           "notes": null,
-          "item_id": null
+          "item_id": 274615
+        },
+        {
+          "item": "Burst of Knowledge",
+          "where": "Ambassador Flamelash, Blackrock Depths",
+          "odds": "22.58% (Wowhead Forever)",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 11832
         }
       ]
     },
@@ -836,13 +892,13 @@
           "odds": "~33%",
           "difficulty": "Medium",
           "notes": null,
-          "item_id": null
+          "item_id": 276404
         },
         {
           "item": "Hammer of Revitalization",
           "where": "Isalien, Dire Maul East (summoned)",
-          "odds": "~17%",
-          "difficulty": "Medium",
+          "odds": "~17% (timesaver) / 5.00% (Wowhead Forever)",
+          "difficulty": "Hard",
           "notes": null,
           "item_id": 22315
         },
@@ -892,7 +948,7 @@
         {
           "item": "Tome of Divine Right",
           "where": "Mor Grayhoof, Lower Blackrock Spire (summoned)",
-          "odds": "~14%",
+          "odds": "~14% (timesaver) / 11.24% (Wowhead Forever)",
           "difficulty": "Medium",
           "notes": null,
           "item_id": 22319
@@ -919,7 +975,7 @@
         {
           "item": "Idol of Rejuvenation",
           "where": "Mor Grayhoof, Lower Blackrock Spire (summoned)",
-          "odds": "—",
+          "odds": "17.98% (Wowhead Forever)",
           "difficulty": "Medium",
           "notes": null,
           "item_id": 22398
@@ -1016,19 +1072,19 @@
     {
       "name": "ConquestCapped, Tarnished Undermine Real",
       "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-tarnished-undermine-real/",
-      "updated": null,
+      "updated": "Nov 27, 2026",
       "read_on": "2026-11-30"
     },
     {
       "name": "ConquestCapped, Tier 0.5 questline",
       "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-tier-0-5-questline/",
-      "updated": null,
+      "updated": "Nov 27, 2026",
       "read_on": "2026-11-30"
     },
     {
       "name": "MythicSim, Resto Druid BiS",
       "url": "https://mythicsim.com/wow-forever/bis/restoration-druid",
-      "updated": "engine Nov 29, 2026",
+      "updated": "engine a667dce84, client 1.60.1.70425 (no date printed)",
       "read_on": "2026-11-30"
     },
     {
@@ -1046,13 +1102,13 @@
     {
       "name": "timesaver.gg, Resto Druid pre-raid BiS",
       "url": "https://timesaver.gg/tools/wow-forever/bis/druid/restoration",
-      "updated": null,
+      "updated": "Nov 23, 2026",
       "read_on": "2026-11-30"
     },
     {
       "name": "ForeverSpec, Resto Druid pre-raid BiS",
       "url": "https://foreverspec.com/pre-raid-bis/druid/restoration/",
-      "updated": null,
+      "updated": "Nov 18, 2026",
       "read_on": "2026-11-30"
     },
     {
@@ -1066,9 +1122,58 @@
       "url": "https://warcraft.wiki.gg/wiki/Pattern:_Hide_of_the_Wild",
       "updated": null,
       "read_on": "2026-11-30"
+    },
+    {
+      "name": "Wowhead (WoW: Forever), Resto Druid BiS",
+      "url": "https://www.wowhead.com/forever/guide/classes/druid/restoration/bis-gear",
+      "updated": "Nov 30, 2026",
+      "read_on": "2026-11-30"
+    },
+    {
+      "name": "Wowhead (WoW: Forever) item tooltips, drop chances",
+      "url": "https://nether.wowhead.com/forever/tooltip/item/",
+      "updated": null,
+      "read_on": "2026-11-30"
+    },
+    {
+      "name": "warcraftmaps, Resto Druid BiS",
+      "url": "https://warcraftmaps.com/bis/druid/restoration",
+      "updated": "Nov 29, 2026",
+      "read_on": "2026-11-30"
+    },
+    {
+      "name": "The Forever Era, Resto Druid pre-raid BiS",
+      "url": "https://theforeverera.com/en/bis/druid/restoration/pre-raid/",
+      "updated": "Nov 25, 2026",
+      "read_on": "2026-11-30"
+    },
+    {
+      "name": "WoW Builds Forever, Resto Druid BiS",
+      "url": "https://wowbuildsforever.com/bis/restoration-druid",
+      "updated": "Nov 16, 2026",
+      "read_on": "2026-11-30"
+    },
+    {
+      "name": "Blizzard, WoW: Forever hotfixes",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-25-2026",
+      "updated": "Nov 25, 2026",
+      "read_on": "2026-11-30"
     }
   ],
   "changelog": [
+    {
+      "date": "2026-11-30",
+      "title": "Daily source refresh",
+      "changes": [
+        "Wrists pick is Bleak Howler Armguards.",
+        "Trinket 2 pick is Serenity Field.",
+        "Added Living Shoulders, Band of Mending, Rosewine Circle, and Burst of Knowledge.",
+        "Wowhead Forever drop rates added beside existing rates.",
+        "Embrace of the Wind Serpent source per Wowhead Forever.",
+        "New sources added.",
+        "Filled item stats for 38 items from Wowhead Forever tooltips."
+      ]
+    },
     {
       "date": "2026-11-30",
       "title": "Neutral wording",

@@ -1,4 +1,422 @@
 {
+  "1443": {
+    "name": "Jeweled Amulet of Cainwyn",
+    "quality": "Epic",
+    "item_level": 60,
+    "required_level": 55,
+    "slot": "Neck",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 18
+      },
+      {
+        "type": "SPIRIT",
+        "value": 10
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 18
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 6
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/1443",
+    "checked": "2026-11-30"
+  },
+  "10829": {
+    "name": "Dragon's Eye",
+    "quality": "Rare",
+    "item_level": 56,
+    "required_level": 51,
+    "slot": "Neck",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "SPIRIT",
+        "value": 15
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 13
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 4
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/10829",
+    "checked": "2026-11-30"
+  },
+  "11819": {
+    "name": "Second Wind",
+    "quality": "Rare",
+    "item_level": 59,
+    "required_level": 54,
+    "slot": "Trinket",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 15
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 5
+      }
+    ],
+    "effects": [
+      "Use: Restores 63 Mana every 1 sec for 10 sec. This effect is doubled in Mountainous areas. (15 Min Cooldown)"
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/11819",
+    "checked": "2026-11-30"
+  },
+  "11832": {
+    "name": "Burst of Knowledge",
+    "quality": "Rare",
+    "item_level": 58,
+    "required_level": 53,
+    "slot": "Trinket",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "MANA_REGEN",
+        "value": 8
+      }
+    ],
+    "effects": [
+      "Use: Reduces the Mana cost of all spells by 150 for 10 sec. (6 Min Cooldown)"
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/11832",
+    "checked": "2026-11-30"
+  },
+  "11928": {
+    "name": "Thaurissan's Royal Scepter",
+    "quality": "Rare",
+    "item_level": 60,
+    "required_level": 55,
+    "slot": "Off Hand",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 7
+      },
+      {
+        "type": "INTELLECT",
+        "value": 6
+      },
+      {
+        "type": "SPIRIT",
+        "value": 10
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 22
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 7
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/11928",
+    "checked": "2026-11-30"
+  },
+  "12462": {
+    "name": "Embrace of the Wind Serpent",
+    "quality": "Epic",
+    "item_level": 55,
+    "required_level": 50,
+    "slot": "Chest",
+    "armor_type": "Cloth",
+    "armor": 86,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 10
+      },
+      {
+        "type": "SPIRIT",
+        "value": 30
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 33
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 11
+      },
+      {
+        "type": "NATURE_RESISTANCE",
+        "value": 10
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/12462",
+    "checked": "2026-11-30"
+  },
+  "12554": {
+    "name": "Hands of the Exalted Herald",
+    "quality": "Rare",
+    "item_level": 59,
+    "required_level": 54,
+    "slot": "Hands",
+    "armor_type": "Cloth",
+    "armor": 52,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 13
+      },
+      {
+        "type": "SPIRIT",
+        "value": 12
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 31
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 10
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/12554",
+    "checked": "2026-11-30"
+  },
+  "13178": {
+    "name": "Rosewine Circle",
+    "quality": "Rare",
+    "item_level": 60,
+    "required_level": 55,
+    "slot": "Finger",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "MANA_REGEN",
+        "value": 6
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 24
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 8
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13178",
+    "checked": "2026-11-30"
+  },
+  "13208": {
+    "name": "Bleak Howler Armguards",
+    "quality": "Rare",
+    "item_level": 61,
+    "required_level": 56,
+    "slot": "Wrist",
+    "armor_type": "Leather",
+    "armor": 75,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 9
+      },
+      {
+        "type": "SPIRIT",
+        "value": 14
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 15
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 5
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13208",
+    "checked": "2026-11-30"
+  },
+  "13282": {
+    "name": "Ogreseer Tower Boots",
+    "quality": "Rare",
+    "item_level": 59,
+    "required_level": 54,
+    "slot": "Feet",
+    "armor_type": "Cloth",
+    "armor": 58,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 13
+      },
+      {
+        "type": "SPIRIT",
+        "value": 13
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 26
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 9
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13282",
+    "checked": "2026-11-30"
+  },
+  "13346": {
+    "name": "Robes of the Exalted",
+    "quality": "Rare",
+    "item_level": 63,
+    "required_level": 58,
+    "slot": "Chest",
+    "armor_type": "Cloth",
+    "armor": 89,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 8
+      },
+      {
+        "type": "SPIRIT",
+        "value": 25
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 40
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 13
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13346",
+    "checked": "2026-11-30"
+  },
+  "13360": {
+    "name": "Gift of the Elven Magi",
+    "quality": "Rare",
+    "item_level": 63,
+    "required_level": 58,
+    "slot": "Main Hand",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 6
+      },
+      {
+        "type": "INTELLECT",
+        "value": 10
+      },
+      {
+        "type": "SPIRIT",
+        "value": 7
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 135
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 45
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13360",
+    "checked": "2026-11-30"
+  },
+  "13958": {
+    "name": "Wyrmthalak's Shackles",
+    "quality": "Rare",
+    "item_level": 60,
+    "required_level": null,
+    "slot": "Wrist",
+    "armor_type": "Cloth",
+    "armor": 37,
+    "stats": [
+      {
+        "type": "SPIRIT",
+        "value": 15
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 20
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 7
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13958",
+    "checked": "2026-11-30"
+  },
+  "13960": {
+    "name": "Heart of the Fiend",
+    "quality": "Rare",
+    "item_level": 61,
+    "required_level": 56,
+    "slot": "Neck",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "SPIRIT",
+        "value": 10
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 22
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 7
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13960",
+    "checked": "2026-11-30"
+  },
   "14139": {
     "name": "Mooncloth Shoulders",
     "quality": "Rare",
@@ -61,6 +479,72 @@
     "source": "https://us.api.blizzard.com/data/wow/item/14140?namespace=static-forever-us&locale=en_US",
     "checked": "2026-11-30"
   },
+  "14553": {
+    "name": "Sash of Mercy",
+    "quality": "Epic",
+    "item_level": 61,
+    "required_level": 56,
+    "slot": "Waist",
+    "armor_type": "Leather",
+    "armor": 105,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 14
+      },
+      {
+        "type": "SPIRIT",
+        "value": 12
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 53
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 18
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/14553",
+    "checked": "2026-11-30"
+  },
+  "15061": {
+    "name": "Living Shoulders",
+    "quality": "Rare",
+    "item_level": 54,
+    "required_level": 49,
+    "slot": "Shoulder",
+    "armor_type": "Leather",
+    "armor": 117,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 8
+      },
+      {
+        "type": "SPIRIT",
+        "value": 13
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 31
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 10
+      },
+      {
+        "type": "NATURE_RESISTANCE",
+        "value": 3
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/15061",
+    "checked": "2026-11-30"
+  },
   "15802": {
     "name": "Mooncloth Boots",
     "quality": "Rare",
@@ -92,6 +576,452 @@
     "source": "https://us.api.blizzard.com/data/wow/item/15802?namespace=static-forever-us&locale=en_US",
     "checked": "2026-11-30"
   },
+  "15805": {
+    "name": "Penelope's Rose",
+    "quality": "Rare",
+    "item_level": 61,
+    "required_level": null,
+    "slot": "Off Hand",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 11
+      },
+      {
+        "type": "SPIRIT",
+        "value": 10
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 22
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 7
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/15805",
+    "checked": "2026-11-30"
+  },
+  "16058": {
+    "name": "Fordring's Seal",
+    "quality": "Rare",
+    "item_level": 63,
+    "required_level": null,
+    "slot": "Finger",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 5
+      },
+      {
+        "type": "INTELLECT",
+        "value": 6
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 37
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 12
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/16058",
+    "checked": "2026-11-30"
+  },
+  "16694": {
+    "name": "Devout Skirt",
+    "quality": "Rare",
+    "item_level": 61,
+    "required_level": 56,
+    "slot": "Legs",
+    "armor_type": "Cloth",
+    "armor": 76,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 12
+      },
+      {
+        "type": "INTELLECT",
+        "value": 15
+      },
+      {
+        "type": "SPIRIT",
+        "value": 23
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 24
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 8
+      }
+    ],
+    "effects": [],
+    "set_name": "Vestments of the Devout",
+    "source": "https://nether.wowhead.com/forever/tooltip/item/16694",
+    "checked": "2026-11-30"
+  },
+  "16715": {
+    "name": "Wildheart Boots",
+    "quality": "Rare",
+    "item_level": 59,
+    "required_level": 54,
+    "slot": "Feet",
+    "armor_type": "Leather",
+    "armor": 115,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "INTELLECT",
+        "value": 9
+      },
+      {
+        "type": "SPIRIT",
+        "value": 17
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 11
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 4
+      }
+    ],
+    "effects": [],
+    "set_name": "Wildheart Raiment",
+    "source": "https://nether.wowhead.com/forever/tooltip/item/16715",
+    "checked": "2026-11-30"
+  },
+  "16717": {
+    "name": "Wildheart Gloves",
+    "quality": "Rare",
+    "item_level": 59,
+    "required_level": 54,
+    "slot": "Hands",
+    "armor_type": "Leather",
+    "armor": 105,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 9
+      },
+      {
+        "type": "SPIRIT",
+        "value": 21
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 11
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 4
+      }
+    ],
+    "effects": [],
+    "set_name": "Wildheart Raiment",
+    "source": "https://nether.wowhead.com/forever/tooltip/item/16717",
+    "checked": "2026-11-30"
+  },
+  "16718": {
+    "name": "Wildheart Spaulders",
+    "quality": "Rare",
+    "item_level": 60,
+    "required_level": 55,
+    "slot": "Shoulder",
+    "armor_type": "Leather",
+    "armor": 127,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 9
+      },
+      {
+        "type": "INTELLECT",
+        "value": 18
+      },
+      {
+        "type": "SPIRIT",
+        "value": 8
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 20
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 7
+      }
+    ],
+    "effects": [],
+    "set_name": "Wildheart Raiment",
+    "source": "https://nether.wowhead.com/forever/tooltip/item/16718",
+    "checked": "2026-11-30"
+  },
+  "16720": {
+    "name": "Wildheart Cowl",
+    "quality": "Rare",
+    "item_level": 62,
+    "required_level": 57,
+    "slot": "Head",
+    "armor_type": "Leather",
+    "armor": 141,
+    "stats": [
+      {
+        "type": "STRENGTH",
+        "value": 6
+      },
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "INTELLECT",
+        "value": 20
+      },
+      {
+        "type": "SPIRIT",
+        "value": 20
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 15
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 5
+      }
+    ],
+    "effects": [],
+    "set_name": "Wildheart Raiment",
+    "source": "https://nether.wowhead.com/forever/tooltip/item/16720",
+    "checked": "2026-11-30"
+  },
+  "18350": {
+    "name": "Amplifying Cloak",
+    "quality": "Rare",
+    "item_level": 61,
+    "required_level": 56,
+    "slot": "Back",
+    "armor_type": null,
+    "armor": 43,
+    "stats": [
+      {
+        "type": "SPIRIT",
+        "value": 14
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 15
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/18350",
+    "checked": "2026-11-30"
+  },
+  "18371": {
+    "name": "Mindtap Talisman",
+    "quality": "Rare",
+    "item_level": 61,
+    "required_level": 56,
+    "slot": "Trinket",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "MANA_REGEN",
+        "value": 6
+      }
+    ],
+    "effects": [
+      "Use: Tap your mind, restoring 1250 mana over 10 sec, but reducing Intellect by 60 for 2 min. (7 Min Cooldown)"
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/18371",
+    "checked": "2026-11-30"
+  },
+  "18386": {
+    "name": "Padre's Trousers",
+    "quality": "Rare",
+    "item_level": 61,
+    "required_level": 56,
+    "slot": "Legs",
+    "armor_type": "Cloth",
+    "armor": 76,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 20
+      },
+      {
+        "type": "MANA_REGEN",
+        "value": 7
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 37
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 12
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/18386",
+    "checked": "2026-11-30"
+  },
+  "18391": {
+    "name": "Eyestalk Cord",
+    "quality": "Rare",
+    "item_level": 62,
+    "required_level": 57,
+    "slot": "Waist",
+    "armor_type": "Leather",
+    "armor": 98,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 9
+      },
+      {
+        "type": "INTELLECT",
+        "value": 18
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 31
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 10
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/18391",
+    "checked": "2026-11-30"
+  },
+  "18395": {
+    "name": "Emerald Flame Ring",
+    "quality": "Rare",
+    "item_level": 62,
+    "required_level": 57,
+    "slot": "Finger",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 7
+      },
+      {
+        "type": "INTELLECT",
+        "value": 12
+      },
+      {
+        "type": "SPIRIT",
+        "value": 8
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 15
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 5
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/18395",
+    "checked": "2026-11-30"
+  },
+  "18470": {
+    "name": "Royal Seal of Eldre'Thalas",
+    "quality": "Rare",
+    "item_level": 62,
+    "required_level": null,
+    "slot": "Trinket",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 22
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 7
+      },
+      {
+        "type": "NATURE_RESISTANCE",
+        "value": 15
+      }
+    ],
+    "effects": [
+      "Equip: Increases Spirit by 16 in Forest and Grassland areas."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/18470",
+    "checked": "2026-11-30"
+  },
+  "18491": {
+    "name": "Lorespinner",
+    "quality": "Rare",
+    "item_level": 57,
+    "required_level": null,
+    "slot": "Main Hand",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 5
+      },
+      {
+        "type": "INTELLECT",
+        "value": 6
+      },
+      {
+        "type": "SPIRIT",
+        "value": 5
+      },
+      {
+        "type": "MANA_REGEN",
+        "value": 3
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 124
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 41
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/18491",
+    "checked": "2026-11-30"
+  },
   "18510": {
     "name": "Hide of the Wild",
     "quality": "Epic",
@@ -121,6 +1051,99 @@
     "effects": [],
     "set_name": null,
     "source": "https://us.api.blizzard.com/data/wow/item/18510?namespace=static-forever-us&locale=en_US",
+    "checked": "2026-11-30"
+  },
+  "18523": {
+    "name": "Brightly Glowing Stone",
+    "quality": "Rare",
+    "item_level": 63,
+    "required_level": 58,
+    "slot": "Off Hand",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 14
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 29
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 10
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/18523",
+    "checked": "2026-11-30"
+  },
+  "18525": {
+    "name": "Bracers of Prosperity",
+    "quality": "Rare",
+    "item_level": 63,
+    "required_level": 58,
+    "slot": "Wrist",
+    "armor_type": "Leather",
+    "armor": 77,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 8
+      },
+      {
+        "type": "INTELLECT",
+        "value": 10
+      },
+      {
+        "type": "SPIRIT",
+        "value": 5
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 22
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 7
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/18525",
+    "checked": "2026-11-30"
+  },
+  "18723": {
+    "name": "Animated Chain Necklace",
+    "quality": "Rare",
+    "item_level": 62,
+    "required_level": 57,
+    "slot": "Neck",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 8
+      },
+      {
+        "type": "SPIRIT",
+        "value": 7
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 33
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 11
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/18723",
     "checked": "2026-11-30"
   },
   "19047": {
@@ -183,6 +1206,158 @@
     "effects": [],
     "set_name": null,
     "source": "https://us.api.blizzard.com/data/wow/item/19526?namespace=static-forever-us&locale=en_US",
+    "checked": "2026-11-30"
+  },
+  "22272": {
+    "name": "Forest's Embrace",
+    "quality": "Rare",
+    "item_level": 52,
+    "required_level": null,
+    "slot": "Chest",
+    "armor_type": "Leather",
+    "armor": 151,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 9
+      },
+      {
+        "type": "SPIRIT",
+        "value": 8
+      },
+      {
+        "type": "MANA_REGEN",
+        "value": 6
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 44
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 15
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/22272",
+    "checked": "2026-11-30"
+  },
+  "22315": {
+    "name": "Hammer of Revitalization",
+    "quality": "Rare",
+    "item_level": 61,
+    "required_level": 56,
+    "slot": "Main Hand",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 5
+      },
+      {
+        "type": "MANA_REGEN",
+        "value": 5
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 131
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 43
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/22315",
+    "checked": "2026-11-30"
+  },
+  "22319": {
+    "name": "Tome of Divine Right",
+    "quality": "Rare",
+    "item_level": 61,
+    "required_level": 56,
+    "slot": "Off Hand",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 6
+      },
+      {
+        "type": "INTELLECT",
+        "value": 6
+      },
+      {
+        "type": "MANA_REGEN",
+        "value": 4
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 26
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 9
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/22319",
+    "checked": "2026-11-30"
+  },
+  "22334": {
+    "name": "Band of Mending",
+    "quality": "Rare",
+    "item_level": 62,
+    "required_level": 57,
+    "slot": "Finger",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 7
+      },
+      {
+        "type": "INTELLECT",
+        "value": 7
+      },
+      {
+        "type": "SPIRIT",
+        "value": 6
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 31
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 10
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/22334",
+    "checked": "2026-11-30"
+  },
+  "22398": {
+    "name": "Idol of Rejuvenation",
+    "quality": "Rare",
+    "item_level": 62,
+    "required_level": 57,
+    "slot": "Relic",
+    "armor_type": "Idol",
+    "armor": null,
+    "stats": [],
+    "effects": [
+      "Equip: Increases the initial healing of Regrowth by 5% when cast on a target affected by your Rejuvenation."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/22398",
     "checked": "2026-11-30"
   },
   "249396": {
@@ -351,7 +1526,7 @@
         "value": 31
       },
       {
-        "type": "MANA_REGENERATION",
+        "type": "MANA_REGEN",
         "value": 4
       }
     ],
@@ -401,6 +1576,70 @@
     "source": "https://us.api.blizzard.com/data/wow/item/272439?namespace=static-forever-us&locale=en_US",
     "checked": "2026-11-30"
   },
+  "273894": {
+    "name": "Grovekeeper Pauldrons",
+    "quality": "Epic",
+    "item_level": 60,
+    "required_level": 60,
+    "slot": "Shoulder",
+    "armor_type": "Leather",
+    "armor": 138,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 14
+      },
+      {
+        "type": "INTELLECT",
+        "value": 12
+      },
+      {
+        "type": "SPIRIT",
+        "value": 11
+      },
+      {
+        "type": "MANA_REGEN",
+        "value": 4
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 24
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 8
+      },
+      {
+        "type": "NATURE_RESISTANCE",
+        "value": 7
+      }
+    ],
+    "effects": [],
+    "set_name": "Grovekeeper Raiment",
+    "source": "https://nether.wowhead.com/forever/tooltip/item/273894",
+    "checked": "2026-11-30"
+  },
+  "274615": {
+    "name": "Heart of the Primeval",
+    "quality": "Rare",
+    "item_level": 40,
+    "required_level": 35,
+    "slot": "Trinket",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "FROST_RESISTANCE",
+        "value": 18
+      }
+    ],
+    "effects": [
+      "Use: Increases damage and healing done by magical spells and effects by up to 19 for 30 sec. (6 Min Cooldown)"
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/274615",
+    "checked": "2026-11-30"
+  },
   "275740": {
     "name": "Ring of Nature's Cycles",
     "quality": "Rare",
@@ -432,6 +1671,37 @@
     "source": "https://us.api.blizzard.com/data/wow/item/275740?namespace=static-forever-us&locale=en_US",
     "checked": "2026-11-30"
   },
+  "276404": {
+    "name": "Masterwork Crimson Hammer",
+    "quality": "Rare",
+    "item_level": 60,
+    "required_level": 55,
+    "slot": "Main Hand",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "SPIRIT",
+        "value": 10
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 127
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 42
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/276404",
+    "checked": "2026-11-30"
+  },
   "279254": {
     "name": "Elderwild Pants",
     "quality": "Epic",
@@ -461,6 +1731,37 @@
     "effects": [],
     "set_name": null,
     "source": "https://us.api.blizzard.com/data/wow/item/279254?namespace=static-forever-us&locale=en_US",
+    "checked": "2026-11-30"
+  },
+  "284079": {
+    "name": "High Clerist's Seal",
+    "quality": "Rare",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Finger",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 11
+      },
+      {
+        "type": "SPIRIT",
+        "value": 14
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 16
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 5
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/284079",
     "checked": "2026-11-30"
   }
 }
