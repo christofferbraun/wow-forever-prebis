@@ -183,6 +183,10 @@ details.alts summary {
 .srow .sitem { font-weight: 600; }
 .srow .swhere, .srow .sodds { color: var(--muted); }
 
+.fold, .char-compact, .cards { display: none; }
+
+.card-head h3, .pick-name, .stack-name, .where, .odds, .worn { margin: 0; }
+
 ol, ul.plain { margin: 0.4rem 0 0; padding-left: 1.15rem; }
 ul.plain { list-style: none; padding-left: 0; }
 li { margin: 0.28rem 0; }
@@ -243,14 +247,134 @@ button.linkish {
 }
 
 @media (max-width: 640px) {
+  body { font-size: 16px; line-height: 1.45; }
+  .wrap { width: min(100% - 1.25rem, 1080px); }
+  .desk-intro, .desk, .desk-only, .char-full { display: none; }
+  .fold, .char-compact, .cards { display: block; }
+
+  .top-line { align-items: flex-start; }
+  h1 { line-height: 1.3; }
+
+  .nav { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.85rem; }
+  .nav .dot { display: none; }
+  .nav a { display: inline-flex; align-items: center; min-height: 40px; }
+
+  .char-line { display: flex; flex-wrap: wrap; gap: 0.15rem 0.45rem; align-items: baseline; }
+  .char-name { font-weight: 650; color: var(--text); }
+
+  details.fold > summary,
+  details.alts > summary,
+  #clear-checks {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  details.fold > summary { font-weight: 600; cursor: pointer; }
+
+  .srow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "slot state"
+      "item item"
+      "where where"
+      "odds odds"
+      "diff diff";
+    gap: 0.15rem 0.75rem;
+    padding: 0.75rem 0;
+  }
+  .srow .state { grid-area: state; }
+  .srow > span:nth-child(2) {
+    grid-area: slot;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .srow .sitem { grid-area: item; font-size: 1.05rem; }
+  .srow .swhere {
+    grid-area: where;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .srow .sodds { grid-area: odds; color: var(--text); }
+  .srow > span:nth-child(6) { grid-area: diff; }
+
+  .slot-help { padding-bottom: 0; border-bottom: 0; }
+  .slot-tools { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 44px; }
+  .card {
+    padding: 0.2rem 0 0.45rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 44px;
+  }
+  .card-head h3 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .card-status, .stack-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .stack-top { align-items: flex-start; }
+  .check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+  }
+  .check input { width: 1.25rem; height: 1.25rem; }
+
+  .pick-name, .stack-name {
+    font-size: 1.0625rem;
+    font-weight: 650;
+    line-height: 1.35;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+  .stack-name { flex: 1; min-width: 0; padding-top: 0.55rem; }
+  .card .where, .stack .where, .srow .swhere {
+    margin-top: 0.15rem;
+    color: var(--muted);
+    overflow-wrap: break-word;
+  }
+  .card .where, .stack .where {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .odds-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.7rem;
+    margin-top: 0.2rem;
+  }
+  .card .stats, .stack .stats { margin-top: 0.25rem; }
+  .worn { margin-top: 0.4rem; color: var(--muted); }
+  .stack { padding: 0.35rem 0 0.55rem; border-top: 1px solid var(--line); }
+
   table.enchants thead { display: none; }
   table.enchants, table.enchants tbody, table.enchants tr, table.enchants td { display: block; width: 100%; }
-  table.enchants tr { padding: 0.35rem 0; border-top: 1px solid var(--line); }
-  table.enchants td { border: 0; padding: 0.05rem 0; }
+  table.enchants tr { padding: 0.45rem 0; border-top: 1px solid var(--line); }
+  table.enchants td { border: 0; padding: 0.12rem 0; }
   table.enchants td::before {
     content: attr(data-label);
-    display: inline-block;
-    min-width: 5.2rem;
+    display: block;
     color: var(--faint);
     font-size: 0.75rem;
   }
