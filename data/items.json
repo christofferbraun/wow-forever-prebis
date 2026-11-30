@@ -1,61 +1,309 @@
 {
-  "252561": {
-    "name": "Living Crown",
+  "1443": {
+    "name": "Jeweled Amulet of Cainwyn",
     "quality": "Epic",
-    "item_level": 61,
-    "required_level": 56,
-    "slot": "Head",
-    "armor_type": "Leather",
-    "armor": 152,
+    "item_level": 60,
+    "required_level": 55,
+    "slot": "Neck",
+    "armor_type": "Miscellaneous",
+    "armor": null,
     "stats": [
+      {
+        "type": "STAMINA",
+        "value": 8
+      },
       {
         "type": "INTELLECT",
         "value": 18
       },
       {
-        "type": "SPELL_DAMAGE_DONE",
-        "value": 25
-      },
-      {
-        "type": "SPELL_HEALING_DONE",
-        "value": 73
-      },
-      {
         "type": "SPIRIT",
-        "value": 14
+        "value": 10
       }
     ],
     "effects": [],
-    "set_name": null
+    "set_name": null,
+    "ns": "static-classic-us"
   },
-  "14140": {
-    "name": "Mooncloth Circlet",
+  "10829": {
+    "name": "The Dragon's Eye",
     "quality": "Rare",
-    "item_level": 62,
-    "required_level": 57,
-    "slot": "Head",
+    "item_level": 55,
+    "required_level": 50,
+    "slot": "Neck",
+    "armor_type": "Miscellaneous",
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 9
+      },
+      {
+        "type": "INTELLECT",
+        "value": 9
+      },
+      {
+        "type": "SPIRIT",
+        "value": 9
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-classic-us"
+  },
+  "11819": {
+    "name": "Second Wind",
+    "quality": "Rare",
+    "item_level": 56,
+    "required_level": 51,
+    "slot": "Trinket",
+    "armor_type": "Miscellaneous",
+    "armor": null,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 16
+      }
+    ],
+    "effects": [
+      "Use: Restores 30 mana every 1 sec for 10 sec. (15 Min Cooldown)"
+    ],
+    "set_name": null,
+    "ns": "static-classic-us"
+  },
+  "11928": {
+    "name": "Thaurissan's Royal Scepter",
+    "quality": "Rare",
+    "item_level": 56,
+    "required_level": 51,
+    "slot": "Held In Off-hand",
+    "armor_type": "Miscellaneous",
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 9
+      },
+      {
+        "type": "INTELLECT",
+        "value": 9
+      },
+      {
+        "type": "SPIRIT",
+        "value": 9
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-classic-us"
+  },
+  "12462": {
+    "name": "Embrace of the Wind Serpent",
+    "quality": "Epic",
+    "item_level": 55,
+    "required_level": 50,
+    "slot": "Chest",
     "armor_type": "Cloth",
-    "armor": 71,
+    "armor": 157,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 22
+      },
+      {
+        "type": "INTELLECT",
+        "value": 22
+      },
+      {
+        "type": "HASTE_RATING",
+        "value": 22
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-classic-us"
+  },
+  "12554": {
+    "name": "Hands of the Exalted Herald",
+    "quality": "Rare",
+    "item_level": 56,
+    "required_level": 51,
+    "slot": "Hands",
+    "armor_type": "Cloth",
+    "armor": 100,
     "stats": [
       {
         "type": "STAMINA",
         "value": 13
       },
       {
-        "type": "SPELL_DAMAGE_DONE",
-        "value": 17
-      },
-      {
-        "type": "SPELL_HEALING_DONE",
-        "value": 51
+        "type": "INTELLECT",
+        "value": 13
       },
       {
         "type": "SPIRIT",
-        "value": 15
+        "value": 13
       }
     ],
     "effects": [],
-    "set_name": null
+    "set_name": null,
+    "ns": "static-classic-us"
+  },
+  "13208": {
+    "name": "Bleak Howler Armguards",
+    "quality": "Rare",
+    "item_level": 60,
+    "required_level": 55,
+    "slot": "Wrist",
+    "armor_type": "Leather",
+    "armor": 108,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "INTELLECT",
+        "value": 10
+      },
+      {
+        "type": "SPIRIT",
+        "value": 10
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-classic-us"
+  },
+  "13282": {
+    "name": "Ogreseer Tower Boots",
+    "quality": "Rare",
+    "item_level": 60,
+    "required_level": 55,
+    "slot": "Feet",
+    "armor_type": "Cloth",
+    "armor": 117,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 14
+      },
+      {
+        "type": "INTELLECT",
+        "value": 14
+      },
+      {
+        "type": "CRIT_RATING",
+        "value": 14
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-classic-us"
+  },
+  "13346": {
+    "name": "Robes of the Exalted",
+    "quality": "Rare",
+    "item_level": 53,
+    "required_level": 48,
+    "slot": "Chest",
+    "armor_type": "Cloth",
+    "armor": 152,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 13
+      },
+      {
+        "type": "INTELLECT",
+        "value": 13
+      },
+      {
+        "type": "HASTE_RATING",
+        "value": 20
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-classic-us"
+  },
+  "13360": {
+    "name": "Gift of the Elven Magi",
+    "quality": "Rare",
+    "item_level": 47,
+    "required_level": 42,
+    "slot": "One-Hand",
+    "armor_type": "Dagger",
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 5
+      },
+      {
+        "type": "INTELLECT",
+        "value": 7
+      },
+      {
+        "type": "CRIT_RATING",
+        "value": 5
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-classic-us"
+  },
+  "13958": {
+    "name": "Wyrmthalak's Shackles",
+    "quality": "Rare",
+    "item_level": 60,
+    "required_level": 0,
+    "slot": "Wrist",
+    "armor_type": "Cloth",
+    "armor": 75,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "INTELLECT",
+        "value": 10
+      },
+      {
+        "type": "CRIT_RATING",
+        "value": 10
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-classic-us"
+  },
+  "13960": {
+    "name": "Heart of the Fiend",
+    "quality": "Rare",
+    "item_level": 45,
+    "required_level": 40,
+    "slot": "Neck",
+    "armor_type": "Miscellaneous",
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 7
+      },
+      {
+        "type": "INTELLECT",
+        "value": 7
+      },
+      {
+        "type": "HASTE_RATING",
+        "value": 7
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-classic-us"
   },
   "14139": {
     "name": "Mooncloth Shoulders",
@@ -84,7 +332,442 @@
       }
     ],
     "effects": [],
-    "set_name": null
+    "set_name": null,
+    "ns": "static-forever-us"
+  },
+  "14140": {
+    "name": "Mooncloth Circlet",
+    "quality": "Rare",
+    "item_level": 62,
+    "required_level": 57,
+    "slot": "Head",
+    "armor_type": "Cloth",
+    "armor": 71,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 13
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 17
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 51
+      },
+      {
+        "type": "SPIRIT",
+        "value": 15
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-forever-us"
+  },
+  "14553": {
+    "name": "Sash of Mercy",
+    "quality": "Epic",
+    "item_level": 61,
+    "required_level": 56,
+    "slot": "Waist",
+    "armor_type": "Leather",
+    "armor": 141,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 14
+      },
+      {
+        "type": "INTELLECT",
+        "value": 24
+      },
+      {
+        "type": "SPIRIT",
+        "value": 10
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-classic-us"
+  },
+  "15802": {
+    "name": "Mooncloth Boots",
+    "quality": "Rare",
+    "item_level": 56,
+    "required_level": 51,
+    "slot": "Feet",
+    "armor_type": "Cloth",
+    "armor": 55,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 14
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 8
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 24
+      },
+      {
+        "type": "SPIRIT",
+        "value": 13
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-forever-us"
+  },
+  "15805": {
+    "name": "Penelope's Rose",
+    "quality": "Rare",
+    "item_level": 61,
+    "required_level": 0,
+    "slot": "Held In Off-hand",
+    "armor_type": "Miscellaneous",
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "INTELLECT",
+        "value": 11
+      },
+      {
+        "type": "SPIRIT",
+        "value": 11
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-classic-us"
+  },
+  "16058": {
+    "name": "Fordring's Seal",
+    "quality": "Rare",
+    "item_level": 63,
+    "required_level": 0,
+    "slot": "Finger",
+    "armor_type": "Miscellaneous",
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 9
+      },
+      {
+        "type": "INTELLECT",
+        "value": 17
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-classic-us"
+  },
+  "16694": {
+    "name": "Devout Skirt",
+    "quality": "Rare",
+    "item_level": 61,
+    "required_level": 56,
+    "slot": "Legs",
+    "armor_type": "Cloth",
+    "armor": 152,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 12
+      },
+      {
+        "type": "INTELLECT",
+        "value": 15
+      },
+      {
+        "type": "SPIRIT",
+        "value": 23
+      }
+    ],
+    "effects": [],
+    "set_name": "Vestments of the Devout",
+    "ns": "static-classic-us"
+  },
+  "16715": {
+    "name": "Wildheart Boots",
+    "quality": "Rare",
+    "item_level": 59,
+    "required_level": 54,
+    "slot": "Feet",
+    "armor_type": "Leather",
+    "armor": 167,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "INTELLECT",
+        "value": 9
+      },
+      {
+        "type": "SPIRIT",
+        "value": 17
+      }
+    ],
+    "effects": [],
+    "set_name": "Wildheart Raiment",
+    "ns": "static-classic-us"
+  },
+  "16717": {
+    "name": "Wildheart Gloves",
+    "quality": "Rare",
+    "item_level": 59,
+    "required_level": 54,
+    "slot": "Hands",
+    "armor_type": "Leather",
+    "armor": 154,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 9
+      },
+      {
+        "type": "SPIRIT",
+        "value": 21
+      }
+    ],
+    "effects": [],
+    "set_name": "Wildheart Raiment",
+    "ns": "static-classic-us"
+  },
+  "16718": {
+    "name": "Wildheart Spaulders",
+    "quality": "Rare",
+    "item_level": 60,
+    "required_level": 55,
+    "slot": "Shoulder",
+    "armor_type": "Leather",
+    "armor": 186,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 9
+      },
+      {
+        "type": "INTELLECT",
+        "value": 18
+      },
+      {
+        "type": "SPIRIT",
+        "value": 8
+      }
+    ],
+    "effects": [],
+    "set_name": "Wildheart Raiment",
+    "ns": "static-classic-us"
+  },
+  "16720": {
+    "name": "Wildheart Cowl",
+    "quality": "Rare",
+    "item_level": 62,
+    "required_level": 57,
+    "slot": "Head",
+    "armor_type": "Leather",
+    "armor": 206,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "INTELLECT",
+        "value": 20
+      },
+      {
+        "type": "SPIRIT",
+        "value": 20
+      },
+      {
+        "type": "CRIT_RATING",
+        "value": 6
+      }
+    ],
+    "effects": [],
+    "set_name": "Wildheart Raiment",
+    "ns": "static-classic-us"
+  },
+  "18350": {
+    "name": "Amplifying Cloak",
+    "quality": "Rare",
+    "item_level": 45,
+    "required_level": 40,
+    "slot": "Back",
+    "armor_type": "Cloth",
+    "armor": 66,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 6
+      },
+      {
+        "type": "INTELLECT",
+        "value": 6
+      },
+      {
+        "type": "CRIT_RATING",
+        "value": 9
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-classic-us"
+  },
+  "18371": {
+    "name": "Mindtap Talisman",
+    "quality": "Rare",
+    "item_level": 45,
+    "required_level": 40,
+    "slot": "Trinket",
+    "armor_type": "Miscellaneous",
+    "armor": null,
+    "stats": [
+      {
+        "type": "SPIRIT",
+        "value": 19
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-classic-us"
+  },
+  "18386": {
+    "name": "Padre's Trousers",
+    "quality": "Rare",
+    "item_level": 45,
+    "required_level": 40,
+    "slot": "Legs",
+    "armor_type": "Cloth",
+    "armor": 115,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 14
+      },
+      {
+        "type": "INTELLECT",
+        "value": 14
+      },
+      {
+        "type": "CRIT_RATING",
+        "value": 14
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-classic-us"
+  },
+  "18391": {
+    "name": "Eyestalk Cord",
+    "quality": "Rare",
+    "item_level": 45,
+    "required_level": 40,
+    "slot": "Waist",
+    "armor_type": "Leather",
+    "armor": 106,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "INTELLECT",
+        "value": 10
+      },
+      {
+        "type": "HASTE_RATING",
+        "value": 10
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-classic-us"
+  },
+  "18395": {
+    "name": "Emerald Flame Ring",
+    "quality": "Rare",
+    "item_level": 45,
+    "required_level": 40,
+    "slot": "Finger",
+    "armor_type": "Miscellaneous",
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 7
+      },
+      {
+        "type": "INTELLECT",
+        "value": 7
+      },
+      {
+        "type": "HIT_RATING",
+        "value": 7
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-classic-us"
+  },
+  "18470": {
+    "name": "Royal Seal of Eldre'Thalas",
+    "quality": "Rare",
+    "item_level": 62,
+    "required_level": 0,
+    "slot": "Trinket",
+    "armor_type": "Miscellaneous",
+    "armor": null,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 20
+      },
+      {
+        "type": "FIRE_RESISTANCE",
+        "value": 10
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-classic-us"
+  },
+  "18491": {
+    "name": "Lorespinner",
+    "quality": "Rare",
+    "item_level": 57,
+    "required_level": 0,
+    "slot": "One-Hand",
+    "armor_type": "Dagger",
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 5
+      },
+      {
+        "type": "INTELLECT",
+        "value": 6
+      },
+      {
+        "type": "SPIRIT",
+        "value": 10
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-classic-us"
   },
   "18510": {
     "name": "Hide of the Wild",
@@ -113,36 +796,437 @@
       }
     ],
     "effects": [],
-    "set_name": null
+    "set_name": null,
+    "ns": "static-forever-us"
   },
-  "272413": {
-    "name": "Drape of Recovery",
+  "18523": {
+    "name": "Brightly Glowing Stone",
     "quality": "Rare",
-    "item_level": 65,
-    "required_level": 60,
-    "slot": "Back",
-    "armor_type": "Cloth",
-    "armor": 46,
+    "item_level": 49,
+    "required_level": 44,
+    "slot": "Held In Off-hand",
+    "armor_type": "Miscellaneous",
+    "armor": null,
     "stats": [
       {
         "type": "STAMINA",
         "value": 8
       },
       {
+        "type": "INTELLECT",
+        "value": 8
+      },
+      {
+        "type": "CRIT_RATING",
+        "value": 8
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-classic-us"
+  },
+  "18525": {
+    "name": "Bracers of Prosperity",
+    "quality": "Rare",
+    "item_level": 49,
+    "required_level": 44,
+    "slot": "Wrist",
+    "armor_type": "Leather",
+    "armor": 89,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 8
+      },
+      {
+        "type": "INTELLECT",
+        "value": 8
+      },
+      {
+        "type": "SPIRIT",
+        "value": 8
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-classic-us"
+  },
+  "18723": {
+    "name": "Animated Chain Necklace",
+    "quality": "Rare",
+    "item_level": 53,
+    "required_level": 48,
+    "slot": "Neck",
+    "armor_type": "Miscellaneous",
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 9
+      },
+      {
+        "type": "INTELLECT",
+        "value": 9
+      },
+      {
+        "type": "SPIRIT",
+        "value": 9
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-classic-us"
+  },
+  "19047": {
+    "name": "Wisdom of the Timbermaw",
+    "quality": "Rare",
+    "item_level": 58,
+    "required_level": 53,
+    "slot": "Waist",
+    "armor_type": "Cloth",
+    "armor": 46,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 14
+      },
+      {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 10
+        "value": 11
       },
       {
         "type": "SPELL_HEALING_DONE",
         "value": 31
       },
       {
-        "type": "MANA_REGENERATION",
-        "value": 4
+        "type": "SPIRIT",
+        "value": 9
       }
     ],
     "effects": [],
-    "set_name": null
+    "set_name": null,
+    "ns": "static-forever-us"
+  },
+  "19526": {
+    "name": "Battle Healer's Cloak",
+    "quality": "Rare",
+    "item_level": 63,
+    "required_level": 58,
+    "slot": "Back",
+    "armor_type": "Cloth",
+    "armor": 45,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 11
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 9
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 26
+      },
+      {
+        "type": "SPIRIT",
+        "value": 8
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-forever-us"
+  },
+  "22272": {
+    "name": "Forest's Embrace",
+    "quality": "Rare",
+    "item_level": 52,
+    "required_level": 0,
+    "slot": "Chest",
+    "armor_type": "Leather",
+    "armor": 216,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 12
+      },
+      {
+        "type": "INTELLECT",
+        "value": 25
+      },
+      {
+        "type": "SPIRIT",
+        "value": 7
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-classic-us"
+  },
+  "22315": {
+    "name": "Hammer of Revitalization",
+    "quality": "Rare",
+    "item_level": 61,
+    "required_level": 56,
+    "slot": "One-Hand",
+    "armor_type": "Mace",
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 5
+      },
+      {
+        "type": "INTELLECT",
+        "value": 12
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-classic-us"
+  },
+  "22319": {
+    "name": "Tome of Divine Right",
+    "quality": "Rare",
+    "item_level": 60,
+    "required_level": 55,
+    "slot": "Held In Off-hand",
+    "armor_type": "Miscellaneous",
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "INTELLECT",
+        "value": 10
+      },
+      {
+        "type": "SPIRIT",
+        "value": 10
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-classic-us"
+  },
+  "22398": {
+    "name": "Idol of Rejuvenation",
+    "quality": "Poor",
+    "item_level": 62,
+    "required_level": 0,
+    "slot": "Non-equippable",
+    "armor_type": "Junk",
+    "armor": null,
+    "stats": [],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-classic-us"
+  },
+  "226781": {
+    "name": "Feralheart Sandals",
+    "quality": "Epic",
+    "item_level": 60,
+    "required_level": 0,
+    "slot": "Feet",
+    "armor_type": "Leather",
+    "armor": 127,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 13
+      },
+      {
+        "type": "INTELLECT",
+        "value": 16
+      },
+      {
+        "type": "SPIRIT",
+        "value": 13
+      }
+    ],
+    "effects": [
+      "Equip: Increases healing done by spells and effects by up to 31."
+    ],
+    "set_name": "Feralheart Raiment",
+    "ns": "static-classic1x-us"
+  },
+  "226782": {
+    "name": "Feralheart Bindings",
+    "quality": "Rare",
+    "item_level": 65,
+    "required_level": 0,
+    "slot": "Wrist",
+    "armor_type": "Leather",
+    "armor": 79,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 7
+      },
+      {
+        "type": "INTELLECT",
+        "value": 11
+      },
+      {
+        "type": "SPIRIT",
+        "value": 9
+      }
+    ],
+    "effects": [
+      "Equip: Increases healing done by spells and effects by up to 24."
+    ],
+    "set_name": "Feralheart Raiment",
+    "ns": "static-classic1x-us"
+  },
+  "226783": {
+    "name": "Feralheart Embrace",
+    "quality": "Epic",
+    "item_level": 60,
+    "required_level": 0,
+    "slot": "Chest",
+    "armor_type": "Leather",
+    "armor": 185,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 11
+      },
+      {
+        "type": "INTELLECT",
+        "value": 20
+      },
+      {
+        "type": "SPIRIT",
+        "value": 17
+      }
+    ],
+    "effects": [
+      "Equip: Increases healing done by spells and effects by up to 55."
+    ],
+    "set_name": "Feralheart Raiment",
+    "ns": "static-classic1x-us"
+  },
+  "226784": {
+    "name": "Feralheart Gauntlets",
+    "quality": "Epic",
+    "item_level": 55,
+    "required_level": 0,
+    "slot": "Hands",
+    "armor_type": "Leather",
+    "armor": 108,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 12
+      },
+      {
+        "type": "INTELLECT",
+        "value": 15
+      }
+    ],
+    "effects": [
+      "Equip: Increases healing done by spells and effects by up to 40."
+    ],
+    "set_name": "Feralheart Raiment",
+    "ns": "static-classic1x-us"
+  },
+  "226785": {
+    "name": "Feralheart Mantle",
+    "quality": "Rare",
+    "item_level": 65,
+    "required_level": 0,
+    "slot": "Shoulder",
+    "armor_type": "Leather",
+    "armor": 136,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 11
+      },
+      {
+        "type": "INTELLECT",
+        "value": 12
+      },
+      {
+        "type": "SPIRIT",
+        "value": 8
+      }
+    ],
+    "effects": [
+      "Equip: Increases healing done by spells and effects by up to 35."
+    ],
+    "set_name": "Feralheart Raiment",
+    "ns": "static-classic1x-us"
+  },
+  "226786": {
+    "name": "Feralheart Headdress",
+    "quality": "Epic",
+    "item_level": 60,
+    "required_level": 0,
+    "slot": "Head",
+    "armor_type": "Leather",
+    "armor": 150,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 19
+      },
+      {
+        "type": "INTELLECT",
+        "value": 21
+      }
+    ],
+    "effects": [
+      "Equip: Increases healing done by spells and effects by up to 37.",
+      "Equip: Restores 6 mana per 5 sec."
+    ],
+    "set_name": "Feralheart Raiment",
+    "ns": "static-classic1x-us"
+  },
+  "226787": {
+    "name": "Feralheart Pants",
+    "quality": "Rare",
+    "item_level": 66,
+    "required_level": 0,
+    "slot": "Legs",
+    "armor_type": "Leather",
+    "armor": 160,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 18
+      },
+      {
+        "type": "INTELLECT",
+        "value": 23
+      },
+      {
+        "type": "SPIRIT",
+        "value": 14
+      }
+    ],
+    "effects": [
+      "Equip: Increases healing done by spells and effects by up to 42."
+    ],
+    "set_name": "Feralheart Raiment",
+    "ns": "static-classic1x-us"
+  },
+  "249396": {
+    "name": "Mystic Mushroom",
+    "quality": "Rare",
+    "item_level": 25,
+    "required_level": 20,
+    "slot": "Relic",
+    "armor_type": "Idol",
+    "armor": null,
+    "stats": [],
+    "effects": [
+      "Equip: Increases Spirit by 5%."
+    ],
+    "set_name": null,
+    "ns": "static-forever-us"
   },
   "252551": {
     "name": "Mender's Leather Gauntlets",
@@ -175,7 +1259,38 @@
       }
     ],
     "effects": [],
-    "set_name": null
+    "set_name": null,
+    "ns": "static-forever-us"
+  },
+  "252561": {
+    "name": "Living Crown",
+    "quality": "Epic",
+    "item_level": 61,
+    "required_level": 56,
+    "slot": "Head",
+    "armor_type": "Leather",
+    "armor": 152,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 18
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 25
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 73
+      },
+      {
+        "type": "SPIRIT",
+        "value": 14
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-forever-us"
   },
   "272398": {
     "name": "Caretaker's Cord",
@@ -204,24 +1319,25 @@
       }
     ],
     "effects": [],
-    "set_name": null
+    "set_name": null,
+    "ns": "static-forever-us"
   },
-  "19047": {
-    "name": "Wisdom of the Timbermaw",
+  "272407": {
+    "name": "Blessed Band of Light",
     "quality": "Rare",
-    "item_level": 58,
-    "required_level": 53,
-    "slot": "Waist",
-    "armor_type": "Cloth",
-    "armor": 46,
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Finger",
+    "armor_type": "Miscellaneous",
+    "armor": null,
     "stats": [
       {
-        "type": "INTELLECT",
-        "value": 14
+        "type": "STAMINA",
+        "value": 10
       },
       {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 11
+        "value": 10
       },
       {
         "type": "SPELL_HEALING_DONE",
@@ -229,40 +1345,42 @@
       },
       {
         "type": "SPIRIT",
-        "value": 9
+        "value": 8
       }
     ],
     "effects": [],
-    "set_name": null
+    "set_name": null,
+    "ns": "static-forever-us"
   },
-  "15802": {
-    "name": "Mooncloth Boots",
+  "272413": {
+    "name": "Drape of Recovery",
     "quality": "Rare",
-    "item_level": 56,
-    "required_level": 51,
-    "slot": "Feet",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Back",
     "armor_type": "Cloth",
-    "armor": 55,
+    "armor": 46,
     "stats": [
       {
-        "type": "INTELLECT",
-        "value": 14
-      },
-      {
-        "type": "SPELL_DAMAGE_DONE",
+        "type": "STAMINA",
         "value": 8
       },
       {
-        "type": "SPELL_HEALING_DONE",
-        "value": 24
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 10
       },
       {
-        "type": "SPIRIT",
-        "value": 13
+        "type": "SPELL_HEALING_DONE",
+        "value": 31
+      },
+      {
+        "type": "MANA_REGENERATION",
+        "value": 4
       }
     ],
     "effects": [],
-    "set_name": null
+    "set_name": null,
+    "ns": "static-forever-us"
   },
   "272429": {
     "name": "Idol of Synthesis",
@@ -276,20 +1394,91 @@
     "effects": [
       "Equip: Each of your heal over time effects on the target reduces the remaining cooldown on Swiftmend by 1 sec when you cast it."
     ],
-    "set_name": null
+    "set_name": null,
+    "ns": "static-forever-us"
   },
-  "249396": {
-    "name": "Mystic Mushroom",
+  "272439": {
+    "name": "Serenity Field",
     "quality": "Rare",
-    "item_level": 25,
-    "required_level": 20,
-    "slot": "Relic",
-    "armor_type": "Idol",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Trinket",
+    "armor_type": "Miscellaneous",
     "armor": null,
-    "stats": [],
-    "effects": [
-      "Equip: Increases Spirit by 5%."
+    "stats": [
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 7
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 21
+      }
     ],
-    "set_name": null
+    "effects": [
+      "Use: Increases Spirit by 72 for 15 sec. (6 Min Cooldown)"
+    ],
+    "set_name": null,
+    "ns": "static-forever-us"
+  },
+  "275740": {
+    "name": "Ring of Nature's Cycles",
+    "quality": "Rare",
+    "item_level": 61,
+    "required_level": 0,
+    "slot": "Finger",
+    "armor_type": "Miscellaneous",
+    "armor": null,
+    "stats": [
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 7
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 20
+      },
+      {
+        "type": "HEALTH_REGEN",
+        "value": 9
+      },
+      {
+        "type": "SPIRIT",
+        "value": 14
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-forever-us"
+  },
+  "279254": {
+    "name": "Elderwild Pants",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Legs",
+    "armor_type": "Leather",
+    "armor": 173,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 27
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 13
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 40
+      },
+      {
+        "type": "SPIRIT",
+        "value": 24
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "ns": "static-forever-us"
   }
 }

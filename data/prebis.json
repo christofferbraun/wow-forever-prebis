@@ -202,7 +202,7 @@
           "odds": "Quest",
           "difficulty": "Hard",
           "notes": null,
-          "item_id": null
+          "item_id": 226786
         },
         {
           "item": "Wildheart Cowl",
@@ -279,7 +279,7 @@
         "odds": "Quest",
         "difficulty": "Hard",
         "notes": null,
-        "item_id": null
+        "item_id": 226785
       },
       "alternatives": [
         {
@@ -331,7 +331,7 @@
           "odds": "Rep",
           "difficulty": "Medium",
           "notes": null,
-          "item_id": null
+          "item_id": 19526
         },
         {
           "item": "Drape of Recovery",
@@ -382,7 +382,7 @@
           "odds": "Quest",
           "difficulty": "Hard",
           "notes": null,
-          "item_id": null
+          "item_id": 226783
         },
         {
           "item": "Forest's Embrace",
@@ -408,7 +408,7 @@
         "odds": "Quest",
         "difficulty": "Hard",
         "notes": null,
-        "item_id": null
+        "item_id": 226782
       },
       "alternatives": [
         {
@@ -451,7 +451,7 @@
         "odds": "Quest",
         "difficulty": "Hard",
         "notes": null,
-        "item_id": null
+        "item_id": 226784
       },
       "alternatives": [
         {
@@ -546,7 +546,7 @@
           "odds": "Quest",
           "difficulty": "Hard",
           "notes": null,
-          "item_id": null
+          "item_id": 226787
         },
         {
           "item": "Elderwild Pants",
@@ -554,7 +554,7 @@
           "odds": "Craft",
           "difficulty": "Medium",
           "notes": null,
-          "item_id": null
+          "item_id": 279254
         },
         {
           "item": "Padre's Trousers",
@@ -580,7 +580,7 @@
         "odds": "Quest",
         "difficulty": "Hard",
         "notes": null,
-        "item_id": null
+        "item_id": 226781
       },
       "alternatives": [
         {
@@ -640,7 +640,7 @@
           "odds": "75 Reals",
           "difficulty": "Easy",
           "notes": null,
-          "item_id": null
+          "item_id": 272407
         },
         {
           "item": "Ring of Nature's Cycles",
@@ -648,7 +648,7 @@
           "odds": "Quest",
           "difficulty": "Easy",
           "notes": null,
-          "item_id": null
+          "item_id": 275740
         },
         {
           "item": "High Clerist's Seal",
@@ -691,7 +691,7 @@
           "odds": "75 Reals",
           "difficulty": "Easy",
           "notes": null,
-          "item_id": null
+          "item_id": 272407
         },
         {
           "item": "Ring of Nature's Cycles",
@@ -699,7 +699,7 @@
           "odds": "Quest",
           "difficulty": "Easy",
           "notes": null,
-          "item_id": null
+          "item_id": 275740
         },
         {
           "item": "High Clerist's Seal",
@@ -750,7 +750,7 @@
           "odds": "125 Reals",
           "difficulty": "Easy",
           "notes": null,
-          "item_id": null
+          "item_id": 272439
         },
         {
           "item": "Heart of the Primeval",
@@ -801,7 +801,7 @@
           "odds": "125 Reals",
           "difficulty": "Easy",
           "notes": null,
-          "item_id": null
+          "item_id": 272439
         },
         {
           "item": "Heart of the Primeval",
