@@ -1,10 +1,10 @@
 {
-  "synced_at": "2026-11-30T08:18:00Z",
+  "synced_at": "2026-11-30T22:29:31Z",
   "name": "Goballistic Prfrslifeafk",
   "region": "US",
   "ruleset": "Normal",
   "level": 54,
-  "last_login": null,
+  "last_login": 1796062961000,
   "armory": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/goballistic-prfrslifeafk",
   "specs": [
     {
@@ -39,97 +39,103 @@
       "slot": "HEAD",
       "item_id": 10751,
       "name": "Gemburst Circlet",
-      "quality": null
+      "quality": "RARE"
     },
     {
       "slot": "NECK",
       "item_id": 279833,
       "name": "Courier's Clasp",
-      "quality": null
+      "quality": "RARE"
     },
     {
       "slot": "SHOULDER",
       "item_id": 16739,
       "name": "Rugwood Mantle",
-      "quality": null
+      "quality": "UNCOMMON"
     },
     {
       "slot": "BACK",
       "item_id": 274613,
       "name": "Priestess Cloak",
-      "quality": null
+      "quality": "RARE"
     },
     {
       "slot": "CHEST",
       "item_id": 22272,
       "name": "Forest's Embrace",
-      "quality": null
+      "quality": "RARE"
     },
     {
       "slot": "WRIST",
       "item_id": 11917,
       "name": "Shizzle's Nozzle Wiper",
-      "quality": null
+      "quality": "UNCOMMON"
     },
     {
       "slot": "HANDS",
       "item_id": 252551,
       "name": "Mender's Leather Gauntlets",
-      "quality": null
+      "quality": "RARE"
     },
     {
       "slot": "WAIST",
       "item_id": 279473,
       "name": "Makeshift Belt",
-      "quality": null
+      "quality": "UNCOMMON"
     },
     {
       "slot": "LEGS",
       "item_id": 17751,
       "name": "Brusslehide Leggings",
-      "quality": null
+      "quality": "RARE"
     },
     {
       "slot": "FEET",
       "item_id": 20641,
       "name": "Southsea Mojo Boots",
-      "quality": null
+      "quality": "UNCOMMON"
     },
     {
       "slot": "FINGER_1",
       "item_id": 273031,
       "name": "Runemender's Seal",
-      "quality": null
+      "quality": "RARE"
     },
     {
       "slot": "FINGER_2",
       "item_id": 275043,
       "name": "Bloodmaster's Ring",
-      "quality": null
+      "quality": "RARE"
     },
     {
       "slot": "TRINKET_1",
       "item_id": 276744,
       "name": "Zarla's Snack Pouch",
-      "quality": null
+      "quality": "RARE"
     },
     {
       "slot": "TRINKET_2",
       "item_id": 274641,
       "name": "Theka's Last Breath",
-      "quality": null
+      "quality": "RARE"
     },
     {
       "slot": "MAIN_HAND",
       "item_id": 22458,
       "name": "Moonshadow Stave",
-      "quality": null
+      "quality": "RARE"
     },
     {
       "slot": "RANGED",
       "item_id": 263411,
       "name": "Idol of Shifting Tides",
-      "quality": null
+      "quality": "UNCOMMON"
+    },
+    {
+      "slot": "SHIRT",
+      "item_id": 270334,
+      "name": "Sweat-Stained Shirt",
+      "quality": "COMMON"
     }
   ]
 }
