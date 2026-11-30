@@ -252,16 +252,9 @@
       .join(" ");
   }
 
-  function eraMark(record) {
-    if (!record || record.ns !== "static-classic-us") return "";
-    return '<sup class="era" title="Classic Era data; Forever values may differ">†</sup>';
-  }
-
   function statsHtml(item, db, pickParts) {
-    var record = lookupRecord(item, db);
-    var list = PrebisStats.parts(record);
-    var mark = eraMark(record);
-    if (!list.length) return '<span class="muted">—</span>' + mark;
+    var list = PrebisStats.parts(lookupRecord(item, db));
+    if (!list.length) return '<span class="muted">—</span>';
     var pickMap = {};
     (pickParts || []).forEach(function (part) { pickMap[part.key] = part.value; });
     return list
@@ -269,16 +262,7 @@
         var better = pickParts && part.key !== "ilvl" && part.value > (pickMap[part.key] || 0);
         return "<span" + (better ? ' class="up"' : "") + ">" + esc(part.text) + "</span>";
       })
-      .join('<span class="sep"> · </span>') + mark;
-  }
-
-  function usesClassicEra(guide, db) {
-    return guide.slots.some(function (slot) {
-      return slotItems(slot).some(function (item) {
-        var record = lookupRecord(item, db);
-        return record && record.ns === "static-classic-us";
-      });
-    });
+      .join('<span class="sep"> · </span>');
   }
 
   function checkbox(item, owned) {
@@ -560,9 +544,6 @@
       '<section class="block"><h2>Slots</h2><p class="note">' +
       esc(guide.slots_intro) +
       "</p><p class=\"note\">A slot is filled when the pick or an alternative is checked or equipped. Rings and trinkets need two different items. A higher stat on an alternative is marked in green.</p>" +
-      (usesClassicEra(guide, db)
-        ? '<p class="note">† Classic Era data; Forever values may differ.</p>'
-        : "") +
       '<p><button type="button" class="linkish" id="clear-checks">Clear checkmarks</button></p></section>' +
       renderSlots(guide, owned, index, wearing, db, assignment) +
       "</div>" +

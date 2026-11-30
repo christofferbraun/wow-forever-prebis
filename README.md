@@ -7,15 +7,14 @@ There is no build step. `index.html` loads `assets/app.js`, which renders the pa
 ## Data
 
 - `data/prebis.json` — picks, alternatives, plan, enchants, notes, sources, and changelog. Schema and tone rules: `data/README.md`.
-- `data/items.json` — item stats keyed by id. Empty until the item sync runs. Missing stats render as —.
+- `data/items.json` — Forever item stats keyed by id. A daily research job edits this file. Missing stats render as —.
 - `data/character.json` — equipped gear, level, and both talent builds for Goballistic Prfrslifeafk. A worn item fills a slot when its id or name matches the pick or an alternative.
 
 ## Sync
 
-Both workflows use the repo secrets `BLIZZARD_CLIENT_ID` and `BLIZZARD_CLIENT_SECRET` and never print them. If the secrets are missing, the scripts log that and exit successfully.
+`.github/workflows/sync-character.yml` uses the repo secrets `BLIZZARD_CLIENT_ID` and `BLIZZARD_CLIENT_SECRET` and never prints them. If the secrets are missing, the script logs that and exits successfully. It runs at minute 17 of every hour and on demand, and commits `data/character.json` only when level, gear, or specs change. It does not fetch item stats. Blizzard updates equipped gear on logout.
 
-- `.github/workflows/sync-character.yml` runs at minute 17 of every hour and on demand. It commits `data/character.json` only when level, gear, or specs change. Blizzard updates equipped gear on logout.
-- `.github/workflows/sync-items.yml` runs on pushes that change `data/prebis.json`, daily at 05:17 UTC, and on demand. It writes `data/items.json` and any newly resolved ids in `data/prebis.json`, and commits only when those files change. A push whose only file is `data/items.json`, or whose message is `Update item stats`, does not start another run.
+Item stats are not synced by Actions. A daily research job writes Forever-only rows in `data/items.json`. Rules for that job are in `data/README.md`.
 
 ## Progress
 

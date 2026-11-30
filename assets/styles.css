@@ -162,13 +162,6 @@ h2 { font-size: 1rem; font-weight: 600; }
 
 .up { color: var(--up); }
 
-sup.era {
-  color: var(--faint);
-  font-size: 0.65em;
-  margin-left: 0.12rem;
-  cursor: help;
-}
-
 .sep { color: var(--faint); }
 
 .check input { accent-color: #6ea36a; }

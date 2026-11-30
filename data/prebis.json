@@ -202,7 +202,7 @@
           "odds": "Quest",
           "difficulty": "Hard",
           "notes": null,
-          "item_id": 226786
+          "item_id": null
         },
         {
           "item": "Wildheart Cowl",
@@ -279,7 +279,7 @@
         "odds": "Quest",
         "difficulty": "Hard",
         "notes": null,
-        "item_id": 226785
+        "item_id": null
       },
       "alternatives": [
         {
@@ -382,7 +382,7 @@
           "odds": "Quest",
           "difficulty": "Hard",
           "notes": null,
-          "item_id": 226783
+          "item_id": null
         },
         {
           "item": "Forest's Embrace",
@@ -408,7 +408,7 @@
         "odds": "Quest",
         "difficulty": "Hard",
         "notes": null,
-        "item_id": 226782
+        "item_id": null
       },
       "alternatives": [
         {
@@ -451,7 +451,7 @@
         "odds": "Quest",
         "difficulty": "Hard",
         "notes": null,
-        "item_id": 226784
+        "item_id": null
       },
       "alternatives": [
         {
@@ -546,7 +546,7 @@
           "odds": "Quest",
           "difficulty": "Hard",
           "notes": null,
-          "item_id": 226787
+          "item_id": null
         },
         {
           "item": "Elderwild Pants",
@@ -580,7 +580,7 @@
         "odds": "Quest",
         "difficulty": "Hard",
         "notes": null,
-        "item_id": 226781
+        "item_id": null
       },
       "alternatives": [
         {

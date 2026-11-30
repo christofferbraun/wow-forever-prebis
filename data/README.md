@@ -8,44 +8,60 @@ Prose in `prebis.json` is neutral reference copy. State the fact, the source dis
 
 ## `items.json`
 
-Keyed by item id string. The page shows — when an id is missing or the file has no record. Do not hand-write guessed stats; `scripts/sync_items.py` fills this file from the Game Data API.
+Keyed by Forever item id string. The page shows — when an id is missing or the file has no record. There is no item-stat workflow. A daily research job edits this file. The hourly character sync does not write it and does not attach stats to equipped gear.
 
 ```json
 {
-  "18723": {
-    "name": "Animated Chain Necklace",
-    "quality": "Rare",
-    "item_level": 62,
-    "required_level": 57,
-    "slot": "Neck",
-    "armor_type": "Miscellaneous",
-    "armor": null,
+  "252561": {
+    "name": "Living Crown",
+    "quality": "Epic",
+    "item_level": 61,
+    "required_level": 56,
+    "slot": "Head",
+    "armor_type": "Leather",
+    "armor": 152,
     "stats": [
-      { "type": "STAMINA", "value": 7 },
-      { "type": "SPIRIT", "value": 6 }
+      { "type": "INTELLECT", "value": 18 },
+      { "type": "SPELL_DAMAGE_DONE", "value": 25 },
+      { "type": "SPELL_HEALING_DONE", "value": 73 },
+      { "type": "SPIRIT", "value": 14 }
     ],
-    "effects": ["Increases healing done by spells and effects by up to 33."],
+    "effects": [],
     "set_name": null,
-    "ns": "static-classic-us"
+    "source": "https://us.api.blizzard.com/data/wow/item/252561?namespace=static-forever-us&locale=en_US",
+    "checked": "2026-11-30"
   }
 }
 ```
 
 | Field | Meaning |
 | --- | --- |
-| `name` | Item name from the API. |
-| `quality` | Quality name, such as Rare. |
-| `item_level` | Item level (`level` on the item payload). |
+| `name` | Item name as printed on the Forever source. |
+| `quality` | Quality name, such as Rare or Epic. |
+| `item_level` | Item level. |
 | `required_level` | Required level, or null. |
-| `slot` | Inventory type name. |
-| `armor_type` | Item subclass (Cloth, Leather, Miscellaneous, and so on). |
-| `armor` | Armor value, or null when the item has none. |
-| `stats` | Nonzero `{type, value}` rows from the preview stats. `type` is the API enum (`INTELLECT`, `SPIRIT`, `STAMINA`, …). |
-| `effects` | Spell or equip description strings, including healing and mana per 5. |
+| `slot` | Inventory slot name (Head, Neck, Shoulder, Back, Chest, Wrist, Hands, Waist, Legs, Feet, Finger, Trinket, Main Hand, Off Hand, Relic). |
+| `armor_type` | Cloth, Leather, Miscellaneous, or null when the source does not say. |
+| `armor` | Armor value, or null. |
+| `stats` | Nonzero `{type, value}` rows. `type` is `INTELLECT`, `SPIRIT`, `STAMINA`, `SPELL_HEALING_DONE`, `SPELL_DAMAGE_DONE`, `SPELL_CRIT_RATING` or `CRIT`, `MANA_REGEN` for mp5 when the source lists it as a stat, plus any other printed stat. |
+| `effects` | Equip or use sentences copied from the source, including healing, spell power, and mana per 5 when those are not already in `stats`. |
 | `set_name` | Set name, or null. |
-| `ns` | Namespace that resolved the item: `static-forever-us`, `static-classic-us`, or `static-classic1x-us`. The page marks `static-classic-us` with †. |
+| `source` | Exact URL the numbers were read from. |
+| `checked` | Date of that read, `YYYY-MM-DD`. |
 
-The page condenses a record to one line, healer stats first: item level, +healing, Intellect, Spirit, mana per 5, crit, Stamina, then any other nonzero stat. A stat on an alternative that is higher than the pick is highlighted. The sync also writes resolved ids back onto `item_id` in `prebis.json`.
+The page condenses a record to one line, healer stats first: item level, +healing, Intellect, Spirit, mana per 5, crit, Stamina, spell power, then any other nonzero stat. Healing, spell power, and mp5 are taken from `stats` or parsed from `effects` (for example "Increases healing done by spells and effects by up to 33." and "Restores 4 mana per 5 sec."). A stat on an alternative that is higher than the pick is highlighted. A record with no usable numbers still shows —.
+
+### Daily research job
+
+The job reads Forever item pages and edits `data/items.json`. It does not run in GitHub Actions.
+
+- Forever sources only. Use item pages on foreverdb.net, wowdb.dev, wowforeverbislist, or the wow4ever item tooltip, and Forever Wowhead when that site has the item. The URL goes in `source`.
+- Never copy Classic Era, Season of Discovery, or retail stats. Do not use `static-classic-us`, `static-classic1x-us`, or a Classic Wowhead page as a stat source.
+- Record the healer line the page can show: item level, +healing, spell power, intellect, spirit, mp5, crit, stamina, and any other nonzero stat printed on the item. Parse +healing, spell power, and mp5 from effect text into `stats` or leave the sentence in `effects`.
+- Leave the item out of the file when the source does not show the number. Do not guess an id, a quality, or a stat.
+- The object key is the Forever item id. Do not add a row under a Classic Era or Season of Discovery id.
+- Set `checked` to the date of the read. Replace `source` when a later read uses a different page.
+- Rows already in the file that came from the Forever Game Data API (`namespace=static-forever-us`) may stay until the job rechecks them. Drop any row whose source is Classic Era or Season of Discovery.
 
 ## `prebis.json` schema
 
