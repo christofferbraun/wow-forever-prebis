@@ -1,17 +1,21 @@
 # WoW Forever pre-raid BiS
 
-Static guide for Chris's Tauren Restoration Druid in World of Warcraft: Forever. GitHub Pages serves this repo from the **main** branch, root directory: [christofferbraun.github.io/wow-forever-prebis](https://christofferbraun.github.io/wow-forever-prebis/).
+Static Restoration Druid pre-raid list for World of Warcraft: Forever. GitHub Pages serves this repo from the **main** branch, root directory: [christofferbraun.github.io/wow-forever-prebis](https://christofferbraun.github.io/wow-forever-prebis/).
 
-There is no build step. `index.html` loads `assets/app.js`, which renders the page from `data/prebis.json`.
+There is no build step. `index.html` loads `assets/app.js`, which renders the page from `data/prebis.json`, `data/character.json`, and `data/items.json`.
 
 ## Data
 
-- `data/prebis.json` — the whole guide (picks, alternatives, plan, enchants, notes, sources, changelog). A daily update should change this file and add a `changelog` entry. Schema: `data/README.md`.
-- `data/character.json` — Goballistic’s equipped gear, level, and both talent builds. Matching item ids (or names, when the guide has no id) are marked **Equipped**, separate from the manual "have it" checkboxes. The glance table shows the worn item next to each pick.
+- `data/prebis.json` — picks, alternatives, plan, enchants, notes, sources, and changelog. Schema and tone rules: `data/README.md`.
+- `data/items.json` — item stats keyed by id. Empty until the item sync runs. Missing stats render as —.
+- `data/character.json` — equipped gear, level, and both talent builds for Goballistic Prfrslifeafk. A worn item fills a slot when its id or name matches the pick or an alternative.
 
-## Gear sync
+## Sync
 
-`.github/workflows/sync-character.yml` runs at minute 17 of every hour, and on demand. It uses the repo secrets `BLIZZARD_CLIENT_ID` and `BLIZZARD_CLIENT_SECRET` (never printed) and `scripts/sync_character.py` to read the Forever profile, equipment, and specializations. The job commits `data/character.json` only when level, gear, or specs change. If the secrets are missing it logs that and exits successfully. Blizzard updates equipped gear on logout.
+Both workflows use the repo secrets `BLIZZARD_CLIENT_ID` and `BLIZZARD_CLIENT_SECRET` and never print them. If the secrets are missing, the scripts log that and exit successfully.
+
+- `.github/workflows/sync-character.yml` runs at minute 17 of every hour and on demand. It commits `data/character.json` only when level, gear, or specs change. Blizzard updates equipped gear on logout.
+- `.github/workflows/sync-items.yml` runs on pushes that change `data/prebis.json`, daily at 05:17 UTC, and on demand. It writes `data/items.json` and any newly resolved ids in `data/prebis.json`, and commits only when those files change. A push whose only file is `data/items.json`, or whose message is `Update item stats`, does not start another run.
 
 ## Progress
 

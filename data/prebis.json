@@ -1,41 +1,41 @@
 {
   "meta": {
-    "title": "Tauren Resto Druid Pre-Raid BiS — WoW Forever",
-    "character": "Chris",
+    "title": "Restoration Druid Pre-Raid BiS — WoW Forever",
+    "character": null,
     "class": "Druid",
     "spec": "Restoration",
     "race": "Tauren",
     "updated": "2026-11-30",
     "raid_open": "2026-12-09",
-    "summary": "This is the set to chase. It's built from six Forever guides (Nov 13–29) and my own judgement where they split. Seven slots come from the Tier 0.5 chain or Pix Xizzix, so those two carry most of the work."
+    "summary": "Compiled from six Forever guides dated Nov 13–29, 2026. Where those guides disagree, the row marked as the pick is the one used in this list. Seven slots come from the Tier 0.5 chain or Pix Xizzix."
   },
   "difficulty_legend": {
-    "intro": "Difficulty: Easy = quest or vendor, done in a day or two · Medium = one dungeon drop at 15%+ or a buyable craft · Hard = a long chain, under 15%, or expensive · Very hard = under 2%, don't count on it.",
+    "intro": "Easy: quest or vendor, typically a day or two. Medium: one dungeon drop at 15% or higher, or a buyable craft. Hard: a long chain, a drop under 15%, or an expensive craft. Very hard: drop rate under 2%.",
     "levels": [
       {
         "key": "easy",
         "label": "Easy",
-        "description": "quest or vendor, done in a day or two"
+        "description": "Quest or vendor. Typically a day or two."
       },
       {
         "key": "medium",
         "label": "Medium",
-        "description": "one dungeon drop at 15%+ or a buyable craft"
+        "description": "One dungeon drop at 15% or higher, or a buyable craft."
       },
       {
         "key": "hard",
         "label": "Hard",
-        "description": "a long chain, under 15%, or expensive"
+        "description": "A long chain, a drop under 15%, or an expensive craft."
       },
       {
         "key": "very_hard",
         "label": "Very hard",
-        "description": "under 2%, don't count on it"
+        "description": "Drop rate under 2%."
       }
     ]
   },
-  "reals_note": "Reals = Tarnished Undermine Real. They drop from level 55+ dungeon bosses, roughly one per boss, so a daily loop earns about 60 of them.",
-  "slots_intro": "The first row in each table is the pick. The others are within about 1% healing of it, so take whichever drops first. Where two sites give different drop rates, both are shown. Forever hasn't confirmed most loot tables yet.",
+  "reals_note": "Reals are Tarnished Undermine Reals. They drop from level 55+ dungeon bosses, about one per boss. A daily boss loop yields about 60.",
+  "slots_intro": "The first row of each slot is the pick. The other rows are within about 1% healing of that pick. Where two sources list different drop rates, both are shown. Most Forever loot tables are unconfirmed.",
   "at_a_glance": [
     {
       "slot": "Head",
@@ -73,7 +73,10 @@
       "slot": "Chest",
       "slot_id": "chest",
       "pick": "Robes of the Exalted → Embrace of the Wind Serpent",
-      "pick_parts": ["Robes of the Exalted", "Embrace of the Wind Serpent"],
+      "pick_parts": [
+        "Robes of the Exalted",
+        "Embrace of the Wind Serpent"
+      ],
       "where": "Baron Rivendare, Stratholme → Avatar of Hakkar, Sunken Temple",
       "odds": "~14% → ~0.15%",
       "difficulty": "Medium → Very hard"
@@ -181,7 +184,7 @@
       "name": "Head",
       "section": "head",
       "section_title": "Head",
-      "blurb": "Living Crown is the top pick on five of six lists. It's BoE, so you can buy one from a leatherworker.",
+      "blurb": "Living Crown is the pick on five of six lists. It is bind on equip and can be purchased from a leatherworker.",
       "table": true,
       "group": null,
       "pick": {
@@ -224,7 +227,7 @@
       "name": "Neck",
       "section": "neck",
       "section_title": "Neck",
-      "blurb": "Four lists now rank the necklace above Dragon's Eye, and MythicSim puts Dragon's Eye about 1.2% behind.",
+      "blurb": "Four lists rank Animated Chain Necklace above Dragon's Eye. MythicSim places Dragon's Eye about 1.2% behind.",
       "table": true,
       "group": null,
       "pick": {
@@ -267,7 +270,7 @@
       "name": "Shoulders",
       "section": "shoulders",
       "section_title": "Shoulders",
-      "blurb": "Keep the Feralheart piece. Three Feralheart pieces give 8 mana per 5 sec, and this is one of your four.",
+      "blurb": "Feralheart Mantle counts toward the 3-piece bonus of 8 mana per 5 sec. It is one of the four Feralheart pieces used for that bonus.",
       "table": true,
       "group": null,
       "pick": {
@@ -310,7 +313,7 @@
       "name": "Back",
       "section": "back",
       "section_title": "Back",
-      "blurb": "Hide of the Wild is the best cloak on four lists, but the pattern is rare and expensive. The Horde Warsong cloak is a close, cheap stand-in.",
+      "blurb": "Hide of the Wild is the top cloak on four lists. The pattern is rare and expensive. Battle Healer's Cloak is a close Horde alternative from Warsong Outriders.",
       "table": true,
       "group": null,
       "pick": {
@@ -353,7 +356,7 @@
       "name": "Chest",
       "section": "chest",
       "section_title": "Chest",
-      "blurb": "Wear Robes of the Exalted. Embrace of the Wind Serpent is only marginally different and drops about once in 650 kills.",
+      "blurb": "Robes of the Exalted is the listed pick. Embrace of the Wind Serpent is marginally different and drops about once in 650 kills.",
       "table": true,
       "group": null,
       "pick": {
@@ -396,7 +399,7 @@
       "name": "Wrists",
       "section": "wrists",
       "section_title": "Wrists",
-      "blurb": "Bleak Howler Armguards sim about 0.24% higher, but the Feralheart piece counts toward the 3-piece mana bonus.",
+      "blurb": "Bleak Howler Armguards simulate about 0.24% higher. Feralheart Bindings count toward the 3-piece mana bonus.",
       "table": true,
       "group": null,
       "pick": {
@@ -525,7 +528,7 @@
       "name": "Legs",
       "section": "legs",
       "section_title": "Legs",
-      "blurb": "Devout Skirt is a 10% drop. If you're already doing the Tier 0.5 chain, Feralheart Pants are essentially tied and guaranteed.",
+      "blurb": "Devout Skirt drops at about 10%. Feralheart Pants are essentially tied with it and are a quest reward from the Tier 0.5 chain.",
       "table": true,
       "group": null,
       "pick": {
@@ -568,7 +571,7 @@
       "name": "Feet",
       "section": "feet",
       "section_title": "Feet",
-      "blurb": "Choose the Restoration version, Sandals, at the turn-in.",
+      "blurb": "The Restoration version at the Tier 0.5 turn-in is Feralheart Sandals.",
       "table": true,
       "group": null,
       "pick": {
@@ -611,7 +614,7 @@
       "name": "Ring 1",
       "section": "rings",
       "section_title": "Rings",
-      "blurb": "Fordring's Seal is the ring most lists agree on, and it's a quest. Emerald Flame Ring is MythicSim's top ring. Take the rest in whatever order they drop.",
+      "blurb": "Fordring's Seal is the quest ring shared by most lists. Emerald Flame Ring is MythicSim's top ring. The remaining rings are interchangeable.",
       "table": true,
       "group": "rings",
       "pick": {
@@ -713,7 +716,7 @@
       "name": "Trinket 1",
       "section": "trinkets",
       "section_title": "Trinkets",
-      "blurb": "No two lists agree on trinkets. Royal Seal is a free Druid quest and nearly every list includes it. Pair it with whichever of the others you get first.",
+      "blurb": "The lists do not agree on trinkets. Royal Seal of Eldre'Thalas is a Druid quest reward included on nearly every list. The second trinket is whichever other row in this table is obtained first.",
       "table": true,
       "group": "trinkets",
       "pick": {
@@ -815,7 +818,7 @@
       "name": "Main hand",
       "section": "main-hand",
       "section_title": "Main hand",
-      "blurb": "Stay with a one-hander plus off-hand: you get two enchants instead of one. The staff route is covered under Notes.",
+      "blurb": "The listed setup is a one-hand weapon plus an off-hand, which takes two enchants. The staff option is in Notes.",
       "table": true,
       "group": null,
       "pick": {
@@ -858,7 +861,7 @@
       "name": "Off hand",
       "section": "off-hand",
       "section_title": "Off hand",
-      "blurb": "Lei of the Lifegiver tops some lists, but it needs Exalted with Stormpike Guard, so it's Alliance only.",
+      "blurb": "Lei of the Lifegiver ranks above this slot on some lists. It requires Exalted with Stormpike Guard and is Alliance-only.",
       "table": true,
       "group": null,
       "pick": {
@@ -901,7 +904,7 @@
       "name": "Relic",
       "section": "relic",
       "section_title": "Relic",
-      "blurb": "Idol of Synthesis cuts 2 seconds off Swiftmend's cooldown each time you cast it with Rejuvenation and Regrowth on the target.",
+      "blurb": "Idol of Synthesis reduces Swiftmend's cooldown by 2 seconds when Swiftmend is cast on a target that has Rejuvenation and Regrowth.",
       "table": true,
       "group": null,
       "pick": {
@@ -933,20 +936,20 @@
     }
   ],
   "farming_plan": {
-    "intro": "Start the quests and the Tier 0.5 chain on day one. Every dungeon run then feeds three things at once: your gear, Wildheart (Tier 0) pieces for the chain, and Reals.",
+    "intro": "Quest rewards and the Tier 0.5 chain can start immediately. Each dungeon run can supply gear, Wildheart (Tier 0) pieces for the chain, and Tarnished Undermine Reals.",
     "steps": [
-      "Quests first. Do Penelope's Rose (Scholomance), Royal Seal of Eldre'Thalas (Dire Maul) and Fordring's Seal (Western Plaguelands). That's three slots done with no luck involved.",
-      "Start the Tier 0.5 chain with Mokvar in Orgrimmar. Each turn-in swaps Wildheart pieces for Feralheart, so you can start with just the bracers. Hang on to every Wildheart drop. The chain ends at Lord Valthalak in Upper Blackrock Spire.",
-      "Stratholme Undead: Ramstein for the neck, and Baron Rivendare for Robes of the Exalted and Devout Skirt. Rivendare also drops Wildheart Kilt for the chain.",
-      "Stratholme Live: Balnazzar and the trash for Gift of the Elven Magi, the Crimson Hammersmith for a backup weapon, and The Unforgiven for Wildheart Gloves.",
-      "Dire Maul: Tortheldrin (ring) and Kalendris (Mindtap Talisman) in West. Watch for Warpwood Treant (the Living Crown pattern) and Knot's Cache (the Hide of the Wild pattern).",
-      "Blackrock Depths: Argelmach for Second Wind, Moira for backup gloves, and the Emperor for a backup off hand.",
-      "Blackrock Spire: Gizrul and Mother Smolderweb drop Wildheart pieces and close alternatives. UBRS finishes the chain.",
-      "Spend Reals in this order: Idol of Synthesis (50), then Caretaker's Cord (100), then Serenity Field (125) or Blessed Band of Light (75) if you want them. The cap is 250, so spend as you earn."
+      "Quest rewards with no drop chance: Penelope's Rose (Scholomance), Royal Seal of Eldre'Thalas (Dire Maul), and Fordring's Seal (Western Plaguelands).",
+      "Tier 0.5 starts with Mokvar in Orgrimmar. Each turn-in exchanges Wildheart pieces for Feralheart. The bracers are enough to begin. Keep every Wildheart drop. The chain ends at Lord Valthalak in Upper Blackrock Spire.",
+      "Stratholme Undead: Ramstein drops the neck. Baron Rivendare drops Robes of the Exalted, Devout Skirt, and Wildheart Kilt for the chain.",
+      "Stratholme Live: Balnazzar and trash drop Gift of the Elven Magi. Crimson Hammersmith drops the backup weapon. The Unforgiven drops Wildheart Gloves.",
+      "Dire Maul West: Prince Tortheldrin drops the ring, and Magister Kalendris drops Mindtap Talisman. Warpwood Treant drops the Living Crown pattern. Knot Thimblejack's Cache drops the Hide of the Wild pattern.",
+      "Blackrock Depths: Golem Lord Argelmach drops Second Wind, Princess Moira Bronzebeard drops the backup gloves, and Emperor Dagran Thaurissan drops the backup off-hand.",
+      "Blackrock Spire: Gizrul the Slavener and Mother Smolderweb drop Wildheart pieces and close alternatives. Upper Blackrock Spire finishes the chain.",
+      "Tarnished Undermine Real order: Idol of Synthesis (50), Caretaker's Cord (100), then Serenity Field (125) or Blessed Band of Light (75). The cap is 250."
     ]
   },
   "enchants": {
-    "intro": "Go for healing power on the hands, wrists and weapon, and Spirit everywhere else. Spirit is worth more in Forever because Bloom scales with it. Sites disagree on some slots, so the right-hand column is a fine swap.",
+    "intro": "Healing Power on hands, wrists, and the weapon. Spirit on the other slots in this table. Spirit is weighted higher in Forever because Bloom scales with it. Where sources disagree, the right-hand column is an acceptable substitute.",
     "rows": [
       {
         "slot": "Head",
@@ -996,11 +999,11 @@
     ]
   },
   "notes": [
-    "Most lists are written for Alliance. You'll do the Tier 0.5 chain through Mokvar in Orgrimmar. Skip anything that needs Stormpike Guard or Silverwing Sentinels rep, such as Lei of the Lifegiver or Caretaker's Cape.",
-    "Horde rep options: Battle Healer's Cloak (Warsong Outriders, Honored) is a cheap, close cloak. Royal Seal of Alexis is a Horde quest ring that sits one tier below the rings above.",
-    "Staff route: Two sites rank Glowing Brightwood Staff (a world drop, possibly from Anvilrage Medics in BRD) as the best weapon. It's roughly even with the one-hander plus off-hand, but you lose an enchant. Use one if it drops.",
-    "Crafted tier pieces like the Grovekeeper set have an equip limit right now. Count on wearing just one.",
-    "Data is provisional. Most drop rates come from Classic data or early Forever logs, and raids open Dec 9. Check tooltips in game before you farm a piece."
+    "Most published lists assume Alliance. The Horde Tier 0.5 chain turns in to Mokvar in Orgrimmar. Items that require Stormpike Guard or Silverwing Sentinels reputation, including Lei of the Lifegiver and Caretaker's Cape, are excluded.",
+    "Horde reputation: Battle Healer's Cloak (Warsong Outriders, Honored) is a close, inexpensive cloak. Royal Seal of Alexis is a Horde quest ring one tier below the rings in this list.",
+    "Staff: two sources rank Glowing Brightwood Staff (a world drop, possibly from Anvilrage Medics in Blackrock Depths) as the best weapon. It is roughly even with a one-hander plus off-hand and uses one weapon enchant instead of two.",
+    "Crafted tier pieces such as the Grovekeeper set currently have an equip limit of one.",
+    "Drop rates are provisional, taken from Classic data or early Forever logs. Raids open Dec 9. Confirm tooltips in game before farming."
   ],
   "sources_intro": "All pages were read Nov 30, 2026.",
   "sources": [
@@ -1066,6 +1069,14 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-11-30",
+      "title": "Neutral wording",
+      "changes": [
+        "Rewrote summaries, slot notes, the farming plan, and the difficulty legend into reference wording.",
+        "Item stat lines read from data/items.json when the item sync has populated it."
+      ]
+    },
     {
       "date": "2026-11-30",
       "title": "Mender's Leather Gauntlets item id",

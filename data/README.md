@@ -1,6 +1,51 @@
-# `data/prebis.json` schema
+# Guide data
 
-The site renders only from this file (plus optional `character.json`). Keep every guide fact here. Do not invent drops, odds, or difficulty. If two sections word the same item differently, keep both wordings: `at_a_glance` is the summary table, `slots` is the slot-by-slot table.
+The site renders from `prebis.json`, `character.json`, and `items.json`. Keep every guide fact. Do not invent drops, odds, or difficulty. If the summary and a slot table word the same item differently, keep both wordings.
+
+## Tone
+
+Prose in `prebis.json` is neutral reference copy. State the fact, the source disagreement, and which row is the pick. Do not add first person, personal names, owner references, or opinion phrasing ("I think", "my judgement", "you can", "don't count on it"). Imperatives that only restate a step ("Keep every Wildheart drop") are fine. Automated edits should match that tone and add a `changelog` entry.
+
+## `items.json`
+
+Keyed by item id string. The page shows — when an id is missing or the file has no record. Do not hand-write guessed stats; `scripts/sync_items.py` fills this file from the Game Data API.
+
+```json
+{
+  "18723": {
+    "name": "Animated Chain Necklace",
+    "quality": "Rare",
+    "item_level": 62,
+    "required_level": 57,
+    "slot": "Neck",
+    "armor_type": "Miscellaneous",
+    "armor": null,
+    "stats": [
+      { "type": "STAMINA", "value": 7 },
+      { "type": "SPIRIT", "value": 6 }
+    ],
+    "effects": ["Increases healing done by spells and effects by up to 33."],
+    "set_name": null
+  }
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Item name from the API. |
+| `quality` | Quality name, such as Rare. |
+| `item_level` | Item level (`level` on the item payload). |
+| `required_level` | Required level, or null. |
+| `slot` | Inventory type name. |
+| `armor_type` | Item subclass (Cloth, Leather, Miscellaneous, and so on). |
+| `armor` | Armor value, or null when the item has none. |
+| `stats` | Nonzero `{type, value}` rows from the preview stats. `type` is the API enum (`INTELLECT`, `SPIRIT`, `STAMINA`, …). |
+| `effects` | Spell or equip description strings, including healing and mana per 5. |
+| `set_name` | Set name, or null. |
+
+The page condenses a record to one line, healer stats first: item level, +healing, Intellect, Spirit, mana per 5, crit, Stamina, then any other nonzero stat. A stat on an alternative that is higher than the pick is highlighted. The sync also writes resolved ids back onto `item_id` in `prebis.json`.
+
+## `prebis.json` schema
 
 Dates are `YYYY-MM-DD` unless a source's own update line is not a plain date (`sources[].updated` keeps that phrase, or `null`).
 
@@ -8,7 +53,7 @@ Dates are `YYYY-MM-DD` unless a source's own update line is not a plain date (`s
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `meta` | object | Title, character, class, spec, race, `updated`, `raid_open`, `summary`. |
+| `meta` | object | Title, class, spec, race, `updated`, `raid_open`, `summary`. `character` stays null; the armory name is only in `character.json`. |
 | `difficulty_legend` | object | `intro` is the legend sentence. `levels[]` is `{key, label, description}`. Keys: `easy`, `medium`, `hard`, `very_hard`. |
 | `reals_note` | string | Note under the glance table defining Tarnished Undermine Reals. |
 | `slots_intro` | string | Paragraph above the slot-by-slot tables. |
@@ -16,7 +61,7 @@ Dates are `YYYY-MM-DD` unless a source's own update line is not a plain date (`s
 | `slots` | array | One object per equipment slot (17: two rings, two trinkets). |
 | `farming_plan` | object | `{intro, steps[]}`. `steps` are the numbered plan, without the numbers. |
 | `enchants` | object | `{intro, rows[]}`. Each row is `{slot, enchant, also_fine}`. Use `"—"` when the source has no swap. |
-| `notes` | string[] | "Notes for a Tauren", one bullet each. |
+| `notes` | string[] | Horde notes, one bullet each. |
 | `sources_intro` | string | Line above the source list. |
 | `sources` | array | `{name, url, updated, read_on}`. |
 | `changelog` | array | Newest first. `{date, title, changes[]}`. Add an entry whenever the guide data changes. |

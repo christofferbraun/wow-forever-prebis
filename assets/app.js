@@ -3,6 +3,27 @@
 
   var STORAGE_KEY = "wow-forever-prebis:have";
   var app = document.getElementById("app");
+  var WIDE = window.matchMedia("(min-width: 900px)");
+
+  var BLIZZARD_SLOT = {
+    HEAD: "head",
+    NECK: "neck",
+    SHOULDER: "shoulders",
+    BACK: "back",
+    CHEST: "chest",
+    WRIST: "wrists",
+    HANDS: "hands",
+    WAIST: "waist",
+    LEGS: "legs",
+    FEET: "feet",
+    FINGER_1: "ring-1",
+    FINGER_2: "ring-2",
+    TRINKET_1: "trinket-1",
+    TRINKET_2: "trinket-2",
+    MAIN_HAND: "main-hand",
+    OFF_HAND: "off-hand",
+    RANGED: "relic"
+  };
 
   function esc(value) {
     return String(value == null ? "" : value)
@@ -58,47 +79,20 @@
     });
   }
 
-  function difficultyKey(label) {
-    return String(label || "")
-      .trim()
-      .toLowerCase()
-      .replace(/\s+/g, "-");
-  }
-
-  function badges(difficulty) {
-    if (!difficulty || difficulty === "—") return esc(difficulty || "");
-    return String(difficulty)
-      .split(/\s*→\s*/)
-      .map(function (part) {
-        var key = difficultyKey(part);
-        if (key === "easy" || key === "medium" || key === "hard" || key === "very-hard") {
-          return '<span class="badge ' + key + '">' + esc(part) + "</span>";
-        }
-        return esc(part);
-      })
-      .join(" ");
+  function slotItems(slot) {
+    return [slot.pick].concat(slot.alternatives || []);
   }
 
   function itemUrl(item) {
-    if (item && item.item_id != null) {
-      return "https://www.wowhead.com/classic/item=" + encodeURIComponent(item.item_id);
-    }
-    return "https://www.wowhead.com/classic/search?q=" + encodeURIComponent(item.item);
+    if (item && item.item_id != null) return "https://www.wowhead.com/classic/item=" + encodeURIComponent(item.item_id);
+    return "https://www.wowhead.com/classic/search?q=" + encodeURIComponent(item.item || item.name || "");
   }
 
-  function itemLink(item, catalog) {
-    var record = item;
-    if (typeof item === "string") {
-      record = catalog.get(norm(item)) || { item: item, item_id: null };
-    }
-    var href = itemUrl(record);
-    var attrs = ' href="' + esc(href) + '" target="_blank" rel="noopener noreferrer"';
-    if (record.item_id != null) attrs += ' data-wowhead="item=' + esc(record.item_id) + '&domain=classic"';
-    return "<a" + attrs + ">" + esc(record.item) + "</a>";
-  }
-
-  function slotItems(slot) {
-    return [slot.pick].concat(slot.alternatives || []);
+  function itemLink(item) {
+    var name = item.item || item.name;
+    var id = item.item_id;
+    var attrs = ' href="' + esc(itemUrl({ item: name, item_id: id })) + '" target="_blank" rel="noopener noreferrer"';
+    return "<a" + attrs + ">" + esc(name) + "</a>";
   }
 
   function buildCatalog(guide) {
@@ -106,84 +100,30 @@
     guide.slots.forEach(function (slot) {
       slotItems(slot).forEach(function (item) {
         var key = norm(item.item);
-        if (!map.has(key) || (map.get(key).item_id == null && item.item_id != null)) {
-          map.set(key, item);
-        }
+        if (!map.has(key) || (map.get(key).item_id == null && item.item_id != null)) map.set(key, item);
       });
     });
     return map;
   }
 
-  var BLIZZARD_SLOT = {
-    HEAD: "head",
-    NECK: "neck",
-    SHOULDER: "shoulders",
-    BACK: "back",
-    CHEST: "chest",
-    WRIST: "wrists",
-    HANDS: "hands",
-    WAIST: "waist",
-    LEGS: "legs",
-    FEET: "feet",
-    FINGER_1: "ring-1",
-    FINGER_2: "ring-2",
-    TRINKET_1: "trinket-1",
-    TRINKET_2: "trinket-2",
-    MAIN_HAND: "main-hand",
-    OFF_HAND: "off-hand",
-    RANGED: "relic"
-  };
-
-  function wearingBySlot(character) {
-    var map = new Map();
-    var list = character && Array.isArray(character.equipped) ? character.equipped : [];
-    list.forEach(function (entry) {
-      if (!entry || !entry.slot) return;
-      var id = BLIZZARD_SLOT[entry.slot];
-      if (id) map.set(id, entry);
+  function indexItems(db) {
+    var byId = new Map();
+    var byName = new Map();
+    if (!db || typeof db !== "object") return { byId: byId, byName: byName };
+    Object.keys(db).forEach(function (id) {
+      var record = db[id];
+      if (!record || typeof record !== "object") return;
+      byId.set(String(id), record);
+      if (record.name) byName.set(norm(record.name), record);
     });
-    return map;
+    return { byId: byId, byName: byName };
   }
 
-  function guideSlot(guide, id) {
-    for (var i = 0; i < guide.slots.length; i++) {
-      if (guide.slots[i].id === id) return guide.slots[i];
-    }
+  function lookupRecord(item, db) {
+    if (!item || !db) return null;
+    if (item.item_id != null && db.byId.has(String(item.item_id))) return db.byId.get(String(item.item_id));
+    if (item.item && db.byName.has(norm(item.item))) return db.byName.get(norm(item.item));
     return null;
-  }
-
-  function wornMatchesSlot(entry, slot) {
-    if (!entry || !slot) return false;
-    return slotItems(slot).some(function (item) {
-      if (item.item_id != null && entry.item_id != null && Number(item.item_id) === Number(entry.item_id)) {
-        return true;
-      }
-      return norm(item.item) === norm(entry.name);
-    });
-  }
-
-  function wearingMarkup(entry, slot) {
-    if (!entry || !entry.name) return '<span class="wearing-empty">—</span>';
-    var linked = itemLink({ item: entry.name, item_id: entry.item_id });
-    if (wornMatchesSlot(entry, slot)) {
-      return linked + ' <span class="equipped-tag">On list</span>';
-    }
-    return linked;
-  }
-
-  function specLabel(spec) {
-    var trees = spec && Array.isArray(spec.trees) ? spec.trees : [];
-    var points = trees
-      .map(function (tree) {
-        return tree.points == null ? "?" : tree.points;
-      })
-      .join("/");
-    var primary = trees.slice().sort(function (a, b) {
-      return (b.points || 0) - (a.points || 0);
-    })[0];
-    var name = primary && primary.name ? primary.name : "Spec";
-    if (name === "Restoration") name = "Resto";
-    return name + " " + points + " (" + (spec && spec.active ? "active" : "inactive") + ")";
   }
 
   function equippedIndex(character) {
@@ -198,8 +138,19 @@
     return { byName: byName, byId: byId, count: list.length };
   }
 
+  function wearingBySlot(character) {
+    var map = new Map();
+    var list = character && Array.isArray(character.equipped) ? character.equipped : [];
+    list.forEach(function (entry) {
+      if (!entry || !entry.slot) return;
+      var id = BLIZZARD_SLOT[entry.slot];
+      if (id) map.set(id, entry);
+    });
+    return map;
+  }
+
   function isEquipped(item, index) {
-    if (!index || index.count === 0) return false;
+    if (!index || index.count === 0 || !item) return false;
     if (item.item_id != null && index.byId.has(Number(item.item_id))) return true;
     return index.byName.has(norm(item.item));
   }
@@ -214,9 +165,7 @@
 
   function groupOf(slot, slots) {
     if (!slot.group) return [slot];
-    return slots.filter(function (other) {
-      return other.group === slot.group;
-    });
+    return slots.filter(function (other) { return other.group === slot.group; });
   }
 
   function uniqueObtained(slotsInGroup, owned, index) {
@@ -256,13 +205,12 @@
 
   function assignmentFor(guide, owned, index) {
     var result = new Map();
-    var seenGroups = new Set();
+    var seen = new Set();
     guide.slots.forEach(function (slot) {
       var key = slot.group || slot.id;
-      if (seenGroups.has(key)) return;
-      seenGroups.add(key);
-      var group = groupOf(slot, guide.slots);
-      assignGroup(group, owned, index).forEach(function (item, slotId) {
+      if (seen.has(key)) return;
+      seen.add(key);
+      assignGroup(groupOf(slot, guide.slots), owned, index).forEach(function (item, slotId) {
         result.set(slotId, item);
       });
     });
@@ -290,450 +238,374 @@
     return out;
   }
 
+  function diffMarkup(difficulty) {
+    if (!difficulty || difficulty === "—") return esc(difficulty || "—");
+    return String(difficulty)
+      .split(/\s*→\s*/)
+      .map(function (part) {
+        var key = part.trim().toLowerCase().replace(/\s+/g, "-");
+        if (key === "easy" || key === "medium" || key === "hard" || key === "very-hard") {
+          return '<span class="diff"><i class="' + key + '"></i>' + esc(part.trim()) + "</span>";
+        }
+        return esc(part);
+      })
+      .join(" ");
+  }
+
+  function statsHtml(item, db, pickParts) {
+    var list = PrebisStats.parts(lookupRecord(item, db));
+    if (!list.length) return '<span class="muted">—</span>';
+    var pickMap = {};
+    (pickParts || []).forEach(function (part) { pickMap[part.key] = part.value; });
+    return list
+      .map(function (part) {
+        var better = pickParts && part.key !== "ilvl" && part.value > (pickMap[part.key] || 0);
+        return "<span" + (better ? ' class="up"' : "") + ">" + esc(part.text) + "</span>";
+      })
+      .join('<span class="sep"> · </span>');
+  }
+
   function checkbox(item, owned) {
     var key = norm(item.item);
-    var checked = owned[key] ? " checked" : "";
     return (
       '<label class="check"><input type="checkbox" data-item="' +
       esc(key) +
       '"' +
-      checked +
-      ' aria-label="I have ' +
+      (owned[key] ? " checked" : "") +
+      ' aria-label="Obtained: ' +
       esc(item.item) +
       '"></label>'
     );
   }
 
-  function itemCell(item, index) {
-    var notes = item.notes ? '<span class="item-notes">' + esc(item.notes) + "</span>" : "";
-    var tag = isEquipped(item, index) ? '<span class="equipped-tag">Equipped</span>' : "";
-    return '<span class="item-name">' + itemLink(item) + tag + "</span>" + notes;
+  function rowHtml(item, owned, index, db, pickParts, isPick) {
+    var tag = isEquipped(item, index) ? '<span class="tag">equipped</span>' : "";
+    return (
+      '<div class="row' +
+      (isPick ? " pick" : "") +
+      '">' +
+      '<div class="have">' +
+      checkbox(item, owned) +
+      "</div>" +
+      '<div class="name">' +
+      itemLink(item) +
+      tag +
+      "</div>" +
+      '<div class="where">' +
+      esc(item.where) +
+      "</div>" +
+      '<div class="odds">' +
+      esc(item.odds) +
+      "</div>" +
+      '<div class="difficulty">' +
+      diffMarkup(item.difficulty) +
+      "</div>" +
+      '<div class="stats">' +
+      statsHtml(item, db, isPick ? null : pickParts) +
+      "</div></div>"
+    );
   }
 
-  function rowClass(item, owned, index, isPick) {
-    var classes = [];
-    if (isPick) classes.push("pick");
-    if (isEquipped(item, index)) classes.push("equipped");
-    else if (isManual(item, owned)) classes.push("have");
-    return classes.length ? ' class="' + classes.join(" ") + '"' : "";
+  function headerRow() {
+    return (
+      '<div class="row head" aria-hidden="true"><span></span><span>Item</span><span>Source</span>' +
+      "<span>Odds</span><span>Difficulty</span><span>Stats</span></div>"
+    );
   }
 
-  function cell(label, html, extraClass) {
-    var cls = extraClass ? ' class="' + extraClass + '"' : "";
-    return "<td" + cls + ' data-label="' + esc(label) + '">' + html + "</td>";
+  function wearingText(entry, slot) {
+    if (!entry || !entry.name) return "—";
+    var linked = itemLink({ item: entry.name, item_id: entry.item_id });
+    var onList = slot && slotItems(slot).some(function (item) {
+      if (item.item_id != null && entry.item_id != null && Number(item.item_id) === Number(entry.item_id)) return true;
+      return norm(item.item) === norm(entry.name);
+    });
+    return linked + (onList ? '<span class="tag">on list</span>' : "");
   }
 
-  function renderGlance(guide, assignment, catalog, wearing) {
+  function specLabel(spec) {
+    var trees = spec && Array.isArray(spec.trees) ? spec.trees : [];
+    var points = trees.map(function (tree) { return tree.points == null ? "?" : tree.points; }).join("/");
+    var primary = trees.slice().sort(function (a, b) { return (b.points || 0) - (a.points || 0); })[0];
+    var name = primary && primary.name ? primary.name : "Spec";
+    if (name === "Restoration") name = "Resto";
+    return name + " " + points + " (" + (spec && spec.active ? "active" : "inactive") + ")";
+  }
+
+  function renderCharacter(character) {
+    if (!character || !character.name) {
+      return '<section class="block" id="character"><h2>Character</h2><p class="note">No character sync yet.</p></section>';
+    }
+    var specs = (character.specs || [])
+      .map(function (spec) {
+        return '<li class="' + (spec.active ? "spec-active" : "spec-inactive") + '">' + esc(specLabel(spec)) + "</li>";
+      })
+      .join("");
+    var bits = [];
+    if (character.level != null) bits.push("<li>Level " + esc(character.level) + "</li>");
+    if (character.region) bits.push("<li>" + esc(character.region) + "</li>");
+    if (character.ruleset) bits.push("<li>" + esc(character.ruleset) + "</li>");
+    bits.push("<li>Last sync " + esc(character.synced_at ? formatSync(character.synced_at) : "not recorded") + "</li>");
+    var armory = character.armory
+      ? '<a href="' + esc(character.armory) + '" target="_blank" rel="noopener noreferrer">Armory</a>'
+      : "";
+    return (
+      '<section class="block" id="character"><h2>' +
+      esc(character.name) +
+      "</h2><ul class=\"meta\">" +
+      bits.join("") +
+      "</ul>" +
+      (specs ? '<ul class="specs">' + specs + "</ul>" : "") +
+      '<p class="note">' +
+      armory +
+      (armory ? " · " : "") +
+      "Blizzard updates equipped gear on logout, so a sync can lag the current session.</p></section>"
+    );
+  }
+
+  function renderSummary(guide, assignment, catalog) {
     var rows = guide.at_a_glance
       .map(function (row) {
-        var filled = assignment.has(row.slot_id);
-        var status = filled
-          ? '<span class="status filled">Filled</span>'
-          : '<span class="status">Open</span>';
+        var on = assignment.has(row.slot_id);
         var pickHtml;
         if (row.pick_parts && row.pick_parts.length) {
-          pickHtml = row.pick_parts
-            .map(function (name) {
-              return itemLink(name, catalog);
-            })
-            .join(" → ");
+          pickHtml = row.pick_parts.map(function (name) { return itemLink(catalog.get(norm(name)) || { item: name }); }).join(" → ");
         } else {
-          pickHtml = itemLink(row.pick, catalog);
+          pickHtml = itemLink(catalog.get(norm(row.pick)) || { item: row.pick });
         }
-        var worn = wearingMarkup(wearing.get(row.slot_id), guideSlot(guide, row.slot_id));
         return (
-          "<tr>" +
-          cell("Status", status) +
-          cell("Slot", esc(row.slot)) +
-          cell("Pick", pickHtml) +
-          cell("Wearing", worn) +
-          cell("Where", esc(row.where)) +
-          cell("Odds / cost", esc(row.odds)) +
-          cell("Difficulty", badges(row.difficulty)) +
-          "</tr>"
+          '<div class="srow"><span class="state' +
+          (on ? " on" : "") +
+          '">' +
+          (on ? "Filled" : "Open") +
+          '</span><span>' +
+          esc(row.slot) +
+          '</span><span class="sitem">' +
+          pickHtml +
+          '</span><span class="swhere">' +
+          esc(row.where) +
+          '</span><span class="sodds">' +
+          esc(row.odds) +
+          '</span><span>' +
+          diffMarkup(row.difficulty) +
+          "</span></div>"
         );
       })
       .join("");
-
-    return (
-      '<div class="table-scroll"><table class="responsive glance"><thead><tr>' +
-      "<th>Status</th><th>Slot</th><th>Pick</th><th>Wearing</th><th>Where</th><th>Odds / cost</th><th>Difficulty</th>" +
-      "</tr></thead><tbody>" +
-      rows +
-      "</tbody></table></div>"
-    );
-  }
-
-  function renderItemTable(slot, owned, index) {
-    var items = slotItems(slot);
-    var rows = items
-      .map(function (item, i) {
-        return (
-          "<tr" +
-          rowClass(item, owned, index, i === 0) +
-          ">" +
-          cell("Have", checkbox(item, owned), "check-cell") +
-          cell("Item", itemCell(item, index)) +
-          cell("Where", esc(item.where)) +
-          cell("Odds / cost", esc(item.odds)) +
-          cell("Difficulty", badges(item.difficulty)) +
-          "</tr>"
-        );
+    var legend = (guide.difficulty_legend.levels || [])
+      .map(function (level) {
+        var key = String(level.key || "").replace(/_/g, "-");
+        return "<li><span class=\"diff\"><i class=\"" + esc(key) + "\"></i>" + esc(level.label) + "</span> " + esc(level.description) + "</li>";
       })
       .join("");
     return (
-      '<div class="table-scroll"><table class="responsive"><thead><tr>' +
-      "<th>Have</th><th>Item</th><th>Where</th><th>Odds / cost</th><th>Difficulty</th>" +
-      "</tr></thead><tbody>" +
+      '<section class="block" id="summary"><h2>Summary</h2><p class="note">' +
+      esc(guide.difficulty_legend.intro) +
+      '</p><ul class="legend">' +
+      legend +
+      "</ul>" +
       rows +
-      "</tbody></table></div>"
+      '<p class="note">' +
+      esc(guide.reals_note) +
+      "</p></section>"
     );
   }
 
-  function renderSlots(guide, owned, index, wearing) {
+  function renderSlots(guide, owned, index, wearing, db, assignment) {
     return sections(guide.slots)
       .map(function (section) {
-        var got = section.slots.filter(function (slot) {
-          return currentAssignment.has(slot.id);
-        }).length;
-        var total = section.slots.length;
-        var status =
-          total > 1
-            ? '<p class="note">' +
-              got +
-              " of " +
-              total +
-              " filled. Either the listed pick or another piece in this table counts.</p>"
-            : "";
-        var blurb = section.blurb ? '<p class="blurb">' + esc(section.blurb) + "</p>" : "";
+        var got = section.slots.filter(function (slot) { return assignment.has(slot.id); }).length;
+        var slot = section.tableSlot || section.slots[0];
+        var items = slotItems(slot);
+        var pickParts = PrebisStats.parts(lookupRecord(items[0], db));
+        var alts = items.slice(1).map(function (item) {
+          return rowHtml(item, owned, index, db, pickParts, false);
+        }).join("");
         var worn = section.slots
-          .map(function (slot) {
-            var label = section.slots.length > 1 ? esc(slot.name) + ": " : "";
-            return '<p class="wearing">Wearing ' + label + wearingMarkup(wearing.get(slot.id), slot) + "</p>";
+          .map(function (entrySlot) {
+            var label = section.slots.length > 1 ? esc(entrySlot.name) + ": " : "";
+            return "<p class=\"note\">Wearing " + label + wearingText(wearing.get(entrySlot.id), entrySlot) + "</p>";
           })
           .join("");
-        var table = section.tableSlot ? renderItemTable(section.tableSlot, owned, index) : "";
+        var state = got === section.slots.length ? "Filled" : got > 0 ? got + "/" + section.slots.length : "Open";
+        var stateClass = got === section.slots.length ? " on" : "";
         return (
-          '<section class="panel section" id="slot-' +
+          '<section class="block slot" id="slot-' +
           esc(section.id) +
-          '"><p class="section-kicker">Slot</p><h2>' +
+          '"><h2>' +
           esc(section.title) +
-          "</h2>" +
-          blurb +
+          ' <span class="state' +
+          stateClass +
+          '">' +
+          state +
+          "</span></h2>" +
+          (section.blurb ? '<p class="note">' + esc(section.blurb) + "</p>" : "") +
           worn +
-          status +
-          table +
+          headerRow() +
+          rowHtml(items[0], owned, index, db, null, true) +
+          (alts
+            ? '<details class="alts"><summary>' +
+              (items.length - 1) +
+              " alternative" +
+              (items.length - 1 === 1 ? "" : "s") +
+              '</summary><div class="alt-body">' +
+              alts +
+              "</div></details>"
+            : "") +
           "</section>"
         );
       })
       .join("");
   }
 
-  var currentAssignment = new Map();
-
   function renderEnchants(enchants) {
     var rows = enchants.rows
       .map(function (row) {
         return (
-          "<tr>" +
-          cell("Slot", esc(row.slot)) +
-          cell("Enchant", esc(row.enchant)) +
-          cell("Also fine", esc(row.also_fine)) +
-          "</tr>"
+          "<tr><td data-label=\"Slot\">" +
+          esc(row.slot) +
+          "</td><td data-label=\"Enchant\">" +
+          esc(row.enchant) +
+          "</td><td data-label=\"Also fine\">" +
+          esc(row.also_fine) +
+          "</td></tr>"
         );
       })
       .join("");
     return (
-      '<div class="table-scroll"><table class="responsive"><thead><tr>' +
-      "<th>Slot</th><th>Enchant</th><th>Also fine</th>" +
-      "</tr></thead><tbody>" +
+      '<section class="block" id="enchants"><h2>Enchants</h2><p class="note">' +
+      esc(enchants.intro) +
+      '</p><table class="enchants"><thead><tr><th>Slot</th><th>Enchant</th><th>Also fine</th></tr></thead><tbody>' +
       rows +
-      "</tbody></table></div>"
+      "</tbody></table></section>"
     );
   }
 
-  function renderChangelog(entries) {
-    return entries
-      .map(function (entry, i) {
-        var items = (entry.changes || [])
-          .map(function (change) {
-            return "<li>" + esc(change) + "</li>";
-          })
-          .join("");
-        return (
-          "<details" +
-          (i === 0 ? " open" : "") +
-          "><summary>" +
-          esc(entry.title) +
-          ' <span>' +
-          esc(formatDate(entry.date)) +
-          "</span></summary><ul class=\"changes\">" +
-          items +
-          "</ul></details>"
-        );
-      })
-      .join("");
+  function applyWide() {
+    document.body.classList.toggle("wide", WIDE.matches);
+    if (WIDE.matches) {
+      document.querySelectorAll("details.alts").forEach(function (node) { node.open = true; });
+    }
   }
 
-  function render(guide, character, owned) {
+  function render(guide, character, itemDb, owned) {
     var index = equippedIndex(character);
     var wearing = wearingBySlot(character);
     var catalog = buildCatalog(guide);
-    currentAssignment = assignmentFor(guide, owned, index);
-    var filled = currentAssignment.size;
+    var db = indexItems(itemDb);
+    var assignment = assignmentFor(guide, owned, index);
+    var filled = assignment.size;
     var total = guide.slots.length;
     var pct = total ? Math.round((filled / total) * 100) : 0;
-    var meta = guide.meta;
-    document.title = meta.title;
-
-    var characterCard = renderCharacter(character);
-
-    var legend = (guide.difficulty_legend.levels || [])
-      .map(function (level) {
-        return (
-          "<li><span class=\"badge " +
-          esc(level.key.replace(/_/g, "-")) +
-          "\">" +
-          esc(level.label) +
-          "</span> " +
-          esc(level.description) +
-          "</li>"
-        );
-      })
-      .join("");
-
-    var sources = guide.sources
-      .map(function (source) {
-        var updated = source.updated ? ' <span class="source-updated">(' + esc(source.updated) + ")</span>" : "";
-        return (
-          "<li><a href=\"" +
-          esc(source.url) +
-          '" target="_blank" rel="noopener noreferrer">' +
-          esc(source.name) +
-          "</a>" +
-          updated +
-          "</li>"
-        );
-      })
-      .join("");
-
-    var plan = guide.farming_plan.steps
-      .map(function (step) {
-        return "<li>" + esc(step) + "</li>";
-      })
-      .join("");
-
-    var notes = guide.notes
-      .map(function (note) {
-        return "<li>" + esc(note) + "</li>";
-      })
-      .join("");
-
+    document.title = guide.meta.title;
     var scrollY = window.scrollY;
+
+    var plan = (guide.farming_plan.steps || []).map(function (step) { return "<li>" + esc(step) + "</li>"; }).join("");
+    var notes = (guide.notes || []).map(function (note) { return "<li>" + esc(note) + "</li>"; }).join("");
+    var sources = (guide.sources || [])
+      .map(function (source) {
+        var updated = source.updated ? ' <span class="muted">(' + esc(source.updated) + ")</span>" : "";
+        return '<li><a href="' + esc(source.url) + '" target="_blank" rel="noopener noreferrer">' + esc(source.name) + "</a>" + updated + "</li>";
+      })
+      .join("");
+    var changes = (guide.changelog || [])
+      .map(function (entry) {
+        var items = (entry.changes || []).map(function (change) { return "<li>" + esc(change) + "</li>"; }).join("");
+        return "<details><summary>" + esc(entry.title) + " <span class=\"muted\">" + esc(formatDate(entry.date)) + "</span></summary><ul>" + items + "</ul></details>";
+      })
+      .join("");
+
     app.className = "";
     app.innerHTML =
-      '<header class="site-header wrap">' +
-      '<p class="eyebrow">' +
-      esc(meta.race) +
-      " " +
-      esc(meta.spec) +
-      " " +
-      esc(meta.class) +
-      " · " +
-      esc(meta.character) +
-      "</p>" +
-      "<h1>" +
-      esc(meta.title) +
-      "</h1>" +
-      '<p class="lede">' +
-      esc(meta.summary) +
-      "</p>" +
-      '<ul class="meta-row">' +
-      "<li>Last updated " +
-      esc(formatDate(meta.updated)) +
-      "</li>" +
-      "<li>Raids open " +
-      esc(formatDate(meta.raid_open)) +
-      "</li>" +
-      "<li>" +
+      '<header class="top"><div class="top-line"><h1>' +
+      esc(guide.meta.title) +
+      '</h1><span class="count">' +
       filled +
-      " / " +
+      "/" +
       total +
-      " slots</li>" +
-      "</ul></header>" +
-      '<nav class="nav" aria-label="On this page"><div class="wrap"><ul>' +
-      '<li><a href="#character">Character</a></li>' +
-      '<li><a href="#progress">Progress</a></li>' +
-      '<li><a href="#glance">At a glance</a></li>' +
-      '<li><a href="#slots">Slot by slot</a></li>' +
-      '<li><a href="#plan">Farming plan</a></li>' +
-      '<li><a href="#enchants">Enchants</a></li>' +
-      '<li><a href="#notes">Notes</a></li>' +
-      '<li><a href="#sources">Sources</a></li>' +
-      '<li><a href="#changelog">What changed</a></li>' +
-      "</ul></div></nav>" +
-      '<main class="wrap">' +
-      characterCard +
-      '<section class="panel" id="progress">' +
-      '<div class="progress-top"><h2>Progress</h2><p class="progress-count">' +
-      filled +
-      " of " +
-      total +
-      " slots · " +
-      pct +
-      "%</p></div>" +
-      '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' +
+      '</span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' +
       total +
       '" aria-valuenow="' +
       filled +
       '" aria-label="Slots filled"><span style="width:' +
       pct +
-      '%"></span></div>' +
-      '<p class="note">A slot counts once the pick or any acceptable alternative is checked, or is currently equipped. Rings and trinkets need two different pieces. A worn piece counts only when its item id or name is on that slot’s list.</p>' +
-      '<p class="actions"><button type="button" class="linkish" id="clear-checks">Clear checkmarks</button></p>' +
-      "</section>" +
-      '<section class="panel section" id="glance">' +
-      '<p class="section-kicker">Set</p><h2>At a glance</h2>' +
-      '<p class="prose">' +
-      esc(guide.difficulty_legend.intro) +
-      "</p>" +
-      '<ul class="legend">' +
-      legend +
-      "</ul>" +
-      renderGlance(guide, currentAssignment, catalog, wearing) +
-      '<p class="note">' +
-      esc(guide.reals_note) +
-      "</p></section>" +
-      '<section id="slots">' +
-      '<div class="panel"><p class="section-kicker">Detail</p><h2>Slot by slot</h2>' +
-      '<p class="prose">' +
+      '%"></span></div></header>' +
+      '<div class="wrap"><p class="nav"><a href="#summary">Summary</a> · <a href="#slots">Slots</a> · <a href="#plan">Plan</a> · <a href="#enchants">Enchants</a> · <a href="#notes">Notes</a> · <a href="#sources">Sources</a> · <a href="#changelog">Changes</a></p>' +
+      '<p class="lead note">' +
+      esc(guide.meta.summary) +
+      "</p><ul class=\"meta\"><li>Updated " +
+      esc(formatDate(guide.meta.updated)) +
+      "</li><li>Raids open " +
+      esc(formatDate(guide.meta.raid_open)) +
+      "</li></ul>" +
+      renderCharacter(character) +
+      renderSummary(guide, assignment, catalog) +
+      '<div id="slots">' +
+      '<section class="block"><h2>Slots</h2><p class="note">' +
       esc(guide.slots_intro) +
-      "</p></div>" +
-      renderSlots(guide, owned, index, wearing) +
-      "</section>" +
-      '<section class="panel section" id="plan">' +
-      '<p class="section-kicker">Route</p><h2>Farming plan</h2>' +
-      '<p class="prose">' +
+      "</p><p class=\"note\">A slot is filled when the pick or an alternative is checked or equipped. Rings and trinkets need two different items. A higher stat on an alternative is marked in green.</p>" +
+      '<p><button type="button" class="linkish" id="clear-checks">Clear checkmarks</button></p></section>' +
+      renderSlots(guide, owned, index, wearing, db, assignment) +
+      "</div>" +
+      '<section class="block" id="plan"><h2>Farming plan</h2><p class="note">' +
       esc(guide.farming_plan.intro) +
-      "</p>" +
-      '<ol class="plan">' +
+      "</p><ol>" +
       plan +
       "</ol></section>" +
-      '<section class="panel section" id="enchants">' +
-      '<p class="section-kicker">Enchants</p><h2>Enchants</h2>' +
-      '<p class="prose">' +
-      esc(guide.enchants.intro) +
-      "</p>" +
       renderEnchants(guide.enchants) +
-      "</section>" +
-      '<section class="panel section" id="notes">' +
-      '<p class="section-kicker">Horde</p><h2>Notes for a Tauren</h2>' +
-      '<ul class="notes">' +
+      '<section class="block" id="notes"><h2>Horde notes</h2><ul class="plain">' +
       notes +
       "</ul></section>" +
-      '<section class="panel section" id="sources">' +
-      '<p class="section-kicker">Sources</p><h2>Sources</h2>' +
-      '<p class="prose">' +
+      '<section class="block" id="sources"><h2>Sources</h2><p class="note">' +
       esc(guide.sources_intro) +
-      "</p>" +
-      '<ul class="sources">' +
+      '</p><ul class="plain">' +
       sources +
       "</ul></section>" +
-      '<section class="panel section changelog" id="changelog">' +
-      '<p class="section-kicker">History</p><h2>What changed</h2>' +
-      renderChangelog(guide.changelog || []) +
+      '<section class="block changelog" id="changelog"><h2>Changes</h2>' +
+      changes +
       "</section>" +
-      "</main>" +
-      '<footer class="site-footer wrap"><p>Checkmarks stay in this browser. The guide itself is data/prebis.json.</p></footer>';
+      '<p class="foot">Checkmarks stay in this browser. Item stats come from data/items.json.</p></div>';
 
     app.querySelectorAll('input[type="checkbox"][data-item]').forEach(function (input) {
       input.addEventListener("change", function () {
         owned[input.getAttribute("data-item")] = input.checked;
         saveOwned(owned);
-        render(guide, character, owned);
+        render(guide, character, itemDb, owned);
       });
     });
-
     var clear = document.getElementById("clear-checks");
     if (clear) {
       clear.addEventListener("click", function () {
-        Object.keys(owned).forEach(function (key) {
-          delete owned[key];
-        });
+        Object.keys(owned).forEach(function (key) { delete owned[key]; });
         saveOwned(owned);
-        render(guide, character, owned);
+        render(guide, character, itemDb, owned);
       });
     }
+    applyWide();
     if (scrollY) window.scrollTo(0, scrollY);
   }
 
   function fetchJson(path) {
-    var bust = path + "?t=" + Date.now();
-    return fetch(bust, { cache: "no-store" });
+    return fetch(path + "?t=" + Date.now(), { cache: "no-store" });
   }
 
-  function renderCharacter(character) {
-    if (!character || (!character.name && !(character.equipped && character.equipped.length))) {
-      return (
-        '<section class="panel" id="character"><p class="section-kicker">Character</p><h2>Gear sync</h2>' +
-        '<p class="prose">No character sync yet. The hourly job writes data/character.json after the Blizzard secrets are set.</p></section>'
-      );
-    }
-    var specs = (character.specs || [])
-      .map(function (spec) {
-        var active = spec && spec.active;
-        return '<li class="' + (active ? "spec-active" : "spec-inactive") + '">' + esc(specLabel(spec)) + "</li>";
-      })
-      .join("");
-    var level = character.level == null ? "" : '<li>Level ' + esc(character.level) + "</li>";
-    var region = character.region ? "<li>" + esc(character.region) + "</li>" : "";
-    var ruleset = character.ruleset ? "<li>" + esc(character.ruleset) + "</li>" : "";
-    var synced = character.synced_at
-      ? "<li>Last sync " + esc(formatSync(character.synced_at)) + "</li>"
-      : "<li>Last sync not recorded</li>";
-    var armory = character.armory
-      ? '<a href="' + esc(character.armory) + '" target="_blank" rel="noopener noreferrer">Armory</a>'
-      : "";
-    return (
-      '<section class="panel character-card" id="character">' +
-      '<p class="section-kicker">Character</p>' +
-      "<h2>" +
-      esc(character.name || "Character") +
-      "</h2>" +
-      '<ul class="meta-row">' +
-      level +
-      region +
-      ruleset +
-      synced +
-      "</ul>" +
-      (specs ? '<ul class="specs">' + specs + "</ul>" : "") +
-      '<p class="sync-line">' +
-      armory +
-      (armory ? " · " : "") +
-      "Blizzard updates equipped gear on logout, so a sync can lag the current session." +
-      "</p></section>"
-    );
-  }
+  WIDE.addEventListener("change", applyWide);
 
   Promise.all([
     fetchJson("data/prebis.json").then(function (response) {
       if (!response.ok) throw new Error("Could not load data/prebis.json");
       return response.json();
     }),
-    fetchJson("data/character.json")
-      .then(function (response) {
-        if (!response.ok) return null;
-        return response.json();
-      })
-      .catch(function () {
-        return null;
-      })
-  ])
-    .then(function (results) {
-      render(results[0], results[1], loadOwned());
-    })
-    .catch(function (err) {
-      app.className = "error";
-      app.textContent = err && err.message ? err.message : "The guide failed to load.";
-    });
+    fetchJson("data/character.json").then(function (response) {
+      return response.ok ? response.json() : null;
+    }).catch(function () { return null; }),
+    fetchJson("data/items.json").then(function (response) {
+      return response.ok ? response.json() : {};
+    }).catch(function () { return {}; })
+  ]).then(function (results) {
+    render(results[0], results[1], results[2], loadOwned());
+  }).catch(function (err) {
+    app.className = "error";
+    app.textContent = err && err.message ? err.message : "The list failed to load.";
+  });
 })();
