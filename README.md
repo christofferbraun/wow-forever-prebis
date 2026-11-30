@@ -28,7 +28,16 @@ Every alternative shows its score as a percentage of the slot pick's score. Ring
 - **Counted:** +healing, spell power that raises healing, Intellect, Spirit, mp5, crit %. Stamina, resistances, armor, hp5, and the damage half of healing items count zero.
 - **Use effects** are averaged over one use per `fight_seconds` (300). Mana gained becomes mp5 (`mana / (fight_seconds / 5)`). Burst of Knowledge assumes `casts_per_second` (0.5) casts in its window. Mindtap Talisman's Intellect loss counts as lost crit only. These items show ≈.
 - **Not priced:** an item with no record in `items.json`, or an effect the model cannot read (the idols' Swiftmend and Regrowth effects, Mystic Mushroom's 5% Spirit), shows —. A zone-limited effect (Royal Seal's Spirit in Forest and Grassland areas) counts zero and marks the slot ≈.
-- **Set bonuses** are not in the main %. When the pick is a piece of a set the list wears, each non-set alternative shows the bonus tier it would turn off: a priced bonus (mana per 5, +healing, +Spirit) gives a second "after set loss" %, and an unpriced one shows "drops N-pc" (the Feralheart 4-piece mana proc has no published rate). An extra piece of a worn set shows "with N-pc" when the next tier is priced, or "at N-pc" with half of the tier after that when it takes two extra pieces (the Feralheart 6-piece, +23 healing).
+- **Set bonuses are in the %.** When the pick is a piece of a set the list wears (`sets[].picks`), a non-set alternative loses the bonus tier at the current piece count (now the Feralheart 6-piece, +23 healing), shown as "−6-pc". An extra piece of a worn set gains the next tier, shown as "+N-pc" when that tier has a value. Bonuses priced: `N mana per 5`, `+N healing` / `+N damage and healing`, `+N Spirit`, and mana procs ("chance … to restore N mana"). A proc with a printed chance uses it; one without uses `scoring.proc_chance` (0.02, the Classic Era Feralheart rate, because Forever does not publish its rate) × `casts_per_second`, and is marked ≈. Resistances, movement speed, armor, and attack power count zero.
+
+### Picks are ranked by score
+
+- The pick in every slot is that slot's top score, after set bonuses. No alternative may show more than 100%.
+- Alternatives are listed in score order, highest first, using the same set accounting as the badge.
+- Rings and trinkets: the two highest-scoring distinct items are the Ring 1 / Ring 2 and Trinket 1 / Trinket 2 picks, in that order. Respect Unique-Equipped.
+- Sets: score every combination of items in the armor slots (head, shoulders, chest, wrists, hands, waist, legs, feet) with the bonuses each set count reaches, and take the highest total. Set pieces are picks only when that total wins. Record the totals in `sets[].decision`.
+- Slots where the pick cannot be scored (the relic, whose idols have no priced effect) keep the guide order.
+- The daily refresh re-scores and re-ranks whenever `items.json`, the slot pools, `sets[]`, or `scoring` changes. If the ranking changes, it updates `at_a_glance[]`, the slot blurbs, the farming plan, `sets[].picks` and `decision`, and adds a changelog entry. Guide picks that differ from the score order stay mentioned in the slot blurb.
 
 When the research job changes weights or the fight assumption, edit `scoring` in `prebis.json`, add a changelog entry, and keep the README line above in step. New effect wording that the parser does not know shows — until `assets/score.js` learns it; that is deliberate.
 

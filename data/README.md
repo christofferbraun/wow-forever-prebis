@@ -97,12 +97,14 @@ Dates are `YYYY-MM-DD` unless a source's own update line is not a plain date (`s
   "weights": { "healing": 1, "spirit": 2.94, "intellect": 2.29, "mp5": 1.09, "crit_pct": 12.8 },
   "fight_seconds": 300,
   "casts_per_second": 0.5,
+  "proc_chance": 0.02,
+  "proc_note": "Where the proc chance comes from.",
   "source": { "name": "Swing Timer, WoW Forever stat weights", "url": "https://swingtimer.com/wow-forever/stat-weights/", "date": "2026-11-29" },
   "note": "Sentence shown after the weights in How to read this list."
 }
 ```
 
-Weights are healing-equivalents per point (`crit_pct` per 1% crit). Change them only from a Forever source, update `source`, the README "% of BiS" section, and the changelog. The page computes every % from `items.json` at load, so a stat refresh updates the badges with no other edit. Method details are in the top-level README.
+Weights are healing-equivalents per point (`crit_pct` per 1% crit). `proc_chance` is the chance per cast used for a mana proc whose text prints no chance; it is an estimate until Forever publishes a rate. Change them only from a Forever source, update `source`, the README "% of BiS" section, and the changelog. The page computes every % from `items.json` at load, so a stat refresh updates the badges with no other edit. Method details are in the top-level README.
 
 ## `sets[]`
 
@@ -119,18 +121,19 @@ Weights are healing-equivalents per point (`crit_pct` per 1% crit). Change them 
 ```
 
 - `pieces` are the set items as named on the Forever source; names that appear in a slot table are linked on the page.
-- `picks` are the pieces that are slot picks. The page marks bonuses with `count` at or below `picks.length` as active. The % of BiS badges read `picks` and `bonuses` too: a bonus is priced only when its text has `N mana per 5`, `+N healing` / `+N damage and healing`, or `+N Spirit`.
+- `picks` are the pieces that are slot picks. The page marks bonuses with `count` at or below `picks.length` as active. The % of BiS badges read `picks` and `bonuses` too: a bonus is priced only when its text has `N mana per 5`, `+N healing` / `+N damage and healing`, `+N Spirit`, or a mana proc (`chance … to restore N mana`).
 - `bonuses` come from a Forever source (ForeverDB set page, Forever Wowhead tooltip, or the `static-forever-us` item-set endpoint). Never Classic Era or Season of Discovery set text.
 - `decision` states the outcome and the numbers behind it in neutral copy.
 
 ### Set bonuses in picks
 
-Count set bonuses before choosing a pick. For each set with pieces on the list:
+Count set bonuses before choosing a pick. Picks are ranked by the `scoring` weights; see "Picks are ranked by score" in the top-level README.
 
-1. Add up the stats of the pieces the picks would wear, plus every bonus that count reaches.
-2. Compare that with the best non-set item in each of those slots.
-3. If the set total wins, the set pieces are the picks; otherwise the individual items are. Note the trade-off in the slot `blurb` and in `sets[].decision`.
-4. Re-run this whenever a pick changes in a slot that holds a set piece. Swapping one piece can drop a bonus tier.
+1. Score every combination of the items listed in the armor slots, adding every bonus each set's piece count reaches (procs at `scoring.proc_chance` when the text prints no chance).
+2. The highest total sets the picks. Set pieces are picks only when the set total wins against the best non-set items.
+3. Put the winning total and the runner-up totals in `sets[].decision`, set `sets[].picks`, and note the trade-off in each affected slot `blurb`.
+4. Re-run this whenever stats, weights, a slot pool, or a set changes. Swapping one piece can drop a bonus tier.
+5. Order each slot's `alternatives` by score after set accounting, so no alternative shows more than 100%.
 
 ## `at_a_glance[]`
 

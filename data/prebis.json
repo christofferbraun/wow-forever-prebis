@@ -7,7 +7,7 @@
     "race": "Tauren",
     "updated": "2026-11-30",
     "raid_open": "2026-12-09",
-    "summary": "Compiled from eleven Forever guides dated Nov 16–30, 2026. Where those guides disagree, the row marked as the pick is the one used in this list. Seven slots come from the Tier 0.5 chain or Pix Xizzix."
+    "summary": "Compiled from eleven Forever guides dated Nov 16–30, 2026. Each slot's pick is its highest score under the % of BiS weights after set bonuses; the guides' own picks are noted in the slot text. Eight slots come from the Tier 0.5 chain or Pix Xizzix."
   },
   "difficulty_legend": {
     "intro": "Easy: quest or vendor, typically a day or two. Medium: one dungeon drop at 15% or higher, or a buyable craft. Hard: a long chain, a drop under 15%, or an expensive craft. Very hard: drop rate under 2%.",
@@ -35,7 +35,7 @@
     ]
   },
   "reals_note": "Reals are Tarnished Undermine Reals. They drop from level 55+ dungeon bosses, about one per boss. A daily boss loop yields about 60.",
-  "slots_intro": "The first row of each slot is the pick. The other rows are within about 1% healing of that pick. Where two sources list different drop rates, both are shown. Most Forever loot tables are unconfirmed.",
+  "slots_intro": "The first row of each slot is the pick: the highest score under the % of BiS weights, counting set bonuses. The other rows follow in score order. Where two sources list different drop rates, both are shown. Most Forever loot tables are unconfirmed.",
   "scoring": {
     "weights": {
       "healing": 1,
@@ -46,12 +46,14 @@
     },
     "fight_seconds": 300,
     "casts_per_second": 0.5,
+    "proc_chance": 0.02,
+    "proc_note": "Mana procs without a printed chance (Feralheart 4-piece) use the Classic Era Feralheart rate of 2% per spell cast. Forever does not publish the rate, so this is an estimate.",
     "source": {
       "name": "Swing Timer, WoW Forever stat weights",
       "url": "https://swingtimer.com/wow-forever/stat-weights/",
       "date": "2026-11-29"
     },
-    "note": "Each alternative's score is shown as a share of the slot pick's; rings and trinkets use the Ring 1 and Trinket 1 pick. ≈ marks use effects averaged over one use in a 5-minute fight. — means the item has no stats on file or an effect the model cannot price. \"drops 4-pc\" marks a swap that turns off the Feralheart 4-piece mana proc, which has no published rate and is not in the %. \"at 6-pc\" credits half of the Feralheart 6-piece bonus (+23 healing) to a fifth Feralheart piece."
+    "note": "Picks are the top score in each slot after set bonuses; rings and trinkets compare with the Ring 1 and Trinket 1 pick. Set bonuses are in the %: −6-pc means the swap loses the Feralheart 6-piece bonus (+23 healing). The Feralheart 4-piece mana proc is valued at the Classic 2% chance per cast, about 10 mp5, as an estimate. ≈ marks estimates, including use effects averaged over one use in a 5-minute fight. — means the item has no stats on file or an effect the model cannot price."
   },
   "at_a_glance": [
     {
@@ -65,9 +67,9 @@
     {
       "slot": "Neck",
       "slot_id": "neck",
-      "pick": "Animated Chain Necklace",
-      "where": "Ramstein the Gorger, Stratholme (Undead side)",
-      "odds": "12–15%",
+      "pick": "Jeweled Amulet of Cainwyn",
+      "where": "World drop, BoE (Auction House)",
+      "odds": "Buy",
       "difficulty": "Medium"
     },
     {
@@ -89,20 +91,16 @@
     {
       "slot": "Chest",
       "slot_id": "chest",
-      "pick": "Robes of the Exalted → Embrace of the Wind Serpent",
-      "pick_parts": [
-        "Robes of the Exalted",
-        "Embrace of the Wind Serpent"
-      ],
-      "where": "Baron Rivendare, Stratholme → Avatar of Hakkar (ConquestCapped) / Shade of Hakkar (Wowhead Forever, wowtbc.gg), Sunken Temple",
-      "odds": "~14% → ~0.15% (ConquestCapped) / 1.70% (Wowhead Forever)",
-      "difficulty": "Medium → Very hard"
+      "pick": "Embrace of the Wind Serpent",
+      "where": "Avatar of Hakkar (ConquestCapped) / Shade of Hakkar (Wowhead Forever, wowtbc.gg), Sunken Temple",
+      "odds": "~0.15% (ConquestCapped) / 1.70% (Wowhead Forever)",
+      "difficulty": "Very hard"
     },
     {
       "slot": "Wrists",
       "slot_id": "wrists",
       "pick": "Feralheart Bindings",
-      "where": "Tier 0.5 chain, Restoration version (fourth Feralheart piece)",
+      "where": "Tier 0.5 chain, Restoration version",
       "odds": "Quest",
       "difficulty": "Hard"
     },
@@ -117,17 +115,17 @@
     {
       "slot": "Waist",
       "slot_id": "waist",
-      "pick": "Caretaker's Cord",
-      "where": "Pix Xizzix, Booty Bay",
-      "odds": "100 Tarnished Undermine Real",
-      "difficulty": "Easy"
+      "pick": "Feralheart Cord",
+      "where": "Tier 0.5 chain, Restoration version (fifth Feralheart piece)",
+      "odds": "Quest",
+      "difficulty": "Hard"
     },
     {
       "slot": "Legs",
       "slot_id": "legs",
-      "pick": "Devout Skirt",
-      "where": "Baron Rivendare, Stratholme",
-      "odds": "~10%",
+      "pick": "Feralheart Pants",
+      "where": "Tier 0.5 chain, Restoration version (sixth Feralheart piece)",
+      "odds": "Quest",
       "difficulty": "Hard"
     },
     {
@@ -141,34 +139,34 @@
     {
       "slot": "Ring 1",
       "slot_id": "ring-1",
-      "pick": "Fordring's Seal",
-      "where": "Quest \"In Dreams\", Western Plaguelands",
-      "odds": "Quest",
-      "difficulty": "Easy"
-    },
-    {
-      "slot": "Ring 2",
-      "slot_id": "ring-2",
       "pick": "Emerald Flame Ring",
       "where": "Prince Tortheldrin, Dire Maul West",
       "odds": "~18%",
       "difficulty": "Medium"
     },
     {
+      "slot": "Ring 2",
+      "slot_id": "ring-2",
+      "pick": "Band of Mending",
+      "where": "Sothos and Jarien, Stratholme (Live), requires Brazier of Invocation",
+      "odds": "1.99% (Wowhead Forever)",
+      "difficulty": "Hard"
+    },
+    {
       "slot": "Trinket 1",
       "slot_id": "trinket-1",
-      "pick": "Royal Seal of Eldre'Thalas",
-      "where": "Druid quest \"The Emerald Dream...\", Dire Maul",
-      "odds": "Quest",
+      "pick": "Serenity Field",
+      "where": "Pix Xizzix, Booty Bay",
+      "odds": "125 Reals",
       "difficulty": "Easy"
     },
     {
       "slot": "Trinket 2",
       "slot_id": "trinket-2",
-      "pick": "Serenity Field",
-      "where": "Pix Xizzix, Booty Bay",
-      "odds": "125 Tarnished Undermine Real",
-      "difficulty": "Easy"
+      "pick": "Second Wind",
+      "where": "Golem Lord Argelmach, Blackrock Depths",
+      "odds": "8–25%; 22.92% Wowhead Forever",
+      "difficulty": "Medium"
     },
     {
       "slot": "Main hand",
@@ -201,7 +199,7 @@
       "name": "Head",
       "section": "head",
       "section_title": "Head",
-      "blurb": "Living Crown is the pick on five of six lists. It is bind on equip and can be purchased from a leatherworker. Feralheart Headdress has 40 less healing, so the set does not justify it before a sixth piece is needed.",
+      "blurb": "Living Crown is the top score and the pick on five of six lists. It is bind on equip and can be purchased from a leatherworker. Feralheart Headdress scores 85%: a seventh Feralheart piece adds no bonus.",
       "table": true,
       "group": null,
       "pick": {
@@ -244,34 +242,18 @@
       "name": "Neck",
       "section": "neck",
       "section_title": "Neck",
-      "blurb": "Four lists rank Animated Chain Necklace above Dragon's Eye. MythicSim places Dragon's Eye about 1.2% behind.",
+      "blurb": "Jeweled Amulet of Cainwyn scores highest on its 18 Intellect and 10 Spirit. It is a bind-on-equip world drop bought on the Auction House. Four lists rank Animated Chain Necklace above Dragon's Eye, and MythicSim places Dragon's Eye about 1.2% behind; both score below the amulet here.",
       "table": true,
       "group": null,
       "pick": {
-        "item": "Animated Chain Necklace",
-        "where": "Ramstein the Gorger, Stratholme (Undead)",
-        "odds": "12–15%",
+        "item": "Jeweled Amulet of Cainwyn",
+        "where": "World drop, BoE (Auction House)",
+        "odds": "Buy",
         "difficulty": "Medium",
         "notes": null,
-        "item_id": 18723
+        "item_id": 1443
       },
       "alternatives": [
-        {
-          "item": "Heart of the Fiend",
-          "where": "Kirtonos the Herald, Scholomance",
-          "odds": "~20%",
-          "difficulty": "Medium",
-          "notes": null,
-          "item_id": 13960
-        },
-        {
-          "item": "Jeweled Amulet of Cainwyn",
-          "where": "World drop, BoE (Auction House)",
-          "odds": "Buy",
-          "difficulty": "Medium",
-          "notes": null,
-          "item_id": 1443
-        },
         {
           "item": "Dragon's Eye",
           "where": "Shade of Eranikus, Sunken Temple",
@@ -279,6 +261,22 @@
           "difficulty": "Easy",
           "notes": null,
           "item_id": 10829
+        },
+        {
+          "item": "Animated Chain Necklace",
+          "where": "Ramstein the Gorger, Stratholme (Undead)",
+          "odds": "12–15%",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 18723
+        },
+        {
+          "item": "Heart of the Fiend",
+          "where": "Kirtonos the Herald, Scholomance",
+          "odds": "~20%",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 13960
         }
       ]
     },
@@ -287,7 +285,7 @@
       "name": "Shoulders",
       "section": "shoulders",
       "section_title": "Shoulders",
-      "blurb": "Feralheart Mantle is one of the four Feralheart pieces behind the 3-piece (8 mana per 5 sec) and 4-piece (200 mana on cast) bonuses. On stats alone Mooncloth Shoulders has 15 more healing and Living Shoulders 9 more; either replaces the Mantle only if the set drops below four pieces anyway.",
+      "blurb": "Feralheart Mantle is one of the six Feralheart picks. Every alternative here also loses the 6-piece bonus (+23 healing). On stats alone Grovekeeper Pauldrons scores slightly higher, and Mooncloth Shoulders has 15 more healing.",
       "table": true,
       "group": null,
       "pick": {
@@ -299,6 +297,14 @@
         "item_id": null
       },
       "alternatives": [
+        {
+          "item": "Grovekeeper Pauldrons",
+          "where": "Leatherworking 300 (crafted tier piece)",
+          "odds": "Craft",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 273894
+        },
         {
           "item": "Wildheart Spaulders",
           "where": "Gizrul the Slavener, Lower Blackrock Spire",
@@ -316,14 +322,6 @@
           "item_id": 14139
         },
         {
-          "item": "Grovekeeper Pauldrons",
-          "where": "Leatherworking 300 (crafted tier piece)",
-          "odds": "Craft",
-          "difficulty": "Medium",
-          "notes": null,
-          "item_id": 273894
-        },
-        {
           "item": "Living Shoulders",
           "where": "Leatherworking",
           "odds": "Craft",
@@ -338,7 +336,7 @@
       "name": "Back",
       "section": "back",
       "section_title": "Back",
-      "blurb": "Hide of the Wild is the top cloak on four lists. The pattern is rare and expensive. Battle Healer's Cloak is a close Horde alternative from Warsong Outriders.",
+      "blurb": "Hide of the Wild is the top cloak on four lists and the top score here. The pattern is rare and expensive. Battle Healer's Cloak is a close Horde alternative from Warsong Outriders.",
       "table": true,
       "group": null,
       "pick": {
@@ -350,6 +348,14 @@
         "item_id": 18510
       },
       "alternatives": [
+        {
+          "item": "Amplifying Cloak",
+          "where": "Magister Kalendris, Dire Maul West",
+          "odds": "14–25%",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 18350
+        },
         {
           "item": "Battle Healer's Cloak",
           "where": "Warsong Outriders (Horde WSG rep), Honored",
@@ -365,14 +371,6 @@
           "difficulty": "Easy",
           "notes": null,
           "item_id": 272413
-        },
-        {
-          "item": "Amplifying Cloak",
-          "where": "Magister Kalendris, Dire Maul West",
-          "odds": "14–25%",
-          "difficulty": "Medium",
-          "notes": null,
-          "item_id": 18350
         }
       ]
     },
@@ -381,25 +379,25 @@
       "name": "Chest",
       "section": "chest",
       "section_title": "Chest",
-      "blurb": "Robes of the Exalted is the listed pick. Embrace of the Wind Serpent is marginally different and drops about once in 650 kills. Feralheart Embrace has 3 less healing and 10 less Spirit than Robes of the Exalted; it is a set piece only on the six-piece route.",
+      "blurb": "Embrace of the Wind Serpent is the top score, ahead of Robes of the Exalted on Spirit. It drops about once in 650 kills per ConquestCapped (1.70% on Wowhead Forever), so Robes of the Exalted from Baron Rivendare is the realistic chest until it drops. Feralheart Embrace would be a seventh Feralheart piece and adds no bonus.",
       "table": true,
       "group": null,
       "pick": {
-        "item": "Robes of the Exalted",
-        "where": "Baron Rivendare, Stratholme (Undead)",
-        "odds": "~14%",
-        "difficulty": "Medium",
+        "item": "Embrace of the Wind Serpent",
+        "where": "Avatar of Hakkar (ConquestCapped) / Shade of Hakkar (Wowhead Forever, wowtbc.gg), Sunken Temple",
+        "odds": "~0.15% (ConquestCapped) / 1.70% (Wowhead Forever)",
+        "difficulty": "Very hard",
         "notes": null,
-        "item_id": 13346
+        "item_id": 12462
       },
       "alternatives": [
         {
-          "item": "Embrace of the Wind Serpent",
-          "where": "Avatar of Hakkar (ConquestCapped) / Shade of Hakkar (Wowhead Forever, wowtbc.gg), Sunken Temple",
-          "odds": "~0.15% (ConquestCapped) / 1.70% (Wowhead Forever)",
-          "difficulty": "Very hard",
+          "item": "Robes of the Exalted",
+          "where": "Baron Rivendare, Stratholme (Undead)",
+          "odds": "~14%",
+          "difficulty": "Medium",
           "notes": null,
-          "item_id": 12462
+          "item_id": 13346
         },
         {
           "item": "Feralheart Embrace",
@@ -424,7 +422,7 @@
       "name": "Wrists",
       "section": "wrists",
       "section_title": "Wrists",
-      "blurb": "Feralheart Bindings is the pick because it is the fourth Feralheart piece with the Mantle, Gauntlets, and Sandals, which turns on the 4-piece bonus (a chance on each spell cast to restore 200 mana). On stats alone it is close to Bleak Howler Armguards: 3 more healing, 3 less Spirit, and 8 more Stamina. Three lists pick Bleak Howler Armguards, while ConquestCapped's set build uses Feralheart Bindings. Bleak Howler becomes the pick when one of the other three Feralheart pieces is replaced.",
+      "blurb": "Feralheart Bindings is one of the six Feralheart picks. On stats alone Bleak Howler Armguards scores higher (3 less healing, 3 more Spirit), but swapping it in drops the 6-piece bonus. Three lists pick Bleak Howler Armguards, while ConquestCapped's set build uses Feralheart Bindings.",
       "table": true,
       "group": null,
       "pick": {
@@ -445,20 +443,20 @@
           "item_id": 13208
         },
         {
-          "item": "Bracers of Prosperity",
-          "where": "King Gordok, Dire Maul North",
-          "odds": "~20%",
-          "difficulty": "Medium",
-          "notes": null,
-          "item_id": 18525
-        },
-        {
           "item": "Wyrmthalak's Shackles",
           "where": "Quest \"Warlord's Command\", Lower Blackrock Spire",
           "odds": "Quest",
           "difficulty": "Easy",
           "notes": null,
           "item_id": 13958
+        },
+        {
+          "item": "Bracers of Prosperity",
+          "where": "King Gordok, Dire Maul North",
+          "odds": "~20%",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 18525
         }
       ]
     },
@@ -467,7 +465,7 @@
       "name": "Hands",
       "section": "hands",
       "section_title": "Hands",
-      "blurb": "Feralheart Gauntlets is one of the four Feralheart pieces. On stats alone Hands of the Exalted Herald has 7 more healing, 2 more Intellect, and 6 less Spirit.",
+      "blurb": "Feralheart Gauntlets is one of the six Feralheart picks and the top score here even on stats alone. Hands of the Exalted Herald has 7 more healing, 2 more Intellect, and 6 less Spirit.",
       "table": true,
       "group": null,
       "pick": {
@@ -510,18 +508,34 @@
       "name": "Waist",
       "section": "waist",
       "section_title": "Waist",
-      "blurb": "Caretaker's Cord is the pick. Feralheart Cord would be a fifth Feralheart piece, and the 5-piece bonus does nothing for healing, so it only matters on the six-piece route described under Set bonuses.",
+      "blurb": "Feralheart Cord is the pick as the fifth of six Feralheart pieces; the 6-piece bonus (+23 healing) is worth more than the stat gap. On stats alone Caretaker's Cord scores higher (24 Spirit) and is the pick on most lists.",
       "table": true,
       "group": null,
       "pick": {
-        "item": "Caretaker's Cord",
-        "where": "Pix Xizzix, Booty Bay (Druid only)",
-        "odds": "100 Reals",
-        "difficulty": "Easy",
+        "item": "Feralheart Cord",
+        "where": "Tier 0.5 chain, Restoration version (Mokvar, Orgrimmar)",
+        "odds": "Quest",
+        "difficulty": "Hard",
         "notes": null,
-        "item_id": 272398
+        "item_id": null
       },
       "alternatives": [
+        {
+          "item": "Caretaker's Cord",
+          "where": "Pix Xizzix, Booty Bay (Druid only)",
+          "odds": "100 Reals",
+          "difficulty": "Easy",
+          "notes": null,
+          "item_id": 272398
+        },
+        {
+          "item": "Wisdom of the Timbermaw",
+          "where": "Tailoring 255",
+          "odds": "Craft",
+          "difficulty": "Easy",
+          "notes": null,
+          "item_id": 19047
+        },
         {
           "item": "Sash of Mercy",
           "where": "World drop, BoE (Auction House)",
@@ -537,22 +551,6 @@
           "difficulty": "Medium",
           "notes": null,
           "item_id": 18391
-        },
-        {
-          "item": "Wisdom of the Timbermaw",
-          "where": "Tailoring 255",
-          "odds": "Craft",
-          "difficulty": "Easy",
-          "notes": null,
-          "item_id": 19047
-        },
-        {
-          "item": "Feralheart Cord",
-          "where": "Tier 0.5 chain, Restoration version (Mokvar, Orgrimmar)",
-          "odds": "Quest",
-          "difficulty": "Hard",
-          "notes": null,
-          "item_id": null
         }
       ]
     },
@@ -561,25 +559,25 @@
       "name": "Legs",
       "section": "legs",
       "section_title": "Legs",
-      "blurb": "Devout Skirt drops at about 10%. Feralheart Pants are essentially tied with it on stats (7 more healing, 5 less Spirit) and are a quest reward from the Tier 0.5 chain. The Pants matter for the set only on the six-piece route.",
+      "blurb": "Feralheart Pants is the pick as the sixth Feralheart piece, a quest reward from the Tier 0.5 chain. On stats alone Devout Skirt scores higher (7 less healing, 5 more Spirit) and drops at about 10% from Baron Rivendare, but it would drop the 6-piece bonus.",
       "table": true,
       "group": null,
       "pick": {
-        "item": "Devout Skirt",
-        "where": "Baron Rivendare, Stratholme (Undead)",
-        "odds": "~10%",
+        "item": "Feralheart Pants",
+        "where": "Tier 0.5 chain, Restoration version (Mokvar, Orgrimmar)",
+        "odds": "Quest",
         "difficulty": "Hard",
         "notes": null,
-        "item_id": 16694
+        "item_id": null
       },
       "alternatives": [
         {
-          "item": "Feralheart Pants",
-          "where": "Tier 0.5 chain, Restoration version (Mokvar, Orgrimmar)",
-          "odds": "Quest",
+          "item": "Devout Skirt",
+          "where": "Baron Rivendare, Stratholme (Undead)",
+          "odds": "~10%",
           "difficulty": "Hard",
           "notes": null,
-          "item_id": null
+          "item_id": 16694
         },
         {
           "item": "Elderwild Pants",
@@ -604,7 +602,7 @@
       "name": "Feet",
       "section": "feet",
       "section_title": "Feet",
-      "blurb": "The Restoration version at the Tier 0.5 turn-in is Feralheart Sandals. It has the most Spirit of any boots on the list and is one of the four Feralheart pieces.",
+      "blurb": "The Restoration version at the Tier 0.5 turn-in is Feralheart Sandals. It has the most Spirit of any boots on the list and is one of the six Feralheart picks.",
       "table": true,
       "group": null,
       "pick": {
@@ -617,12 +615,12 @@
       },
       "alternatives": [
         {
-          "item": "Wildheart Boots",
-          "where": "Mother Smolderweb, Lower Blackrock Spire",
-          "odds": "~14%",
+          "item": "Mooncloth Boots",
+          "where": "Tailoring",
+          "odds": "Craft",
           "difficulty": "Medium",
           "notes": null,
-          "item_id": 16715
+          "item_id": 15802
         },
         {
           "item": "Ogreseer Tower Boots",
@@ -633,12 +631,12 @@
           "item_id": 13282
         },
         {
-          "item": "Mooncloth Boots",
-          "where": "Tailoring",
-          "odds": "Craft",
+          "item": "Wildheart Boots",
+          "where": "Mother Smolderweb, Lower Blackrock Spire",
+          "odds": "~14%",
           "difficulty": "Medium",
           "notes": null,
-          "item_id": 15802
+          "item_id": 16715
         }
       ]
     },
@@ -647,33 +645,25 @@
       "name": "Ring 1",
       "section": "rings",
       "section_title": "Rings",
-      "blurb": "Fordring's Seal is the quest ring shared by most lists. Emerald Flame Ring is MythicSim's top ring. Band of Mending is the BiS ring on Wowhead Forever and wowforeverbislist. It requires the Brazier of Invocation. The remaining rings are interchangeable.",
+      "blurb": "Emerald Flame Ring (MythicSim's top ring) and Band of Mending (the BiS ring on Wowhead Forever and wowforeverbislist) are the two top scores. Band of Mending requires the Brazier of Invocation. Fordring's Seal, the quest ring shared by most lists, scores 77% of Emerald Flame Ring.",
       "table": true,
       "group": "rings",
       "pick": {
-        "item": "Fordring's Seal",
-        "where": "Quest \"In Dreams\", Western Plaguelands",
-        "odds": "Quest",
-        "difficulty": "Easy",
+        "item": "Emerald Flame Ring",
+        "where": "Prince Tortheldrin, Dire Maul West",
+        "odds": "~18%",
+        "difficulty": "Medium",
         "notes": null,
-        "item_id": 16058
+        "item_id": 18395
       },
       "alternatives": [
         {
-          "item": "Emerald Flame Ring",
-          "where": "Prince Tortheldrin, Dire Maul West",
-          "odds": "~18%",
-          "difficulty": "Medium",
-          "notes": null,
-          "item_id": 18395
-        },
-        {
-          "item": "Blessed Band of Light",
-          "where": "Pix Xizzix, Booty Bay",
-          "odds": "75 Reals",
-          "difficulty": "Easy",
-          "notes": null,
-          "item_id": 272407
+          "item": "Band of Mending",
+          "where": "Sothos and Jarien, Stratholme (Live), requires Brazier of Invocation",
+          "odds": "1.99% (Wowhead Forever)",
+          "difficulty": "Hard",
+          "notes": "Wowhead Forever tooltip lists Grand Crusader Dathrohan.",
+          "item_id": 22334
         },
         {
           "item": "Ring of Nature's Cycles",
@@ -692,12 +682,20 @@
           "item_id": 284079
         },
         {
-          "item": "Band of Mending",
-          "where": "Sothos and Jarien, Stratholme (Live), requires Brazier of Invocation",
-          "odds": "1.99% (Wowhead Forever)",
-          "difficulty": "Hard",
-          "notes": "Wowhead Forever tooltip lists Grand Crusader Dathrohan.",
-          "item_id": 22334
+          "item": "Blessed Band of Light",
+          "where": "Pix Xizzix, Booty Bay",
+          "odds": "75 Reals",
+          "difficulty": "Easy",
+          "notes": null,
+          "item_id": 272407
+        },
+        {
+          "item": "Fordring's Seal",
+          "where": "Quest \"In Dreams\", Western Plaguelands",
+          "odds": "Quest",
+          "difficulty": "Easy",
+          "notes": null,
+          "item_id": 16058
         },
         {
           "item": "Rosewine Circle",
@@ -718,29 +716,21 @@
       "table": false,
       "group": "rings",
       "pick": {
-        "item": "Emerald Flame Ring",
-        "where": "Prince Tortheldrin, Dire Maul West",
-        "odds": "~18%",
-        "difficulty": "Medium",
-        "notes": null,
-        "item_id": 18395
+        "item": "Band of Mending",
+        "where": "Sothos and Jarien, Stratholme (Live), requires Brazier of Invocation",
+        "odds": "1.99% (Wowhead Forever)",
+        "difficulty": "Hard",
+        "notes": "Wowhead Forever tooltip lists Grand Crusader Dathrohan.",
+        "item_id": 22334
       },
       "alternatives": [
         {
-          "item": "Fordring's Seal",
-          "where": "Quest \"In Dreams\", Western Plaguelands",
-          "odds": "Quest",
-          "difficulty": "Easy",
+          "item": "Emerald Flame Ring",
+          "where": "Prince Tortheldrin, Dire Maul West",
+          "odds": "~18%",
+          "difficulty": "Medium",
           "notes": null,
-          "item_id": 16058
-        },
-        {
-          "item": "Blessed Band of Light",
-          "where": "Pix Xizzix, Booty Bay",
-          "odds": "75 Reals",
-          "difficulty": "Easy",
-          "notes": null,
-          "item_id": 272407
+          "item_id": 18395
         },
         {
           "item": "Ring of Nature's Cycles",
@@ -759,12 +749,20 @@
           "item_id": 284079
         },
         {
-          "item": "Band of Mending",
-          "where": "Sothos and Jarien, Stratholme (Live), requires Brazier of Invocation",
-          "odds": "1.99% (Wowhead Forever)",
-          "difficulty": "Hard",
-          "notes": "Wowhead Forever tooltip lists Grand Crusader Dathrohan.",
-          "item_id": 22334
+          "item": "Blessed Band of Light",
+          "where": "Pix Xizzix, Booty Bay",
+          "odds": "75 Reals",
+          "difficulty": "Easy",
+          "notes": null,
+          "item_id": 272407
+        },
+        {
+          "item": "Fordring's Seal",
+          "where": "Quest \"In Dreams\", Western Plaguelands",
+          "odds": "Quest",
+          "difficulty": "Easy",
+          "notes": null,
+          "item_id": 16058
         },
         {
           "item": "Rosewine Circle",
@@ -781,16 +779,16 @@
       "name": "Trinket 1",
       "section": "trinkets",
       "section_title": "Trinkets",
-      "blurb": "Royal Seal of Eldre'Thalas is Trinket 1, a Druid quest reward included on nearly every list. Serenity Field is the Trinket 2 pick on four lists. Second Wind is the pick only on MythicSim.",
+      "blurb": "Serenity Field and Second Wind are the two top scores; both are use effects, averaged over one use in a 5-minute fight. Serenity Field is the Trinket 2 pick on four lists, and Second Wind is the pick on MythicSim. Royal Seal of Eldre'Thalas, a Druid quest reward on nearly every list, scores lower because its Spirit only works in Forest and Grassland areas.",
       "table": true,
       "group": "trinkets",
       "pick": {
-        "item": "Royal Seal of Eldre'Thalas",
-        "where": "Druid quest \"The Emerald Dream...\", Dire Maul",
-        "odds": "Quest",
+        "item": "Serenity Field",
+        "where": "Pix Xizzix, Booty Bay",
+        "odds": "125 Reals",
         "difficulty": "Easy",
         "notes": null,
-        "item_id": 18470
+        "item_id": 272439
       },
       "alternatives": [
         {
@@ -810,12 +808,20 @@
           "item_id": 18371
         },
         {
-          "item": "Serenity Field",
-          "where": "Pix Xizzix, Booty Bay",
-          "odds": "125 Reals",
+          "item": "Burst of Knowledge",
+          "where": "Ambassador Flamelash, Blackrock Depths",
+          "odds": "22.58% (Wowhead Forever)",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 11832
+        },
+        {
+          "item": "Royal Seal of Eldre'Thalas",
+          "where": "Druid quest \"The Emerald Dream...\", Dire Maul",
+          "odds": "Quest",
           "difficulty": "Easy",
           "notes": null,
-          "item_id": 272439
+          "item_id": 18470
         },
         {
           "item": "Heart of the Primeval",
@@ -824,14 +830,6 @@
           "difficulty": "Medium",
           "notes": null,
           "item_id": 274615
-        },
-        {
-          "item": "Burst of Knowledge",
-          "where": "Ambassador Flamelash, Blackrock Depths",
-          "odds": "22.58% (Wowhead Forever)",
-          "difficulty": "Medium",
-          "notes": null,
-          "item_id": 11832
         }
       ]
     },
@@ -844,29 +842,21 @@
       "table": false,
       "group": "trinkets",
       "pick": {
-        "item": "Serenity Field",
-        "where": "Pix Xizzix, Booty Bay",
-        "odds": "125 Reals",
-        "difficulty": "Easy",
+        "item": "Second Wind",
+        "where": "Golem Lord Argelmach, Blackrock Depths",
+        "odds": "8–25%; 22.92% Wowhead Forever",
+        "difficulty": "Medium",
         "notes": null,
-        "item_id": 272439
+        "item_id": 11819
       },
       "alternatives": [
         {
-          "item": "Royal Seal of Eldre'Thalas",
-          "where": "Druid quest \"The Emerald Dream...\", Dire Maul",
-          "odds": "Quest",
+          "item": "Serenity Field",
+          "where": "Pix Xizzix, Booty Bay",
+          "odds": "125 Reals",
           "difficulty": "Easy",
           "notes": null,
-          "item_id": 18470
-        },
-        {
-          "item": "Second Wind",
-          "where": "Golem Lord Argelmach, Blackrock Depths",
-          "odds": "8–25%; 22.92% Wowhead Forever",
-          "difficulty": "Medium",
-          "notes": null,
-          "item_id": 11819
+          "item_id": 272439
         },
         {
           "item": "Mindtap Talisman",
@@ -877,20 +867,28 @@
           "item_id": 18371
         },
         {
-          "item": "Heart of the Primeval",
-          "where": "Primeval Elemental, The Drowned City",
-          "odds": "~36%",
-          "difficulty": "Medium",
-          "notes": null,
-          "item_id": 274615
-        },
-        {
           "item": "Burst of Knowledge",
           "where": "Ambassador Flamelash, Blackrock Depths",
           "odds": "22.58% (Wowhead Forever)",
           "difficulty": "Medium",
           "notes": null,
           "item_id": 11832
+        },
+        {
+          "item": "Royal Seal of Eldre'Thalas",
+          "where": "Druid quest \"The Emerald Dream...\", Dire Maul",
+          "odds": "Quest",
+          "difficulty": "Easy",
+          "notes": null,
+          "item_id": 18470
+        },
+        {
+          "item": "Heart of the Primeval",
+          "where": "Primeval Elemental, The Drowned City",
+          "odds": "~36%",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 274615
         }
       ]
     },
@@ -920,20 +918,20 @@
           "item_id": 276404
         },
         {
-          "item": "Hammer of Revitalization",
-          "where": "Isalien, Dire Maul East (summoned)",
-          "odds": "~17% (timesaver) / 5.00% (Wowhead Forever)",
-          "difficulty": "Hard",
-          "notes": null,
-          "item_id": 22315
-        },
-        {
           "item": "Lorespinner",
           "where": "Quest \"Lethtendris's Web\", Dire Maul",
           "odds": "Quest",
           "difficulty": "Easy",
           "notes": null,
           "item_id": 18491
+        },
+        {
+          "item": "Hammer of Revitalization",
+          "where": "Isalien, Dire Maul East (summoned)",
+          "odds": "~17% (timesaver) / 5.00% (Wowhead Forever)",
+          "difficulty": "Hard",
+          "notes": null,
+          "item_id": 22315
         }
       ]
     },
@@ -963,20 +961,20 @@
           "item_id": 11928
         },
         {
-          "item": "Brightly Glowing Stone",
-          "where": "King Gordok, Dire Maul North",
-          "odds": "~23%",
-          "difficulty": "Medium",
-          "notes": null,
-          "item_id": 18523
-        },
-        {
           "item": "Tome of Divine Right",
           "where": "Mor Grayhoof, Lower Blackrock Spire (summoned)",
           "odds": "~14% (timesaver) / 11.24% (Wowhead Forever)",
           "difficulty": "Medium",
           "notes": null,
           "item_id": 22319
+        },
+        {
+          "item": "Brightly Glowing Stone",
+          "where": "King Gordok, Dire Maul North",
+          "odds": "~23%",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 18523
         }
       ]
     },
@@ -1019,17 +1017,18 @@
   "farming_plan": {
     "intro": "Quest rewards and the Tier 0.5 chain can start immediately. Each dungeon run can supply gear, Wildheart (Tier 0) pieces for the chain, and Tarnished Undermine Reals.",
     "steps": [
-      "Quest rewards with no drop chance: Penelope's Rose (Scholomance), Royal Seal of Eldre'Thalas (Dire Maul), and Fordring's Seal (Western Plaguelands).",
-      "Tier 0.5 starts with Mokvar in Orgrimmar. Each turn-in exchanges Wildheart pieces for Feralheart. The bracers are enough to begin. Keep every Wildheart drop. The chain ends at Lord Valthalak in Upper Blackrock Spire.",
-      "Stratholme Undead: Ramstein drops the neck. Baron Rivendare drops Robes of the Exalted, Devout Skirt, and Wildheart Kilt for the chain.",
-      "Stratholme Live: Balnazzar and trash drop Gift of the Elven Magi. Crimson Hammersmith drops the backup weapon. The Unforgiven drops Wildheart Gloves.",
-      "Dire Maul West: Prince Tortheldrin drops the ring, and Magister Kalendris drops Mindtap Talisman. Warpwood Treant drops the Living Crown pattern. Knot Thimblejack's Cache drops the Hide of the Wild pattern.",
+      "Quest rewards with no drop chance: Penelope's Rose (Scholomance). Fordring's Seal (Western Plaguelands) and Royal Seal of Eldre'Thalas (Dire Maul) are quest alternatives.",
+      "Tier 0.5 starts with Mokvar in Orgrimmar. Each turn-in exchanges Wildheart pieces for Feralheart. Six pieces are picks: Mantle, Bindings, Gauntlets, Cord, Pants, and Sandals. The bracers are enough to begin. Keep every Wildheart drop. The chain ends at Lord Valthalak in Upper Blackrock Spire.",
+      "Auction House: Jeweled Amulet of Cainwyn is a bind-on-equip world drop.",
+      "Sunken Temple: Avatar of Hakkar (Shade of Hakkar on Wowhead Forever) drops Embrace of the Wind Serpent at about 0.15–1.7%. Stratholme Undead: Baron Rivendare drops Robes of the Exalted, the chest to wear until then, plus Devout Skirt and Wildheart Kilt for the chain.",
+      "Stratholme Live: Balnazzar and trash drop Gift of the Elven Magi. Crimson Hammersmith drops the backup weapon. The Unforgiven drops Wildheart Gloves. Sothos and Jarien drop Band of Mending (requires the Brazier of Invocation).",
+      "Dire Maul West: Prince Tortheldrin drops Emerald Flame Ring, and Magister Kalendris drops Mindtap Talisman. Warpwood Treant drops the Living Crown pattern. Knot Thimblejack's Cache drops the Hide of the Wild pattern.",
       "Blackrock Depths: Golem Lord Argelmach drops Second Wind, Princess Moira Bronzebeard drops the backup gloves, and Emperor Dagran Thaurissan drops the backup off-hand.",
       "Blackrock Spire: Gizrul the Slavener and Mother Smolderweb drop Wildheart pieces and close alternatives. Upper Blackrock Spire finishes the chain.",
-      "Tarnished Undermine Real order: Idol of Synthesis (50), Caretaker's Cord (100), then Serenity Field (125) or Blessed Band of Light (75). The cap is 250."
+      "Tarnished Undermine Real order: Idol of Synthesis (50), then Serenity Field (125). Caretaker's Cord (100) and Blessed Band of Light (75) are alternatives. The cap is 250."
     ]
   },
-  "sets_intro": "Set bonuses are counted before a pick is made. Each set below lists its pieces, its Forever bonuses, and whether the list uses it. Pieces that are picks are marked.",
+  "sets_intro": "Set bonuses are counted before a pick is made: every combination of set and non-set items in the armor slots is scored, bonuses included, and the highest total sets the picks. Each set below lists its pieces, its Forever bonuses, and whether the list uses it. Pieces that are picks are marked.",
   "sets": [
     {
       "name": "Feralheart Raiment",
@@ -1048,6 +1047,8 @@
         "Feralheart Mantle",
         "Feralheart Bindings",
         "Feralheart Gauntlets",
+        "Feralheart Cord",
+        "Feralheart Pants",
         "Feralheart Sandals"
       ],
       "bonuses": [
@@ -1072,7 +1073,7 @@
           "text": "+23 damage and healing from spells, and +40 attack power."
         }
       ],
-      "decision": "The list wears four pieces: Mantle, Bindings, Gauntlets, and Sandals. That keeps the 3-piece and 4-piece mana bonuses. The fourth piece is the wrist slot, where Feralheart Bindings is close to Bleak Howler Armguards on its own (3 more healing, 3 less Spirit). The six-piece route swaps Devout Skirt and Caretaker's Cord for Feralheart Pants and Feralheart Cord: +27 healing including the 6-piece bonus, +14 Intellect, +2 mana per 5 sec, and 17 less Spirit. Forever's Bloom effect heals for Spirit, so the two routes are close; ConquestCapped keeps four pieces for its best-in-slot set and six for its quicker set. The other two pieces cost too much: Feralheart Headdress has 40 less healing than Living Crown, and Feralheart Embrace has 10 less Spirit than Robes of the Exalted.",
+      "decision": "The list wears six pieces: Mantle, Bindings, Gauntlets, Cord, Pants, and Sandals. With the best other items in head and chest, the six-piece setup scores 920.7 against 909.9 for the best four-piece setup, 904.4 for three pieces, and 874.3 with no Feralheart at all. The 4-piece mana proc is valued at the Classic Era rate of 2% per spell cast (about 10.9 healing-equivalent), an estimate because Forever does not publish it; at 0% the six-piece setup still leads, 909.8 to 904.4 for three pieces. Feralheart Headdress and Feralheart Embrace stay alternatives: a seventh or eighth piece adds no bonus and both score below Living Crown and Embrace of the Wind Serpent.",
       "sources": [
         "https://foreverdb.net/set/1667",
         "https://us.api.blizzard.com/data/wow/item-set/1667?namespace=static-forever-us&locale=en_US",
@@ -1115,7 +1116,7 @@
           "text": "Restores 8 mana per 5 sec."
         }
       ],
-      "decision": "Not used. The four Wildheart pieces on the list carry 11 to 20 healing each, so three of them give up more healing and Spirit than the 3-piece bonus adds back, and they would displace Feralheart pieces. Wildheart drops are still needed as turn-ins for the Tier 0.5 chain.",
+      "decision": "Not used. The four Wildheart pieces on the list carry 11 to 20 healing each. The best setup with three or more Wildheart pieces scores below the six-piece Feralheart setup, and they would displace Feralheart pieces. Wildheart drops are still needed as turn-ins for the Tier 0.5 chain.",
       "sources": [
         "https://foreverdb.net/set/185"
       ]
@@ -1133,9 +1134,7 @@
         "Devout Skirt",
         "Devout Sandals"
       ],
-      "picks": [
-        "Devout Skirt"
-      ],
+      "picks": [],
       "bonuses": [
         {
           "count": 2,
@@ -1158,7 +1157,7 @@
           "text": "Restores 8 mana per 5 sec."
         }
       ],
-      "decision": "Only Devout Skirt is on the list, so no Devout bonus is active. Reaching three Devout pieces would cost Feralheart pieces and the 4-piece bonus.",
+      "decision": "Not used. Devout Skirt is now an alternative behind Feralheart Pants, so no Devout piece is a pick. Reaching three Devout pieces would cost Feralheart pieces and the 6-piece bonus.",
       "sources": [
         "https://foreverdb.net/set/182"
       ]
@@ -1177,7 +1176,7 @@
           "text": "+20 damage and healing from spells."
         }
       ],
-      "decision": "Not used. Breastplate and Shoulders together give 56 healing, 32 Intellect, and 36 Spirit with the bonus, against 62 healing, 21 Intellect, and 37 Spirit from Robes of the Exalted and Feralheart Mantle, and taking the shoulders would drop Feralheart below four pieces.",
+      "decision": "Not used. Breastplate and Shoulders together give 56 healing, 32 Intellect, and 36 Spirit with the bonus, a score of 235.1. Embrace of the Wind Serpent, Feralheart Mantle, and the Feralheart 6-piece bonus that the shoulders would turn off score 254.1.",
       "sources": [
         "https://foreverdb.net/set/144",
         "https://nether.wowhead.com/forever/tooltip/item/15066",
@@ -1391,6 +1390,17 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-11-30",
+      "title": "Picks re-ranked by score",
+      "changes": [
+        "Each slot's pick is now its highest score under the % of BiS weights, after set bonuses, and alternatives follow in score order. No alternative scores above its pick.",
+        "New picks: Jeweled Amulet of Cainwyn (neck, was Animated Chain Necklace), Embrace of the Wind Serpent (chest, was Robes of the Exalted), Feralheart Cord (waist, was Caretaker's Cord), Feralheart Pants (legs, was Devout Skirt), Emerald Flame Ring and Band of Mending (rings, were Fordring's Seal and Emerald Flame Ring), Serenity Field and Second Wind (trinkets, were Royal Seal of Eldre'Thalas and Serenity Field).",
+        "Feralheart is now a six-piece set: the six-piece setup scores 920.7 against 909.9 for four pieces and 874.3 with none. The 4-piece mana proc uses the Classic Era 2% chance per cast as a labeled estimate.",
+        "The % of BiS now includes set bonuses a swap would lose or add, and the trinket and idol effects that use a percentage are no longer read as flat healing.",
+        "Farming plan, glance rows, slot notes, and set decisions updated for the new picks."
+      ]
+    },
     {
       "date": "2026-11-30",
       "title": "% of BiS and a compact layout",

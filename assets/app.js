@@ -285,70 +285,76 @@
     return Math.round(value * 100) + "%";
   }
 
-  function setNote(item, ref, alt, base) {
+  function bonusSum(bonuses) {
+    var out = { value: 0, estimate: false, unpriced: [] };
+    bonuses.forEach(function (bonus) {
+      var priced = PrebisScore.bonusValue(bonus.text, scoring.cfg);
+      if (priced) {
+        out.value += priced.value;
+        out.estimate = out.estimate || priced.estimate;
+      } else {
+        out.unpriced.push(bonus);
+      }
+    });
+    return out;
+  }
+
+  function isSetPick(set, item) {
+    return !!set && (set.picks || []).map(norm).indexOf(norm(item.item)) !== -1;
+  }
+
+  // Score of an item against a reference pick, after the set bonuses a swap would turn off or on.
+  function compare(item, ref, db) {
+    var base = PrebisScore.score(lookupRecord(ref, db), scoring.cfg);
+    var alt = PrebisScore.score(lookupRecord(item, db), scoring.cfg);
+    if (!base || !alt) return null;
     var refSet = scoring.sets.get(norm(ref.item));
     var altSet = scoring.sets.get(norm(item.item));
-    return lossNote(item, ref, alt, base, refSet, altSet) + gainNote(alt, base, refSet, altSet);
-  }
-
-  function lossNote(item, ref, alt, base, refSet, altSet) {
-    if (refSet && altSet !== refSet && (refSet.picks || []).map(norm).indexOf(norm(ref.item)) !== -1) {
+    var adjust = 0;
+    var estimate = alt.estimate || base.estimate;
+    var notes = [];
+    if (altSet !== refSet && isSetPick(refSet, ref)) {
       var have = refSet.picks.length;
-      var lost = (refSet.bonuses || []).filter(function (bonus) { return bonus.count === have; });
-      if (!lost.length) return "";
-      var priced = 0;
-      var unpriced = [];
-      lost.forEach(function (bonus) {
-        var value = PrebisScore.bonusValue(bonus.text, scoring.cfg);
-        if (value == null) unpriced.push(bonus.text);
-        else priced += value;
-      });
-      var title = "Swapping drops " + refSet.name + " from " + have + " to " + (have - 1) + " pieces and turns off the " + have + "-piece bonus: " + lost.map(function (b) { return b.text; }).join(" ");
-      if (priced) {
-        return '<span class="pct-set" title="' + esc(title + " Its value is taken off this figure.") + '">' + fmtPct((alt.value - priced) / base.value) + " after set loss</span>";
+      var lost = bonusSum((refSet.bonuses || []).filter(function (bonus) { return bonus.count === have; }));
+      if (lost.value) {
+        adjust -= lost.value;
+        estimate = estimate || lost.estimate;
+        notes.push({ text: "−" + have + "-pc", title: "Includes losing the " + refSet.name + " " + have + "-piece bonus (" + refSet.bonuses.filter(function (b) { return b.count === have; }).map(function (b) { return b.text; }).join(" ") + ")." });
       }
-      return '<span class="pct-set" title="' + esc(title + " It has no published rate and is not in the %.") + '">drops ' + have + "-pc</span>";
+      if (lost.unpriced.length) {
+        notes.push({ text: "drops " + have + "-pc", title: "Turns off the " + refSet.name + " " + have + "-piece bonus, which has no value in the model: " + lost.unpriced.map(function (b) { return b.text; }).join(" ") });
+      }
     }
-    return "";
+    if (altSet && altSet !== refSet && !isSetPick(altSet, item)) {
+      var worn = (altSet.picks || []).length;
+      var gain = bonusSum((altSet.bonuses || []).filter(function (bonus) { return bonus.count === worn + 1; }));
+      if (gain.value) {
+        adjust += gain.value;
+        estimate = estimate || gain.estimate;
+        notes.push({ text: "+" + (worn + 1) + "-pc", title: "Includes the " + altSet.name + " " + (worn + 1) + "-piece bonus." });
+      }
+    }
+    return {
+      ratio: (alt.value + adjust) / base.value,
+      estimate: estimate,
+      notes: notes,
+      title: "Score " + alt.value.toFixed(1) + (adjust ? (adjust > 0 ? " + " : " − ") + Math.abs(adjust).toFixed(1) + " set" : "") + " vs " + base.value.toFixed(1) + " for " + ref.item + (estimate ? ". Includes estimates." : ".")
+    };
   }
 
-  function gainNote(alt, base, refSet, altSet) {
-    if (altSet && altSet !== refSet) {
-      var picks = altSet.picks.length;
-      var next = (altSet.bonuses || []).filter(function (bonus) { return bonus.count === picks + 1; });
-      var gain = 0;
-      next.forEach(function (bonus) { gain += PrebisScore.bonusValue(bonus.text, scoring.cfg) || 0; });
-      if (gain) {
-        return '<span class="pct-set" title="' + esc("Adds the " + (picks + 1) + "-piece " + altSet.name + " bonus.") + '">' + fmtPct((alt.value + gain) / base.value) + " with " + (picks + 1) + "-pc</span>";
-      }
-      var after = (altSet.bonuses || []).filter(function (bonus) { return bonus.count === picks + 2; });
-      var share = 0;
-      after.forEach(function (bonus) { share += PrebisScore.bonusValue(bonus.text, scoring.cfg) || 0; });
-      if (share) {
-        var text = after.map(function (b) { return b.text; }).join(" ");
-        return '<span class="pct-set" title="' + esc("Needs a second extra " + altSet.name + " piece. Half of the " + (picks + 2) + "-piece bonus (" + text + ") is credited to this item.") + '">' + fmtPct((alt.value + share / 2) / base.value) + " at " + (picks + 2) + "-pc</span>";
-      }
-    }
-    return "";
+  function pctHtml(result) {
+    if (!result) return '<span class="pct none" title="No % of BiS: stats are missing or an effect has no value in the model.">—</span>';
+    return (
+      '<span class="pct' + (result.ratio >= 0.995 ? " hi" : "") + '" title="' + esc(result.title) + '">' +
+      (result.estimate ? "≈" : "") + fmtPct(result.ratio) +
+      "</span>" +
+      result.notes.map(function (note) { return '<span class="pct-set" title="' + esc(note.title) + '">' + esc(note.text) + "</span>"; }).join("")
+    );
   }
 
   function pctBadge(item, ref, db) {
     if (!scoring.cfg || !ref || norm(item.item) === norm(ref.item)) return "";
-    var base = PrebisScore.score(lookupRecord(ref, db), scoring.cfg);
-    var alt = PrebisScore.score(lookupRecord(item, db), scoring.cfg);
-    if (!base || !alt) {
-      return '<span class="pcts"><span class="pct none" title="No % of BiS: stats are missing or an effect has no value in the model.">—</span></span>';
-    }
-    var ratio = alt.value / base.value;
-    var estimate = alt.estimate || base.estimate;
-    var title = "Score " + alt.value.toFixed(1) + " vs " + base.value.toFixed(1) + " for " + ref.item + (estimate ? ". Includes estimated effects." : ".");
-    return (
-      '<span class="pcts"><span class="pct' + (ratio >= 0.995 ? " hi" : "") + '" title="' + esc(title) + '">' +
-      (estimate ? "≈" : "") + fmtPct(ratio) +
-      "</span>" +
-      setNote(item, ref, alt, base) +
-      "</span>"
-    );
+    return '<span class="pcts">' + pctHtml(compare(item, ref, db)) + "</span>";
   }
 
   function scoringNote(guide) {
@@ -487,14 +493,10 @@
   }
 
   function scoredAlts(slot, ref, groupPicks, db) {
-    var base = scoring.cfg ? PrebisScore.score(lookupRecord(ref, db), scoring.cfg) : null;
     return slotItems(slot)
       .filter(function (item) { return !groupPicks.has(norm(item.item)); })
-      .map(function (item) {
-        var s = scoring.cfg ? PrebisScore.score(lookupRecord(item, db), scoring.cfg) : null;
-        return { item: item, ratio: base && s ? s.value / base.value : null, estimate: !!(base && s && (s.estimate || base.estimate)) };
-      })
-      .sort(function (a, b) { return (b.ratio == null ? -1 : b.ratio) - (a.ratio == null ? -1 : a.ratio); });
+      .map(function (item) { return { item: item, result: scoring.cfg ? compare(item, ref, db) : null }; })
+      .sort(function (a, b) { return (b.result ? b.result.ratio : -1) - (a.result ? a.result.ratio : -1); });
   }
 
   function renderGlance(guide, assignment, catalog, db) {
@@ -523,9 +525,7 @@
           var alts = scoredAlts(slot, tableSlot.pick, groupPicks, db);
           var best = alts[rank];
           if (best) {
-            var badge = best.ratio == null
-              ? '<span class="pct none">—</span>'
-              : '<span class="pct' + (best.ratio >= 0.995 ? " hi" : "") + '">' + (best.estimate ? "≈" : "") + fmtPct(best.ratio) + "</span>";
+            var badge = pctHtml(best.result);
             altHtml = '<span class="galt-label">Best alternative: </span>' + itemLink(best.item) + badge;
           }
         }

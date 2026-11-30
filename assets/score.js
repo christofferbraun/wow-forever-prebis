@@ -17,7 +17,8 @@ var PrebisScore = (function () {
       mp5: num(w.mp5),
       crit: num(w.crit_pct),
       fight: num(s.fight_seconds) || 300,
-      casts: num(s.casts_per_second) || 0.5
+      casts: num(s.casts_per_second) || 0.5,
+      proc: num(s.proc_chance)
     };
   }
 
@@ -85,7 +86,7 @@ var PrebisScore = (function () {
       t.crit += num(m[1]);
       return;
     }
-    if (lower.indexOf("healing") !== -1 && (m = /healing done[^0-9]*?by up to (\d+)/i.exec(line) || /healing[^0-9]*?(\d+)/i.exec(line))) {
+    if (lower.indexOf("healing") !== -1 && (m = /healing[^0-9%]*?by up to (\d+)(?!\s*%)/i.exec(line))) {
       if (!t.healFromStats) t.heal += num(m[1]);
       return;
     }
@@ -115,20 +116,30 @@ var PrebisScore = (function () {
     return { value: value, estimate: t.estimate };
   }
 
-  // Value of one set bonus line, or null when it cannot be priced (procs without a published rate, resistances).
+  // Value of one set bonus line: {value, estimate}, or null when it cannot be priced (resistances, movement, armor).
+  // A mana proc without a printed chance uses scoring.proc_chance, which is an estimate.
   function bonusValue(text, cfg) {
     if (!cfg) return null;
     var line = String(text || "");
-    var m;
     var heal = /\+(\d+) (?:damage and )?healing/i.exec(line);
     var mp5 = /(\d+) mana per 5/i.exec(line);
     var spi = /\+(\d+) spirit/i.exec(line);
-    if (!heal && !mp5 && !spi) return null;
+    var proc = /chance to restore (\d+) mana|chance on spell ?cast to restore (\d+) mana/i.exec(line);
+    if (!heal && !mp5 && !spi && !proc) return null;
     var value = 0;
+    var estimate = false;
     if (heal) value += num(heal[1]) * cfg.healing;
     if (mp5) value += num(mp5[1]) * cfg.mp5;
-    if ((m = spi)) value += num(m[1]) * cfg.spirit;
-    return value;
+    if (spi) value += num(spi[1]) * cfg.spirit;
+    if (proc) {
+      var printed = /(\d+(?:\.\d+)?)% chance/i.exec(line);
+      var chance = printed ? num(printed[1]) / 100 : cfg.proc;
+      if (!chance) return value ? { value: value, estimate: false } : null;
+      var mana = num(proc[1] || proc[2]);
+      value += chance * mana * cfg.casts * 5 * cfg.mp5;
+      estimate = true;
+    }
+    return { value: value, estimate: estimate };
   }
 
   return { config: config, score: score, bonusValue: bonusValue };
