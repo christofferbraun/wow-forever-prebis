@@ -1763,5 +1763,295 @@
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/284079",
     "checked": "2026-11-30"
+  },
+  "feralheart-headdress": {
+    "name": "Feralheart Headdress",
+    "quality": "Epic",
+    "item_level": 60,
+    "required_level": null,
+    "slot": "Head",
+    "armor_type": "Leather",
+    "armor": 150,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 16
+      },
+      {
+        "type": "INTELLECT",
+        "value": 17
+      },
+      {
+        "type": "SPIRIT",
+        "value": 16
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 33
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 11
+      }
+    ],
+    "effects": [
+      "Equip: Improves your chance to get a critical strike by 1%."
+    ],
+    "set_name": "Feralheart Raiment",
+    "source": "https://foreverdb.net/item/226786",
+    "checked": "2026-11-30"
+  },
+  "feralheart-mantle": {
+    "name": "Feralheart Mantle",
+    "quality": "Rare",
+    "item_level": 65,
+    "required_level": null,
+    "slot": "Shoulder",
+    "armor_type": "Leather",
+    "armor": 136,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 12
+      },
+      {
+        "type": "INTELLECT",
+        "value": 13
+      },
+      {
+        "type": "SPIRIT",
+        "value": 12
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 22
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 7
+      }
+    ],
+    "effects": [],
+    "set_name": "Feralheart Raiment",
+    "source": "https://foreverdb.net/item/226785",
+    "checked": "2026-11-30"
+  },
+  "feralheart-embrace": {
+    "name": "Feralheart Embrace",
+    "quality": "Epic",
+    "item_level": 60,
+    "required_level": null,
+    "slot": "Chest",
+    "armor_type": "Leather",
+    "armor": 325,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 16
+      },
+      {
+        "type": "INTELLECT",
+        "value": 16
+      },
+      {
+        "type": "SPIRIT",
+        "value": 15
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 37
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 12
+      }
+    ],
+    "effects": [],
+    "set_name": "Feralheart Raiment",
+    "source": "https://foreverdb.net/item/226783",
+    "checked": "2026-11-30"
+  },
+  "feralheart-bindings": {
+    "name": "Feralheart Bindings",
+    "quality": "Rare",
+    "item_level": 65,
+    "required_level": null,
+    "slot": "Wrist",
+    "armor_type": "Leather",
+    "armor": 79,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 8
+      },
+      {
+        "type": "INTELLECT",
+        "value": 9
+      },
+      {
+        "type": "SPIRIT",
+        "value": 11
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 18
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 6
+      }
+    ],
+    "effects": [],
+    "set_name": "Feralheart Raiment",
+    "source": "https://foreverdb.net/item/226782",
+    "checked": "2026-11-30"
+  },
+  "feralheart-gauntlets": {
+    "name": "Feralheart Gauntlets",
+    "quality": "Epic",
+    "item_level": 55,
+    "required_level": null,
+    "slot": "Hands",
+    "armor_type": "Leather",
+    "armor": 108,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "INTELLECT",
+        "value": 11
+      },
+      {
+        "type": "SPIRIT",
+        "value": 18
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 24
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 8
+      }
+    ],
+    "effects": [],
+    "set_name": "Feralheart Raiment",
+    "source": "https://foreverdb.net/item/226784",
+    "checked": "2026-11-30"
+  },
+  "feralheart-cord": {
+    "name": "Feralheart Cord",
+    "quality": "Rare",
+    "item_level": 65,
+    "required_level": null,
+    "slot": "Waist",
+    "armor_type": "Leather",
+    "armor": 102,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 12
+      },
+      {
+        "type": "INTELLECT",
+        "value": 13
+      },
+      {
+        "type": "SPIRIT",
+        "value": 12
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 20
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 7
+      },
+      {
+        "type": "MANA_REGEN",
+        "value": 2
+      }
+    ],
+    "effects": [],
+    "set_name": "Feralheart Raiment",
+    "source": "https://foreverdb.net/item/226780",
+    "checked": "2026-11-30"
+  },
+  "feralheart-pants": {
+    "name": "Feralheart Pants",
+    "quality": "Rare",
+    "item_level": 66,
+    "required_level": null,
+    "slot": "Legs",
+    "armor_type": "Leather",
+    "armor": 160,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 15
+      },
+      {
+        "type": "INTELLECT",
+        "value": 16
+      },
+      {
+        "type": "SPIRIT",
+        "value": 18
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 31
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 10
+      }
+    ],
+    "effects": [],
+    "set_name": "Feralheart Raiment",
+    "source": "https://foreverdb.net/item/226787",
+    "checked": "2026-11-30"
+  },
+  "feralheart-sandals": {
+    "name": "Feralheart Sandals",
+    "quality": "Epic",
+    "item_level": 60,
+    "required_level": null,
+    "slot": "Feet",
+    "armor_type": "Leather",
+    "armor": 127,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 11
+      },
+      {
+        "type": "INTELLECT",
+        "value": 13
+      },
+      {
+        "type": "SPIRIT",
+        "value": 20
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 20
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 7
+      },
+      {
+        "type": "MANA_REGEN",
+        "value": 2
+      }
+    ],
+    "effects": [],
+    "set_name": "Feralheart Raiment",
+    "source": "https://foreverdb.net/item/226781",
+    "checked": "2026-11-30"
   }
 }

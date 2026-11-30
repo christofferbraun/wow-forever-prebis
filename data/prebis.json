@@ -84,16 +84,16 @@
     {
       "slot": "Wrists",
       "slot_id": "wrists",
-      "pick": "Bleak Howler Armguards",
-      "where": "Gizrul the Slavener, Lower Blackrock Spire",
-      "odds": "~24% / 23.78% Wowhead Forever",
-      "difficulty": "Medium"
+      "pick": "Feralheart Bindings",
+      "where": "Tier 0.5 chain, Restoration version (fourth Feralheart piece)",
+      "odds": "Quest",
+      "difficulty": "Hard"
     },
     {
       "slot": "Hands",
       "slot_id": "hands",
       "pick": "Feralheart Gauntlets",
-      "where": "Tier 0.5 chain",
+      "where": "Tier 0.5 chain, Restoration version",
       "odds": "Quest",
       "difficulty": "Hard"
     },
@@ -117,7 +117,7 @@
       "slot": "Feet",
       "slot_id": "feet",
       "pick": "Feralheart Sandals",
-      "where": "Tier 0.5 chain",
+      "where": "Tier 0.5 chain, Restoration version",
       "odds": "Quest",
       "difficulty": "Hard"
     },
@@ -184,7 +184,7 @@
       "name": "Head",
       "section": "head",
       "section_title": "Head",
-      "blurb": "Living Crown is the pick on five of six lists. It is bind on equip and can be purchased from a leatherworker.",
+      "blurb": "Living Crown is the pick on five of six lists. It is bind on equip and can be purchased from a leatherworker. Feralheart Headdress has 40 less healing, so the set does not justify it before a sixth piece is needed.",
       "table": true,
       "group": null,
       "pick": {
@@ -198,7 +198,7 @@
       "alternatives": [
         {
           "item": "Feralheart Headdress",
-          "where": "Tier 0.5 chain",
+          "where": "Tier 0.5 chain, Restoration version (Mokvar, Orgrimmar)",
           "odds": "Quest",
           "difficulty": "Hard",
           "notes": null,
@@ -270,12 +270,12 @@
       "name": "Shoulders",
       "section": "shoulders",
       "section_title": "Shoulders",
-      "blurb": "Feralheart Mantle counts toward the 3-piece bonus of 8 mana per 5 sec. It is one of the four Feralheart pieces used for that bonus.",
+      "blurb": "Feralheart Mantle is one of the four Feralheart pieces behind the 3-piece (8 mana per 5 sec) and 4-piece (200 mana on cast) bonuses. On stats alone Mooncloth Shoulders has 15 more healing and Living Shoulders 9 more; either replaces the Mantle only if the set drops below four pieces anyway.",
       "table": true,
       "group": null,
       "pick": {
         "item": "Feralheart Mantle",
-        "where": "Tier 0.5 chain",
+        "where": "Tier 0.5 chain, Restoration version (Mokvar, Orgrimmar)",
         "odds": "Quest",
         "difficulty": "Hard",
         "notes": null,
@@ -364,7 +364,7 @@
       "name": "Chest",
       "section": "chest",
       "section_title": "Chest",
-      "blurb": "Robes of the Exalted is the listed pick. Embrace of the Wind Serpent is marginally different and drops about once in 650 kills.",
+      "blurb": "Robes of the Exalted is the listed pick. Embrace of the Wind Serpent is marginally different and drops about once in 650 kills. Feralheart Embrace has 3 less healing and 10 less Spirit than Robes of the Exalted; it is a set piece only on the six-piece route.",
       "table": true,
       "group": null,
       "pick": {
@@ -386,7 +386,7 @@
         },
         {
           "item": "Feralheart Embrace",
-          "where": "Tier 0.5 chain",
+          "where": "Tier 0.5 chain, Restoration version (Mokvar, Orgrimmar)",
           "odds": "Quest",
           "difficulty": "Hard",
           "notes": null,
@@ -407,25 +407,25 @@
       "name": "Wrists",
       "section": "wrists",
       "section_title": "Wrists",
-      "blurb": "Bleak Howler Armguards is the pick on three lists. Feralheart Bindings counts toward the 3-piece mana bonus. Wowhead Forever describes the wrist options as very close.",
+      "blurb": "Feralheart Bindings is the pick because it is the fourth Feralheart piece with the Mantle, Gauntlets, and Sandals, which turns on the 4-piece bonus (a chance on each spell cast to restore 200 mana). On stats alone it is close to Bleak Howler Armguards: 3 more healing, 3 less Spirit, and 8 more Stamina. Three lists pick Bleak Howler Armguards, while ConquestCapped's set build uses Feralheart Bindings. Bleak Howler becomes the pick when one of the other three Feralheart pieces is replaced.",
       "table": true,
       "group": null,
       "pick": {
-        "item": "Bleak Howler Armguards",
-        "where": "Gizrul the Slavener, Lower Blackrock Spire",
-        "odds": "~24% / 23.78% Wowhead Forever",
-        "difficulty": "Medium",
+        "item": "Feralheart Bindings",
+        "where": "Tier 0.5 chain, Restoration version (Mokvar, Orgrimmar)",
+        "odds": "Quest",
+        "difficulty": "Hard",
         "notes": null,
-        "item_id": 13208
+        "item_id": null
       },
       "alternatives": [
         {
-          "item": "Feralheart Bindings",
-          "where": "Tier 0.5 chain",
-          "odds": "Quest",
-          "difficulty": "Hard",
+          "item": "Bleak Howler Armguards",
+          "where": "Gizrul the Slavener, Lower Blackrock Spire",
+          "odds": "~24% / 23.78% Wowhead Forever",
+          "difficulty": "Medium",
           "notes": null,
-          "item_id": null
+          "item_id": 13208
         },
         {
           "item": "Bracers of Prosperity",
@@ -450,12 +450,12 @@
       "name": "Hands",
       "section": "hands",
       "section_title": "Hands",
-      "blurb": null,
+      "blurb": "Feralheart Gauntlets is one of the four Feralheart pieces. On stats alone Hands of the Exalted Herald has 7 more healing, 2 more Intellect, and 6 less Spirit.",
       "table": true,
       "group": null,
       "pick": {
         "item": "Feralheart Gauntlets",
-        "where": "Tier 0.5 chain",
+        "where": "Tier 0.5 chain, Restoration version (Mokvar, Orgrimmar)",
         "odds": "Quest",
         "difficulty": "Hard",
         "notes": null,
@@ -493,7 +493,7 @@
       "name": "Waist",
       "section": "waist",
       "section_title": "Waist",
-      "blurb": null,
+      "blurb": "Caretaker's Cord is the pick. Feralheart Cord would be a fifth Feralheart piece, and the 5-piece bonus does nothing for healing, so it only matters on the six-piece route described under Set bonuses.",
       "table": true,
       "group": null,
       "pick": {
@@ -528,6 +528,14 @@
           "difficulty": "Easy",
           "notes": null,
           "item_id": 19047
+        },
+        {
+          "item": "Feralheart Cord",
+          "where": "Tier 0.5 chain, Restoration version (Mokvar, Orgrimmar)",
+          "odds": "Quest",
+          "difficulty": "Hard",
+          "notes": null,
+          "item_id": null
         }
       ]
     },
@@ -536,7 +544,7 @@
       "name": "Legs",
       "section": "legs",
       "section_title": "Legs",
-      "blurb": "Devout Skirt drops at about 10%. Feralheart Pants are essentially tied with it and are a quest reward from the Tier 0.5 chain.",
+      "blurb": "Devout Skirt drops at about 10%. Feralheart Pants are essentially tied with it on stats (7 more healing, 5 less Spirit) and are a quest reward from the Tier 0.5 chain. The Pants matter for the set only on the six-piece route.",
       "table": true,
       "group": null,
       "pick": {
@@ -550,7 +558,7 @@
       "alternatives": [
         {
           "item": "Feralheart Pants",
-          "where": "Tier 0.5 chain",
+          "where": "Tier 0.5 chain, Restoration version (Mokvar, Orgrimmar)",
           "odds": "Quest",
           "difficulty": "Hard",
           "notes": null,
@@ -579,12 +587,12 @@
       "name": "Feet",
       "section": "feet",
       "section_title": "Feet",
-      "blurb": "The Restoration version at the Tier 0.5 turn-in is Feralheart Sandals.",
+      "blurb": "The Restoration version at the Tier 0.5 turn-in is Feralheart Sandals. It has the most Spirit of any boots on the list and is one of the four Feralheart pieces.",
       "table": true,
       "group": null,
       "pick": {
         "item": "Feralheart Sandals",
-        "where": "Tier 0.5 chain",
+        "where": "Tier 0.5 chain, Restoration version (Mokvar, Orgrimmar)",
         "odds": "Quest",
         "difficulty": "Hard",
         "notes": null,
@@ -1004,6 +1012,193 @@
       "Tarnished Undermine Real order: Idol of Synthesis (50), Caretaker's Cord (100), then Serenity Field (125) or Blessed Band of Light (75). The cap is 250."
     ]
   },
+  "sets_intro": "Set bonuses are counted before a pick is made. Each set below lists its pieces, its Forever bonuses, and whether the list uses it. Pieces that are picks are marked.",
+  "sets": [
+    {
+      "name": "Feralheart Raiment",
+      "kind": "Tier 0.5, Druid only (Restoration version)",
+      "pieces": [
+        "Feralheart Headdress",
+        "Feralheart Mantle",
+        "Feralheart Embrace",
+        "Feralheart Bindings",
+        "Feralheart Gauntlets",
+        "Feralheart Cord",
+        "Feralheart Pants",
+        "Feralheart Sandals"
+      ],
+      "picks": [
+        "Feralheart Mantle",
+        "Feralheart Bindings",
+        "Feralheart Gauntlets",
+        "Feralheart Sandals"
+      ],
+      "bonuses": [
+        {
+          "count": 2,
+          "text": "+8 all resistances."
+        },
+        {
+          "count": 3,
+          "text": "Restores 8 mana per 5 sec."
+        },
+        {
+          "count": 4,
+          "text": "Chance on spell cast to restore 200 mana (also energy and rage effects for Cat and Bear Form). The proc rate is not published."
+        },
+        {
+          "count": 5,
+          "text": "When struck, 5% chance to increase movement speed by 10% for 8 sec, once per 60 sec."
+        },
+        {
+          "count": 6,
+          "text": "+23 damage and healing from spells, and +40 attack power."
+        }
+      ],
+      "decision": "The list wears four pieces: Mantle, Bindings, Gauntlets, and Sandals. That keeps the 3-piece and 4-piece mana bonuses. The fourth piece is the wrist slot, where Feralheart Bindings is close to Bleak Howler Armguards on its own (3 more healing, 3 less Spirit). The six-piece route swaps Devout Skirt and Caretaker's Cord for Feralheart Pants and Feralheart Cord: +27 healing including the 6-piece bonus, +14 Intellect, +2 mana per 5 sec, and 17 less Spirit. Forever's Bloom effect heals for Spirit, so the two routes are close; ConquestCapped keeps four pieces for its best-in-slot set and six for its quicker set. The other two pieces cost too much: Feralheart Headdress has 40 less healing than Living Crown, and Feralheart Embrace has 10 less Spirit than Robes of the Exalted.",
+      "sources": [
+        "https://foreverdb.net/set/1667",
+        "https://us.api.blizzard.com/data/wow/item-set/1667?namespace=static-forever-us&locale=en_US",
+        "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-druid-bis/"
+      ]
+    },
+    {
+      "name": "Wildheart Raiment",
+      "kind": "Tier 0 dungeon set",
+      "pieces": [
+        "Wildheart Cowl",
+        "Wildheart Spaulders",
+        "Wildheart Vest",
+        "Wildheart Bracers",
+        "Wildheart Gloves",
+        "Wildheart Belt",
+        "Wildheart Kilt",
+        "Wildheart Boots"
+      ],
+      "picks": [],
+      "bonuses": [
+        {
+          "count": 2,
+          "text": "+8 all resistances."
+        },
+        {
+          "count": 3,
+          "text": "+18 damage and healing from spells, and +30 attack power."
+        },
+        {
+          "count": 4,
+          "text": "When struck, 5% chance to increase movement speed by 10% for 8 sec, once per 60 sec."
+        },
+        {
+          "count": 5,
+          "text": "Chance on spell cast to restore 200 mana."
+        },
+        {
+          "count": 6,
+          "text": "Restores 8 mana per 5 sec."
+        }
+      ],
+      "decision": "Not used. The four Wildheart pieces on the list carry 11 to 20 healing each, so three of them give up more healing and Spirit than the 3-piece bonus adds back, and they would displace Feralheart pieces. Wildheart drops are still needed as turn-ins for the Tier 0.5 chain.",
+      "sources": [
+        "https://foreverdb.net/set/185"
+      ]
+    },
+    {
+      "name": "Vestments of the Devout",
+      "kind": "Tier 0 dungeon set (cloth)",
+      "pieces": [
+        "Devout Crown",
+        "Devout Mantle",
+        "Devout Robe",
+        "Devout Bracers",
+        "Devout Gloves",
+        "Devout Belt",
+        "Devout Skirt",
+        "Devout Sandals"
+      ],
+      "picks": [
+        "Devout Skirt"
+      ],
+      "bonuses": [
+        {
+          "count": 2,
+          "text": "+8 all resistances."
+        },
+        {
+          "count": 3,
+          "text": "+18 damage and healing from spells."
+        },
+        {
+          "count": 4,
+          "text": "When struck, 2% chance of a shield absorbing 488 damage, once per 60 sec."
+        },
+        {
+          "count": 5,
+          "text": "Spell casts have a 5% chance to restore 200 mana."
+        },
+        {
+          "count": 6,
+          "text": "Restores 8 mana per 5 sec."
+        }
+      ],
+      "decision": "Only Devout Skirt is on the list, so no Devout bonus is active. Reaching three Devout pieces would cost Feralheart pieces and the 4-piece bonus.",
+      "sources": [
+        "https://foreverdb.net/set/182"
+      ]
+    },
+    {
+      "name": "Ironfeather Armor",
+      "kind": "Two-piece leather set",
+      "pieces": [
+        "Ironfeather Breastplate",
+        "Ironfeather Shoulders"
+      ],
+      "picks": [],
+      "bonuses": [
+        {
+          "count": 2,
+          "text": "+20 damage and healing from spells."
+        }
+      ],
+      "decision": "Not used. Breastplate and Shoulders together give 56 healing, 32 Intellect, and 36 Spirit with the bonus, against 62 healing, 21 Intellect, and 37 Spirit from Robes of the Exalted and Feralheart Mantle, and taking the shoulders would drop Feralheart below four pieces.",
+      "sources": [
+        "https://foreverdb.net/set/144",
+        "https://nether.wowhead.com/forever/tooltip/item/15066",
+        "https://nether.wowhead.com/forever/tooltip/item/15067"
+      ]
+    },
+    {
+      "name": "Grovekeeper Raiment",
+      "kind": "Crafted Leatherworking set (Artisan's Tier)",
+      "pieces": [
+        "Grovekeeper Pauldrons"
+      ],
+      "picks": [],
+      "bonuses": [
+        {
+          "count": 2,
+          "text": "+10 Spirit."
+        },
+        {
+          "count": 3,
+          "text": "Barkskin cooldown reduced by 10 sec."
+        },
+        {
+          "count": 4,
+          "text": "+26 healing and +9 damage from spells."
+        },
+        {
+          "count": 5,
+          "text": "Swiftmend cooldown reduced by 3 sec."
+        }
+      ],
+      "decision": "Not reachable. Grovekeeper Pauldrons is Unique-Equipped: Artisan's Tier (1), and the other five pieces are not in the Forever client data yet. Recheck when the remaining pieces are published.",
+      "sources": [
+        "https://foreverdb.net/set/2112",
+        "https://nether.wowhead.com/forever/tooltip/item/273894"
+      ]
+    }
+  ],
   "enchants": {
     "intro": "Healing Power on hands, wrists, and the weapon. Spirit on the other slots in this table. Spirit is weighted higher in Forever because Bloom scales with it. Where sources disagree, the right-hand column is an acceptable substitute.",
     "rows": [
@@ -1158,9 +1353,32 @@
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-25-2026",
       "updated": "Nov 25, 2026",
       "read_on": "2026-11-30"
+    },
+    {
+      "name": "ForeverDB, Feralheart Raiment set and item pages",
+      "url": "https://foreverdb.net/set/1667",
+      "updated": null,
+      "read_on": "2026-11-30"
+    },
+    {
+      "name": "Blizzard Game Data API, static-forever-us item sets",
+      "url": "https://us.api.blizzard.com/data/wow/item-set/1667?namespace=static-forever-us&locale=en_US",
+      "updated": null,
+      "read_on": "2026-11-30"
     }
   ],
   "changelog": [
+    {
+      "date": "2026-11-30",
+      "title": "Set bonus review",
+      "changes": [
+        "Wrists pick is Feralheart Bindings again: it is the fourth Feralheart piece and turns on the 4-piece mana bonus. Bleak Howler Armguards is the first alternative.",
+        "Added Feralheart Cord as a waist alternative.",
+        "Stats for all eight Restoration Feralheart pieces, from ForeverDB and matched against Wowhead Forever. These items have no Forever id on this list.",
+        "New Set bonuses section: Feralheart Raiment, Wildheart Raiment, Vestments of the Devout, Ironfeather Armor, and Grovekeeper Raiment, with Forever bonuses and the decision for each.",
+        "Slot notes now give the stat gap between each Feralheart pick and the best non-set item."
+      ]
+    },
     {
       "date": "2026-11-30",
       "title": "Daily source refresh",

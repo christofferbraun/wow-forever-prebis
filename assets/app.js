@@ -265,6 +265,12 @@
       .join('<span class="sep"> · </span>');
   }
 
+  function setTag(item, db) {
+    var record = lookupRecord(item, db);
+    if (!record || !record.set_name) return "";
+    return '<span class="tag set">' + esc(record.set_name) + "</span>";
+  }
+
   function checkbox(item, owned) {
     var key = norm(item.item);
     return (
@@ -290,6 +296,7 @@
       '<div class="name">' +
       itemLink(item) +
       tag +
+      setTag(item, db) +
       "</div>" +
       '<div class="where">' +
       esc(item.where) +
@@ -440,6 +447,7 @@
       '<div class="stack-top"><div class="stack-name">' +
       itemLink(item) +
       (equipped ? '<span class="tag">Equipped</span>' : "") +
+      setTag(item, db) +
       '</div><div class="stack-check">' +
       checkbox(item, owned) +
       "</div></div>" +
@@ -477,6 +485,7 @@
       "</div></div>" +
       '<p class="pick-name">' +
       itemLink(pick) +
+      setTag(pick, db) +
       "</p>" +
       '<p class="where">' +
       esc(pick.where) +
@@ -547,6 +556,70 @@
         );
       })
       .join("");
+  }
+
+  function renderSets(guide, owned, index, catalog) {
+    var sets = Array.isArray(guide.sets) ? guide.sets : [];
+    if (!sets.length) return "";
+    var body = sets
+      .map(function (set) {
+        var picks = new Set((set.picks || []).map(norm));
+        var have = 0;
+        var pieces = (set.pieces || [])
+          .map(function (name) {
+            var item = catalog.get(norm(name)) || { item: name };
+            var got = isObtained(item, owned, index);
+            if (got && picks.has(norm(name))) have += 1;
+            var label = catalog.has(norm(name)) ? itemLink(item) : esc(name);
+            return (
+              "<li" + (picks.has(norm(name)) ? ' class="set-pick"' : "") + ">" +
+              label +
+              (picks.has(norm(name)) ? '<span class="tag">pick</span>' : "") +
+              (got ? '<span class="tag">have</span>' : "") +
+              "</li>"
+            );
+          })
+          .join("");
+        var worn = picks.size;
+        var bonuses = (set.bonuses || [])
+          .map(function (bonus) {
+            var on = worn >= bonus.count;
+            return "<li" + (on ? ' class="on"' : "") + "><span class=\"set-count\">(" + esc(bonus.count) + ")</span> " + esc(bonus.text) + "</li>";
+          })
+          .join("");
+        var links = (set.sources || [])
+          .map(function (url, i) {
+            return '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">source ' + (i + 1) + "</a>";
+          })
+          .join(" · ");
+        var status = worn
+          ? "Picks wear " + worn + " of " + (set.pieces || []).length + ". " + have + " of " + worn + " obtained."
+          : "No picks from this set.";
+        return (
+          '<div class="set"><h3>' +
+          esc(set.name) +
+          ' <span class="muted">' +
+          esc(set.kind || "") +
+          "</span></h3><p class=\"note\">" +
+          esc(status) +
+          '</p><ul class="set-bonuses">' +
+          bonuses +
+          '</ul><ul class="set-pieces">' +
+          pieces +
+          '</ul><p class="note">' +
+          esc(set.decision) +
+          "</p>" +
+          (links ? '<p class="note">' + links + "</p>" : "") +
+          "</div>"
+        );
+      })
+      .join("");
+    return (
+      '<section class="block" id="sets"><h2>Set bonuses</h2>' +
+      (guide.sets_intro ? '<p class="note">' + esc(guide.sets_intro) + "</p>" : "") +
+      body +
+      "</section>"
+    );
   }
 
   function renderEnchants(enchants) {
@@ -628,7 +701,7 @@
       '" aria-label="Slots filled"><span style="width:' +
       pct +
       '%"></span></div></header>' +
-      '<div class="wrap"><p class="nav"><a href="#summary">Summary</a><span class="dot"> · </span><a href="#slots">Slots</a><span class="dot"> · </span><a href="#plan">Plan</a><span class="dot"> · </span><a href="#enchants">Enchants</a><span class="dot"> · </span><a href="#notes">Notes</a><span class="dot"> · </span><a href="#sources">Sources</a><span class="dot"> · </span><a href="#changelog">Changes</a></p>' +
+      '<div class="wrap"><p class="nav"><a href="#summary">Summary</a><span class="dot"> · </span><a href="#slots">Slots</a><span class="dot"> · </span><a href="#plan">Plan</a><span class="dot"> · </span><a href="#sets">Sets</a><span class="dot"> · </span><a href="#enchants">Enchants</a><span class="dot"> · </span><a href="#notes">Notes</a><span class="dot"> · </span><a href="#sources">Sources</a><span class="dot"> · </span><a href="#changelog">Changes</a></p>' +
       '<div class="desk-intro"><p class="lead note">' +
       esc(guide.meta.summary) +
       "</p><ul class=\"meta\"><li>Updated " +
@@ -665,6 +738,7 @@
       "</p><ol>" +
       plan +
       "</ol></section>" +
+      renderSets(guide, owned, index, catalog) +
       renderEnchants(guide.enchants) +
       '<section class="block" id="notes"><h2>Horde notes</h2><ul class="plain">' +
       notes +

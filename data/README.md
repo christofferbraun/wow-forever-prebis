@@ -8,7 +8,7 @@ Prose in `prebis.json` is neutral reference copy. State the fact, the source dis
 
 ## `items.json`
 
-Keyed by Forever item id string. The page shows — when an id is missing or the file has no record. There is no item-stat workflow. A daily research job edits this file. The hourly character sync does not write it and does not attach stats to equipped gear.
+Keyed by Forever item id string. An item that the list keeps without an id (`item_id: null`, for example the Restoration Feralheart pieces) is keyed by a lowercase slug of its name, such as `feralheart-headdress`; the page matches those records by `name`, so `name` must equal the list's `item` text. The page shows — when the file has no record for the item. There is no item-stat workflow. A daily research job edits this file. The hourly character sync does not write it and does not attach stats to equipped gear.
 
 ```json
 {
@@ -59,7 +59,8 @@ The job reads Forever item pages and edits `data/items.json`. It does not run in
 - Never copy Classic Era, Season of Discovery, or retail stats. Do not use `static-classic-us`, `static-classic1x-us`, or a Classic Wowhead page as a stat source.
 - Record the healer line the page can show: item level, +healing, spell power, intellect, spirit, mp5, crit, stamina, and any other nonzero stat printed on the item. Parse +healing, spell power, and mp5 from effect text into `stats` or leave the sentence in `effects`.
 - Leave the item out of the file when the source does not show the number. Do not guess an id, a quality, or a stat.
-- The object key is the Forever item id. Do not add a row under a Classic Era or Season of Discovery id.
+- The object key is the Forever item id. Do not add a row under a Classic Era or Season of Discovery id. When the list keeps an item without an id, key the record by the name slug and do not add an id field.
+- When a Forever page prints a set name, copy it into `set_name` exactly.
 - Set `checked` to the date of the read. Replace `source` when a later read uses a different page.
 - Rows already in the file that came from the Forever Game Data API (`namespace=static-forever-us`) may stay until the job rechecks them. Drop any row whose source is Classic Era or Season of Discovery.
 
@@ -78,6 +79,8 @@ Dates are `YYYY-MM-DD` unless a source's own update line is not a plain date (`s
 | `at_a_glance` | array | One row per equipment slot in the summary table. |
 | `slots` | array | One object per equipment slot (17: two rings, two trinkets). |
 | `farming_plan` | object | `{intro, steps[]}`. `steps` are the numbered plan, without the numbers. |
+| `sets_intro` | string | Line above the Set bonuses section. |
+| `sets` | array | One object per item set that touches the list. See `sets[]` below. |
 | `enchants` | object | `{intro, rows[]}`. Each row is `{slot, enchant, also_fine}`. Use `"—"` when the source has no swap. |
 | `notes` | string[] | Horde notes, one bullet each. |
 | `sources_intro` | string | Line above the source list. |
@@ -85,6 +88,34 @@ Dates are `YYYY-MM-DD` unless a source's own update line is not a plain date (`s
 | `changelog` | array | Newest first. `{date, title, changes[]}`. Add an entry whenever the guide data changes. |
 
 `meta.raid_open` is `2026-12-09` because the notes say raids open Dec 9 and the guide date is Nov 30, 2026. If that date moves, change `meta.raid_open` and leave the notes sentence as the sources wrote it unless you are editing the note itself.
+
+## `sets[]`
+
+```json
+{
+  "name": "Feralheart Raiment",
+  "kind": "Tier 0.5, Druid only (Restoration version)",
+  "pieces": ["Feralheart Headdress", "Feralheart Mantle"],
+  "picks": ["Feralheart Mantle"],
+  "bonuses": [{ "count": 3, "text": "Restores 8 mana per 5 sec." }],
+  "decision": "How many pieces the list wears and the stat trade-off against the best non-set items.",
+  "sources": ["https://foreverdb.net/set/1667"]
+}
+```
+
+- `pieces` are the set items as named on the Forever source; names that appear in a slot table are linked on the page.
+- `picks` are the pieces that are slot picks. The page marks bonuses with `count` at or below `picks.length` as active.
+- `bonuses` come from a Forever source (ForeverDB set page, Forever Wowhead tooltip, or the `static-forever-us` item-set endpoint). Never Classic Era or Season of Discovery set text.
+- `decision` states the outcome and the numbers behind it in neutral copy.
+
+### Set bonuses in picks
+
+Count set bonuses before choosing a pick. For each set with pieces on the list:
+
+1. Add up the stats of the pieces the picks would wear, plus every bonus that count reaches.
+2. Compare that with the best non-set item in each of those slots.
+3. If the set total wins, the set pieces are the picks; otherwise the individual items are. Note the trade-off in the slot `blurb` and in `sets[].decision`.
+4. Re-run this whenever a pick changes in a slot that holds a set piece. Swapping one piece can drop a bonus tier.
 
 ## `at_a_glance[]`
 
@@ -137,7 +168,7 @@ When the summary cell names more than one item, set `pick` to the full cell text
 | `notes` | string or null | Extra note for that row. Use `null` when the prose already lives in `blurb`. |
 | `item_id` | number or null | Classic item id only when the name matches a known item. Otherwise `null`. |
 
-Item links: a non-null `item_id` links to `https://www.wowhead.com/classic/item=<id>`. `null` links to `https://www.wowhead.com/classic/search?q=<name>`. Do not guess Forever-only ids (Pix Xizzix pieces, Restoration Feralheart names, new crafts). The same name must keep the same id everywhere it appears.
+Item links: a non-null `item_id` links to `https://www.wowhead.com/classic/item=<id>`. `null` links to `https://www.wowhead.com/classic/search?q=<name>`. Do not guess Forever-only ids (Pix Xizzix pieces, Restoration Feralheart names, new crafts). The Restoration Feralheart pieces stay at `item_id: null`; their stats live in `items.json` under name slugs. The same name must keep the same id everywhere it appears.
 
 An item is "obtained" when its checkbox is stored in the browser or it matches `character.json`.
 
