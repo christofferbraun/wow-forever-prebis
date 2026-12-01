@@ -907,7 +907,7 @@
       "name": "Trinket 1",
       "section": "trinkets",
       "section_title": "Trinkets",
-      "blurb": "Serenity Field and Second Wind are the two top scores; both are use effects, averaged over one use in a 5-minute fight. Serenity Field is the Trinket 2 pick on four lists, and Second Wind is the pick on MythicSim. Royal Seal of Eldre'Thalas, a Druid quest reward on nearly every list, scores lower because its Spirit only works in Forest and Grassland areas. Ankh of Life and Lucky Shovelnose Tuft are the ConquestCapped trinket picks. Their Spirit alone (12 and 11) scores 35.3 and 32.3, above Serenity Field's 31.6, but their use effects (a direct heal; a dodge bonus) are not priced by the model, so both show — and are listed last.",
+      "blurb": "Serenity Field and Second Wind are the two top scores; both are use effects, averaged over one use in a 5-minute fight. Serenity Field is the Trinket 2 pick on four lists, and Second Wind is the pick on MythicSim. Royal Seal of Eldre'Thalas, a Druid quest reward on nearly every list, scores lower because its Spirit only works in Forest and Grassland areas. Ankh of Life and Lucky Shovelnose Tuft are the ConquestCapped trinket picks. Their Spirit alone (12 and 11) scores 35.3 and 32.3, above Serenity Field's 31.6, but their use effects (a direct heal; a dodge bonus) are not priced by the model, so both show ??% of BiS and are listed last.",
       "table": true,
       "group": "trinkets",
       "pick": {
@@ -1565,6 +1565,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-01",
+      "title": "Unpriced items show ??% of BiS",
+      "changes": [
+        "Alternatives with an effect the model cannot price now show ??% of BiS instead of —. Picks, scores, and ranking are unchanged."
+      ]
+    },
     {
       "date": "2026-12-01",
       "title": "Daily source refresh",

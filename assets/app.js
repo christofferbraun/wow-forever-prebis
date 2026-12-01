@@ -343,7 +343,7 @@
   }
 
   function pctHtml(result) {
-    if (!result) return '<span class="pct none" title="No % of BiS: stats are missing or an effect has no value in the model.">—</span>';
+    if (!result) return '<span class="pct none" title="Use effect not priced">??%</span>';
     return (
       '<span class="pct' + (result.ratio >= 0.995 ? " hi" : "") + '" title="' + esc(result.title) + '">' +
       (result.estimate ? "≈" : "") + fmtPct(result.ratio) +

@@ -27,7 +27,7 @@ Every alternative shows its score as a percentage of the slot pick's score. Ring
 - **Weights** (per point, healing = 1): Spirit 2.94, Intellect 2.29, mp5 1.09, 1% crit 12.8. Source: [Swing Timer, WoW Forever stat weights](https://swingtimer.com/wow-forever/stat-weights/), level-60 Restoration Druid row, WoWSims Forever, computed Nov 29, 2026 (one target, 120 s, mana-limited). Cross-checks: ConquestCapped's stat priority (Nov 26, 2026) says one Spirit is worth about one healing for a Druid keeping Rejuvenation up through Bloom; the Mobalytics Forever guide's 5-minute sim puts Spirit at about 3.4 healing and 1% crit at about 11.8 healing.
 - **Counted:** +healing, spell power that raises healing, Intellect, Spirit, mp5, crit %. Stamina, resistances, armor, hp5, and the damage half of healing items count zero.
 - **Use effects** are averaged over one use per `fight_seconds` (300). Mana gained becomes mp5 (`mana / (fight_seconds / 5)`). Burst of Knowledge assumes `casts_per_second` (0.5) casts in its window. Mindtap Talisman's Intellect loss counts as lost crit only. These items show ≈.
-- **Not priced:** an item with no record in `items.json`, or an effect the model cannot read (the idols' Swiftmend and Regrowth effects, Mystic Mushroom's 5% Spirit), shows —. A zone-limited effect (Royal Seal's Spirit in Forest and Grassland areas) counts zero and marks the slot ≈.
+- **Not priced:** an item with no record in `items.json`, or an effect the model cannot read (the idols' Swiftmend and Regrowth effects, Mystic Mushroom's 5% Spirit), shows ??% of BiS. A zone-limited effect (Royal Seal's Spirit in Forest and Grassland areas) counts zero and marks the slot ≈.
 - **Set bonuses are in the %.** When the pick is a piece of a set the list wears (`sets[].picks`), a non-set alternative loses the bonus tier at the current piece count (now the Feralheart 6-piece, +23 healing), shown as "−6-pc". An extra piece of a worn set gains the next tier, shown as "+N-pc" when that tier has a value. Bonuses priced: `N mana per 5`, `+N healing` / `+N damage and healing`, `+N Spirit`, and mana procs ("chance … to restore N mana"). A proc with a printed chance uses it; one without uses `scoring.proc_chance` (0.02, the Classic Era Feralheart rate, because Forever does not publish its rate) × `casts_per_second`, and is marked ≈. Resistances, movement speed, armor, and attack power count zero.
 
 ### Picks are ranked by score
@@ -39,7 +39,7 @@ Every alternative shows its score as a percentage of the slot pick's score. Ring
 - Slots where the pick cannot be scored (the relic, whose idols have no priced effect) keep the guide order.
 - The daily refresh re-scores and re-ranks whenever `items.json`, the slot pools, `sets[]`, or `scoring` changes. If the ranking changes, it updates `at_a_glance[]`, the slot blurbs, the farming plan, `sets[].picks` and `decision`, and adds a changelog entry. Guide picks that differ from the score order stay mentioned in the slot blurb.
 
-When the research job changes weights or the fight assumption, edit `scoring` in `prebis.json`, add a changelog entry, and keep the README line above in step. New effect wording that the parser does not know shows — until `assets/score.js` learns it; that is deliberate.
+When the research job changes weights or the fight assumption, edit `scoring` in `prebis.json`, add a changelog entry, and keep the README line above in step. New effect wording that the parser does not know shows ??% of BiS until `assets/score.js` learns it; that is deliberate.
 
 ## Progress
 
