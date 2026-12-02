@@ -1,10 +1,10 @@
 {
-  "synced_at": "2026-12-01T11:46:32Z",
+  "synced_at": "2026-12-02T10:48:26Z",
   "name": "Goballistic Prfrslifeafk",
   "region": "US",
   "ruleset": "Normal",
-  "level": 55,
-  "last_login": 1796109840000,
+  "level": 56,
+  "last_login": 1796193581000,
   "armory": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/goballistic-prfrslifeafk",
   "specs": [
     {
@@ -16,7 +16,7 @@
         },
         {
           "name": "Restoration",
-          "points": 33
+          "points": 36
         }
       ]
     },
@@ -25,7 +25,7 @@
       "trees": [
         {
           "name": "Balance",
-          "points": 33
+          "points": 34
         },
         {
           "name": "Restoration",
@@ -67,8 +67,8 @@
     },
     {
       "slot": "WRIST",
-      "item_id": 11917,
-      "name": "Shizzle's Nozzle Wiper",
+      "item_id": 10059,
+      "name": "Duskwoven Bracers of the Elder",
       "quality": "UNCOMMON"
     },
     {
