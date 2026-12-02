@@ -2592,5 +2592,576 @@
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/280060",
     "checked": "2026-12-01"
+  },
+  "260212": {
+    "name": "Bad Hat",
+    "quality": "Rare",
+    "item_level": 56,
+    "required_level": null,
+    "slot": "Head",
+    "armor_type": "Cloth",
+    "armor": 65,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 17
+      },
+      {
+        "type": "SPIRIT",
+        "value": 17
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 37
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 12
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/260212",
+    "checked": "2026-12-02"
+  },
+  "12608": {
+    "name": "Butcher's Apron",
+    "quality": "Rare",
+    "item_level": 58,
+    "required_level": 53,
+    "slot": "Back",
+    "armor_type": null,
+    "armor": 41,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 7
+      },
+      {
+        "type": "SPIRIT",
+        "value": 15
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 9
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 3
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/12608",
+    "checked": "2026-12-02"
+  },
+  "22405": {
+    "name": "Mantle of the Scarlet Crusade",
+    "quality": "Rare",
+    "item_level": 61,
+    "required_level": 56,
+    "slot": "Shoulder",
+    "armor_type": "Cloth",
+    "armor": 65,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 11
+      },
+      {
+        "type": "INTELLECT",
+        "value": 12
+      },
+      {
+        "type": "SPIRIT",
+        "value": 12
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 20
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 7
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/22405",
+    "checked": "2026-12-02"
+  },
+  "14138": {
+    "name": "Mooncloth Vest",
+    "quality": "Rare",
+    "item_level": 60,
+    "required_level": 55,
+    "slot": "Chest",
+    "armor_type": "Cloth",
+    "armor": 85,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 20
+      },
+      {
+        "type": "SPIRIT",
+        "value": 19
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 26
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 9
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/14138",
+    "checked": "2026-12-02"
+  },
+  "13206": {
+    "name": "Wolfshear Leggings",
+    "quality": "Rare",
+    "item_level": 61,
+    "required_level": 56,
+    "slot": "Legs",
+    "armor_type": "Cloth",
+    "armor": 76,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "SPIRIT",
+        "value": 25
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 26
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 9
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13206",
+    "checked": "2026-12-02"
+  },
+  "15060": {
+    "name": "Living Leggings",
+    "quality": "Rare",
+    "item_level": 57,
+    "required_level": 52,
+    "slot": "Legs",
+    "armor_type": "Leather",
+    "armor": 142,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 8
+      },
+      {
+        "type": "SPIRIT",
+        "value": 25
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 26
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 9
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/15060",
+    "checked": "2026-12-02"
+  },
+  "18390": {
+    "name": "Tanglemoss Leggings",
+    "quality": "Rare",
+    "item_level": 61,
+    "required_level": 57,
+    "slot": "Legs",
+    "armor_type": "Leather",
+    "armor": 150,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 12
+      },
+      {
+        "type": "SPIRIT",
+        "value": 19
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 29
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 10
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/18390",
+    "checked": "2026-12-02"
+  },
+  "22245": {
+    "name": "Soot Encrusted Footwear",
+    "quality": "Rare",
+    "item_level": 56,
+    "required_level": 51,
+    "slot": "Feet",
+    "armor_type": "Cloth",
+    "armor": 55,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 8
+      },
+      {
+        "type": "INTELLECT",
+        "value": 9
+      },
+      {
+        "type": "SPIRIT",
+        "value": 14
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 20
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 7
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/22245",
+    "checked": "2026-12-02"
+  },
+  "22247": {
+    "name": "Faith Healer's Boots",
+    "quality": "Rare",
+    "item_level": 63,
+    "required_level": 58,
+    "slot": "Feet",
+    "armor_type": "Cloth",
+    "armor": 61,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "INTELLECT",
+        "value": 12
+      },
+      {
+        "type": "SPIRIT",
+        "value": 12
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 24
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 8
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/22247",
+    "checked": "2026-12-02"
+  },
+  "18507": {
+    "name": "Boots of the Full Moon",
+    "quality": "Rare",
+    "item_level": 62,
+    "required_level": 57,
+    "slot": "Feet",
+    "armor_type": "Cloth",
+    "armor": 60,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 12
+      },
+      {
+        "type": "INTELLECT",
+        "value": 12
+      },
+      {
+        "type": "SPIRIT",
+        "value": 11
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 26
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 9
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/18507",
+    "checked": "2026-12-02"
+  },
+  "275607": {
+    "name": "Swarmtender's Gloves",
+    "quality": "Rare",
+    "item_level": 58,
+    "required_level": 53,
+    "slot": "Hands",
+    "armor_type": "Cloth",
+    "armor": 52,
+    "stats": [
+      {
+        "type": "SPIRIT",
+        "value": 20
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 16
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 5
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/275607",
+    "checked": "2026-12-02"
+  },
+  "276884": {
+    "name": "Verek's Loyal Wraps",
+    "quality": "Rare",
+    "item_level": 56,
+    "required_level": 51,
+    "slot": "Wrist",
+    "armor_type": "Cloth",
+    "armor": 35,
+    "stats": [
+      {
+        "type": "SPIRIT",
+        "value": 14
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 20
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 7
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/276884",
+    "checked": "2026-12-02"
+  },
+  "13392": {
+    "name": "The Postmaster's Seal",
+    "quality": "Rare",
+    "item_level": 61,
+    "required_level": 56,
+    "slot": "Finger",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 6
+      },
+      {
+        "type": "INTELLECT",
+        "value": 3
+      },
+      {
+        "type": "SPIRIT",
+        "value": 12
+      }
+    ],
+    "effects": [
+      "Equip: Increases damage and healing done by magical spells and effects by up to 13."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13392",
+    "checked": "2026-12-02"
+  },
+  "280077": {
+    "name": "Fist of Revelation",
+    "quality": "Rare",
+    "item_level": 57,
+    "required_level": 52,
+    "slot": "One-Hand",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 6
+      },
+      {
+        "type": "SPIRIT",
+        "value": 9
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 124
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 41
+      }
+    ],
+    "effects": [
+      "Equip: Improves your chance to hit by 0.6%."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/280077",
+    "checked": "2026-12-02"
+  },
+  "2243": {
+    "name": "Hand of Edward the Odd",
+    "quality": "Epic",
+    "item_level": 62,
+    "required_level": 57,
+    "slot": "One-Hand",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 13
+      },
+      {
+        "type": "SPIRIT",
+        "value": 10
+      }
+    ],
+    "effects": [
+      "Equip: Increases damage and healing done by magical spells and effects by up to 90.",
+      "Chance on hit: Next spell cast within 4 sec will cast instantly."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/2243",
+    "checked": "2026-12-02"
+  },
+  "17710": {
+    "name": "Charstone Dirk",
+    "quality": "Rare",
+    "item_level": 54,
+    "required_level": 49,
+    "slot": "Main Hand",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 11
+      },
+      {
+        "type": "MANA_REGEN",
+        "value": 2
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 116
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 38
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/17710",
+    "checked": "2026-12-02"
+  },
+  "4696": {
+    "name": "Lapidis Tankard of Tidesippe",
+    "quality": "Rare",
+    "item_level": 59,
+    "required_level": 54,
+    "slot": "Held In Off-hand",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 5
+      },
+      {
+        "type": "SPIRIT",
+        "value": 16
+      }
+    ],
+    "effects": [
+      "Use: Restores 2394 mana over 30 sec.  Must remain seated while drinking. (10 Min Cooldown)"
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/4696",
+    "checked": "2026-12-02"
+  },
+  "19288": {
+    "name": "Darkmoon Card: Blue Dragon",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Trinket",
+    "armor_type": null,
+    "armor": null,
+    "stats": [],
+    "effects": [
+      "Equip: 3% chance on successful spellcast to increase your Spirit by 150 for 15 sec. (Proc chance: 3%)"
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/19288",
+    "checked": "2026-12-02"
+  },
+  "254137": {
+    "name": "Earthenweave Crown",
+    "quality": "Uncommon",
+    "item_level": 61,
+    "required_level": 56,
+    "slot": "Head",
+    "armor_type": "Cloth",
+    "armor": 64,
+    "stats": [
+      {
+        "type": "SPIRIT",
+        "value": 18
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 40
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 14
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/254137",
+    "checked": "2026-12-02"
   }
 }

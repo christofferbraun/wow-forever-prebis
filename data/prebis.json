@@ -5,9 +5,9 @@
     "class": "Druid",
     "spec": "Restoration",
     "race": "Tauren",
-    "updated": "2026-12-01",
+    "updated": "2026-12-02",
     "raid_open": "2026-12-09",
-    "summary": "Compiled from twelve Forever guides dated Nov 16 – Dec 1, 2026. Each slot's pick is its highest score under the % of BiS weights after set bonuses; the guides' own picks are noted in the slot text. Eight slots come from the Tier 0.5 chain or Pix Xizzix."
+    "summary": "Compiled from twelve Forever guides dated Nov 18 – Dec 2, 2026. Each slot's pick is its highest score under the % of BiS weights after set bonuses; the guides' own picks are noted in the slot text. Eight slots come from the Tier 0.5 chain or Pix Xizzix."
   },
   "difficulty_legend": {
     "intro": "Easy: quest or vendor, typically a day or two. Medium: one dungeon drop at 15% or higher, or a buyable craft. Hard: a long chain, a drop under 15%, or an expensive craft. Very hard: drop rate under 2%.",
@@ -51,7 +51,7 @@
     "source": {
       "name": "Swing Timer, WoW Forever stat weights",
       "url": "https://swingtimer.com/wow-forever/stat-weights/",
-      "date": "2026-11-29"
+      "date": "2026-12-01"
     },
     "note": "Picks are the top score in each slot after set bonuses; rings and trinkets compare with the Ring 1 and Trinket 1 pick. Set bonuses are in the %: −6-pc means the swap loses the Feralheart 6-piece bonus (+23 healing). The Feralheart 4-piece mana proc is valued at the Classic 2% chance per cast, about 10 mp5, as an estimate. ≈ marks estimates, including use effects averaged over one use in a 5-minute fight. — means the item has no stats on file or an effect the model cannot price."
   },
@@ -61,7 +61,7 @@
       "slot_id": "head",
       "pick": "Living Crown",
       "where": "Leatherworking 300 (pattern: Warpwood Treant, Dire Maul)",
-      "odds": "Pattern ~1 in 16 kills; item is BoE",
+      "odds": "Pattern ~1 in 16 kills / 5.69% (Wowhead Forever, item 252891); item is BoE",
       "difficulty": "Medium"
     },
     {
@@ -92,8 +92,8 @@
       "slot": "Chest",
       "slot_id": "chest",
       "pick": "Embrace of the Wind Serpent",
-      "where": "Avatar of Hakkar (ConquestCapped) / Shade of Hakkar (Wowhead Forever, wowtbc.gg), Sunken Temple",
-      "odds": "~0.15% (ConquestCapped) / 1.96% (Wowhead Forever)",
+      "where": "Shade of Hakkar (ConquestCapped, Wowhead Forever, wowtbc.gg), Sunken Temple",
+      "odds": "~2% (ConquestCapped) / 1.96% (Wowhead Forever)",
       "difficulty": "Very hard"
     },
     {
@@ -141,7 +141,7 @@
       "slot_id": "ring-1",
       "pick": "Emerald Flame Ring",
       "where": "Prince Tortheldrin, Dire Maul West",
-      "odds": "~18%",
+      "odds": "~18% / 16.99% (Wowhead Forever) / 17% (timesaver.gg)",
       "difficulty": "Medium"
     },
     {
@@ -205,7 +205,7 @@
       "pick": {
         "item": "Living Crown",
         "where": "Leatherworking 300; pattern from Warpwood Treant, Dire Maul",
-        "odds": "Pattern ~1 in 16",
+        "odds": "Pattern ~1 in 16 / 5.69% (Wowhead Forever, item 252891)",
         "difficulty": "Medium",
         "notes": null,
         "item_id": 252561
@@ -218,6 +218,14 @@
           "difficulty": "Hard",
           "notes": null,
           "item_id": null
+        },
+        {
+          "item": "Bad Hat",
+          "where": "Quest \"Deadliest Catch\", Azshara",
+          "odds": "Quest",
+          "difficulty": "Easy",
+          "notes": null,
+          "item_id": 260212
         },
         {
           "item": "Wildheart Cowl",
@@ -250,6 +258,14 @@
           "difficulty": "Medium",
           "notes": null,
           "item_id": 14140
+        },
+        {
+          "item": "Earthenweave Crown",
+          "where": "Pattern: Earthenweave Crown (Wowhead Forever guide)",
+          "odds": "Craft",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 254137
         }
       ]
     },
@@ -281,7 +297,7 @@
         {
           "item": "Animated Chain Necklace",
           "where": "Ramstein the Gorger, Stratholme (Undead)",
-          "odds": "12–15%",
+          "odds": "12–15% / 11.54% (Wowhead Forever)",
           "difficulty": "Medium",
           "notes": null,
           "item_id": 18723
@@ -289,7 +305,7 @@
         {
           "item": "Heart of the Fiend",
           "where": "Kirtonos the Herald, Scholomance",
-          "odds": "~20%",
+          "odds": "~20% / 18.92% (Wowhead Forever)",
           "difficulty": "Medium",
           "notes": null,
           "item_id": 13960
@@ -346,6 +362,14 @@
           "item_id": 15067
         },
         {
+          "item": "Mantle of the Scarlet Crusade",
+          "where": "Cannon Master Willey, Stratholme (Live)",
+          "odds": "18.59% (Wowhead Forever)",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 22405
+        },
+        {
           "item": "Mooncloth Shoulders",
           "where": "Tailoring 275",
           "odds": "Craft",
@@ -391,10 +415,18 @@
         {
           "item": "Soulwoven Drape",
           "where": "Vectus, Scholomance",
-          "odds": "3.55% (Wowhead Forever) / 3.3% (timesaver.gg)",
+          "odds": "3.55% (Wowhead Forever) / 3.3% (timesaver.gg) / ~4% (ConquestCapped)",
           "difficulty": "Hard",
           "notes": null,
           "item_id": 276072
+        },
+        {
+          "item": "Butcher's Apron",
+          "where": "Spirestone Butcher (rare spawn), Lower Blackrock Spire",
+          "odds": "47.14% (Wowhead Forever)",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 12608
         },
         {
           "item": "Cloak of the Cosmos",
@@ -427,13 +459,13 @@
       "name": "Chest",
       "section": "chest",
       "section_title": "Chest",
-      "blurb": "Embrace of the Wind Serpent is the top score, ahead of Robes of the Exalted on Spirit. It drops about once in 650 kills per ConquestCapped (1.96% on Wowhead Forever), so Robes of the Exalted from Baron Rivendare is the realistic chest until it drops. Feralheart Embrace would be a seventh Feralheart piece and adds no bonus. Ironfeather Breastplate scores just below Robes of the Exalted; its 2-piece bonus needs Ironfeather Shoulders, which displaces Feralheart Mantle.",
+      "blurb": "Embrace of the Wind Serpent is the top score, ahead of Robes of the Exalted on Spirit. It drops about once in 50 kills per ConquestCapped (1.96% on Wowhead Forever), so Robes of the Exalted from Baron Rivendare is the realistic chest until it drops. Feralheart Embrace would be a seventh Feralheart piece and adds no bonus. Ironfeather Breastplate scores just below Robes of the Exalted; its 2-piece bonus needs Ironfeather Shoulders, which displaces Feralheart Mantle.",
       "table": true,
       "group": null,
       "pick": {
         "item": "Embrace of the Wind Serpent",
-        "where": "Avatar of Hakkar (ConquestCapped) / Shade of Hakkar (Wowhead Forever, wowtbc.gg), Sunken Temple",
-        "odds": "~0.15% (ConquestCapped) / 1.96% (Wowhead Forever)",
+        "where": "Shade of Hakkar (ConquestCapped, Wowhead Forever, wowtbc.gg), Sunken Temple",
+        "odds": "~2% (ConquestCapped) / 1.96% (Wowhead Forever)",
         "difficulty": "Very hard",
         "notes": null,
         "item_id": 12462
@@ -454,6 +486,14 @@
           "difficulty": "Medium",
           "notes": null,
           "item_id": 15066
+        },
+        {
+          "item": "Mooncloth Vest",
+          "where": "Tailoring (Pattern: Mooncloth Vest)",
+          "odds": "Craft",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 14138
         },
         {
           "item": "Feralheart Embrace",
@@ -507,9 +547,17 @@
           "item_id": 13958
         },
         {
+          "item": "Verek's Loyal Wraps",
+          "where": "Verek, Blackrock Depths",
+          "odds": "30.66% (Wowhead Forever)",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 276884
+        },
+        {
           "item": "Bracers of Prosperity",
           "where": "King Gordok, Dire Maul North",
-          "odds": "~20%",
+          "odds": "~20% / 22.16% (Wowhead Forever) / 21% (timesaver.gg)",
           "difficulty": "Medium",
           "notes": null,
           "item_id": 18525
@@ -544,7 +592,7 @@
         {
           "item": "Wildheart Gloves",
           "where": "The Unforgiven, Stratholme (Live); BoE",
-          "odds": "—",
+          "odds": "19.03% (Wowhead Forever)",
           "difficulty": "Medium",
           "notes": null,
           "item_id": 16717
@@ -564,6 +612,14 @@
           "difficulty": "Easy",
           "notes": null,
           "item_id": 252551
+        },
+        {
+          "item": "Swarmtender's Gloves",
+          "where": "Tailoring, BoE",
+          "odds": "Craft",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 275607
         }
       ]
     },
@@ -676,6 +732,30 @@
           "item_id": 11841
         },
         {
+          "item": "Wolfshear Leggings",
+          "where": "Gizrul the Slavener, Lower Blackrock Spire",
+          "odds": "24.79% (Wowhead Forever)",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 13206
+        },
+        {
+          "item": "Living Leggings",
+          "where": "Leatherworking",
+          "odds": "Craft",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 15060
+        },
+        {
+          "item": "Tanglemoss Leggings",
+          "where": "Tendris Warpwood, Dire Maul West",
+          "odds": "22.70% (Wowhead Forever)",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 18390
+        },
+        {
           "item": "Padre's Trousers",
           "where": "Illyanna Ravenoak, Dire Maul East",
           "odds": "~25% (ForeverSpec) / 19.42% (Wowhead Forever)",
@@ -727,6 +807,30 @@
           "item_id": 13282
         },
         {
+          "item": "Faith Healer's Boots",
+          "where": "Warchief Rend Blackhand, Upper Blackrock Spire",
+          "odds": "—",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 22247
+        },
+        {
+          "item": "Boots of the Full Moon",
+          "where": "Captain Kromcrush, Dire Maul North",
+          "odds": "—",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 18507
+        },
+        {
+          "item": "Soot Encrusted Footwear",
+          "where": "Panzor the Invincible, Blackrock Depths",
+          "odds": "—",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 22245
+        },
+        {
           "item": "Wildheart Boots",
           "where": "Mother Smolderweb, Lower Blackrock Spire",
           "odds": "~14%",
@@ -763,7 +867,7 @@
       "pick": {
         "item": "Emerald Flame Ring",
         "where": "Prince Tortheldrin, Dire Maul West",
-        "odds": "~18%",
+        "odds": "~18% / 16.99% (Wowhead Forever) / 17% (timesaver.gg)",
         "difficulty": "Medium",
         "notes": null,
         "item_id": 18395
@@ -774,7 +878,7 @@
           "where": "Sothos and Jarien, Stratholme (Live), requires Brazier of Invocation",
           "odds": "1.97% (Wowhead Forever)",
           "difficulty": "Hard",
-          "notes": "Wowhead Forever tooltip lists Grand Crusader Dathrohan.",
+          "notes": "Wowhead Forever tooltip lists Grand Crusader Dathrohan. Since the Dec 1 hotfix, Jarien and Sothos loot goes to the whole party.",
           "item_id": 22334
         },
         {
@@ -800,6 +904,14 @@
           "difficulty": "Medium",
           "notes": null,
           "item_id": 284079
+        },
+        {
+          "item": "The Postmaster's Seal",
+          "where": "Postmaster Malown, Stratholme",
+          "odds": "18.44% (Wowhead Forever)",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 13392
         },
         {
           "item": "Blessed Band of Light",
@@ -840,14 +952,14 @@
         "where": "Sothos and Jarien, Stratholme (Live), requires Brazier of Invocation",
         "odds": "1.97% (Wowhead Forever)",
         "difficulty": "Hard",
-        "notes": "Wowhead Forever tooltip lists Grand Crusader Dathrohan.",
+        "notes": "Wowhead Forever tooltip lists Grand Crusader Dathrohan. Since the Dec 1 hotfix, Jarien and Sothos loot goes to the whole party.",
         "item_id": 22334
       },
       "alternatives": [
         {
           "item": "Emerald Flame Ring",
           "where": "Prince Tortheldrin, Dire Maul West",
-          "odds": "~18%",
+          "odds": "~18% / 16.99% (Wowhead Forever) / 17% (timesaver.gg)",
           "difficulty": "Medium",
           "notes": null,
           "item_id": 18395
@@ -875,6 +987,14 @@
           "difficulty": "Medium",
           "notes": null,
           "item_id": 284079
+        },
+        {
+          "item": "The Postmaster's Seal",
+          "where": "Postmaster Malown, Stratholme",
+          "odds": "18.44% (Wowhead Forever)",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 13392
         },
         {
           "item": "Blessed Band of Light",
@@ -954,7 +1074,7 @@
         {
           "item": "Heart of the Primeval",
           "where": "Primeval Elemental, The Drowned City",
-          "odds": "~36%",
+          "odds": "~36% / 34.79% (Wowhead Forever) / 35% (timesaver.gg)",
           "difficulty": "Medium",
           "notes": null,
           "item_id": 274615
@@ -974,6 +1094,14 @@
           "difficulty": "Medium",
           "notes": null,
           "item_id": 280060
+        },
+        {
+          "item": "Darkmoon Card: Blue Dragon",
+          "where": "Darkmoon Faire, Blue Dragon deck",
+          "odds": "—",
+          "difficulty": "Hard",
+          "notes": "Wowhead Forever guide lists the Darkmoon Beast Deck as not currently available.",
+          "item_id": 19288
         }
       ]
     },
@@ -1029,7 +1157,7 @@
         {
           "item": "Heart of the Primeval",
           "where": "Primeval Elemental, The Drowned City",
-          "odds": "~36%",
+          "odds": "~36% / 34.79% (Wowhead Forever) / 35% (timesaver.gg)",
           "difficulty": "Medium",
           "notes": null,
           "item_id": 274615
@@ -1049,6 +1177,14 @@
           "difficulty": "Medium",
           "notes": null,
           "item_id": 280060
+        },
+        {
+          "item": "Darkmoon Card: Blue Dragon",
+          "where": "Darkmoon Faire, Blue Dragon deck",
+          "odds": "—",
+          "difficulty": "Hard",
+          "notes": "Wowhead Forever guide lists the Darkmoon Beast Deck as not currently available.",
+          "item_id": 19288
         }
       ]
     },
@@ -1086,12 +1222,36 @@
           "item_id": 18491
         },
         {
+          "item": "Charstone Dirk",
+          "where": "Princess Theradras, Maraudon",
+          "odds": "—",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 17710
+        },
+        {
           "item": "Hammer of Revitalization",
           "where": "Isalien, Dire Maul East (summoned)",
           "odds": "5% (timesaver.gg) / 14.06% (Wowhead Forever)",
           "difficulty": "Hard",
           "notes": null,
           "item_id": 22315
+        },
+        {
+          "item": "Fist of Revelation",
+          "where": "Gortek the Apprentice (rare spawn), Blackmaw Hold",
+          "odds": "52.67% (Wowhead Forever)",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 280077
+        },
+        {
+          "item": "Hand of Edward the Odd",
+          "where": "World drop, BoE (Auction House)",
+          "odds": "Buy",
+          "difficulty": "Medium",
+          "notes": null,
+          "item_id": 2243
         }
       ]
     },
@@ -1115,7 +1275,7 @@
         {
           "item": "Thaurissan's Royal Scepter",
           "where": "Emperor Dagran Thaurissan, Blackrock Depths",
-          "odds": "~20%",
+          "odds": "~20% / 18.54% (Wowhead Forever)",
           "difficulty": "Medium",
           "notes": null,
           "item_id": 11928
@@ -1135,6 +1295,14 @@
           "difficulty": "Medium",
           "notes": null,
           "item_id": 18523
+        },
+        {
+          "item": "Lapidis Tankard of Tidesippe",
+          "where": "World drop, BoE (Auction House)",
+          "odds": "Buy",
+          "difficulty": "Medium",
+          "notes": "Use restores 2394 mana per Wowhead Forever and 1915 per ConquestCapped.",
+          "item_id": 4696
         }
       ]
     },
@@ -1180,7 +1348,7 @@
       "Quest rewards with no drop chance: Penelope's Rose (Scholomance). Fordring's Seal (Western Plaguelands) and Royal Seal of Eldre'Thalas (Dire Maul) are quest alternatives.",
       "Tier 0.5 starts with Mokvar in Orgrimmar. Each turn-in exchanges Wildheart pieces for Feralheart. Six pieces are picks: Mantle, Bindings, Gauntlets, Cord, Pants, and Sandals. The bracers are enough to begin. Keep every Wildheart drop. The chain ends at Lord Valthalak in Upper Blackrock Spire.",
       "Auction House: Jeweled Amulet of Cainwyn is a bind-on-equip world drop.",
-      "Sunken Temple: Avatar of Hakkar (Shade of Hakkar on Wowhead Forever) drops Embrace of the Wind Serpent at about 0.15–1.96%. Stratholme Undead: Baron Rivendare drops Robes of the Exalted, the chest to wear until then, plus Devout Skirt and Wildheart Kilt for the chain.",
+      "Sunken Temple: Shade of Hakkar drops Embrace of the Wind Serpent at about 1.96–2%. Stratholme Undead: Baron Rivendare drops Robes of the Exalted, the chest to wear until then, plus Devout Skirt and Wildheart Kilt for the chain.",
       "Stratholme Live: Balnazzar and trash drop Gift of the Elven Magi. Crimson Hammersmith drops the backup weapon. The Unforgiven drops Wildheart Gloves. Sothos and Jarien drop Band of Mending (requires the Brazier of Invocation).",
       "Dire Maul West: Prince Tortheldrin drops Emerald Flame Ring, and Magister Kalendris drops Mindtap Talisman. Warpwood Treant drops the Living Crown pattern. Knot Thimblejack's Cache drops the Hide of the Wild pattern.",
       "Blackrock Depths: Golem Lord Argelmach drops Second Wind, Princess Moira Bronzebeard drops the backup gloves, and Emperor Dagran Thaurissan drops the backup off-hand.",
@@ -1441,109 +1609,109 @@
     "Crafted tier pieces such as the Grovekeeper set currently have an equip limit of one.",
     "Drop rates are provisional, taken from Classic data or early Forever logs. Raids open Dec 9. Confirm tooltips in game before farming."
   ],
-  "sources_intro": "Pages were read Nov 30 and Dec 1, 2026; each row shows its own read date.",
+  "sources_intro": "Pages were read Nov 30 and Dec 2, 2026; each row shows its own read date.",
   "sources": [
     {
       "name": "ConquestCapped, Resto Druid pre-raid BiS",
       "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-druid-bis/",
-      "updated": "Nov 22, 2026",
-      "read_on": "2026-12-01"
+      "updated": "Dec 1, 2026",
+      "read_on": "2026-12-02"
     },
     {
       "name": "ConquestCapped, Tarnished Undermine Real",
       "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-tarnished-undermine-real/",
       "updated": "Nov 27, 2026",
-      "read_on": "2026-12-01"
+      "read_on": "2026-12-02"
     },
     {
       "name": "ConquestCapped, Tier 0.5 questline",
       "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-tier-0-5-questline/",
       "updated": "Nov 27, 2026",
-      "read_on": "2026-12-01"
+      "read_on": "2026-12-02"
     },
     {
       "name": "MythicSim, Resto Druid BiS",
       "url": "https://mythicsim.com/wow-forever/bis/restoration-druid",
       "updated": "engine a667dce84, client 1.60.1.70425 (no date printed)",
-      "read_on": "2026-12-01"
+      "read_on": "2026-12-02"
     },
     {
       "name": "wowforeverbislist, Resto Druid pre-BiS",
       "url": "https://wowforeverbislist.com/preraid/druid/restoration/",
-      "updated": "Dec 1, 2026",
-      "read_on": "2026-12-01"
+      "updated": "Dec 2, 2026",
+      "read_on": "2026-12-02"
     },
     {
       "name": "wow4ever, Resto Druid BiS",
       "url": "https://wow4ever.quest/en/bis/druid-restoration",
       "updated": "Nov 19, 2026",
-      "read_on": "2026-12-01"
+      "read_on": "2026-12-02"
     },
     {
       "name": "timesaver.gg, Resto Druid pre-raid BiS",
       "url": "https://timesaver.gg/tools/wow-forever/bis/druid/restoration",
       "updated": "Dec 1, 2026",
-      "read_on": "2026-12-01"
+      "read_on": "2026-12-02"
     },
     {
       "name": "ForeverSpec, Resto Druid pre-raid BiS",
       "url": "https://foreverspec.com/pre-raid-bis/druid/restoration/",
       "updated": "Nov 18, 2026",
-      "read_on": "2026-12-01"
+      "read_on": "2026-12-02"
     },
     {
       "name": "wowtbc.gg, Resto Druid BiS",
       "url": "https://wowtbc.gg/warcraftforever/bis-list/restoration-druid/",
       "updated": null,
-      "read_on": "2026-12-01"
+      "read_on": "2026-12-02"
     },
     {
       "name": "Warcraft Wiki, Pattern: Hide of the Wild",
       "url": "https://warcraft.wiki.gg/wiki/Pattern:_Hide_of_the_Wild",
       "updated": null,
-      "read_on": "2026-11-30"
+      "read_on": "2026-12-02"
     },
     {
       "name": "Wowhead (WoW: Forever), Resto Druid BiS",
       "url": "https://www.wowhead.com/forever/guide/classes/druid/restoration/bis-gear",
-      "updated": "Nov 30, 2026",
-      "read_on": "2026-12-01"
+      "updated": "Dec 1, 2026",
+      "read_on": "2026-12-02"
     },
     {
       "name": "Wowhead (WoW: Forever) item tooltips, drop chances",
       "url": "https://nether.wowhead.com/forever/tooltip/item/",
       "updated": null,
-      "read_on": "2026-12-01"
+      "read_on": "2026-12-02"
     },
     {
       "name": "warcraftmaps, Resto Druid BiS",
       "url": "https://warcraftmaps.com/bis/druid/restoration",
-      "updated": "Dec 1, 2026",
-      "read_on": "2026-12-01"
+      "updated": "Dec 2, 2026",
+      "read_on": "2026-12-02"
     },
     {
       "name": "The Forever Era, Resto Druid pre-raid BiS",
       "url": "https://theforeverera.com/en/bis/druid/restoration/pre-raid/",
-      "updated": "Nov 25, 2026",
-      "read_on": "2026-12-01"
+      "updated": "Dec 2, 2026",
+      "read_on": "2026-12-02"
     },
     {
       "name": "WoW Builds Forever, Resto Druid BiS",
       "url": "https://wowbuildsforever.com/bis/restoration-druid",
-      "updated": "Nov 16, 2026",
-      "read_on": "2026-12-01"
+      "updated": "Dec 2, 2026",
+      "read_on": "2026-12-02"
     },
     {
       "name": "Blizzard, WoW: Forever hotfixes",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-25-2026",
-      "updated": "Nov 25, 2026",
-      "read_on": "2026-12-01"
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-1-2026",
+      "updated": "Dec 1, 2026",
+      "read_on": "2026-12-02"
     },
     {
       "name": "ForeverDB, Feralheart Raiment set and item pages",
       "url": "https://foreverdb.net/set/1667",
       "updated": "client build 1.60.1.71139, extracted Dec 1, 2026",
-      "read_on": "2026-12-01"
+      "read_on": "2026-12-02"
     },
     {
       "name": "Blizzard Game Data API, static-forever-us item sets",
@@ -1555,16 +1723,28 @@
       "name": "Swing Timer, WoW Forever stat weights (% of BiS)",
       "url": "https://swingtimer.com/wow-forever/stat-weights/",
       "updated": "Dec 1, 2026",
-      "read_on": "2026-12-01"
+      "read_on": "2026-12-02"
     },
     {
       "name": "SixtySim, Resto Druid pre-raid gear",
       "url": "https://sixtysim.com/guides/druid/restoration/gear/",
       "updated": "Nov 28, 2026",
-      "read_on": "2026-12-01"
+      "read_on": "2026-12-02"
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-02",
+      "title": "Daily source refresh",
+      "changes": [
+        "Picks and set decisions unchanged.",
+        "Embrace of the Wind Serpent drops from Shade of Hakkar, Sunken Temple. Odds are about 2% (ConquestCapped) and 1.96% (Wowhead Forever), about once in 50 kills.",
+        "Wowhead Forever drop rates added for Animated Chain Necklace, Wildheart Gloves, Bracers of Prosperity, Emerald Flame Ring, Heart of the Fiend, Thaurissan's Royal Scepter, Heart of the Primeval, and the Living Crown pattern. Soulwoven Drape also lists about 4% (ConquestCapped).",
+        "Band of Mending: since the Dec 1 hotfix, Jarien and Sothos loot goes to the whole party.",
+        "New alternatives: Bad Hat and Earthenweave Crown (head); Mantle of the Scarlet Crusade (shoulders); Butcher's Apron (back); Mooncloth Vest (chest); Verek's Loyal Wraps (wrists); Swarmtender's Gloves (hands); Wolfshear Leggings, Living Leggings, and Tanglemoss Leggings (legs); Faith Healer's Boots, Boots of the Full Moon, and Soot Encrusted Footwear (feet); The Postmaster's Seal (rings); Darkmoon Card: Blue Dragon (trinkets); Fist of Revelation, Hand of Edward the Odd, and Charstone Dirk (main hand); Lapidis Tankard of Tidesippe (off hand).",
+        "Stats added for 19 items from Wowhead Forever tooltips."
+      ]
+    },
     {
       "date": "2026-12-01",
       "title": "Unpriced items show ??% of BiS",
