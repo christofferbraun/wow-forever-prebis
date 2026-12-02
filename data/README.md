@@ -106,6 +106,8 @@ Dates are `YYYY-MM-DD` unless a source's own update line is not a plain date (`s
 
 Weights are healing-equivalents per point (`crit_pct` per 1% crit). `proc_chance` is the chance per cast used for a mana proc whose text prints no chance; it is an estimate until Forever publishes a rate. Change them only from a Forever source, update `source`, the README "% of BiS" section, and the changelog. The page computes every % from `items.json` at load, so a stat refresh updates the badges with no other edit. Method details are in the top-level README.
 
+A spellcast Spirit proc ("N% chance on spellcast to increase Spirit by X for D sec") is priced in `assets/score.js`. It uses these weights for the Spirit and `casts_per_second` for the cast rate. No internal cooldown: a proc during the buff restarts it, and uptime is `1 - exp(-casts_per_second × chance × duration)`. That uptime times the Spirit amount is the average Spirit. The score is an estimate, because the cast rate is an assumption. A line that prints "once per N sec" or a cooldown is not priced. Do not invent a separate Spirit-to-healing conversion; the Spirit weight is the conversion.
+
 ## `sets[]`
 
 ```json
@@ -121,7 +123,7 @@ Weights are healing-equivalents per point (`crit_pct` per 1% crit). `proc_chance
 ```
 
 - `pieces` are the set items as named on the Forever source; names that appear in a slot table are linked on the page.
-- `picks` are the pieces that are slot picks. The page marks bonuses with `count` at or below `picks.length` as active. The % of BiS badges read `picks` and `bonuses` too: a bonus is priced only when its text has `N mana per 5`, `+N healing` / `+N damage and healing`, `+N Spirit`, or a mana proc (`chance … to restore N mana`).
+- `picks` are the pieces that are slot picks. The page marks bonuses with `count` at or below `picks.length` as active. The % of BiS badges read `picks` and `bonuses` too: a bonus is priced only when its text has `N mana per 5`, `+N healing` / `+N damage and healing`, `+N Spirit`, a mana proc (`chance … to restore N mana`), or a Spirit proc (`N% chance on spellcast to increase Spirit by X for D sec`, with no printed cooldown).
 - `bonuses` come from a Forever source (ForeverDB set page, Forever Wowhead tooltip, or the `static-forever-us` item-set endpoint). Never Classic Era or Season of Discovery set text.
 - `decision` states the outcome and the numbers behind it in neutral copy.
 
@@ -129,7 +131,7 @@ Weights are healing-equivalents per point (`crit_pct` per 1% crit). `proc_chance
 
 Count set bonuses before choosing a pick. Picks are ranked by the `scoring` weights; see "Picks are ranked by score" in the top-level README.
 
-1. Score every combination of the items listed in the armor slots, adding every bonus each set's piece count reaches (procs at `scoring.proc_chance` when the text prints no chance).
+1. Score every combination of the items listed in the armor slots, adding every bonus each set's piece count reaches (a mana proc at `scoring.proc_chance` when the text prints no chance; a Spirit proc at the uptime in the scoring section).
 2. The highest total sets the picks. Set pieces are picks only when the set total wins against the best non-set items.
 3. Put the winning total and the runner-up totals in `sets[].decision`, set `sets[].picks`, and note the trade-off in each affected slot `blurb`.
 4. Re-run this whenever stats, weights, a slot pool, or a set changes. Swapping one piece can drop a bonus tier.

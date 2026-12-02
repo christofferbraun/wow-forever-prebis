@@ -38,6 +38,23 @@ var PrebisScore = (function () {
     } else if (kind.indexOf("CRIT") !== -1) t.crit += value;
   }
 
+  // Average Spirit from "N% chance on spellcast to increase Spirit by X for D sec".
+  // Forever prints an internal cooldown as "once per N sec" or a cooldown; those stay unpriced.
+  // With no cooldown the equip spell keeps rolling, and a proc during the buff restarts it,
+  // so the buff is up when at least one proc fell in the last D seconds:
+  // 1 - exp(-casts_per_second * chance * D). The cast rate is the list's assumption, so this is an estimate.
+  function spiritProc(line, cfg) {
+    var m = /(\d+(?:\.\d+)?)%\s*chance\s+on\s+(?:successful\s+)?spell\s*cast\s+to\s+increase\s+(?:your\s+)?spirit\s+by\s+(\d+)\s+for\s+(\d+)\s+sec/i.exec(line);
+    if (!m) return null;
+    if (/once per|\bcooldown\b/i.test(line)) return { blocked: true };
+    if (!(cfg.casts > 0)) return { blocked: true };
+    var chance = num(m[1]) / 100;
+    var duration = num(m[3]);
+    if (!(chance > 0) || !(duration > 0)) return { blocked: true };
+    var uptime = 1 - Math.exp(-cfg.casts * chance * duration);
+    return { spirit: num(m[2]) * uptime };
+  }
+
   // One effect sentence. Use effects are averaged over one use per fight.
   function absorbEffect(t, text, cfg) {
     var line = String(text || "");
@@ -90,6 +107,16 @@ var PrebisScore = (function () {
       if (!t.healFromStats) t.heal += num(m[1]);
       return;
     }
+    var spiProc = spiritProc(line, cfg);
+    if (spiProc) {
+      if (spiProc.blocked) {
+        t.unscored = true;
+        return;
+      }
+      t.spi += spiProc.spirit;
+      t.estimate = true;
+      return;
+    }
     if (lower.trim()) t.unscored = true;
   }
 
@@ -125,12 +152,18 @@ var PrebisScore = (function () {
     var mp5 = /(\d+) mana per 5/i.exec(line);
     var spi = /\+(\d+) spirit/i.exec(line);
     var proc = /chance to restore (\d+) mana|chance on spell ?cast to restore (\d+) mana/i.exec(line);
-    if (!heal && !mp5 && !spi && !proc) return null;
+    var spiProc = spiritProc(line, cfg);
+    if (spiProc && spiProc.blocked) return null;
+    if (!heal && !mp5 && !spi && !proc && !(spiProc && spiProc.spirit)) return null;
     var value = 0;
     var estimate = false;
     if (heal) value += num(heal[1]) * cfg.healing;
     if (mp5) value += num(mp5[1]) * cfg.mp5;
     if (spi) value += num(spi[1]) * cfg.spirit;
+    if (spiProc && spiProc.spirit) {
+      value += spiProc.spirit * cfg.spirit;
+      estimate = true;
+    }
     if (proc) {
       var printed = /(\d+(?:\.\d+)?)% chance/i.exec(line);
       var chance = printed ? num(printed[1]) / 100 : cfg.proc;

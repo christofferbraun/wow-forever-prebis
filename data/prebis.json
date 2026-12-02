@@ -7,7 +7,7 @@
     "race": "Tauren",
     "updated": "2026-12-02",
     "raid_open": "2026-12-09",
-    "summary": "Compiled from twelve Forever guides dated Nov 18 – Dec 2, 2026. Each slot's pick is its highest score under the % of BiS weights after set bonuses; the guides' own picks are noted in the slot text. Eight slots come from the Tier 0.5 chain or Pix Xizzix."
+    "summary": "Compiled from twelve Forever guides dated Nov 18 – Dec 2, 2026. Each slot's pick is its highest score under the % of BiS weights after set bonuses; the guides' own picks are noted in the slot text. Seven slots come from the Tier 0.5 chain or Pix Xizzix."
   },
   "difficulty_legend": {
     "intro": "Easy: quest or vendor, typically a day or two. Medium: one dungeon drop at 15% or higher, or a buyable craft. Hard: a long chain, a drop under 15%, or an expensive craft. Very hard: drop rate under 2%.",
@@ -53,7 +53,7 @@
       "url": "https://swingtimer.com/wow-forever/stat-weights/",
       "date": "2026-12-01"
     },
-    "note": "Picks are the top score in each slot after set bonuses; rings and trinkets compare with the Ring 1 and Trinket 1 pick. Set bonuses are in the %: −6-pc means the swap loses the Feralheart 6-piece bonus (+23 healing). The Feralheart 4-piece mana proc is valued at the Classic 2% chance per cast, about 10 mp5, as an estimate. ≈ marks estimates, including use effects averaged over one use in a 5-minute fight. — means the item has no stats on file or an effect the model cannot price."
+    "note": "Picks are the top score in each slot after set bonuses; rings and trinkets compare with the Ring 1 and Trinket 1 pick. Set bonuses are in the %: −6-pc means the swap loses the Feralheart 6-piece bonus (+23 healing). The Feralheart 4-piece mana proc is valued at the Classic 2% chance per cast, about 10 mp5, as an estimate. A Spirit proc uses the printed chance and duration and no internal cooldown, at half a cast per second, with a new proc restarting the buff; that average Spirit uses the same Spirit weight. ≈ marks estimates, including that proc and use effects averaged over one use in a 5-minute fight. ??% means the item has no stats on file or an effect the model cannot price."
   },
   "at_a_glance": [
     {
@@ -155,10 +155,10 @@
     {
       "slot": "Trinket 1",
       "slot_id": "trinket-1",
-      "pick": "Serenity Field",
-      "where": "Pix Xizzix, Booty Bay",
-      "odds": "125 Reals",
-      "difficulty": "Easy"
+      "pick": "Darkmoon Card: Blue Dragon",
+      "where": "Darkmoon Faire, Blue Dragon deck",
+      "odds": "—",
+      "difficulty": "Hard"
     },
     {
       "slot": "Trinket 2",
@@ -1027,18 +1027,26 @@
       "name": "Trinket 1",
       "section": "trinkets",
       "section_title": "Trinkets",
-      "blurb": "Serenity Field and Second Wind are the two top scores; both are use effects, averaged over one use in a 5-minute fight. Serenity Field is the Trinket 2 pick on four lists, and Second Wind is the pick on MythicSim. Royal Seal of Eldre'Thalas, a Druid quest reward on nearly every list, scores lower because its Spirit only works in Forest and Grassland areas. Ankh of Life and Lucky Shovelnose Tuft are the ConquestCapped trinket picks. Their Spirit alone (12 and 11) scores 35.3 and 32.3, above Serenity Field's 31.6, but their use effects (a direct heal; a dodge bonus) are not priced by the model, so both show ??% of BiS and are listed last.",
+      "blurb": "Darkmoon Card: Blue Dragon is the top score. Its Forever effect is a 3% chance on spellcast to gain 150 Spirit for 15 seconds, with no internal cooldown. At half a cast per second, and with a new proc restarting the buff, that averages 30.2 Spirit, worth 88.9 healing. Serenity Field (31.6) and Second Wind (26.4) are the next two scores; both are use effects, averaged over one use in a 5-minute fight. The Blue Dragon deck is listed as not currently available, so Serenity Field is the trinket to wear until the card can be turned in. Serenity Field is the Trinket 2 pick on four lists, and Second Wind is the pick on MythicSim. Royal Seal of Eldre'Thalas, a Druid quest reward on nearly every list, scores lower because its Spirit only works in Forest and Grassland areas. Ankh of Life and Lucky Shovelnose Tuft are the ConquestCapped trinket picks. Their Spirit alone (12 and 11) scores 35.3 and 32.3, above Serenity Field's 31.6, but their use effects (a direct heal; a dodge bonus) are not priced by the model, so both show ??% of BiS and are listed last.",
       "table": true,
       "group": "trinkets",
       "pick": {
-        "item": "Serenity Field",
-        "where": "Pix Xizzix, Booty Bay",
-        "odds": "125 Reals",
-        "difficulty": "Easy",
-        "notes": null,
-        "item_id": 272439
+        "item": "Darkmoon Card: Blue Dragon",
+        "where": "Darkmoon Faire, Blue Dragon deck",
+        "odds": "—",
+        "difficulty": "Hard",
+        "notes": "Wowhead Forever guide lists the Darkmoon Beast Deck as not currently available.",
+        "item_id": 19288
       },
       "alternatives": [
+        {
+          "item": "Serenity Field",
+          "where": "Pix Xizzix, Booty Bay",
+          "odds": "125 Reals",
+          "difficulty": "Easy",
+          "notes": null,
+          "item_id": 272439
+        },
         {
           "item": "Second Wind",
           "where": "Golem Lord Argelmach, Blackrock Depths",
@@ -1094,14 +1102,6 @@
           "difficulty": "Medium",
           "notes": null,
           "item_id": 280060
-        },
-        {
-          "item": "Darkmoon Card: Blue Dragon",
-          "where": "Darkmoon Faire, Blue Dragon deck",
-          "odds": "—",
-          "difficulty": "Hard",
-          "notes": "Wowhead Forever guide lists the Darkmoon Beast Deck as not currently available.",
-          "item_id": 19288
         }
       ]
     },
@@ -1122,6 +1122,14 @@
         "item_id": 11819
       },
       "alternatives": [
+        {
+          "item": "Darkmoon Card: Blue Dragon",
+          "where": "Darkmoon Faire, Blue Dragon deck",
+          "odds": "—",
+          "difficulty": "Hard",
+          "notes": "Wowhead Forever guide lists the Darkmoon Beast Deck as not currently available.",
+          "item_id": 19288
+        },
         {
           "item": "Serenity Field",
           "where": "Pix Xizzix, Booty Bay",
@@ -1177,14 +1185,6 @@
           "difficulty": "Medium",
           "notes": null,
           "item_id": 280060
-        },
-        {
-          "item": "Darkmoon Card: Blue Dragon",
-          "where": "Darkmoon Faire, Blue Dragon deck",
-          "odds": "—",
-          "difficulty": "Hard",
-          "notes": "Wowhead Forever guide lists the Darkmoon Beast Deck as not currently available.",
-          "item_id": 19288
         }
       ]
     },
@@ -1353,7 +1353,7 @@
       "Dire Maul West: Prince Tortheldrin drops Emerald Flame Ring, and Magister Kalendris drops Mindtap Talisman. Warpwood Treant drops the Living Crown pattern. Knot Thimblejack's Cache drops the Hide of the Wild pattern.",
       "Blackrock Depths: Golem Lord Argelmach drops Second Wind, Princess Moira Bronzebeard drops the backup gloves, and Emperor Dagran Thaurissan drops the backup off-hand.",
       "Blackrock Spire: Gizrul the Slavener and Mother Smolderweb drop Wildheart pieces and close alternatives. Upper Blackrock Spire finishes the chain.",
-      "Tarnished Undermine Real order: Idol of Synthesis (50), then Serenity Field (125). Caretaker's Cord (100) and Blessed Band of Light (75) are alternatives. The cap is 250."
+      "Tarnished Undermine Real order: Idol of Synthesis (50), then Serenity Field (125), the trinket to wear until Darkmoon Card: Blue Dragon is available. Caretaker's Cord (100) and Blessed Band of Light (75) are alternatives. The cap is 250."
     ]
   },
   "sets_intro": "Set bonuses are counted before a pick is made: every combination of set and non-set items in the armor slots is scored, bonuses included, and the highest total sets the picks. Each set below lists its pieces, its Forever bonuses, and whether the list uses it. Pieces that are picks are marked.",
@@ -1726,6 +1726,18 @@
       "read_on": "2026-12-02"
     },
     {
+      "name": "ForeverDB, Darkmoon Card: Blue Dragon",
+      "url": "https://foreverdb.net/item/19288-darkmoon-card-blue-dragon",
+      "updated": "client build 1.60.1.71139, extracted Dec 1, 2026",
+      "read_on": "2026-12-02"
+    },
+    {
+      "name": "Foreverdiff, Aura of the Blue Dragon (spells 23688 and 23684)",
+      "url": "https://foreverdiff.com/spells/aura-of-the-blue-dragon-23688/",
+      "updated": "build 1.60.1.71139, Nov 26, 2026",
+      "read_on": "2026-12-02"
+    },
+    {
       "name": "SixtySim, Resto Druid pre-raid gear",
       "url": "https://sixtysim.com/guides/druid/restoration/gear/",
       "updated": "Nov 28, 2026",
@@ -1733,6 +1745,15 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-02",
+      "title": "Spirit procs are priced",
+      "changes": [
+        "A spellcast proc that grants Spirit is scored as average Spirit: the printed chance and duration, no internal cooldown, half a cast per second, and a new proc restarts the buff. That Spirit uses the same 2.94 healing weight as every other Spirit point.",
+        "Darkmoon Card: Blue Dragon scores 88.9 and is the Trinket 1 pick, ahead of Serenity Field at 31.6. Trinket 2 stays Second Wind (26.4). The deck is still listed as not currently available, so Serenity Field is the trinket to wear until the card can be turned in.",
+        "Fist of Revelation, Hand of Edward the Odd, and Lapidis Tankard of Tidesippe stay at ??% of BiS."
+      ]
+    },
     {
       "date": "2026-12-02",
       "title": "Daily source refresh",
