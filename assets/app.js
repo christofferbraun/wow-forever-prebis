@@ -5,6 +5,8 @@
   var app = document.getElementById("app");
   var WIDE = window.matchMedia("(min-width: 900px)");
   var scoring = { cfg: null, sets: new Map() };
+  var glanceView = { sort: "slot", dir: "asc", location: "" };
+  var glanceFocus = "";
 
   var BLIZZARD_SLOT = {
     HEAD: "head",
@@ -237,6 +239,58 @@
       }
     });
     return out;
+  }
+
+  function dungeonName(text) {
+    var lower = String(text || "").toLowerCase();
+    // The Living Crown line names Warpwood Treant in Dire Maul; that mob is the east wing.
+    if (/warpwood treant/.test(lower)) return "Dire Maul East";
+    if (/dire maul east/.test(lower)) return "Dire Maul East";
+    if (/dire maul west/.test(lower)) return "Dire Maul West";
+    if (/dire maul north/.test(lower)) return "Dire Maul North";
+    if (/lower blackrock spire/.test(lower)) return "Lower Blackrock Spire";
+    if (/upper blackrock spire/.test(lower)) return "Upper Blackrock Spire";
+    if (/blackrock depths/.test(lower)) return "Blackrock Depths";
+    if (/stratholme\s*\(\s*undead\s*\)/.test(lower) || /stratholme undead/.test(lower)) return "Stratholme Undead";
+    // Undead is always marked. An unmarked Stratholme line is the live side.
+    if (/stratholme/.test(lower)) return "Stratholme Live";
+    if (/scholomance/.test(lower)) return "Scholomance";
+    if (/sunken temple/.test(lower)) return "Sunken Temple";
+    if (/maraudon/.test(lower)) return "Maraudon";
+    if (/blackmaw hold/.test(lower)) return "Blackmaw Hold";
+    if (/drowned city/.test(lower)) return "The Drowned City";
+    if (/western plaguelands/.test(lower)) return "Western Plaguelands";
+    if (/dire maul\b/.test(lower)) return "Dire Maul";
+    return "";
+  }
+
+  function itemLocation(where, odds) {
+    var text = String(where || "");
+    var lower = text.toLowerCase();
+    var oddsText = String(odds || "").trim();
+    if (/tier\s*0\.5/.test(lower)) return "Tier 0.5 quest";
+    if (/darkmoon faire/.test(lower)) return "Darkmoon Faire";
+    if (/auction house/.test(lower) || /world drop/.test(lower)) return "Auction House";
+    if (/pix xizzix/.test(lower) || /\breals?\b/.test(lower) || /\breals?\b/i.test(oddsText)) return "Reals vendor";
+    if (/^\s*(druid\s+)?quest\b/i.test(text) || /^quest$/i.test(oddsText)) return "Quest";
+    if (/^rep$/i.test(oddsText) || /\brep\b/i.test(text)) return "Reputation";
+    var dungeon = dungeonName(text);
+    var pattern = /\bpattern\b/.test(lower);
+    var crafted = /leatherworking|tailoring|enchanting|blacksmithing|alchemy/.test(lower) || /^craft$/i.test(oddsText);
+    if (pattern && dungeon) return dungeon + " (pattern)";
+    if (dungeon) return dungeon;
+    if (crafted || pattern) return "Crafted";
+    return "Other";
+  }
+
+  function difficultyRank(value) {
+    var text = String(value || "").toLowerCase();
+    var rank = 0;
+    if (text.indexOf("very hard") !== -1) rank = Math.max(rank, 4);
+    if (/\bhard\b/.test(text)) rank = Math.max(rank, 3);
+    if (text.indexOf("medium") !== -1) rank = Math.max(rank, 2);
+    if (text.indexOf("easy") !== -1) rank = Math.max(rank, 1);
+    return rank;
   }
 
   function diffMarkup(difficulty) {
@@ -499,52 +553,114 @@
       .sort(function (a, b) { return (b.result ? b.result.ratio : -1) - (a.result ? a.result.ratio : -1); });
   }
 
+  function glanceLocation(row, slot) {
+    if (slot && slot.pick && (!row.pick_parts || row.pick_parts.length < 2) && norm(slot.pick.item) === norm(row.pick)) {
+      return itemLocation(slot.pick.where, slot.pick.odds);
+    }
+    return itemLocation(row.where, row.odds);
+  }
+
+  function sortAria(key) {
+    if (glanceView.sort !== key) return "none";
+    return glanceView.dir === "desc" ? "descending" : "ascending";
+  }
+
   function renderGlance(guide, assignment, catalog, db) {
     var bySlot = new Map();
     guide.slots.forEach(function (slot) { bySlot.set(slot.id, slot); });
     var groupRank = {};
-    var rows = guide.at_a_glance
-      .map(function (row) {
-        var slot = bySlot.get(row.slot_id);
-        var on = assignment.has(row.slot_id);
-        var pickHtml;
-        if (row.pick_parts && row.pick_parts.length) {
-          pickHtml = row.pick_parts.map(function (name) { return itemLink(catalog.get(norm(name)) || { item: name }); }).join(" → ");
-        } else {
-          pickHtml = itemLink(catalog.get(norm(row.pick)) || { item: row.pick });
+    var models = guide.at_a_glance.map(function (row, index) {
+      var slot = bySlot.get(row.slot_id);
+      var on = assignment.has(row.slot_id);
+      var pickHtml;
+      if (row.pick_parts && row.pick_parts.length) {
+        pickHtml = row.pick_parts.map(function (name) { return itemLink(catalog.get(norm(name)) || { item: name }); }).join(" → ");
+      } else {
+        pickHtml = itemLink(catalog.get(norm(row.pick)) || { item: row.pick });
+      }
+      var altHtml = '<span class="muted">—</span>';
+      if (slot) {
+        var members = groupOf(slot, guide.slots);
+        var tableSlot = members.filter(function (m) { return m.table; })[0] || members[0];
+        var groupPicks = new Set(members.map(function (m) { return norm(m.pick.item); }));
+        var key = slot.group || slot.id;
+        var rank = groupRank[key] || 0;
+        groupRank[key] = rank + 1;
+        (row.pick_parts || []).forEach(function (name) { groupPicks.add(norm(name)); });
+        var alts = scoredAlts(slot, tableSlot.pick, groupPicks, db);
+        var best = alts[rank];
+        if (best) {
+          var badge = pctHtml(best.result);
+          altHtml = '<span class="galt-label">Best alternative: </span>' + itemLink(best.item) + badge;
         }
-        var altHtml = '<span class="muted">—</span>';
-        if (slot) {
-          var members = groupOf(slot, guide.slots);
-          var tableSlot = members.filter(function (m) { return m.table; })[0] || members[0];
-          var groupPicks = new Set(members.map(function (m) { return norm(m.pick.item); }));
-          var key = slot.group || slot.id;
-          var rank = groupRank[key] || 0;
-          groupRank[key] = rank + 1;
-          (row.pick_parts || []).forEach(function (name) { groupPicks.add(norm(name)); });
-          var alts = scoredAlts(slot, tableSlot.pick, groupPicks, db);
-          var best = alts[rank];
-          if (best) {
-            var badge = pctHtml(best.result);
-            altHtml = '<span class="galt-label">Best alternative: </span>' + itemLink(best.item) + badge;
-          }
-        }
-        var section = slot ? slot.section : row.slot_id;
-        return (
-          '<div class="grow"><span class="state' + (on ? " on" : "") + '">' + (on ? "Filled" : "Open") + "</span>" +
-          '<a class="gslot" href="#slot-' + esc(section) + '">' + esc(row.slot) + "</a>" +
-          '<span class="gpick">' + pickHtml + "</span>" +
-          '<span class="gwhere" title="' + esc(row.where + " · " + row.odds) + '">' + esc(row.where) + ' <span class="muted">· ' + esc(row.odds) + "</span></span>" +
-          '<span class="gdiff">' + diffMarkup(row.difficulty) + "</span>" +
-          '<span class="galt">' + altHtml + "</span></div>"
-        );
-      })
-      .join("");
+      }
+      return {
+        index: index,
+        row: row,
+        slot: slot,
+        on: on,
+        location: glanceLocation(row, slot),
+        pickHtml: pickHtml,
+        altHtml: altHtml,
+        section: slot ? slot.section : row.slot_id
+      };
+    });
+
+    var seenLoc = {};
+    var locations = [];
+    models.forEach(function (model) {
+      if (seenLoc[model.location]) return;
+      seenLoc[model.location] = true;
+      locations.push(model.location);
+    });
+    locations.sort(function (a, b) { return a.localeCompare(b); });
+    if (glanceView.location && !seenLoc[glanceView.location]) glanceView.location = "";
+
+    var dir = glanceView.dir === "desc" ? -1 : 1;
+    var shown = models.filter(function (model) {
+      return !glanceView.location || model.location === glanceView.location;
+    });
+    shown.sort(function (a, b) {
+      var cmp = 0;
+      if (glanceView.sort === "location") cmp = a.location.localeCompare(b.location);
+      else if (glanceView.sort === "difficulty") cmp = difficultyRank(a.row.difficulty) - difficultyRank(b.row.difficulty);
+      else if (glanceView.sort === "status") cmp = (a.on ? 1 : 0) - (b.on ? 1 : 0);
+      else cmp = a.index - b.index;
+      if (cmp === 0) cmp = a.index - b.index;
+      return cmp * dir;
+    });
+
+    var options = '<option value="">All</option>' + locations.map(function (loc) {
+      return '<option value="' + esc(loc) + '"' + (loc === glanceView.location ? " selected" : "") + ">" + esc(loc) + "</option>";
+    }).join("");
+    var rows = shown.map(function (model) {
+      var row = model.row;
+      var source = row.where + " · " + row.odds;
+      return (
+        '<div class="grow" data-slot="' + esc(row.slot) + '" data-location="' + esc(model.location) + '" data-status="' + (model.on ? "Filled" : "Open") + '" data-difficulty="' + esc(row.difficulty) + '">' +
+        '<span class="state' + (model.on ? " on" : "") + '">' + (model.on ? "Filled" : "Open") + "</span>" +
+        '<a class="gslot" href="#slot-' + esc(model.section) + '">' + esc(row.slot) + "</a>" +
+        '<span class="gpick">' + model.pickHtml + "</span>" +
+        '<span class="gloc"><span class="gloc-label">Location </span>' + esc(model.location) + "</span>" +
+        '<span class="gwhere" title="' + esc(source) + '">' + esc(row.where) + ' <span class="muted">· ' + esc(row.odds) + "</span></span>" +
+        '<span class="gdiff">' + diffMarkup(row.difficulty) + "</span>" +
+        '<span class="galt">' + model.altHtml + "</span></div>"
+      );
+    }).join("");
+    var empty = shown.length ? "" : '<p class="note glance-empty">No pieces in this location.</p>';
     return (
-      '<section class="block" id="glance"><h2>At a glance</h2>' +
-      '<div class="glance"><div class="grow ghead" aria-hidden="true"><span></span><span>Slot</span><span>Pick</span><span>Source</span><span>Difficulty</span><span>Best alternative</span></div>' +
+      '<section class="block" id="glance"><div class="glance-bar"><h2>At a glance</h2>' +
+      '<label class="loc-filter" for="glance-location">Location <select id="glance-location">' + options + "</select></label></div>" +
+      '<div class="glance"><div class="grow ghead">' +
+      '<button type="button" class="gsort ga-state" data-sort="status" aria-sort="' + sortAria("status") + '">Status</button>' +
+      '<button type="button" class="gsort ga-slot" data-sort="slot" aria-sort="' + sortAria("slot") + '">Slot</button>' +
+      '<span class="gstatic ga-pick">Pick</span>' +
+      '<button type="button" class="gsort ga-loc" data-sort="location" aria-sort="' + sortAria("location") + '">Location</button>' +
+      '<span class="gstatic ga-where">Source</span>' +
+      '<button type="button" class="gsort ga-diff" data-sort="difficulty" aria-sort="' + sortAria("difficulty") + '">Difficulty</button>' +
+      '<span class="gstatic ga-alt">Best alternative</span></div>' +
       rows +
-      "</div></section>"
+      "</div>" + empty + "</section>"
     );
   }
 
@@ -914,8 +1030,36 @@
         render(guide, character, itemDb, owned);
       });
     }
+    var locSelect = document.getElementById("glance-location");
+    if (locSelect) {
+      locSelect.addEventListener("change", function () {
+        glanceView.location = locSelect.value;
+        glanceFocus = "filter";
+        render(guide, character, itemDb, owned);
+      });
+    }
+    app.querySelectorAll(".ghead button[data-sort]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var key = button.getAttribute("data-sort");
+        if (glanceView.sort === key) glanceView.dir = glanceView.dir === "asc" ? "desc" : "asc";
+        else {
+          glanceView.sort = key;
+          glanceView.dir = "asc";
+        }
+        glanceFocus = "sort:" + key;
+        render(guide, character, itemDb, owned);
+      });
+    });
     applyWide();
     if (scrollY) window.scrollTo(0, scrollY);
+    if (glanceFocus.indexOf("sort:") === 0) {
+      var sortBtn = app.querySelector('.ghead button[data-sort="' + glanceFocus.slice(5) + '"]');
+      if (sortBtn) sortBtn.focus();
+    } else if (glanceFocus === "filter") {
+      var filterEl = document.getElementById("glance-location");
+      if (filterEl) filterEl.focus();
+    }
+    glanceFocus = "";
   }
 
   function fetchJson(path) {

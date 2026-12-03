@@ -258,21 +258,47 @@ details > summary::-webkit-details-marker { display: none; }
 
 .intro-meta { margin-top: 0.45rem; }
 
-.glance { margin-top: 0.45rem; }
+.glance-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}
+.loc-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.loc-filter select {
+  background: #1a1a1a;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.28rem 0.4rem;
+  max-width: min(16rem, 70vw);
+}
+.glance { margin-top: 0.35rem; }
 .grow {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
     "slot state"
     "pick pick"
+    "loc loc"
+    "where where"
     "alt diff";
-  gap: 0.1rem 0.6rem;
+  gap: 0.12rem 0.6rem;
   padding: 0.5rem 0;
   border-top: 1px solid var(--line);
   align-items: baseline;
 }
 .grow > .state { grid-area: state; justify-self: end; }
-.gdiff { justify-self: end; }
+.gdiff { grid-area: diff; justify-self: end; font-size: 0.88rem; }
 .gslot {
   grid-area: slot;
   color: var(--muted);
@@ -282,13 +308,54 @@ details > summary::-webkit-details-marker { display: none; }
   text-transform: uppercase;
   text-decoration: none;
 }
-.gpick { grid-area: pick; font-weight: 600; min-width: 0; overflow-wrap: break-word; }
-.gwhere { display: none; }
-.gdiff { grid-area: diff; font-size: 0.88rem; }
-.galt { grid-area: alt; min-width: 0; color: var(--muted); font-size: 0.9rem; }
+.gpick, .gloc, .gwhere, .galt { min-width: 0; overflow-wrap: break-word; }
+.gpick { grid-area: pick; font-weight: 600; }
+.gloc { grid-area: loc; font-size: 0.9rem; }
+.gloc-label {
+  margin-right: 0.4rem;
+  color: var(--faint);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.gwhere { display: block; grid-area: where; color: var(--muted); }
+.galt { grid-area: alt; color: var(--muted); font-size: 0.9rem; }
 .galt a { color: var(--muted); }
 .galt .pct { margin-left: 0.35rem; }
-.grow.ghead { display: none; }
+.ga-state { grid-area: state; }
+.ga-slot { grid-area: slot; }
+.ga-pick { grid-area: pick; }
+.ga-loc { grid-area: loc; }
+.ga-where { grid-area: where; }
+.ga-diff { grid-area: diff; }
+.ga-alt { grid-area: alt; }
+.grow.ghead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.85rem;
+  align-items: center;
+  border-top: 0;
+  padding: 0.1rem 0 0.2rem;
+  color: var(--faint);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.grow.ghead .gstatic { display: none; }
+.ghead button {
+  background: none;
+  border: 0;
+  padding: 0.35rem 0;
+  min-height: 44px;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+.ghead button:hover { color: var(--text); }
+.ghead button[aria-sort="ascending"]::after { content: " \2191"; }
+.ghead button[aria-sort="descending"]::after { content: " \2193"; }
 
 .slot-tools { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.85rem 0 0.35rem; }
 .tools { display: flex; gap: 1rem; }
@@ -326,15 +393,25 @@ details > summary::-webkit-details-marker { display: none; }
   }
   .grow, .grow.ghead {
     display: grid;
-    grid-template-columns: 3.6rem 5.4rem minmax(0, 1.25fr) minmax(0, 1.5fr) 6.4rem minmax(0, 1.35fr);
-    grid-template-areas: "state slot pick where diff alt";
-    column-gap: 0.7rem;
-    padding: 0.3rem 0;
+    grid-template-columns: 4.2rem 5.6rem minmax(0, 1.15fr) 12.2rem minmax(0, 1.55fr) 6.4rem minmax(0, 1.2fr);
+    grid-template-areas: "state slot pick loc where diff alt";
+    column-gap: 0.65rem;
+    padding: 0.35rem 0;
   }
-  .grow.ghead { color: var(--faint); font-size: 0.75rem; font-weight: 600; border-top: 0; padding-bottom: 0.15rem; }
+  .grow.ghead {
+    color: var(--faint);
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-top: 0;
+    padding-bottom: 0.15rem;
+    gap: 0;
+  }
+  .grow.ghead .gstatic { display: block; min-width: 0; overflow-wrap: break-word; }
+  .ghead button { min-height: 0; padding: 0; }
   .gslot { color: var(--text); font-size: inherit; font-weight: 500; letter-spacing: 0; text-transform: none; }
-  .gwhere { display: block; grid-area: where; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .gpick, .galt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gloc { font-size: inherit; }
+  .gloc-label { display: none; }
+  .gwhere { color: var(--muted); }
   .gdiff { font-size: inherit; justify-self: start; }
   .galt-label { display: none; }
   .grow > .state { justify-self: start; }
