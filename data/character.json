@@ -1,10 +1,10 @@
 {
-  "synced_at": "2026-12-02T10:48:26Z",
+  "synced_at": "2026-12-03T13:20:53Z",
   "name": "Goballistic Prfrslifeafk",
   "region": "US",
   "ruleset": "Normal",
-  "level": 56,
-  "last_login": 1796193581000,
+  "level": 57,
+  "last_login": 1796278485000,
   "armory": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/goballistic-prfrslifeafk",
   "specs": [
     {
@@ -16,7 +16,7 @@
         },
         {
           "name": "Restoration",
-          "points": 36
+          "points": 37
         }
       ]
     },
@@ -25,7 +25,7 @@
       "trees": [
         {
           "name": "Balance",
-          "points": 34
+          "points": 35
         },
         {
           "name": "Restoration",
@@ -49,9 +49,9 @@
     },
     {
       "slot": "SHOULDER",
-      "item_id": 16739,
-      "name": "Rugwood Mantle",
-      "quality": "UNCOMMON"
+      "item_id": 11624,
+      "name": "Kentic Amice",
+      "quality": "RARE"
     },
     {
       "slot": "BACK",
@@ -67,9 +67,9 @@
     },
     {
       "slot": "WRIST",
-      "item_id": 10059,
-      "name": "Duskwoven Bracers of the Elder",
-      "quality": "UNCOMMON"
+      "item_id": 276884,
+      "name": "Verek's Loyal Wraps",
+      "quality": "RARE"
     },
     {
       "slot": "HANDS",
@@ -103,9 +103,9 @@
     },
     {
       "slot": "FINGER_2",
-      "item_id": 275043,
-      "name": "Bloodmaster's Ring",
-      "quality": "RARE"
+      "item_id": 12038,
+      "name": "Lagrave's Seal",
+      "quality": "UNCOMMON"
     },
     {
       "slot": "TRINKET_1",
