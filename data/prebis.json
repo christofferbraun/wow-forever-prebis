@@ -5,9 +5,9 @@
     "class": "Druid",
     "spec": "Restoration",
     "race": "Tauren",
-    "updated": "2026-12-02",
+    "updated": "2026-12-03",
     "raid_open": "2026-12-09",
-    "summary": "Compiled from twelve Forever guides dated Nov 18 – Dec 2, 2026. Each slot's pick is its highest score under the % of BiS weights after set bonuses; the guides' own picks are noted in the slot text. Seven slots come from the Tier 0.5 chain or Pix Xizzix."
+    "summary": "Compiled from thirteen Forever guides dated Nov 18 – Dec 3, 2026. Each slot's pick is its highest score under the % of BiS weights after set bonuses; the guides' own picks are noted in the slot text. Seven slots come from the Tier 0.5 chain or Pix Xizzix."
   },
   "difficulty_legend": {
     "intro": "Easy: quest or vendor, typically a day or two. Medium: one dungeon drop at 15% or higher, or a buyable craft. Hard: a long chain, a drop under 15%, or an expensive craft. Very hard: drop rate under 2%.",
@@ -51,7 +51,7 @@
     "source": {
       "name": "Swing Timer, WoW Forever stat weights",
       "url": "https://swingtimer.com/wow-forever/stat-weights/",
-      "date": "2026-12-01"
+      "date": "2026-12-03"
     },
     "note": "Picks are the top score in each slot after set bonuses; rings and trinkets compare with the Ring 1 and Trinket 1 pick. Set bonuses are in the %: −6-pc means the swap loses the Feralheart 6-piece bonus (+23 healing). The Feralheart 4-piece mana proc is valued at the Classic 2% chance per cast, about 10 mp5, as an estimate. A Spirit proc uses the printed chance and duration and no internal cooldown, at half a cast per second, with a new proc restarting the buff; that average Spirit uses the same Spirit weight. ≈ marks estimates, including that proc and use effects averaged over one use in a 5-minute fight. ??% means the item has no stats on file or an effect the model cannot price."
   },
@@ -392,7 +392,7 @@
       "name": "Back",
       "section": "back",
       "section_title": "Back",
-      "blurb": "Hide of the Wild is the top cloak on four lists and the top score here. The pattern is rare and expensive. Battle Healer's Cloak is a close Horde alternative from Warsong Outriders. Soulwoven Drape (Vectus, 3.55% on Wowhead Forever) and Cloak of the Cosmos (Immol'thar) score just below Amplifying Cloak.",
+      "blurb": "Hide of the Wild is the top cloak on four lists and the top score here. The pattern is rare and expensive. Battle Healer's Cloak is a close Horde alternative from Warsong Outriders. Soulwoven Drape (Vectus, 3.55% on Wowhead Forever) and Cloak of the Cosmos (Immol'thar) score just below Amplifying Cloak. Archivist Cape (Archivist Galford, Stratholme; listed by MMONerds) has a random enchantment that Forever sources do not print, so it is unscored.",
       "table": true,
       "group": null,
       "pick": {
@@ -451,6 +451,14 @@
           "difficulty": "Easy",
           "notes": null,
           "item_id": 272413
+        },
+        {
+          "item": "Archivist Cape",
+          "where": "Archivist Galford, Stratholme (Live)",
+          "odds": "18.31% (Wowhead Forever) / 22% (ForeverDB, Classic rate)",
+          "difficulty": "Medium",
+          "notes": "Random enchantment; MMONerds lists the of Healing version. Forever sources do not print the suffix stats, so the cloak is unscored. Base item: 4 mana per 5 sec.",
+          "item_id": 13386
         }
       ]
     },
@@ -1615,103 +1623,103 @@
       "name": "ConquestCapped, Resto Druid pre-raid BiS",
       "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-druid-bis/",
       "updated": "Dec 1, 2026",
-      "read_on": "2026-12-02"
+      "read_on": "2026-12-03"
     },
     {
       "name": "ConquestCapped, Tarnished Undermine Real",
       "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-tarnished-undermine-real/",
       "updated": "Nov 27, 2026",
-      "read_on": "2026-12-02"
+      "read_on": "2026-12-03"
     },
     {
       "name": "ConquestCapped, Tier 0.5 questline",
       "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-tier-0-5-questline/",
       "updated": "Nov 27, 2026",
-      "read_on": "2026-12-02"
+      "read_on": "2026-12-03"
     },
     {
       "name": "MythicSim, Resto Druid BiS",
       "url": "https://mythicsim.com/wow-forever/bis/restoration-druid",
       "updated": "engine a667dce84, client 1.60.1.70425 (no date printed)",
-      "read_on": "2026-12-02"
+      "read_on": "2026-12-03"
     },
     {
       "name": "wowforeverbislist, Resto Druid pre-BiS",
       "url": "https://wowforeverbislist.com/preraid/druid/restoration/",
-      "updated": "Dec 2, 2026",
-      "read_on": "2026-12-02"
+      "updated": "Dec 3, 2026",
+      "read_on": "2026-12-03"
     },
     {
       "name": "wow4ever, Resto Druid BiS",
       "url": "https://wow4ever.quest/en/bis/druid-restoration",
       "updated": "Nov 19, 2026",
-      "read_on": "2026-12-02"
+      "read_on": "2026-12-03"
     },
     {
       "name": "timesaver.gg, Resto Druid pre-raid BiS",
       "url": "https://timesaver.gg/tools/wow-forever/bis/druid/restoration",
       "updated": "Dec 1, 2026",
-      "read_on": "2026-12-02"
+      "read_on": "2026-12-03"
     },
     {
       "name": "ForeverSpec, Resto Druid pre-raid BiS",
       "url": "https://foreverspec.com/pre-raid-bis/druid/restoration/",
       "updated": "Nov 18, 2026",
-      "read_on": "2026-12-02"
+      "read_on": "2026-12-03"
     },
     {
       "name": "wowtbc.gg, Resto Druid BiS",
       "url": "https://wowtbc.gg/warcraftforever/bis-list/restoration-druid/",
       "updated": null,
-      "read_on": "2026-12-02"
+      "read_on": "2026-12-03"
     },
     {
       "name": "Warcraft Wiki, Pattern: Hide of the Wild",
       "url": "https://warcraft.wiki.gg/wiki/Pattern:_Hide_of_the_Wild",
       "updated": null,
-      "read_on": "2026-12-02"
+      "read_on": "2026-12-03"
     },
     {
       "name": "Wowhead (WoW: Forever), Resto Druid BiS",
       "url": "https://www.wowhead.com/forever/guide/classes/druid/restoration/bis-gear",
       "updated": "Dec 1, 2026",
-      "read_on": "2026-12-02"
+      "read_on": "2026-12-03"
     },
     {
       "name": "Wowhead (WoW: Forever) item tooltips, drop chances",
       "url": "https://nether.wowhead.com/forever/tooltip/item/",
       "updated": null,
-      "read_on": "2026-12-02"
+      "read_on": "2026-12-03"
     },
     {
       "name": "warcraftmaps, Resto Druid BiS",
       "url": "https://warcraftmaps.com/bis/druid/restoration",
-      "updated": "Dec 2, 2026",
-      "read_on": "2026-12-02"
+      "updated": "Dec 3, 2026",
+      "read_on": "2026-12-03"
     },
     {
       "name": "The Forever Era, Resto Druid pre-raid BiS",
       "url": "https://theforeverera.com/en/bis/druid/restoration/pre-raid/",
       "updated": "Dec 2, 2026",
-      "read_on": "2026-12-02"
+      "read_on": "2026-12-03"
     },
     {
       "name": "WoW Builds Forever, Resto Druid BiS",
       "url": "https://wowbuildsforever.com/bis/restoration-druid",
       "updated": "Dec 2, 2026",
-      "read_on": "2026-12-02"
+      "read_on": "2026-12-03"
     },
     {
       "name": "Blizzard, WoW: Forever hotfixes",
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-1-2026",
       "updated": "Dec 1, 2026",
-      "read_on": "2026-12-02"
+      "read_on": "2026-12-03"
     },
     {
       "name": "ForeverDB, Feralheart Raiment set and item pages",
       "url": "https://foreverdb.net/set/1667",
       "updated": "client build 1.60.1.71139, extracted Dec 1, 2026",
-      "read_on": "2026-12-02"
+      "read_on": "2026-12-03"
     },
     {
       "name": "Blizzard Game Data API, static-forever-us item sets",
@@ -1722,29 +1730,44 @@
     {
       "name": "Swing Timer, WoW Forever stat weights (% of BiS)",
       "url": "https://swingtimer.com/wow-forever/stat-weights/",
-      "updated": "Dec 1, 2026",
-      "read_on": "2026-12-02"
+      "updated": "Dec 3, 2026",
+      "read_on": "2026-12-03"
     },
     {
       "name": "ForeverDB, Darkmoon Card: Blue Dragon",
       "url": "https://foreverdb.net/item/19288-darkmoon-card-blue-dragon",
       "updated": "client build 1.60.1.71139, extracted Dec 1, 2026",
-      "read_on": "2026-12-02"
+      "read_on": "2026-12-03"
     },
     {
       "name": "Foreverdiff, Aura of the Blue Dragon (spells 23688 and 23684)",
       "url": "https://foreverdiff.com/spells/aura-of-the-blue-dragon-23688/",
       "updated": "build 1.60.1.71139, Nov 26, 2026",
-      "read_on": "2026-12-02"
+      "read_on": "2026-12-03"
     },
     {
       "name": "SixtySim, Resto Druid pre-raid gear",
       "url": "https://sixtysim.com/guides/druid/restoration/gear/",
       "updated": "Nov 28, 2026",
-      "read_on": "2026-12-02"
+      "read_on": "2026-12-03"
+    },
+    {
+      "name": "MMONerds, Resto Druid pre-raid BiS",
+      "url": "https://mmonerds.com/guides/wow-forever-restoration-druid-bis/",
+      "updated": "Nov 28, 2026",
+      "read_on": "2026-12-03"
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-03",
+      "title": "Daily source refresh",
+      "changes": [
+        "Added Archivist Cape (Archivist Galford, Stratholme) as a back alternative. Its random enchantment is not printed on Forever sources, so it shows ??% of BiS.",
+        "Added the MMONerds Restoration Druid pre-raid list as a source.",
+        "Source dates refreshed; Swing Timer weights recomputed Dec 3 with no change to the Restoration Druid values. No pick changes."
+      ]
+    },
     {
       "date": "2026-12-02",
       "title": "Spirit procs are priced",

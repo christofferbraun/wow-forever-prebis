@@ -3163,5 +3163,26 @@
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/254137",
     "checked": "2026-12-02"
+  },
+  "13386": {
+    "name": "Archivist Cape",
+    "quality": "Rare",
+    "item_level": 61,
+    "required_level": 56,
+    "slot": "Back",
+    "armor_type": "Cloth",
+    "armor": 43,
+    "stats": [
+      {
+        "type": "MANA_REGEN",
+        "value": 4
+      }
+    ],
+    "effects": [
+      "<Random enchantment>"
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13386",
+    "checked": "2026-12-03"
   }
 }
