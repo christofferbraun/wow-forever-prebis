@@ -3184,5 +3184,175 @@
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/13386",
     "checked": "2026-12-03"
+  },
+  "13954": {
+    "name": "Verdant Footpads",
+    "quality": "Rare",
+    "item_level": 62,
+    "required_level": 57,
+    "slot": "Feet",
+    "armor_type": "Leather",
+    "armor": 120,
+    "stats": [
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 38
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 12
+      },
+      {
+        "type": "MANA_REGEN",
+        "value": 5
+      }
+    ],
+    "effects": [
+      "Equip: Increases damage done to Undead by magical spells and effects by up to 21."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13954",
+    "checked": "2026-12-04"
+  },
+  "18409": {
+    "name": "Mooncloth Gloves",
+    "quality": "Rare",
+    "item_level": 62,
+    "required_level": 57,
+    "slot": "Hands",
+    "armor_type": "Cloth",
+    "armor": 55,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 9
+      },
+      {
+        "type": "INTELLECT",
+        "value": 16
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 33
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 11
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/18409",
+    "checked": "2026-12-04"
+  },
+  "9534": {
+    "name": "Engineer's Guild Headpiece",
+    "quality": "Rare",
+    "item_level": 49,
+    "required_level": null,
+    "slot": "Head",
+    "armor_type": "Leather",
+    "armor": 117,
+    "stats": [
+      {
+        "type": "SPIRIT",
+        "value": 22
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 29
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 10
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/9534",
+    "checked": "2026-12-04"
+  },
+  "11302": {
+    "name": "Uther's Strength",
+    "quality": "Rare",
+    "item_level": 52,
+    "required_level": 47,
+    "slot": "Trinket",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 18
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 6
+      }
+    ],
+    "effects": [
+      "Equip: 2% chance when struck in melee to gain a holy shield, absorbing 216 damage for 15 sec. This chance is doubled in Wasteland and Haunted areas. (Proc chance: 4%)"
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/11302",
+    "checked": "2026-12-04"
+  },
+  "272438": {
+    "name": "Weakness Analyzer",
+    "quality": "Rare",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Trinket",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 18
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 18
+      }
+    ],
+    "effects": [
+      "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (6 Min Cooldown)"
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/272438",
+    "checked": "2026-12-04"
+  },
+  "249473": {
+    "name": "Dormant Heart of the Mountain",
+    "quality": "Rare",
+    "item_level": 55,
+    "required_level": 50,
+    "slot": "Trinket",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "FIRE_RESISTANCE",
+        "value": 7
+      },
+      {
+        "type": "NATURE_RESISTANCE",
+        "value": 7
+      },
+      {
+        "type": "FROST_RESISTANCE",
+        "value": 7
+      },
+      {
+        "type": "SHADOW_RESISTANCE",
+        "value": 7
+      }
+    ],
+    "effects": [
+      "Equip: Your casts of Greater Heal, Healing Touch, Healing Wave, or Holy Light in combat grant up to 40 increased healing and up to 13 increased damage for 15 sec."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/249473",
+    "checked": "2026-12-04"
   }
 }

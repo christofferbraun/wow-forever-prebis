@@ -5,9 +5,9 @@
     "class": "Druid",
     "spec": "Restoration",
     "race": "Tauren",
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "raid_open": "2026-12-09",
-    "summary": "Compiled from thirteen Forever guides dated Nov 18 – Dec 3, 2026. Each slot's pick is its highest score under the % of BiS weights after set bonuses; the guides' own picks are noted in the slot text. Seven slots come from the Tier 0.5 chain or Pix Xizzix."
+    "summary": "Compiled from fourteen Forever guides dated Nov 18 – Dec 4, 2026. Each slot's pick is its highest score under the % of BiS weights after set bonuses; the guides' own picks are noted in the slot text. Seven slots come from the Tier 0.5 chain or Pix Xizzix."
   },
   "difficulty_legend": {
     "intro": "Easy: quest or vendor, typically a day or two. Medium: one dungeon drop at 15% or higher, or a buyable craft. Hard: a long chain, a drop under 15%, or an expensive craft. Very hard: drop rate under 2%.",
@@ -258,6 +258,14 @@
           "difficulty": "Medium",
           "notes": null,
           "item_id": 14140
+        },
+        {
+          "item": "Engineer's Guild Headpiece",
+          "where": "Quest \"Divino-matic Rod\" (Zul'Farrak), both factions",
+          "odds": "Quest",
+          "difficulty": "Easy",
+          "notes": "Item level 49. Listed as a head alternative by timesaver.gg.",
+          "item_id": 9534
         },
         {
           "item": "Earthenweave Crown",
@@ -628,6 +636,14 @@
           "difficulty": "Medium",
           "notes": null,
           "item_id": 275607
+        },
+        {
+          "item": "Mooncloth Gloves",
+          "where": "Tailoring 280 (Pattern: Mooncloth Gloves), BoE",
+          "odds": "Craft",
+          "difficulty": "Medium",
+          "notes": "Listed as a hands alternative by wowforeverbislist.",
+          "item_id": 18409
         }
       ]
     },
@@ -861,6 +877,14 @@
           "difficulty": "Medium",
           "notes": null,
           "item_id": 275609
+        },
+        {
+          "item": "Verdant Footpads",
+          "where": "Stonespine (rare spawn), Stratholme (Live)",
+          "odds": "29.94% (Wowhead Forever)",
+          "difficulty": "Medium",
+          "notes": "38 healing and 5 mana per 5 sec score 43.5; the Undead-only spell damage line is not priced, so the badge shows ??%. Listed as an alternative by wowforeverbislist and warcraftmaps.",
+          "item_id": 13954
         }
       ]
     },
@@ -1088,6 +1112,14 @@
           "item_id": 18470
         },
         {
+          "item": "Uther's Strength",
+          "where": "World drop, BoE (Auction House)",
+          "odds": "Buy",
+          "difficulty": "Medium",
+          "notes": "Listed as a trinket alternative by wowforeverbislist.",
+          "item_id": 11302
+        },
+        {
           "item": "Heart of the Primeval",
           "where": "Primeval Elemental, The Drowned City",
           "odds": "~36% / 34.79% (Wowhead Forever) / 35% (timesaver.gg)",
@@ -1110,6 +1142,22 @@
           "difficulty": "Medium",
           "notes": null,
           "item_id": 280060
+        },
+        {
+          "item": "Weakness Analyzer",
+          "where": "Pix Xizzix, Booty Bay",
+          "odds": "125 Reals",
+          "difficulty": "Easy",
+          "notes": "Unique-Equipped: Undermine Trinkets (1), so it cannot be worn with Serenity Field. The use effect (+5% spell crit for 20 sec or until a non-periodic critical effect) is not priced.",
+          "item_id": 272438
+        },
+        {
+          "item": "Dormant Heart of the Mountain",
+          "where": "Enchanting 265 (Wowhead Forever) / 260 (wow4ever); Formula: Dormant Heart of the Mountain from Mother Smolderweb, Lower Blackrock Spire. Binds when picked up, so it requires Enchanting.",
+          "odds": "Formula 16.56% (Wowhead Forever)",
+          "difficulty": "Medium",
+          "notes": "Trinket pick on wowforeverbislist (updated Dec 4, 2026). For a Druid only Healing Touch casts in combat trigger it (up to +40 healing for 15 sec); the conditional proc is not priced.",
+          "item_id": 249473
         }
       ]
     },
@@ -1171,6 +1219,14 @@
           "item_id": 18470
         },
         {
+          "item": "Uther's Strength",
+          "where": "World drop, BoE (Auction House)",
+          "odds": "Buy",
+          "difficulty": "Medium",
+          "notes": "Listed as a trinket alternative by wowforeverbislist.",
+          "item_id": 11302
+        },
+        {
           "item": "Heart of the Primeval",
           "where": "Primeval Elemental, The Drowned City",
           "odds": "~36% / 34.79% (Wowhead Forever) / 35% (timesaver.gg)",
@@ -1193,6 +1249,22 @@
           "difficulty": "Medium",
           "notes": null,
           "item_id": 280060
+        },
+        {
+          "item": "Weakness Analyzer",
+          "where": "Pix Xizzix, Booty Bay",
+          "odds": "125 Reals",
+          "difficulty": "Easy",
+          "notes": "Unique-Equipped: Undermine Trinkets (1), so it cannot be worn with Serenity Field. The use effect (+5% spell crit for 20 sec or until a non-periodic critical effect) is not priced.",
+          "item_id": 272438
+        },
+        {
+          "item": "Dormant Heart of the Mountain",
+          "where": "Enchanting 265 (Wowhead Forever) / 260 (wow4ever); Formula: Dormant Heart of the Mountain from Mother Smolderweb, Lower Blackrock Spire. Binds when picked up, so it requires Enchanting.",
+          "odds": "Formula 16.56% (Wowhead Forever)",
+          "difficulty": "Medium",
+          "notes": "Trinket pick on wowforeverbislist (updated Dec 4, 2026). For a Druid only Healing Touch casts in combat trigger it (up to +40 healing for 15 sec); the conditional proc is not priced.",
+          "item_id": 249473
         }
       ]
     },
@@ -1623,103 +1695,103 @@
       "name": "ConquestCapped, Resto Druid pre-raid BiS",
       "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-druid-bis/",
       "updated": "Dec 1, 2026",
-      "read_on": "2026-12-03"
+      "read_on": "2026-12-04"
     },
     {
       "name": "ConquestCapped, Tarnished Undermine Real",
       "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-tarnished-undermine-real/",
       "updated": "Nov 27, 2026",
-      "read_on": "2026-12-03"
+      "read_on": "2026-12-04"
     },
     {
       "name": "ConquestCapped, Tier 0.5 questline",
       "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-tier-0-5-questline/",
       "updated": "Nov 27, 2026",
-      "read_on": "2026-12-03"
+      "read_on": "2026-12-04"
     },
     {
       "name": "MythicSim, Resto Druid BiS",
       "url": "https://mythicsim.com/wow-forever/bis/restoration-druid",
       "updated": "engine a667dce84, client 1.60.1.70425 (no date printed)",
-      "read_on": "2026-12-03"
+      "read_on": "2026-12-04"
     },
     {
       "name": "wowforeverbislist, Resto Druid pre-BiS",
       "url": "https://wowforeverbislist.com/preraid/druid/restoration/",
-      "updated": "Dec 3, 2026",
-      "read_on": "2026-12-03"
+      "updated": "Dec 4, 2026",
+      "read_on": "2026-12-04"
     },
     {
       "name": "wow4ever, Resto Druid BiS",
       "url": "https://wow4ever.quest/en/bis/druid-restoration",
       "updated": "Nov 19, 2026",
-      "read_on": "2026-12-03"
+      "read_on": "2026-12-04"
     },
     {
       "name": "timesaver.gg, Resto Druid pre-raid BiS",
       "url": "https://timesaver.gg/tools/wow-forever/bis/druid/restoration",
       "updated": "Dec 1, 2026",
-      "read_on": "2026-12-03"
+      "read_on": "2026-12-04"
     },
     {
       "name": "ForeverSpec, Resto Druid pre-raid BiS",
       "url": "https://foreverspec.com/pre-raid-bis/druid/restoration/",
       "updated": "Nov 18, 2026",
-      "read_on": "2026-12-03"
+      "read_on": "2026-12-04"
     },
     {
       "name": "wowtbc.gg, Resto Druid BiS",
       "url": "https://wowtbc.gg/warcraftforever/bis-list/restoration-druid/",
       "updated": null,
-      "read_on": "2026-12-03"
+      "read_on": "2026-12-04"
     },
     {
       "name": "Warcraft Wiki, Pattern: Hide of the Wild",
       "url": "https://warcraft.wiki.gg/wiki/Pattern:_Hide_of_the_Wild",
       "updated": null,
-      "read_on": "2026-12-03"
+      "read_on": "2026-12-04"
     },
     {
       "name": "Wowhead (WoW: Forever), Resto Druid BiS",
       "url": "https://www.wowhead.com/forever/guide/classes/druid/restoration/bis-gear",
       "updated": "Dec 1, 2026",
-      "read_on": "2026-12-03"
+      "read_on": "2026-12-04"
     },
     {
       "name": "Wowhead (WoW: Forever) item tooltips, drop chances",
       "url": "https://nether.wowhead.com/forever/tooltip/item/",
       "updated": null,
-      "read_on": "2026-12-03"
+      "read_on": "2026-12-04"
     },
     {
       "name": "warcraftmaps, Resto Druid BiS",
       "url": "https://warcraftmaps.com/bis/druid/restoration",
       "updated": "Dec 3, 2026",
-      "read_on": "2026-12-03"
+      "read_on": "2026-12-04"
     },
     {
       "name": "The Forever Era, Resto Druid pre-raid BiS",
       "url": "https://theforeverera.com/en/bis/druid/restoration/pre-raid/",
       "updated": "Dec 2, 2026",
-      "read_on": "2026-12-03"
+      "read_on": "2026-12-04"
     },
     {
       "name": "WoW Builds Forever, Resto Druid BiS",
       "url": "https://wowbuildsforever.com/bis/restoration-druid",
       "updated": "Dec 2, 2026",
-      "read_on": "2026-12-03"
+      "read_on": "2026-12-04"
     },
     {
       "name": "Blizzard, WoW: Forever hotfixes",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-1-2026",
-      "updated": "Dec 1, 2026",
-      "read_on": "2026-12-03"
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-3-2026",
+      "updated": "Dec 3, 2026",
+      "read_on": "2026-12-04"
     },
     {
       "name": "ForeverDB, Feralheart Raiment set and item pages",
       "url": "https://foreverdb.net/set/1667",
       "updated": "client build 1.60.1.71139, extracted Dec 1, 2026",
-      "read_on": "2026-12-03"
+      "read_on": "2026-12-04"
     },
     {
       "name": "Blizzard Game Data API, static-forever-us item sets",
@@ -1731,34 +1803,56 @@
       "name": "Swing Timer, WoW Forever stat weights (% of BiS)",
       "url": "https://swingtimer.com/wow-forever/stat-weights/",
       "updated": "Dec 3, 2026",
-      "read_on": "2026-12-03"
+      "read_on": "2026-12-04"
     },
     {
       "name": "ForeverDB, Darkmoon Card: Blue Dragon",
       "url": "https://foreverdb.net/item/19288-darkmoon-card-blue-dragon",
       "updated": "client build 1.60.1.71139, extracted Dec 1, 2026",
-      "read_on": "2026-12-03"
+      "read_on": "2026-12-04"
     },
     {
       "name": "Foreverdiff, Aura of the Blue Dragon (spells 23688 and 23684)",
       "url": "https://foreverdiff.com/spells/aura-of-the-blue-dragon-23688/",
       "updated": "build 1.60.1.71139, Nov 26, 2026",
-      "read_on": "2026-12-03"
+      "read_on": "2026-12-04"
     },
     {
       "name": "SixtySim, Resto Druid pre-raid gear",
       "url": "https://sixtysim.com/guides/druid/restoration/gear/",
       "updated": "Nov 28, 2026",
-      "read_on": "2026-12-03"
+      "read_on": "2026-12-04"
     },
     {
       "name": "MMONerds, Resto Druid pre-raid BiS",
       "url": "https://mmonerds.com/guides/wow-forever-restoration-druid-bis/",
       "updated": "Nov 28, 2026",
-      "read_on": "2026-12-03"
+      "read_on": "2026-12-04"
+    },
+    {
+      "name": "wowforever.be, Resto Druid pre-raid BiS",
+      "url": "https://wowforever.be/bis/forever/preraid/druid-restoration/",
+      "updated": "Dec 3, 2026",
+      "read_on": "2026-12-04"
+    },
+    {
+      "name": "Wowhead (WoW: Forever), Formula: Dormant Heart of the Mountain",
+      "url": "https://nether.wowhead.com/forever/tooltip/item/249521",
+      "updated": null,
+      "read_on": "2026-12-04"
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-04",
+      "title": "Daily source refresh",
+      "changes": [
+        "Added Engineer's Guild Headpiece (head), Mooncloth Gloves (hands), and Verdant Footpads (feet) as alternatives.",
+        "Added Uther's Strength, Weakness Analyzer, and Dormant Heart of the Mountain to the trinket pool. Weakness Analyzer shares the Undermine Trinkets limit with Serenity Field; it and Dormant Heart of the Mountain show ??% because their effects are not priced.",
+        "Stats for the six new items from Wowhead Forever tooltips.",
+        "Added wowforever.be as a source; source dates refreshed. No pick changes."
+      ]
+    },
     {
       "date": "2026-12-03",
       "title": "Daily source refresh",
