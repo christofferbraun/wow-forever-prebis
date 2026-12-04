@@ -1,14 +1,14 @@
 {
-  "synced_at": "2026-12-03T13:20:53Z",
+  "synced_at": "2026-12-04T08:35:13Z",
   "name": "Goballistic Prfrslifeafk",
   "region": "US",
   "ruleset": "Normal",
-  "level": 57,
-  "last_login": 1796278485000,
+  "level": 59,
+  "last_login": 1796366742000,
   "armory": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/goballistic-prfrslifeafk",
   "specs": [
     {
-      "active": false,
+      "active": true,
       "trees": [
         {
           "name": "Balance",
@@ -16,16 +16,16 @@
         },
         {
           "name": "Restoration",
-          "points": 37
+          "points": 39
         }
       ]
     },
     {
-      "active": true,
+      "active": false,
       "trees": [
         {
           "name": "Balance",
-          "points": 35
+          "points": 36
         },
         {
           "name": "Restoration",
@@ -37,8 +37,8 @@
   "equipped": [
     {
       "slot": "HEAD",
-      "item_id": 10751,
-      "name": "Gemburst Circlet",
+      "item_id": 13390,
+      "name": "The Postmaster's Band",
       "quality": "RARE"
     },
     {
@@ -49,20 +49,20 @@
     },
     {
       "slot": "SHOULDER",
-      "item_id": 11624,
-      "name": "Kentic Amice",
+      "item_id": 15067,
+      "name": "Ironfeather Shoulders",
       "quality": "RARE"
     },
     {
       "slot": "BACK",
-      "item_id": 274613,
-      "name": "Priestess Cloak",
+      "item_id": 18389,
+      "name": "Cloak of the Cosmos",
       "quality": "RARE"
     },
     {
       "slot": "CHEST",
-      "item_id": 22272,
-      "name": "Forest's Embrace",
+      "item_id": 15066,
+      "name": "Ironfeather Breastplate",
       "quality": "RARE"
     },
     {
@@ -79,26 +79,26 @@
     },
     {
       "slot": "WAIST",
-      "item_id": 279473,
-      "name": "Makeshift Belt",
-      "quality": "UNCOMMON"
+      "item_id": 13403,
+      "name": "Grimgore Noose",
+      "quality": "RARE"
     },
     {
       "slot": "LEGS",
-      "item_id": 17751,
-      "name": "Brusslehide Leggings",
+      "item_id": 9474,
+      "name": "Jinxed Hoodoo Kilt",
       "quality": "RARE"
     },
     {
       "slot": "FEET",
-      "item_id": 20641,
-      "name": "Southsea Mojo Boots",
-      "quality": "UNCOMMON"
+      "item_id": 18424,
+      "name": "Sedge Boots",
+      "quality": "RARE"
     },
     {
       "slot": "FINGER_1",
-      "item_id": 273031,
-      "name": "Runemender's Seal",
+      "item_id": 18395,
+      "name": "Emerald Flame Ring",
       "quality": "RARE"
     },
     {
@@ -115,14 +115,14 @@
     },
     {
       "slot": "TRINKET_2",
-      "item_id": 10455,
-      "name": "Chained Essence of Eranikus",
-      "quality": "UNCOMMON"
+      "item_id": 18371,
+      "name": "Mindtap Talisman",
+      "quality": "RARE"
     },
     {
       "slot": "MAIN_HAND",
-      "item_id": 22458,
-      "name": "Moonshadow Stave",
+      "item_id": 18311,
+      "name": "Quel'dorai Channeling Rod",
       "quality": "RARE"
     },
     {
