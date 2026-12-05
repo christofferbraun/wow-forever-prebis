@@ -3354,5 +3354,63 @@
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/249473",
     "checked": "2026-12-04"
+  },
+  "19595": {
+    "name": "Dryad's Wrist Bindings",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Wrist",
+    "armor_type": "Cloth",
+    "armor": 44,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 8
+      },
+      {
+        "type": "INTELLECT",
+        "value": 8
+      },
+      {
+        "type": "SPIRIT",
+        "value": 7
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 22
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/19595",
+    "checked": "2026-12-05"
+  },
+  "252486": {
+    "name": "Ironfeather Leggings",
+    "quality": "Epic",
+    "item_level": 61,
+    "required_level": 56,
+    "slot": "Legs",
+    "armor_type": "Leather",
+    "armor": 164,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 18
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 38
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/252486",
+    "checked": "2026-12-05"
   }
 }

@@ -5,9 +5,9 @@
     "class": "Druid",
     "spec": "Restoration",
     "race": "Tauren",
-    "updated": "2026-12-04",
+    "updated": "2026-12-05",
     "raid_open": "2026-12-09",
-    "summary": "Compiled from fourteen Forever guides dated Nov 18 – Dec 4, 2026. Each slot's pick is its highest score under the % of BiS weights after set bonuses; the guides' own picks are noted in the slot text. Seven slots come from the Tier 0.5 chain or Pix Xizzix."
+    "summary": "Compiled from sixteen Forever guides dated Nov 9 – Dec 5, 2026. Each slot's pick is its highest score under the % of BiS weights after set bonuses; the guides' own picks are noted in the slot text. Seven slots come from the Tier 0.5 chain or Pix Xizzix."
   },
   "difficulty_legend": {
     "intro": "Easy: quest or vendor, typically a day or two. Medium: one dungeon drop at 15% or higher, or a buyable craft. Hard: a long chain, a drop under 15%, or an expensive craft. Very hard: drop rate under 2%.",
@@ -534,7 +534,7 @@
       "name": "Wrists",
       "section": "wrists",
       "section_title": "Wrists",
-      "blurb": "Feralheart Bindings is one of the six Feralheart picks. On stats alone Bleak Howler Armguards scores higher (3 less healing, 3 more Spirit), but swapping it in drops the 6-piece bonus. Three lists pick Bleak Howler Armguards, while ConquestCapped's set build uses Feralheart Bindings.",
+      "blurb": "Feralheart Bindings is one of the six Feralheart picks. On stats alone Bleak Howler Armguards scores higher (3 less healing, 3 more Spirit), but swapping it in drops the 6-piece bonus. Three lists pick Bleak Howler Armguards, while ConquestCapped's set build uses Feralheart Bindings. Dryad's Wrist Bindings, the SixtySim pick, scores 60.9 and requires Exalted with Warsong Outriders.",
       "table": true,
       "group": null,
       "pick": {
@@ -569,6 +569,14 @@
           "difficulty": "Medium",
           "notes": null,
           "item_id": 276884
+        },
+        {
+          "item": "Dryad's Wrist Bindings",
+          "where": "Warsong Outriders (Horde WSG rep), Exalted; Kelm Hargunth, The Barrens",
+          "odds": "Rep",
+          "difficulty": "Hard",
+          "notes": "SixtySim wrist pick. Alliance version from Silverwing Sentinels.",
+          "item_id": 19595
         },
         {
           "item": "Bracers of Prosperity",
@@ -711,7 +719,7 @@
       "name": "Legs",
       "section": "legs",
       "section_title": "Legs",
-      "blurb": "Feralheart Pants is the pick as the sixth Feralheart piece, a quest reward from the Tier 0.5 chain. On stats alone Devout Skirt scores higher (7 less healing, 5 more Spirit) and drops at about 10% from Baron Rivendare, but it would drop the 6-piece bonus. Grovekeeper Legguards scores 123.5 on stats alone, above Feralheart Pants (120.6), but it is Unique-Equipped: Artisan's Tier and drops the 6-piece bonus. Ghoul Skin Leggings is the wowforeverbislist pick; its Forever drop source is unconfirmed.",
+      "blurb": "Feralheart Pants is the pick as the sixth Feralheart piece, a quest reward from the Tier 0.5 chain. On stats alone Devout Skirt scores higher (7 less healing, 5 more Spirit) and drops at about 10% from Baron Rivendare, but it would drop the 6-piece bonus. Grovekeeper Legguards scores 123.5 on stats alone, above Feralheart Pants (120.6), but it is Unique-Equipped: Artisan's Tier and drops the 6-piece bonus. Ghoul Skin Leggings is the wowforeverbislist pick; its Forever drop source is unconfirmed. Ironfeather Leggings, the SixtySim pick, scores 92.0 on 38 spell power, 18 Intellect, and 1% crit.",
       "table": true,
       "group": null,
       "pick": {
@@ -778,6 +786,14 @@
           "difficulty": "Medium",
           "notes": null,
           "item_id": 18390
+        },
+        {
+          "item": "Ironfeather Leggings",
+          "where": "Leatherworking, BoE (Auction House)",
+          "odds": "Craft",
+          "difficulty": "Medium",
+          "notes": "SixtySim legs pick. Not part of the Ironfeather Armor set.",
+          "item_id": 252486
         },
         {
           "item": "Padre's Trousers",
@@ -1059,7 +1075,7 @@
       "name": "Trinket 1",
       "section": "trinkets",
       "section_title": "Trinkets",
-      "blurb": "Darkmoon Card: Blue Dragon is the top score. Its Forever effect is a 3% chance on spellcast to gain 150 Spirit for 15 seconds, with no internal cooldown. At half a cast per second, and with a new proc restarting the buff, that averages 30.2 Spirit, worth 88.9 healing. Serenity Field (31.6) and Second Wind (26.4) are the next two scores; both are use effects, averaged over one use in a 5-minute fight. The Blue Dragon deck is listed as not currently available, so Serenity Field is the trinket to wear until the card can be turned in. Serenity Field is the Trinket 2 pick on four lists, and Second Wind is the pick on MythicSim. Royal Seal of Eldre'Thalas, a Druid quest reward on nearly every list, scores lower because its Spirit only works in Forest and Grassland areas. Ankh of Life and Lucky Shovelnose Tuft are the ConquestCapped trinket picks. Their Spirit alone (12 and 11) scores 35.3 and 32.3, above Serenity Field's 31.6, but their use effects (a direct heal; a dodge bonus) are not priced by the model, so both show ??% of BiS and are listed last.",
+      "blurb": "Darkmoon Card: Blue Dragon is the top score. Its Forever effect is a 3% chance on spellcast to gain 150 Spirit for 15 seconds, with no internal cooldown. At half a cast per second, and with a new proc restarting the buff, that averages 30.2 Spirit, worth 88.9 healing. Serenity Field (31.6) and Second Wind (26.4) are the next two scores; both are use effects, averaged over one use in a 5-minute fight. The Blue Dragon deck is listed as not currently available, so Serenity Field is the trinket to wear until the card can be turned in. Serenity Field is the Trinket 2 pick on four lists, and Second Wind is the pick on MythicSim. Royal Seal of Eldre'Thalas, a Druid quest reward on nearly every list, scores lower because its Spirit only works in Forest and Grassland areas. Ankh of Life and Lucky Shovelnose Tuft are the ConquestCapped trinket picks. Their Spirit alone (12 and 11) scores 35.3 and 32.3, above Serenity Field's 31.6, but their use effects (a direct heal; a dodge bonus) are not priced by the model, so both show ??% of BiS and are listed last. The Darkmoon Faire next starts Dec 7 (ForeverDB event calendar); ForeverDB still lists no source for the card.",
       "table": true,
       "group": "trinkets",
       "pick": {
@@ -1611,7 +1627,7 @@
         },
         {
           "count": 3,
-          "text": "Barkskin cooldown reduced by 10 sec."
+          "text": "Rebirth range increased by 15 yards and its Mana cost reduced by 50%."
         },
         {
           "count": 4,
@@ -1628,7 +1644,8 @@
         "https://nether.wowhead.com/forever/tooltip/item/273894",
         "https://nether.wowhead.com/forever/tooltip/item/273893",
         "https://nether.wowhead.com/forever/tooltip/item/273892",
-        "https://nether.wowhead.com/forever/tooltip/item/273895"
+        "https://nether.wowhead.com/forever/tooltip/item/273895",
+        "https://foreverdb.net/article/hotfix-1-60-1-71139-relentless-strikes-set-bonuses"
       ]
     }
   ],
@@ -1695,55 +1712,55 @@
       "name": "ConquestCapped, Resto Druid pre-raid BiS",
       "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-druid-bis/",
       "updated": "Dec 1, 2026",
-      "read_on": "2026-12-04"
+      "read_on": "2026-12-05"
     },
     {
       "name": "ConquestCapped, Tarnished Undermine Real",
       "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-tarnished-undermine-real/",
       "updated": "Nov 27, 2026",
-      "read_on": "2026-12-04"
+      "read_on": "2026-12-05"
     },
     {
       "name": "ConquestCapped, Tier 0.5 questline",
       "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-tier-0-5-questline/",
       "updated": "Nov 27, 2026",
-      "read_on": "2026-12-04"
+      "read_on": "2026-12-05"
     },
     {
       "name": "MythicSim, Resto Druid BiS",
       "url": "https://mythicsim.com/wow-forever/bis/restoration-druid",
       "updated": "engine a667dce84, client 1.60.1.70425 (no date printed)",
-      "read_on": "2026-12-04"
+      "read_on": "2026-12-05"
     },
     {
       "name": "wowforeverbislist, Resto Druid pre-BiS",
       "url": "https://wowforeverbislist.com/preraid/druid/restoration/",
       "updated": "Dec 4, 2026",
-      "read_on": "2026-12-04"
+      "read_on": "2026-12-05"
     },
     {
       "name": "wow4ever, Resto Druid BiS",
       "url": "https://wow4ever.quest/en/bis/druid-restoration",
       "updated": "Nov 19, 2026",
-      "read_on": "2026-12-04"
+      "read_on": "2026-12-05"
     },
     {
       "name": "timesaver.gg, Resto Druid pre-raid BiS",
       "url": "https://timesaver.gg/tools/wow-forever/bis/druid/restoration",
       "updated": "Dec 1, 2026",
-      "read_on": "2026-12-04"
+      "read_on": "2026-12-05"
     },
     {
       "name": "ForeverSpec, Resto Druid pre-raid BiS",
       "url": "https://foreverspec.com/pre-raid-bis/druid/restoration/",
       "updated": "Nov 18, 2026",
-      "read_on": "2026-12-04"
+      "read_on": "2026-12-05"
     },
     {
       "name": "wowtbc.gg, Resto Druid BiS",
       "url": "https://wowtbc.gg/warcraftforever/bis-list/restoration-druid/",
       "updated": null,
-      "read_on": "2026-12-04"
+      "read_on": "2026-12-05"
     },
     {
       "name": "Warcraft Wiki, Pattern: Hide of the Wild",
@@ -1755,43 +1772,43 @@
       "name": "Wowhead (WoW: Forever), Resto Druid BiS",
       "url": "https://www.wowhead.com/forever/guide/classes/druid/restoration/bis-gear",
       "updated": "Dec 1, 2026",
-      "read_on": "2026-12-04"
+      "read_on": "2026-12-05"
     },
     {
       "name": "Wowhead (WoW: Forever) item tooltips, drop chances",
       "url": "https://nether.wowhead.com/forever/tooltip/item/",
       "updated": null,
-      "read_on": "2026-12-04"
+      "read_on": "2026-12-05"
     },
     {
       "name": "warcraftmaps, Resto Druid BiS",
       "url": "https://warcraftmaps.com/bis/druid/restoration",
-      "updated": "Dec 3, 2026",
-      "read_on": "2026-12-04"
+      "updated": "Dec 4, 2026",
+      "read_on": "2026-12-05"
     },
     {
       "name": "The Forever Era, Resto Druid pre-raid BiS",
       "url": "https://theforeverera.com/en/bis/druid/restoration/pre-raid/",
       "updated": "Dec 2, 2026",
-      "read_on": "2026-12-04"
+      "read_on": "2026-12-05"
     },
     {
       "name": "WoW Builds Forever, Resto Druid BiS",
       "url": "https://wowbuildsforever.com/bis/restoration-druid",
       "updated": "Dec 2, 2026",
-      "read_on": "2026-12-04"
+      "read_on": "2026-12-05"
     },
     {
       "name": "Blizzard, WoW: Forever hotfixes",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-3-2026",
-      "updated": "Dec 3, 2026",
-      "read_on": "2026-12-04"
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-4-2026",
+      "updated": "Dec 4, 2026",
+      "read_on": "2026-12-05"
     },
     {
       "name": "ForeverDB, Feralheart Raiment set and item pages",
       "url": "https://foreverdb.net/set/1667",
-      "updated": "client build 1.60.1.71139, extracted Dec 1, 2026",
-      "read_on": "2026-12-04"
+      "updated": "client build 1.60.1.71309, extracted Dec 5, 2026",
+      "read_on": "2026-12-05"
     },
     {
       "name": "Blizzard Game Data API, static-forever-us item sets",
@@ -1803,25 +1820,25 @@
       "name": "Swing Timer, WoW Forever stat weights (% of BiS)",
       "url": "https://swingtimer.com/wow-forever/stat-weights/",
       "updated": "Dec 3, 2026",
-      "read_on": "2026-12-04"
+      "read_on": "2026-12-05"
     },
     {
       "name": "ForeverDB, Darkmoon Card: Blue Dragon",
       "url": "https://foreverdb.net/item/19288-darkmoon-card-blue-dragon",
-      "updated": "client build 1.60.1.71139, extracted Dec 1, 2026",
-      "read_on": "2026-12-04"
+      "updated": "client build 1.60.1.71309, extracted Dec 5, 2026",
+      "read_on": "2026-12-05"
     },
     {
       "name": "Foreverdiff, Aura of the Blue Dragon (spells 23688 and 23684)",
       "url": "https://foreverdiff.com/spells/aura-of-the-blue-dragon-23688/",
       "updated": "build 1.60.1.71139, Nov 26, 2026",
-      "read_on": "2026-12-04"
+      "read_on": "2026-12-05"
     },
     {
       "name": "SixtySim, Resto Druid pre-raid gear",
       "url": "https://sixtysim.com/guides/druid/restoration/gear/",
-      "updated": "Nov 28, 2026",
-      "read_on": "2026-12-04"
+      "updated": "Dec 5, 2026",
+      "read_on": "2026-12-05"
     },
     {
       "name": "MMONerds, Resto Druid pre-raid BiS",
@@ -1833,16 +1850,43 @@
       "name": "wowforever.be, Resto Druid pre-raid BiS",
       "url": "https://wowforever.be/bis/forever/preraid/druid-restoration/",
       "updated": "Dec 3, 2026",
-      "read_on": "2026-12-04"
+      "read_on": "2026-12-05"
     },
     {
       "name": "Wowhead (WoW: Forever), Formula: Dormant Heart of the Mountain",
       "url": "https://nether.wowhead.com/forever/tooltip/item/249521",
       "updated": null,
-      "read_on": "2026-12-04"
+      "read_on": "2026-12-05"
+    },
+    {
+      "name": "Endgame Tools, Resto Druid BiS (level 60)",
+      "url": "https://endgametools.com/en/wow-forever/bis/druid-restoration",
+      "updated": "Dec 5, 2026 (client build 1.60.1.71309)",
+      "read_on": "2026-12-05"
+    },
+    {
+      "name": "Icy Veins, Resto Druid gear and BiS (WoW Forever)",
+      "url": "https://www.icy-veins.com/wow-forever/restoration-druid-healer-pve-gear-best-in-slot",
+      "updated": "Nov 9, 2026",
+      "read_on": "2026-12-05"
+    },
+    {
+      "name": "ForeverDB, Dec 4 hotfix: set bonus changes",
+      "url": "https://foreverdb.net/article/hotfix-1-60-1-71139-relentless-strikes-set-bonuses",
+      "updated": "Dec 4, 2026",
+      "read_on": "2026-12-05"
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-05",
+      "title": "Daily source refresh",
+      "changes": [
+        "Added Dryad's Wrist Bindings (wrists) and Ironfeather Leggings (legs) as alternatives, both SixtySim picks; neither outscores the slot pick. Stats from Wowhead Forever tooltips.",
+        "Grovekeeper Raiment 3-piece bonus is now Rebirth range and Mana cost (Dec 4 hotfix); the set decision is unchanged.",
+        "Added Endgame Tools and Icy Veins as sources; source dates refreshed. No pick changes."
+      ]
+    },
     {
       "date": "2026-12-04",
       "title": "Daily source refresh",
