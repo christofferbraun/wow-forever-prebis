@@ -8,7 +8,7 @@ Prose in `prebis.json` is neutral reference copy. State the fact, the source dis
 
 ## `items.json`
 
-Keyed by Forever item id string. An item that the list keeps without an id (`item_id: null`, for example the Restoration Feralheart pieces) is keyed by a lowercase slug of its name, such as `feralheart-headdress`; the page matches those records by `name`, so `name` must equal the list's `item` text. The page shows — when the file has no record for the item. There is no item-stat workflow. A daily research job edits this file. The hourly character sync does not write it and does not attach stats to equipped gear.
+Keyed by Forever item id string. An item that the list keeps without an id (`item_id: null`, for example the Restoration Feralheart pieces) is keyed by a lowercase slug of its name, such as `feralheart-headdress`; the page matches those records by `name`, so `name` must equal the list's `item` text. The page shows — when the file has no record for the item. `scripts/refresh.mjs` fills rows that are missing stats. It does not replace rows already in the file, and it does not run in GitHub Actions. The hourly character sync does not write this file and does not attach stats to equipped gear.
 
 ```json
 {
@@ -53,7 +53,7 @@ The page condenses a record to one line, healer stats first: item level, +healin
 
 ### Daily research job
 
-The job reads Forever item pages and edits `data/items.json`. It does not run in GitHub Actions.
+`node scripts/refresh.mjs` reads missing rows from Wowhead Forever item XML (`https://www.wowhead.com/forever/item=<id>&xml`) and, when `BLIZZARD_CLIENT_ID` and `BLIZZARD_CLIENT_SECRET` are set, from the `static-forever-us` item API. It does not print those secrets, and it does not run in GitHub Actions. See `scripts/README.md`. A person still edits rows that are already filled.
 
 - Forever sources only. Use item pages on foreverdb.net, wowdb.dev, wowforeverbislist, or the wow4ever item tooltip, and Forever Wowhead when that site has the item. The URL goes in `source`.
 - Never copy Classic Era, Season of Discovery, or retail stats. Do not use `static-classic-us`, `static-classic1x-us`, or a Classic Wowhead page as a stat source.

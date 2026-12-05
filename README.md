@@ -14,7 +14,7 @@ There is no build step. `index.html` loads `assets/stats.js`, `assets/score.js`,
 
 `.github/workflows/sync-character.yml` uses the repo secrets `BLIZZARD_CLIENT_ID` and `BLIZZARD_CLIENT_SECRET` and never prints them. If the secrets are missing, the script logs that and exits successfully. It runs at minute 17 of every hour and on demand, and commits `data/character.json` only when level, gear, or specs change. It does not fetch item stats. Blizzard updates equipped gear on logout.
 
-Item stats are not synced by Actions. A daily research job writes Forever-only rows in `data/items.json`. Rules for that job are in `data/README.md`.
+Item stats are not synced by the hourly workflow. `node scripts/refresh.mjs` checks the guide's sources, fills missing Forever item stats, and re-scores the list. It does not run in GitHub Actions: a scheduled commit would be authored by the Actions bot, and commits in this repo stay `Christoffer Braun <chrisbraun99@gmail.com>`. Run it locally. See `scripts/README.md`. Rules for the item rows are in `data/README.md`.
 
 ## Layout
 
