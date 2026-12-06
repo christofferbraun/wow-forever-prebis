@@ -38,7 +38,7 @@ Every alternative shows its score as a percentage of the slot pick's score. Ring
 
 - The pick in every slot is that slot's top score, after set bonuses. No alternative may show more than 100%.
 - Alternatives are listed in score order, highest first, using the same set accounting as the badge.
-- Rings and trinkets: the two highest-scoring distinct items are the Ring 1 / Ring 2 and Trinket 1 / Trinket 2 picks, in that order. Respect Unique-Equipped.
+- Rings and trinkets: the two highest-scoring distinct items are the Ring 1 / Ring 2 and Trinket 1 / Trinket 2 picks, in that order. Respect Unique-Equipped. The refresh validation fails when an unpicked alternative outscores any of those picks.
 - Sets: score every combination of items in the armor slots (head, shoulders, chest, wrists, hands, waist, legs, feet) with the bonuses each set count reaches, and take the highest total. Set pieces are picks only when that total wins. Record the totals in `sets[].decision`.
 - Slots where the pick cannot be scored (the relic, whose idols have no priced effect) keep the guide order.
 - The daily refresh re-scores and re-ranks whenever `items.json`, the slot pools, `sets[]`, or `scoring` changes. If the ranking changes, it updates `at_a_glance[]`, the slot blurbs, the farming plan, `sets[].picks` and `decision`, and adds a changelog entry. Guide picks that differ from the score order stay mentioned in the slot blurb.

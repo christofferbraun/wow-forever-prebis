@@ -14,7 +14,7 @@ The report is a short text summary, a `---` line, then one JSON object. `--apply
 | Code | Meaning |
 | --- | --- |
 | 0 | No material change. |
-| 10 | Someone should read the summary. A source's text is new or changed, an alternative scores above 100% of its pick, the armor-set total is no longer the best, the ??% list gained an item, a listed item has no id and no stats, or `at_a_glance` does not match the slots. |
+| 10 | Someone should read the summary. A source's text is new or changed, an alternative scores above 100% of its pick, a pick is outscored by an unpicked alternative (including the second ring or trinket), the armor-set total is no longer the best, the ??% list gained an item, a listed item has no id and no stats, or `at_a_glance` does not match the slots. |
 | 20 | Only safe mechanical updates. With `--apply` they are already written. Without it they are listed and the files are left unchanged. |
 | 1 | `data/prebis.json` or `data/items.json` could not be read, or the arguments are wrong. |
 
@@ -27,6 +27,8 @@ Sources are fetched one host at a time, at least one second apart, after `robots
 Item stats are filled only when a listed item has an id and `items.json` has no usable row. Name-only rows, including the Restoration Feralheart pieces, keep their slug keys and are not given ids. Healing, spell power, mp5, and crit are parsed from equip lines. Classic Era, Season of Discovery, and `static-classic` URLs are refused.
 
 Every slot is scored with `assets/score.js`, including the set-bonus adjustment the page shows. Armor slots are also scored as full combinations, with each set bonus the piece count reaches and Unique-Equipped limits from the row text and the set decision. A higher total is flagged. Picks are not rewritten.
+
+Rings and trinkets must be the top two distinct scores that can be worn together. Validation fails when an unpicked alternative outscores any pick. `node --test` runs the same check.
 
 Known ??% items are listed every run. Exit 10 is only for a name that was not in the previous `data/source-state.json`.
 

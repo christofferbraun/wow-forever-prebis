@@ -5,9 +5,9 @@
     "class": "Druid",
     "spec": "Restoration",
     "race": "Tauren",
-    "updated": "2026-12-05",
+    "updated": "2026-12-06",
     "raid_open": "2026-12-09",
-    "summary": "Compiled from sixteen Forever guides dated Nov 9 – Dec 5, 2026. Each slot's pick is its highest score under the % of BiS weights after set bonuses; the guides' own picks are noted in the slot text. Seven slots come from the Tier 0.5 chain or Pix Xizzix."
+    "summary": "Compiled from sixteen Forever guides dated Nov 9 – Dec 5, 2026. Each slot's pick is its highest score under the % of BiS weights after set bonuses; the guides' own picks are noted in the slot text. Eight slots come from the Tier 0.5 chain or Pix Xizzix."
   },
   "difficulty_legend": {
     "intro": "Easy: quest or vendor, typically a day or two. Medium: one dungeon drop at 15% or higher, or a buyable craft. Hard: a long chain, a drop under 15%, or an expensive craft. Very hard: drop rate under 2%.",
@@ -163,10 +163,10 @@
     {
       "slot": "Trinket 2",
       "slot_id": "trinket-2",
-      "pick": "Second Wind",
-      "where": "Golem Lord Argelmach, Blackrock Depths",
-      "odds": "8–25%; 23.02% Wowhead Forever",
-      "difficulty": "Medium"
+      "pick": "Serenity Field",
+      "where": "Pix Xizzix, Booty Bay",
+      "odds": "125 Reals",
+      "difficulty": "Easy"
     },
     {
       "slot": "Main hand",
@@ -1075,7 +1075,7 @@
       "name": "Trinket 1",
       "section": "trinkets",
       "section_title": "Trinkets",
-      "blurb": "Darkmoon Card: Blue Dragon is the top score. Its Forever effect is a 3% chance on spellcast to gain 150 Spirit for 15 seconds, with no internal cooldown. At half a cast per second, and with a new proc restarting the buff, that averages 30.2 Spirit, worth 88.9 healing. Serenity Field (31.6) and Second Wind (26.4) are the next two scores; both are use effects, averaged over one use in a 5-minute fight. The Blue Dragon deck is listed as not currently available, so Serenity Field is the trinket to wear until the card can be turned in. Serenity Field is the Trinket 2 pick on four lists, and Second Wind is the pick on MythicSim. Royal Seal of Eldre'Thalas, a Druid quest reward on nearly every list, scores lower because its Spirit only works in Forest and Grassland areas. Ankh of Life and Lucky Shovelnose Tuft are the ConquestCapped trinket picks. Their Spirit alone (12 and 11) scores 35.3 and 32.3, above Serenity Field's 31.6, but their use effects (a direct heal; a dodge bonus) are not priced by the model, so both show ??% of BiS and are listed last. The Darkmoon Faire next starts Dec 7 (ForeverDB event calendar); ForeverDB still lists no source for the card.",
+      "blurb": "Darkmoon Card: Blue Dragon is the top score. Its Forever effect is a 3% chance on spellcast to gain 150 Spirit for 15 seconds, with no internal cooldown. At half a cast per second, and with a new proc restarting the buff, that averages 30.2 Spirit, worth 88.9 healing. Serenity Field (31.6) is the Trinket 2 pick, ahead of Second Wind (26.4); both are use effects, averaged over one use in a 5-minute fight. The Blue Dragon deck is listed as not currently available, so until the card can be turned in the worn pair is Serenity Field and Second Wind. Serenity Field is the Trinket 2 pick on four lists, and Second Wind is the pick on MythicSim. Royal Seal of Eldre'Thalas, a Druid quest reward on nearly every list, scores lower because its Spirit only works in Forest and Grassland areas. Ankh of Life and Lucky Shovelnose Tuft are the ConquestCapped trinket picks. Their Spirit alone (12 and 11) scores 35.3 and 32.3, above Serenity Field's 31.6, but their use effects (a direct heal; a dodge bonus) are not priced by the model, so both show ??% of BiS and are listed last. The Darkmoon Faire next starts Dec 7 (ForeverDB event calendar); ForeverDB still lists no source for the card.",
       "table": true,
       "group": "trinkets",
       "pick": {
@@ -1186,12 +1186,12 @@
       "table": false,
       "group": "trinkets",
       "pick": {
-        "item": "Second Wind",
-        "where": "Golem Lord Argelmach, Blackrock Depths",
-        "odds": "8–25%; 23.02% Wowhead Forever",
-        "difficulty": "Medium",
+        "item": "Serenity Field",
+        "where": "Pix Xizzix, Booty Bay",
+        "odds": "125 Reals",
+        "difficulty": "Easy",
         "notes": null,
-        "item_id": 11819
+        "item_id": 272439
       },
       "alternatives": [
         {
@@ -1203,12 +1203,12 @@
           "item_id": 19288
         },
         {
-          "item": "Serenity Field",
-          "where": "Pix Xizzix, Booty Bay",
-          "odds": "125 Reals",
-          "difficulty": "Easy",
+          "item": "Second Wind",
+          "where": "Golem Lord Argelmach, Blackrock Depths",
+          "odds": "8–25%; 23.02% Wowhead Forever",
+          "difficulty": "Medium",
           "notes": null,
-          "item_id": 272439
+          "item_id": 11819
         },
         {
           "item": "Mindtap Talisman",
@@ -1447,9 +1447,9 @@
       "Sunken Temple: Shade of Hakkar drops Embrace of the Wind Serpent at about 1.96–2%. Stratholme Undead: Baron Rivendare drops Robes of the Exalted, the chest to wear until then, plus Devout Skirt and Wildheart Kilt for the chain.",
       "Stratholme Live: Balnazzar and trash drop Gift of the Elven Magi. Crimson Hammersmith drops the backup weapon. The Unforgiven drops Wildheart Gloves. Sothos and Jarien drop Band of Mending (requires the Brazier of Invocation).",
       "Dire Maul West: Prince Tortheldrin drops Emerald Flame Ring, and Magister Kalendris drops Mindtap Talisman. Warpwood Treant drops the Living Crown pattern. Knot Thimblejack's Cache drops the Hide of the Wild pattern.",
-      "Blackrock Depths: Golem Lord Argelmach drops Second Wind, Princess Moira Bronzebeard drops the backup gloves, and Emperor Dagran Thaurissan drops the backup off-hand.",
+      "Blackrock Depths: Golem Lord Argelmach drops Second Wind, worn with Serenity Field until Darkmoon Card: Blue Dragon is available. Princess Moira Bronzebeard drops the backup gloves, and Emperor Dagran Thaurissan drops the backup off-hand.",
       "Blackrock Spire: Gizrul the Slavener and Mother Smolderweb drop Wildheart pieces and close alternatives. Upper Blackrock Spire finishes the chain.",
-      "Tarnished Undermine Real order: Idol of Synthesis (50), then Serenity Field (125), the trinket to wear until Darkmoon Card: Blue Dragon is available. Caretaker's Cord (100) and Blessed Band of Light (75) are alternatives. The cap is 250."
+      "Tarnished Undermine Real order: Idol of Synthesis (50), then Serenity Field (125), the Trinket 2 pick and the trinket worn until Darkmoon Card: Blue Dragon can be turned in. Caretaker's Cord (100) and Blessed Band of Light (75) are alternatives. The cap is 250."
     ]
   },
   "sets_intro": "Set bonuses are counted before a pick is made: every combination of set and non-set items in the armor slots is scored, bonuses included, and the highest total sets the picks. Each set below lists its pieces, its Forever bonuses, and whether the list uses it. Pieces that are picks are marked.",
@@ -1878,6 +1878,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-06",
+      "title": "Trinket 2 is the second score",
+      "changes": [
+        "Trinket 2 is Serenity Field (31.6). It outscores Second Wind (26.4), which is the next trinket and is worn with Serenity Field until Darkmoon Card: Blue Dragon can be turned in."
+      ]
+    },
     {
       "date": "2026-12-05",
       "title": "Daily source refresh",

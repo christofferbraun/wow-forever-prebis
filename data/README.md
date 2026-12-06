@@ -172,7 +172,7 @@ When the summary cell names more than one item, set `pick` to the full cell text
 
 - `id` is unique and stable. Checkmarks and glance status use it.
 - Slots that share one heading and one table use the same `section` and `section_title`. The first slot in that section has the `blurb` and `"table": true`. Later slots in the section set `"table": false` and `"blurb": null` so the table is not drawn twice. Ring 2 and Trinket 2 are like this. Their `pick` and `alternatives` must still list the full pool, because progress reads every slot.
-- `group` is `null`, `"rings"`, or `"trinkets"`. A group needs one distinct obtained item per slot in the group. The page prefers each slot's `pick`, then fills the rest with other obtained items from the pool. A normal slot (`group: null`) is filled by its pick or any alternative.
+- `group` is `null`, `"rings"`, or `"trinkets"`. A group needs one distinct obtained item per slot in the group. The page prefers each slot's `pick`, then fills the rest with other obtained items from the pool. A normal slot (`group: null`) is filled by its pick or any alternative. The picks in a group are the top scores in that pool, in order, after set bonuses and Unique-Equipped limits. An unpicked alternative that outscores a pick is a validation error.
 - The displayed table is `[pick, ...alternatives]` of the slot with `"table": true`. The first row is the pick. Keep that order.
 
 ### Item objects

@@ -7,7 +7,7 @@
  *   node scripts/refresh.mjs --apply   write safe mechanical updates
  *
  * Exit 0  no material change
- * Exit 10 source text, rank, ??% list, or validation needs a person
+ * Exit 10 source text, rank, an outscored pick, ??% list, or validation needs a person
  * Exit 20 safe mechanical updates (stat fills, read_on, baseline state)
  * Exit 1  the data files could not be read, or the arguments are wrong
  *
@@ -892,11 +892,155 @@ function scoreGuide(guide, db, PrebisScore) {
       }
     }
   }
+  for (const violation of pickViolations(guide, db, PrebisScore)) {
+    flips.push({ kind: "outscore", message: violation.message });
+  }
   unpriceable.sort((a, b) => a.localeCompare(b));
   return { flips, unpriceable, armor };
 }
 
-function validate(guide, items) {
+const SCORE_TOLERANCE = 0.05;
+
+function round1(value) {
+  return Math.round((value + 1e-9) * 10) / 10;
+}
+
+// Top N distinct scores for a slot group, after the same set-bonus adjustment the page shows.
+// Unique-Equipped limits apply. A slot whose whole pool is unpriced (the relic) is left alone.
+export function pickViolations(guide, db, PrebisScore) {
+  const cfg = PrebisScore && PrebisScore.config(guide);
+  if (!cfg || !guide || !Array.isArray(guide.slots)) return [];
+  const index = indexItems(db);
+  const setByPiece = new Map();
+  for (const set of guide.sets || []) {
+    const extra = groupsFrom(`${set.decision || ""} ${set.kind || ""}`);
+    for (const piece of set.pieces || []) setByPiece.set(norm(piece), { set, extra });
+  }
+  const setMap = new Map();
+  for (const set of guide.sets || []) {
+    if (!set.picks || !set.picks.length) continue;
+    for (const piece of set.pieces || []) setMap.set(norm(piece), set);
+  }
+  function bonusSum(list) {
+    let value = 0;
+    for (const bonus of list) {
+      const priced = PrebisScore.bonusValue(bonus.text, cfg);
+      if (priced) value += priced.value;
+    }
+    return value;
+  }
+  function isSetPick(set, item) {
+    return !!set && (set.picks || []).some((piece) => norm(piece) === norm(item.item));
+  }
+  function uniquesOf(item) {
+    const own = groupsFrom(`${item.where || ""} ${item.notes || ""}`);
+    const info = setByPiece.get(norm(item.item));
+    const map = new Map();
+    for (const group of own.concat((info && info.extra) || [])) {
+      if (!map.has(group.name)) map.set(group.name, group.limit);
+    }
+    return [...map.entries()].map(([name, limit]) => ({ name, limit }));
+  }
+  function fits(chosen, item) {
+    const counts = new Map();
+    for (const have of chosen) {
+      for (const group of uniquesOf(have)) {
+        const row = counts.get(group.name) || { n: 0, limit: group.limit };
+        row.n += 1;
+        counts.set(group.name, row);
+      }
+    }
+    for (const group of uniquesOf(item)) {
+      const row = counts.get(group.name) || { n: 0, limit: group.limit };
+      if (row.n + 1 > Math.min(row.limit, group.limit)) return false;
+    }
+    return true;
+  }
+  function rawOf(item) {
+    const scored = PrebisScore.score(lookupRecord(item, index), cfg);
+    return scored ? scored.value : null;
+  }
+  function adjust(item, ref) {
+    if (!ref || norm(item.item) === norm(ref.item)) return 0;
+    const refSet = setMap.get(norm(ref.item));
+    const altSet = setMap.get(norm(item.item));
+    let delta = 0;
+    if (altSet !== refSet && isSetPick(refSet, ref)) {
+      const have = refSet.picks.length;
+      delta -= bonusSum((refSet.bonuses || []).filter((bonus) => bonus.count === have));
+    }
+    if (altSet && altSet !== refSet && !isSetPick(altSet, item)) {
+      const worn = (altSet.picks || []).length;
+      delta += bonusSum((altSet.bonuses || []).filter((bonus) => bonus.count === worn + 1));
+    }
+    return delta;
+  }
+
+  const violations = [];
+  const seen = new Set();
+  for (const slot of guide.slots) {
+    const members = slot.group ? guide.slots.filter((other) => other.group === slot.group) : [slot];
+    const key = slot.group || slot.id;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    if (!members.length || members.some((member) => !member || !member.pick || !member.pick.item)) continue;
+    const ref = members[0].pick;
+    const pool = [];
+    const names = new Set();
+    for (const member of members) {
+      for (const item of [member.pick, ...(member.alternatives || [])]) {
+        if (!item || !item.item) continue;
+        const id = norm(item.item);
+        if (names.has(id)) continue;
+        names.add(id);
+        const raw = rawOf(item);
+        pool.push({ item, effective: raw == null ? null : round2(raw + adjust(item, ref)) });
+      }
+    }
+    const priced = pool
+      .filter((row) => row.effective != null)
+      .sort((a, b) => b.effective - a.effective || a.item.item.localeCompare(b.item.item));
+    const expected = [];
+    for (const row of priced) {
+      if (!fits(expected.map((entry) => entry.item), row.item)) continue;
+      expected.push(row);
+      if (expected.length === members.length) break;
+    }
+    // Nothing in the pool can be priced, so the guide order stands.
+    if (!expected.length) continue;
+    for (let i = 0; i < expected.length && i < members.length; i += 1) {
+      const actual = members[i].pick;
+      if (norm(actual.item) === norm(expected[i].item.item)) continue;
+      const actualRow = pool.find((row) => norm(row.item.item) === norm(actual.item));
+      const actualScore = actualRow ? actualRow.effective : null;
+      const legal = fits(expected.slice(0, i).map((entry) => entry.item), actual);
+      const close = actualScore != null && actualScore + SCORE_TOLERANCE >= expected[i].effective;
+      if (close && legal) continue;
+      const itemScore = expected[i].effective;
+      const slotName = members[i].name || members[i].id;
+      let message;
+      if (!legal && actualScore != null && actualScore + SCORE_TOLERANCE >= itemScore) {
+        message = slotName + ": " + expected[i].item.item + " is the next score that can be worn (" + round1(itemScore).toFixed(1) + "); " + actual.item + " conflicts with a higher pick";
+      } else if (actualScore == null) {
+        message = slotName + ": " + expected[i].item.item + " outscores " + actual.item + " (" + round1(itemScore).toFixed(1) + "; " + actual.item + " is not priced)";
+      } else {
+        message = slotName + ": " + expected[i].item.item + " outscores " + actual.item + " (" + round1(itemScore).toFixed(1) + " vs " + round1(actualScore).toFixed(1) + ")";
+      }
+      violations.push({
+        slot_id: members[i].id,
+        slot: slotName,
+        pick: actual.item,
+        item: expected[i].item.item,
+        pick_score: actualScore == null ? null : round1(actualScore),
+        item_score: round1(itemScore),
+        message,
+      });
+    }
+  }
+  return violations;
+}
+
+export function validate(guide, items) {
   const errors = [];
   if (!guide || !Array.isArray(guide.slots) || !Array.isArray(guide.at_a_glance) || !Array.isArray(guide.sources)) {
     errors.push("prebis.json is missing slots, at_a_glance, or sources");
@@ -950,6 +1094,14 @@ function validate(guide, items) {
       errors.push("items.json " + key + " is missing name, stats, or effects");
     }
     if (classicUrl(record && record.source)) errors.push("items.json " + key + " uses a Classic Era source");
+  }
+  if (Array.isArray(guide.slots)) {
+    try {
+      const PrebisScore = loadScore();
+      for (const violation of pickViolations(guide, items, PrebisScore)) errors.push(violation.message);
+    } catch (error) {
+      errors.push("pick score check failed: " + redact(error.message || error));
+    }
   }
   return errors;
 }
@@ -1137,10 +1289,11 @@ function human(report) {
   const armor = report.scores.armor;
   if (armor.skipped) lines.push("Armor set: skipped (" + armor.skipped + ")");
   else lines.push("Armor set: current " + armor.current_total + ", best " + armor.best_total);
-  if (report.scores.rank_flips.length) {
+    if (report.scores.rank_flips.length) {
     lines.push("Rank flips:");
     for (const flip of report.scores.rank_flips) {
       if (flip.kind === "slot") lines.push("  " + flip.slot_id + ": " + flip.item + " is " + flip.pct + "% of " + flip.pick);
+      else if (flip.kind === "outscore") lines.push("  " + flip.message);
       else lines.push("  armor set " + flip.best_total + " beats " + flip.current_total + ": " + flip.best.join(", "));
     }
   } else {
@@ -1265,6 +1418,7 @@ async function main() {
     if (row.status === "new") judgment.push("new source: " + row.name);
   }
   for (const flip of scored.flips) {
+    if (flip.kind === "outscore") continue;
     if (flip.kind === "slot") judgment.push(flip.item + " outscores " + flip.pick + " (" + flip.pct + "%)");
     else judgment.push("armor set " + flip.best_total + " beats the current picks " + flip.current_total);
   }
