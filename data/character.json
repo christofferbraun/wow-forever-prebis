@@ -1,14 +1,14 @@
 {
-  "synced_at": "2026-12-06T17:05:05Z",
+  "synced_at": "2026-12-07T08:01:40Z",
   "name": "Goballistic Prfrslifeafk",
   "region": "US",
   "ruleset": "Normal",
   "level": 60,
-  "last_login": 1796544702000,
+  "last_login": 1796623397000,
   "armory": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/goballistic-prfrslifeafk",
   "specs": [
     {
-      "active": false,
+      "active": true,
       "trees": [
         {
           "name": "Balance",
@@ -16,12 +16,12 @@
         },
         {
           "name": "Restoration",
-          "points": 39
+          "points": 40
         }
       ]
     },
     {
-      "active": true,
+      "active": false,
       "trees": [
         {
           "name": "Balance",
@@ -67,8 +67,8 @@
     },
     {
       "slot": "WRIST",
-      "item_id": 276884,
-      "name": "Verek's Loyal Wraps",
+      "item_id": 13208,
+      "name": "Bleak Howler Armguards",
       "quality": "RARE"
     },
     {
@@ -85,8 +85,8 @@
     },
     {
       "slot": "LEGS",
-      "item_id": 17751,
-      "name": "Brusslehide Leggings",
+      "item_id": 9474,
+      "name": "Jinxed Hoodoo Kilt",
       "quality": "RARE"
     },
     {
@@ -121,8 +121,8 @@
     },
     {
       "slot": "MAIN_HAND",
-      "item_id": 22458,
-      "name": "Moonshadow Stave",
+      "item_id": 18311,
+      "name": "Quel'dorai Channeling Rod",
       "quality": "RARE"
     },
     {
