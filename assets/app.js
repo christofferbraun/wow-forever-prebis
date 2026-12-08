@@ -87,8 +87,8 @@
   }
 
   function itemUrl(item) {
-    if (item && item.item_id != null) return "https://www.wowhead.com/classic/item=" + encodeURIComponent(item.item_id);
-    return "https://www.wowhead.com/classic/search?q=" + encodeURIComponent(item.item || item.name || "");
+    if (item && item.item_id != null) return "https://www.wowhead.com/forever/item=" + encodeURIComponent(item.item_id);
+    return "https://www.wowhead.com/forever/search?q=" + encodeURIComponent(item.item || item.name || "");
   }
 
   function itemLink(item) {

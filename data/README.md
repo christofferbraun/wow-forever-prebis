@@ -188,7 +188,7 @@ When the summary cell names more than one item, set `pick` to the full cell text
 | `notes` | string or null | Extra note for that row. Use `null` when the prose already lives in `blurb`. |
 | `item_id` | number or null | Classic item id only when the name matches a known item. Otherwise `null`. |
 
-Item links: a non-null `item_id` links to `https://www.wowhead.com/classic/item=<id>`. `null` links to `https://www.wowhead.com/classic/search?q=<name>`. Do not guess Forever-only ids (Pix Xizzix pieces, Restoration Feralheart names, new crafts). The Restoration Feralheart pieces stay at `item_id: null`; their stats live in `items.json` under name slugs. The same name must keep the same id everywhere it appears.
+Item links: a non-null `item_id` links to `https://www.wowhead.com/forever/item=<id>`. `null` links to `https://www.wowhead.com/forever/search?q=<name>`. Do not guess Forever-only ids (Pix Xizzix pieces, Restoration Feralheart names, new crafts). The Restoration Feralheart pieces stay at `item_id: null`; their stats live in `items.json` under name slugs. The same name must keep the same id everywhere it appears.
 
 An item is "obtained" when its checkbox is stored in the browser or it matches `character.json`.
 
