@@ -1,10 +1,10 @@
 {
-  "synced_at": "2026-12-07T08:01:40Z",
+  "synced_at": "2026-12-08T07:40:07Z",
   "name": "Goballistic Prfrslifeafk",
   "region": "US",
   "ruleset": "Normal",
   "level": 60,
-  "last_login": 1796623397000,
+  "last_login": 1796715217000,
   "armory": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/goballistic-prfrslifeafk",
   "specs": [
     {
@@ -91,8 +91,8 @@
     },
     {
       "slot": "FEET",
-      "item_id": 18424,
-      "name": "Sedge Boots",
+      "item_id": 22247,
+      "name": "Faith Healer's Boots",
       "quality": "RARE"
     },
     {
