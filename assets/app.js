@@ -2,8 +2,11 @@
   "use strict";
 
   var STORAGE_KEY = "wow-forever-prebis:have";
-  var app = document.getElementById("app");
-  var WIDE = window.matchMedia("(min-width: 900px)");
+  var hasDocument = typeof document !== "undefined";
+  var app = hasDocument ? document.getElementById("app") : null;
+  var WIDE = hasDocument && typeof window.matchMedia === "function"
+    ? window.matchMedia("(min-width: 900px)")
+    : { matches: false, addEventListener: function () {} };
   var scoring = { cfg: null, sets: new Map() };
   var glanceView = { sort: "slot", dir: "asc", location: "" };
   var glanceFocus = "";
@@ -218,6 +221,54 @@
       });
     });
     return result;
+  }
+
+  // Open: nothing obtained. Filled: an alternative is checked or equipped.
+  // Pre-BiS: that slot's pick is checked or equipped. Rank order is Open < Filled < Pre-BiS.
+  function fillStatus(slot, assignment) {
+    var got = assignment && slot ? assignment.get(slot.id) : null;
+    if (!got) return { rank: "open", word: "Open" };
+    if (norm(got.item) === norm(slot.pick && slot.pick.item)) return { rank: "prebis", word: "Pre-BiS" };
+    return { rank: "filled", word: "Filled" };
+  }
+
+  function statusRank(rank) {
+    if (rank === "prebis") return 2;
+    if (rank === "filled") return 1;
+    return 0;
+  }
+
+  // A shared rings or trinkets summary is Pre-BiS only when every slot is the pick.
+  // The count (1/2) appears only when coverage is partial, next to the status of what is covered.
+  function sectionStatus(section, assignment) {
+    var fills = section.slots.map(function (slot) { return fillStatus(slot, assignment); });
+    var total = fills.length;
+    var covered = 0;
+    var prebis = 0;
+    fills.forEach(function (fill) {
+      if (fill.rank !== "open") covered += 1;
+      if (fill.rank === "prebis") prebis += 1;
+    });
+    var rank = "open";
+    var word = "Open";
+    if (covered === 0) {
+      rank = "open";
+      word = "Open";
+    } else if (prebis === total) {
+      rank = "prebis";
+      word = "Pre-BiS";
+    } else if (covered < total && prebis === covered) {
+      rank = "prebis";
+      word = "Pre-BiS";
+    } else {
+      rank = "filled";
+      word = "Filled";
+    }
+    var count = total > 1 && covered > 0 && covered < total ? covered + "/" + total : "";
+    var title = total > 1
+      ? section.slots.map(function (slot, i) { return slot.name + ": " + fills[i].word; }).join(". ")
+      : "";
+    return { rank: rank, word: word, count: count, title: title, fills: fills };
   }
 
   function sections(slots) {
@@ -571,7 +622,7 @@
     var groupRank = {};
     var models = guide.at_a_glance.map(function (row, index) {
       var slot = bySlot.get(row.slot_id);
-      var on = assignment.has(row.slot_id);
+      var status = slot ? fillStatus(slot, assignment) : { rank: "open", word: "Open" };
       var pickHtml;
       if (row.pick_parts && row.pick_parts.length) {
         pickHtml = row.pick_parts.map(function (name) { return itemLink(catalog.get(norm(name)) || { item: name }); }).join(" → ");
@@ -598,7 +649,7 @@
         index: index,
         row: row,
         slot: slot,
-        on: on,
+        status: status,
         location: glanceLocation(row, slot),
         pickHtml: pickHtml,
         altHtml: altHtml,
@@ -624,7 +675,7 @@
       var cmp = 0;
       if (glanceView.sort === "location") cmp = a.location.localeCompare(b.location);
       else if (glanceView.sort === "difficulty") cmp = difficultyRank(a.row.difficulty) - difficultyRank(b.row.difficulty);
-      else if (glanceView.sort === "status") cmp = (a.on ? 1 : 0) - (b.on ? 1 : 0);
+      else if (glanceView.sort === "status") cmp = statusRank(a.status.rank) - statusRank(b.status.rank);
       else cmp = a.index - b.index;
       if (cmp === 0) cmp = a.index - b.index;
       return cmp * dir;
@@ -636,9 +687,10 @@
     var rows = shown.map(function (model) {
       var row = model.row;
       var source = row.where + " · " + row.odds;
+      var stateClass = model.status.rank === "prebis" ? " prebis" : model.status.rank === "filled" ? " on" : "";
       return (
-        '<div class="grow" data-slot="' + esc(row.slot) + '" data-location="' + esc(model.location) + '" data-status="' + (model.on ? "Filled" : "Open") + '" data-difficulty="' + esc(row.difficulty) + '">' +
-        '<span class="state' + (model.on ? " on" : "") + '">' + (model.on ? "Filled" : "Open") + "</span>" +
+        '<div class="grow" data-slot="' + esc(row.slot) + '" data-location="' + esc(model.location) + '" data-status="' + esc(model.status.word) + '" data-difficulty="' + esc(row.difficulty) + '">' +
+        '<span class="state' + stateClass + '">' + esc(model.status.word) + "</span>" +
         '<a class="gslot" href="#slot-' + esc(model.section) + '">' + esc(row.slot) + "</a>" +
         '<span class="gpick">' + model.pickHtml + "</span>" +
         '<span class="gloc"><span class="gloc-label">Location </span>' + esc(model.location) + "</span>" +
@@ -676,7 +728,8 @@
       "How to read this list",
       '<p class="note">' + esc(guide.meta.summary) + "</p>" +
         '<p class="note">' + esc(guide.slots_intro) + "</p>" +
-        '<p class="note">A slot is filled when the pick or an alternative is checked or equipped. Rings and trinkets need two different items. A higher stat on an alternative is marked in green.</p>' +
+        '<p class="note">Open: nothing in the slot is checked or equipped. Filled: an alternative is checked or equipped. Pre-BiS: the pick is checked or equipped. Rings and trinkets need two different items. Their summary says Pre-BiS only when both picks are obtained, and shows a count such as 1/2 when only one of the two is covered. A higher stat on an alternative is marked in green.</p>' +
+        '<p class="note">The percent beside a slot\'s status is the equipped item, on the same score as the rest of the list. A single slot is compared with that slot\'s pick. Rings and trinkets use the Ring 1 and Trinket 1 pick, labeled R1, R2, T1, and T2; a dash is an empty piece of the pair. A two-hand weapon is scored against the main-hand pick plus the off-hand pick, and the off hand then reads Covered. An empty slot shows no percent. ??% of BiS means the equipped item cannot be priced.</p>' +
         scoringNote(guide) +
         '<p class="note">' + esc(guide.difficulty_legend.intro) + '</p><ul class="legend">' + legend + "</ul>" +
         '<p class="note">' + esc(guide.reals_note) + "</p>"
@@ -766,7 +819,6 @@
   function renderSlots(guide, owned, index, wearing, db, assignment) {
     return sections(guide.slots)
       .map(function (section) {
-        var got = section.slots.filter(function (slot) { return assignment.has(slot.id); }).length;
         var slot = section.tableSlot || section.slots[0];
         var items = slotItems(slot);
         var pickParts = PrebisStats.parts(lookupRecord(items[0], db));
@@ -779,8 +831,8 @@
             return "<p class=\"note\">Wearing " + label + wearingText(wearing.get(entrySlot.id), entrySlot) + "</p>";
           })
           .join("");
-        var state = got === section.slots.length ? "Filled" : got > 0 ? got + "/" + section.slots.length : "Open";
-        var stateClass = got === section.slots.length ? " on" : "";
+        var status = sectionStatus(section, assignment);
+        var bisHtml = sectionBisHtml(section, guide, wearing, db);
         var cards = section.slots.map(function (entrySlot) {
           return slotCard(entrySlot, owned, index, wearing, db, items[0]);
         }).join("");
@@ -792,10 +844,9 @@
           esc(section.title) +
           '</span><span class="ss-pick">' +
           picks +
-          '</span><span class="state' +
-          stateClass +
-          '">' +
-          state +
+          '</span><span class="ss-meta">' +
+          bisHtml +
+          statusMarkup(status) +
           "</span></summary>" +
           '<section class="slot desk">' +
           (section.blurb ? '<p class="note">' + esc(section.blurb) + "</p>" : "") +
@@ -986,34 +1037,187 @@
     };
   }
 
+  // Rings and trinkets share the Ring 1 / Trinket 1 pick, the same reference as the slot table.
+  function referencePick(slot, guide) {
+    var members = groupOf(slot, guide.slots || []);
+    var tableSlot = null;
+    members.forEach(function (member) {
+      if (member.table) tableSlot = member;
+    });
+    var refSlot = tableSlot || members[0] || slot;
+    return refSlot && refSlot.pick;
+  }
+
+  // Equipped % of BiS for one slot. Same comparison the Enchants section uses:
+  // the slot pick, except a two-hand weapon against the main-hand pick plus the off-hand pick.
+  function equippedStanding(slot, guide, wearing, db) {
+    var held = mainHandHeld(wearing, db);
+    if (slot && slot.id === "off-hand" && held && held.twoHand) {
+      return {
+        state: "covered",
+        name: held.name,
+        item: held.item,
+        title: "Covered by " + held.name + ". A two-hand weapon is scored against the main-hand and off-hand picks together."
+      };
+    }
+    var equipped = wearing && slot ? wearing.get(slot.id) : null;
+    if (!equipped || !equipped.name) return { state: "empty" };
+    var item = { item: equipped.name, item_id: equipped.item_id };
+    var record = lookupRecord(item, db);
+    if (slot.id === "main-hand" && nonWeaponMainHand(record, equipped)) {
+      return { state: "unpriced", name: equipped.name, item: item, title: "Not priced" };
+    }
+    if (slot.id === "main-hand" && record && record.slot === "Two-Hand") {
+      var weapon = twoHandStanding(held, guide, db, 0);
+      if (weapon.pct == null) return { state: "unpriced", name: held.name, item: held.item, twoHand: true, title: "Not priced" };
+      return {
+        state: "score",
+        name: weapon.name,
+        item: weapon.item,
+        pct: weapon.pct,
+        estimate: weapon.estimate,
+        twoHand: true,
+        title: weapon.title
+      };
+    }
+    var ref = referencePick(slot, guide);
+    var result = scoring.cfg && ref ? compare(item, ref, db) : null;
+    if (!result || !isFinite(result.ratio)) return { state: "unpriced", name: equipped.name, item: item, title: "Not priced" };
+    var noteText = (result.notes || []).map(function (note) { return note.text; }).filter(Boolean).join(", ");
+    return {
+      state: "score",
+      name: equipped.name,
+      item: item,
+      pct: Math.round(result.ratio * 100),
+      estimate: result.estimate,
+      title: result.title + (noteText ? " " + noteText + "." : "")
+    };
+  }
+
   function enchantStanding(row, guide, wearing, db) {
     var cutoff = Number(guide.enchants && guide.enchants.worth_cutoff);
     if (!Number.isFinite(cutoff)) cutoff = 85;
-    var held = mainHandHeld(wearing, db);
-    if (row.slot_id === "off-hand" && held && held.twoHand) {
-      return { state: "covered", name: held.name, item: held.item };
-    }
     var slot = slotById(guide, row.slot_id);
-    var equipped = wearing && row.slot_id ? wearing.get(row.slot_id) : null;
-    if (!slot || !slot.pick || !equipped || !equipped.name) return { state: "unknown", empty: true };
-    var item = { item: equipped.name, item_id: equipped.item_id };
-    var record = lookupRecord(item, db);
-    if (row.slot_id === "main-hand" && nonWeaponMainHand(record, equipped)) {
-      return { state: "unknown", name: equipped.name, item: item };
-    }
-    if (row.slot_id === "main-hand" && record && record.slot === "Two-Hand") {
-      return twoHandStanding(held, guide, db, cutoff);
-    }
-    var result = scoring.cfg ? compare(item, slot.pick, db) : null;
-    if (!result) return { state: "unknown", name: equipped.name, item: item };
-    var pct = Math.round(result.ratio * 100);
+    if (!slot || !slot.pick) return { state: "unknown", empty: true };
+    var standing = equippedStanding(slot, guide, wearing, db);
+    if (standing.state === "covered") return { state: "covered", name: standing.name, item: standing.item };
+    if (standing.state === "empty") return { state: "unknown", empty: true };
+    if (standing.state !== "score") return { state: "unknown", name: standing.name, item: standing.item, twoHand: standing.twoHand };
     return {
-      state: pct >= cutoff ? "yes" : "no",
-      name: equipped.name,
-      item: item,
-      pct: pct,
-      estimate: result.estimate,
-      title: result.title
+      state: standing.pct >= cutoff ? "yes" : "no",
+      name: standing.name,
+      item: standing.item,
+      pct: standing.pct,
+      estimate: standing.estimate,
+      twoHand: standing.twoHand,
+      title: standing.title
+    };
+  }
+
+  function pairKey(slot) {
+    if (slot.id === "ring-1") return "R1";
+    if (slot.id === "ring-2") return "R2";
+    if (slot.id === "trinket-1") return "T1";
+    if (slot.id === "trinket-2") return "T2";
+    return slot.name;
+  }
+
+  function bisCore(standing) {
+    if (!standing || standing.state === "empty") return "—";
+    if (standing.state === "covered") return "Covered";
+    if (standing.state !== "score" || standing.pct == null) return "??%";
+    return (standing.estimate ? "≈" : "") + standing.pct + "%";
+  }
+
+  function bisPhrase(standing) {
+    if (!standing || standing.state === "empty") return "";
+    if (standing.state === "covered") return "Covered";
+    return bisCore(standing) + " of BiS";
+  }
+
+  function sectionBisModel(section, guide, wearing, db) {
+    var parts = section.slots.map(function (slot) {
+      var standing = equippedStanding(slot, guide, wearing, db);
+      return {
+        id: slot.id,
+        key: section.slots.length > 1 ? pairKey(slot) : "",
+        standing: standing,
+        core: bisCore(standing),
+        phrase: bisPhrase(standing)
+      };
+    });
+    var text = "";
+    if (parts.length === 1) text = parts[0].phrase;
+    else if (parts.some(function (part) { return part.standing.state !== "empty"; })) {
+      var scale = parts.some(function (part) {
+        return part.standing.state === "score" || part.standing.state === "unpriced";
+      });
+      text = parts.map(function (part) { return part.key + " " + part.core; }).join(" · ") + (scale ? " of BiS" : "");
+    }
+    return { parts: parts, text: text };
+  }
+
+  function bisSpan(text, standing) {
+    if (!text) return "";
+    var cls = "pct";
+    if (standing && standing.state === "score" && standing.pct >= 100) cls += " hi";
+    else if (!standing || standing.state !== "score") cls += " none";
+    var title = standing && standing.title ? ' title="' + esc(standing.title) + '"' : "";
+    return '<span class="' + cls + '"' + title + ">" + esc(text) + "</span>";
+  }
+
+  function sectionBisHtml(section, guide, wearing, db) {
+    var model = sectionBisModel(section, guide, wearing, db);
+    if (!model.text) return "";
+    if (model.parts.length === 1) return '<span class="ss-bis">' + bisSpan(model.parts[0].phrase, model.parts[0].standing) + "</span>";
+    var bits = model.parts.map(function (part) {
+      return '<span class="ss-one"><span class="ss-k">' + esc(part.key) + "</span> " + bisSpan(part.core, part.standing) + "</span>";
+    }).join('<span class="sep"> · </span>');
+    var scale = model.text.slice(-7) === " of BiS";
+    return '<span class="ss-bis">' + bits + (scale ? ' <span class="ss-of">of BiS</span>' : "") + "</span>";
+  }
+
+  function statusMarkup(status) {
+    var cls = status.rank === "prebis" ? " prebis" : status.rank === "filled" ? " on" : "";
+    var title = status.title ? ' title="' + esc(status.title) + '"' : "";
+    var count = status.count ? '<span class="state-count">' + esc(status.count) + "</span>" : "";
+    return '<span class="ss-status"' + title + '><span class="state' + cls + '">' + esc(status.word) + "</span>" + count + "</span>";
+  }
+
+  function summarizeCharacter(guide, character, itemDb, owned) {
+    var db = indexItems(itemDb);
+    scoring = { cfg: typeof PrebisScore === "undefined" ? null : PrebisScore.config(guide), sets: setIndex(guide) };
+    var wearing = wearingBySlot(character);
+    var assignment = assignmentFor(guide, owned || {}, equippedIndex(character));
+    return {
+      slots: (guide.slots || []).map(function (slot) {
+        var standing = equippedStanding(slot, guide, wearing, db);
+        var status = fillStatus(slot, assignment);
+        return {
+          id: slot.id,
+          name: slot.name,
+          section: slot.section,
+          status: status.word,
+          rank: status.rank,
+          bis: bisPhrase(standing),
+          standing: standing.state,
+          pct: standing.pct == null ? null : standing.pct,
+          estimate: !!standing.estimate
+        };
+      }),
+      sections: sections(guide.slots).map(function (section) {
+        var status = sectionStatus(section, assignment);
+        var bis = sectionBisModel(section, guide, wearing, db);
+        return {
+          id: section.id,
+          title: section.title,
+          status: status.word,
+          count: status.count,
+          rank: status.rank,
+          label: status.word + (status.count ? " " + status.count : ""),
+          bis: bis.text
+        };
+      })
     };
   }
 
@@ -1185,7 +1389,7 @@
       total +
       '" aria-valuenow="' +
       filled +
-      '" aria-label="Slots filled"><span style="width:' +
+      '" aria-label="Slots covered"><span style="width:' +
       pct +
       '%"></span></div></header>' +
       '<div class="wrap"><p class="nav">' + navLinks + "</p>" +
@@ -1287,6 +1491,14 @@
     return fetch(path + "?t=" + Date.now(), { cache: "no-store" });
   }
 
+  if (!hasDocument && typeof globalThis !== "undefined") {
+    globalThis.PrebisSlots = {
+      summarize: summarizeCharacter,
+      statusRank: statusRank
+    };
+  }
+
+  if (app) {
   WIDE.addEventListener("change", applyWide);
   window.addEventListener("hashchange", openFromHash);
 
@@ -1307,4 +1519,5 @@
     app.className = "error";
     app.textContent = err && err.message ? err.message : "The list failed to load.";
   });
+  }
 })();
