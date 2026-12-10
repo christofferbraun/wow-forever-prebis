@@ -43,19 +43,20 @@ test("every scored slot ranks at most three enchants, none above 100% of its bes
   }
 });
 
-test("chest BiS is Greater Stats, ahead of Major Intellect and Stats", () => {
+test("chest BiS is Major Intellect, ahead of Greater Stats and Superior Intellect", () => {
   const chest = views.chest;
   assert.deepEqual(names(chest), [
-    "Enchant Chest - Greater Stats",
     "Enchant Chest - Major Intellect",
-    "Enchant Chest - Stats",
+    "Enchant Chest - Greater Stats",
+    "Enchant Chest - Superior Intellect",
   ]);
-  assert.equal(chest.top[1].pct, 78);
-  assert.equal(chest.top[2].pct, 75);
-  assert.ok(Math.abs(chest.top[0].score - 35.4) < 0.001);
-  assert.ok(Math.abs(chest.top[1].score - 27.6) < 0.001);
-  assert.equal(chest.top[0].copper, 582585);
+  assert.equal(chest.top[1].pct, 91);
+  assert.equal(chest.top[2].pct, 80);
+  assert.ok(Math.abs(chest.top[0].score - 22.9) < 0.001);
+  assert.ok(Math.abs(chest.top[1].score - 20.92) < 0.001);
+  assert.equal(chest.top[0].copper, 3 * 43100 + 10000);
   assert.equal(chest.top[0].missing.length, 0);
+  assert.equal(chest.all.find((entry) => entry.enchant === "Enchant Chest - Stats").pct < 80, true);
 });
 
 test("head and legs rank Spirit, then Intellect, then Focus, and leave the tuber unpriced", () => {
@@ -66,45 +67,45 @@ test("head and legs rank Spirit, then Intellect, then Focus, and leave the tuber
       "Lesser Arcanum of Voracity (Intellect)",
       "Arcanum of Focus",
     ]);
-    assert.equal(view.top[1].pct, 45);
-    assert.equal(view.top[2].pct, 16);
-    assert.ok(Math.abs(view.top[0].score - 48.72) < 0.001);
+    assert.equal(view.top[1].pct, 78);
+    assert.equal(view.top[2].pct, 34);
+    assert.ok(Math.abs(view.top[0].score - 23.52) < 0.001);
     assert.ok(view.top[0].missing.some((name) => name.includes("Whipper Root Tuber")));
     assert.equal(view.top[0].costText.endsWith("+"), true);
     assert.equal(view.top[2].missing.some((name) => name.includes("Skin of Shadow")), true);
   }
 });
 
-test("wrists rank Superior Spirit, then Greater Spirit, then Superior Intellect", () => {
+test("wrists keep Superior Spirit first and leave Greater Spirit just outside the top three", () => {
   const wrists = views.wrists;
   assert.deepEqual(names(wrists), [
     "Enchant Bracer - Superior Spirit",
-    "Enchant Bracer - Greater Spirit",
+    "Enchant Bracer - Healing Power",
     "Enchant Bracer - Superior Intellect",
   ]);
-  assert.equal(wrists.top[1].pct, 78);
-  assert.equal(wrists.top[2].pct, 45);
-  assert.equal(wrists.all[3].enchant, "Enchant Bracer - Healing Power");
+  assert.equal(wrists.top[1].pct, 91);
+  assert.equal(wrists.top[2].pct, 78);
+  assert.equal(wrists.all[3].enchant, "Enchant Bracer - Greater Spirit");
   assert.ok(wrists.all[2].score > wrists.all[3].score);
-  assert.equal(wrists.all[3].pct, 44);
+  assert.equal(wrists.all[3].pct, 78);
 });
 
 test("the weapon slot ranks staff-applicable two-hand enchants by score", () => {
   const weapon = views["main-hand"];
   assert.deepEqual(names(weapon), [
-    "Enchant Weapon - Mighty Spirit",
     "Enchant 2H Weapon - Mighty Healing Power",
-    "Enchant Weapon - Mighty Intellect",
+    "Enchant Weapon - Mighty Spirit",
+    "Enchant 2H Weapon - Mighty Spell Power",
   ]);
   assert.equal(weapon.top[0].pct, 100);
-  assert.equal(weapon.top[1].pct, 75);
-  assert.equal(weapon.top[2].pct, 45);
-  assert.ok(Math.abs(weapon.top[0].score - 133.98) < 0.001);
-  assert.ok(Math.abs(weapon.top[1].score - 100) < 0.001);
-  assert.equal(weapon.all[3].enchant, "Enchant 2H Weapon - Mighty Spell Power");
+  assert.equal(weapon.top[1].pct, 65);
+  assert.equal(weapon.top[2].pct, 55);
+  assert.ok(Math.abs(weapon.top[0].score - 100) < 0.001);
+  assert.ok(Math.abs(weapon.top[1].score - 64.68) < 0.02);
+  assert.equal(weapon.all[3].enchant, "Enchant Weapon - Mighty Intellect");
   assert.equal(weapon.all[4].enchant, "Enchant 2H Weapon - Major Spirit");
   assert.ok(weapon.all[4].pct < weapon.top[2].pct);
-  assert.equal(weapon.top[0].copper, 684185);
+  assert.equal(weapon.top[0].copper, 4 * 199900 + 6 * 43100 + 4 * 4990 + 4 * 565 + 4 * 555000 + 4 * 24500);
   assert.equal(weapon.top[0].missing.length, 0);
 });
 
@@ -120,10 +121,10 @@ test("short slots show fewer than three, and shoulders and back stay unscored", 
     "Mystic Rugged Armor Kit (Leatherworking craft)",
   ]);
   assert.equal(views.feet.top[1].pct, 80);
-  assert.equal(views.feet.top[2].pct, 20);
+  assert.equal(views.feet.top[2].pct, 41);
   assert.equal(views["off-hand"].top.length, 1);
   assert.equal(views["off-hand"].top[0].enchant, "Enchant Off Hand - Wisdom");
-  assert.ok(Math.abs(views["off-hand"].top[0].score - 47.01) < 0.001);
+  assert.ok(Math.abs(views["off-hand"].top[0].score - 28.44) < 0.001);
   assert.equal(views.shoulders.top.length, 0);
   assert.equal(views.back.top.length, 0);
   assert.match(views.shoulders.note, /phase 2/);

@@ -45,8 +45,8 @@ test("trinket 2 is Serenity Field, ahead of Second Wind and at or under 100% of 
   const second = value(11819);
   assert.ok(serenity < blue);
   assert.ok(second < serenity);
-  assert.equal(Math.round(serenity * 10) / 10, 42.9);
-  assert.equal(Math.round(second * 10) / 10, 33.7);
+  assert.equal(Math.round(serenity * 10) / 10, 31.6);
+  assert.equal(Math.round(second * 10) / 10, 26.4);
   assert.ok(Math.round((serenity / blue) * 100) <= 100);
   assert.ok(Math.round((second / blue) * 100) <= 100);
   assert.ok(Math.round((second / serenity) * 100) <= 100);

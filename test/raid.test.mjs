@@ -73,8 +73,8 @@ test("raid set bonuses do not change the pre-raid equipped percents", () => {
     JSON.stringify(after.sections.map((row) => [row.id, row.label, row.bis])),
     JSON.stringify(before.sections.map((row) => [row.id, row.label, row.bis]))
   );
-  assert.equal(before.sections.find((row) => row.id === "head").bis, "90% of BiS");
-  assert.equal(before.sections.find((row) => row.id === "feet").bis, "≈62% of BiS");
+  assert.equal(before.sections.find((row) => row.id === "head").bis, "81% of BiS");
+  assert.equal(before.sections.find((row) => row.id === "feet").bis, "58% of BiS");
 });
 
 test("Grovekeeper Raiment 2-piece is priced and unpriced effects stay unpriced", () => {
@@ -83,7 +83,7 @@ test("Grovekeeper Raiment 2-piece is priced and unpriced effects stay unpriced",
   const set = raidGuide.sets.find((entry) => entry.name === "Grovekeeper Raiment");
   assert.equal(set.picks.join(" + "), "Grovekeeper Pauldrons + Grovekeeper Chestguard");
   const priced = Object.fromEntries(set.bonuses.map((bonus) => [bonus.count, score.bonusValue(bonus.text, cfg)]));
-  assert.equal(Math.round(priced[2].value * 10) / 10, 60.9);
+  assert.equal(Math.round(priced[2].value * 10) / 10, 29.4);
   assert.equal(priced[3], null);
   assert.equal(priced[4].value, 26);
   assert.equal(priced[5], null);
@@ -93,16 +93,16 @@ test("Grovekeeper Raiment 2-piece is priced and unpriced effects stay unpriced",
   assert.equal(alt("head", "Moonmist Mask").result, null);
 
   const robe = alt("chest", "Robe of Unseen Whispers");
-  assert.equal(Math.round(robe.result.ratio * 100), 75);
+  assert.equal(Math.round(robe.result.ratio * 100), 82);
   assert.equal(robe.result.notes.map((note) => note.text).join(" "), "−2-pc");
   const boots = alt("feet", "Grovekeeper Boots");
-  assert.equal(Math.round(boots.result.ratio * 100), 47);
+  assert.equal(Math.round(boots.result.ratio * 100), 66);
   assert.equal(boots.result.notes.length, 0);
   const wraps = alt("feet", "Footwraps of Serenity");
-  assert.equal(Math.round(wraps.result.ratio * 100), 71);
+  assert.equal(Math.round(wraps.result.ratio * 100), 69);
   assert.equal(wraps.result.notes.length, 0);
   const hood = alt("head", "Hood of Twisted Renewal");
-  assert.equal(Math.round(hood.result.ratio * 100), 85);
+  assert.equal(Math.round(hood.result.ratio * 100), 90);
   assert.equal(hood.result.notes.length, 0);
 });
 
@@ -119,19 +119,19 @@ test("priced raid alternatives stay at or under the raid pick", () => {
 
 test("equipped percent of the raid pick and downgrade notes", () => {
   const expectPct = {
-    head: "75% of raid pick",
-    neck: "238% of raid pick",
-    shoulders: "84% of raid pick",
-    back: "42% of raid pick",
-    chest: "111% of raid pick",
-    wrists: "91% of raid pick",
+    head: "84% of raid pick",
+    neck: "157% of raid pick",
+    shoulders: "88% of raid pick",
+    back: "56% of raid pick",
+    chest: "101% of raid pick",
+    wrists: "88% of raid pick",
     hands: "57% of raid pick",
     waist: "??% of raid pick",
-    legs: "72% of raid pick",
-    feet: "68% of raid pick",
-    "ring-1": "62% of raid pick",
-    "ring-2": "82% of raid pick",
-    "main-hand": "61% of raid pick"
+    legs: "65% of raid pick",
+    feet: "72% of raid pick",
+    "ring-1": "69% of raid pick",
+    "ring-2": "69% of raid pick",
+    "main-hand": "64% of raid pick"
   };
   for (const [id, text] of Object.entries(expectPct)) {
     assert.equal(slot(id).standing.text, text, id);
@@ -139,7 +139,7 @@ test("equipped percent of the raid pick and downgrade notes", () => {
   function notes(id) {
     return slot(id).summaryNotes.join("|");
   }
-  assert.equal(notes("head"), "");
+  assert.equal(notes("head"), "Pre-raid pick scores higher");
   assert.equal(notes("neck"), "Pre-raid pick scores higher|Equipped item scores higher");
   assert.equal(notes("chest"), "Pre-raid pick scores higher|Equipped item scores higher");
   assert.equal(notes("wrists"), "");
@@ -191,5 +191,5 @@ test("a checked or equipped raid pick counts only toward the raid list", () => {
   const ring = checked.slots.find((entry) => entry.id === "ring-2");
   assert.equal(ring.status.word, "Raid BiS");
   const pre = page.summarize(guide, character, items, { "votive ring": true });
-  assert.equal(pre.slots.find((entry) => entry.id === "head").bis, "90% of BiS");
+  assert.equal(pre.slots.find((entry) => entry.id === "head").bis, "81% of BiS");
 });
