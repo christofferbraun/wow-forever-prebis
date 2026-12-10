@@ -55,7 +55,7 @@ node scripts/refresh-enchant-prices.mjs
 node scripts/refresh-enchant-prices.mjs --apply
 ```
 
-The report lists each material whose price changed. `--apply` writes `materials[].unit_copper` and `enchants.prices.as_of` in `data/prebis.json`. It does not change enchant picks, the changelog, or `meta.updated`.
+The report lists each material whose price changed. `--apply` writes `materials[].unit_copper` and `enchants.prices.as_of` in `data/prebis.json`. It does not change enchant picks, the changelog, or `meta.updated`. It fetches `kind: "ah"` materials only. Quest items, NPC fees, bind-on-pickup drops, and crafted materials are not fetched as listings. The reported all-enchants total is the sum of each counted slot's highest-scoring `options[]` entry. A slot with no options still prices `rows[].mats`. When `prices.added_as_of` is older than the new snapshot, the script drops it.
 
 Each auction mat is read from `https://thott.bot/auction-house/item/<slug>`, using the page's meta description (`costs 32g 64s on US Normal Horde … as of 5:53 PM PT on December 9, 2026`). The script checks `robots.txt` first and skips a disallowed path. Quest items (`kind: "quest"`) and NPC fees (`kind: "fee"`) are not fetched. A `kind: "craft"` mat with no listing is repriced from `craft.inputs` and `craft.yield` (`Math.round(sum / yield)`). If that mat is listed, the report prints the listing and the stored price stays the craft cost.
 

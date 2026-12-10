@@ -217,42 +217,47 @@ li { margin: 0.28rem 0; }
 .ench-total strong { font-variant-numeric: tabular-nums; font-weight: 650; }
 .ench-which { margin-top: 0.12rem; color: var(--muted); font-size: 0.88rem; }
 
-.enchant-list { margin-top: 0.45rem; }
-.ench {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    "slot cost"
-    "name name"
-    "meta meta"
-    "mats mats"
-    "gear gear";
-  gap: 0.1rem 0.75rem;
-  padding: 0.55rem 0;
-  border-top: 1px solid var(--line);
-  min-width: 0;
-}
-.ench-slot, .ench-cost, .ench-name, .ench-meta, .ench-mats, .ench-gear { margin: 0; min-width: 0; }
-.ench-slot {
-  grid-area: slot;
-  color: var(--muted);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.ench-cost {
-  grid-area: cost;
-  justify-self: end;
+.enchant-list { margin-top: 0.35rem; }
+.ench-group { border-top: 1px solid var(--line); }
+.ench-group:last-child, .ench-note:last-child { border-bottom: 1px solid var(--line); }
+.ench-head-cost {
   font-variant-numeric: tabular-nums;
   font-weight: 650;
   white-space: nowrap;
 }
-.ench-name, .ench-meta, .ench-mats, .ench-gear { overflow-wrap: break-word; }
-.ench-name { grid-area: name; font-weight: 650; }
-.ench-meta { grid-area: meta; color: var(--muted); }
-.ench-mats { grid-area: mats; color: var(--muted); font-size: 0.92rem; }
-.ench-gear { grid-area: gear; }
+.ench-body { padding: 0 0 0.35rem; }
+.ench-body > .note:first-child { margin-top: 0; }
+.ench-opt {
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+.ench-opt:first-child { border-top: 0; }
+.ench-opt-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+.ench-opt-name, .ench-opt-cost, .ench-meta, .ench-mats { margin: 0; min-width: 0; }
+.ench-opt-name { flex: 1; font-weight: 650; overflow-wrap: break-word; }
+.ench-opt-cost {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.ench-meta { color: var(--muted); }
+.ench-mats { color: var(--muted); font-size: 0.92rem; overflow-wrap: break-word; }
+.ench-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.55rem;
+  padding: 0.4rem 0 0.4rem 0.95rem;
+  border-top: 1px solid var(--line);
+}
+.ench-note-text { flex: 1 1 12rem; min-width: 0; color: var(--muted); overflow-wrap: break-word; }
 .worth { font-weight: 650; }
 .worth.yes { color: var(--up); }
 .worth.no { color: var(--muted); }
@@ -279,8 +284,8 @@ button.linkish {
 /* Folds: slot rows and lower sections open on demand. */
 details > summary { list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
-.fold-block > summary, .slot-group > summary { cursor: pointer; }
-.fold-block > summary::before, .slot-group > summary::before {
+.fold-block > summary, .slot-group > summary, .ench-group > summary { cursor: pointer; }
+.fold-block > summary::before, .slot-group > summary::before, .ench-group > summary::before {
   content: "";
   display: inline-block;
   width: 0.4rem;
@@ -292,7 +297,7 @@ details > summary::-webkit-details-marker { display: none; }
   transition: transform 0.12s;
   flex: none;
 }
-.fold-block[open] > summary::before, .slot-group[open] > summary::before { transform: rotate(45deg); }
+.fold-block[open] > summary::before, .slot-group[open] > summary::before, .ench-group[open] > summary::before { transform: rotate(45deg); }
 .fold-block > summary { display: flex; align-items: center; min-height: 2rem; }
 .fold-block > summary h2 { display: inline; }
 .fold-block[open] > summary { margin-bottom: 0.2rem; }
@@ -491,25 +496,6 @@ details > summary::-webkit-details-marker { display: none; }
   .grow > .state { justify-self: start; }
   body.wide details.alts { border-top: 0; }
   body.wide details.alts > summary { display: none; }
-
-  .ench {
-    grid-template-columns: 6.8rem minmax(0, 1fr) auto;
-    grid-template-areas:
-      "slot name cost"
-      "slot meta meta"
-      "slot mats mats"
-      "slot gear gear";
-    column-gap: 0.85rem;
-    align-items: start;
-  }
-  .ench-slot {
-    color: var(--text);
-    font-size: inherit;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-  .ench-cost { padding-top: 0.05rem; }
-
 }
 
 @media (max-width: 640px) {

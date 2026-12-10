@@ -206,22 +206,27 @@ An item is "obtained" when its checkbox is stored in the browser or it matches `
     {
       "slot": "Head",
       "slot_id": "head",
-      "enchant": "Lesser Arcanum of Voracity (Spirit variant)",
-      "also_fine": "Arcanum of Focus",
-      "stats": "+8 Spirit",
-      "mats": [{ "qty": 4, "name": "Dream Dust" }],
-      "in_total": true
+      "in_total": true,
+      "options": [
+        {
+          "enchant": "Lesser Arcanum of Voracity (Spirit)",
+          "stats": "+8 Spirit",
+          "score_stats": [{ "type": "SPIRIT", "value": 8 }],
+          "mats": [{ "qty": 4, "name": "Dream Dust" }]
+        }
+      ]
     }
   ]
 }
 ```
 
 - `slot_id` matches `slots[].id`. The page scores the piece equipped in that slot.
-- `also_fine` is `"—"` when there is no substitute. `stats` is the enchant line, or null.
-- `mats[]` is `{qty, name}`. `name` matches `materials[].name`. Prices are not copied onto the row.
-- `in_total` is false for a row left out of the all-enchants total. Shoulders have no enchant. The back row is `optional: true` and is a resistance filler, so it is left out of that total. A worth-enchanting total still includes an optional row when the equipped piece qualifies.
-- `materials[].kind` is `ah`, `craft`, `fee`, or `quest`. `unit_copper` is the price of one, or null when the mat is not priced. 100 copper is 1 silver, 100 silver is 1 gold. `slug` is the thott.bot path segment (`https://thott.bot/auction-house/item/<slug>`). `note` is a short source note, shown as a tooltip. `component: true` marks a mat that exists only to price a craft. `craft` is `{yield, inputs: [{name, qty}]}`.
-- `prices.as_of` is the auction snapshot instant. `prices.source` is the house. The page says the prices are rough and refreshed weekly, counts Whipper Root Tubers and says they are quest items and not priced, and says an optional row is outside the all-enchants total.
+- `options[]` is the enchant pool for the slot. Each option is `{enchant, stats, score_stats, mats}`. `stats` is the tooltip line. `score_stats` is `{type, value}` rows in the same shape as `items.json` `stats`, limited to stats the scorer counts (healing, Intellect, Spirit, mp5, crit). Spell damage on a healing enchant is left out of `score_stats`, so it is not scored twice. The page ranks options by `assets/score.js` and shows the top three. The percent is that enchant's score divided by the slot's highest score. The closed row shows the highest-scoring enchant and its material cost.
+- `mats[]` is `{qty, name}`, on an option or, for a slot with no scoring enchant, on the row. `name` matches `materials[].name`. Prices are not copied onto the row.
+- `note` is a short line. Shoulders and the back have no scoring option, so the note is the whole row. The weapon row's note says that two-hand enchants in the list can be applied to a staff.
+- `in_total` is false for a row left out of the all-enchants total. Shoulders have no enchant. The back row is `optional: true` and is a resistance filler, so it is left out of that total. A worth-enchanting total still includes an optional row when the equipped piece qualifies. The all-enchants total sums the highest-scoring option in each counted slot.
+- `materials[].kind` is `ah`, `craft`, `fee`, `quest`, or `bop`. `unit_copper` is the price of one, or null when the mat is not priced. 100 copper is 1 silver, 100 silver is 1 gold. `slug` is the thott.bot path segment (`https://thott.bot/auction-house/item/<slug>`). `note` is a short source note, shown as a tooltip. `component: true` marks a mat that exists only to price a craft. `craft` is `{yield, inputs: [{name, qty}]}`.
+- `prices.as_of` is the auction snapshot instant. `prices.source` is the house. `prices.added_as_of`, when set and different from `as_of`, is the later read used for materials that were not in the earlier snapshot. The page says the prices are rough and refreshed weekly, counts Whipper Root Tubers and says they are quest items and not priced, marks a cost with `+` when a material has no price, and says an optional row is outside the all-enchants total.
 - Worth enchanting is not stored. The page computes it from `character.json` and the % of BiS scorer. At `worth_cutoff` or higher is yes. Below that is no. Unknown means the slot is empty, the main hand is a fishing pole or another non-weapon, or the scorer cannot price the piece (no `items.json` record, or an effect it does not read). The percent is the equipped piece against that slot's pick, with the same set-bonus adjustment as the slot table. A two-hand weapon is the exception: the slot table does not list staffs, and the notes score one against the main-hand pick plus the off-hand pick. The page uses that sum. While a two-hand weapon is equipped, the off-hand row is not applicable and is left out of the worth-enchanting total.
 - `node scripts/refresh-enchant-prices.mjs` rewrites `unit_copper` and `prices.as_of` from thott.bot. It does not change layout, picks, or the changelog. See `scripts/README.md`.
 

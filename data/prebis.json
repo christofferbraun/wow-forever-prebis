@@ -1650,11 +1650,12 @@
     }
   ],
   "enchants": {
-    "intro": "Best enchant per slot at the Dec 8 Swing Timer weights. Mats and a rough cost are listed under each one. A slot is worth enchanting when the equipped piece is 85% of that slot's pre-BiS pick or higher. A two-hand weapon is scored against the main-hand and off-hand picks together.",
+    "intro": "The top three enchants in each slot, ranked by the same score as the gear list. The best enchant in a slot is 100% of BiS enchant. Mats and a rough cost are listed under each one. A slot is worth enchanting when the equipped piece is 85% of that slot's pre-BiS pick or higher. A two-hand weapon is scored against the main-hand and off-hand picks together. The weapon list includes two-hand enchants that can be applied to a staff.",
     "worth_cutoff": 85,
     "prices": {
       "as_of": "2026-12-09T17:53:00-08:00",
-      "source": "thott.bot, US Normal Horde"
+      "source": "thott.bot, US Normal Horde",
+      "added_as_of": "2026-12-09T20:53:00-08:00"
     },
     "materials": [
       {
@@ -1835,84 +1836,312 @@
         "slug": "essence-of-water",
         "kind": "ah",
         "unit_copper": 50500
+      },
+      {
+        "name": "Small Brilliant Shard",
+        "slug": "small-brilliant-shard",
+        "kind": "ah",
+        "unit_copper": 10000,
+        "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
+      },
+      {
+        "name": "Living Essence",
+        "slug": "living-essence",
+        "kind": "ah",
+        "unit_copper": 47500,
+        "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
+      },
+      {
+        "name": "Lesser Mystic Essence",
+        "slug": "lesser-mystic-essence",
+        "kind": "ah",
+        "unit_copper": 1040,
+        "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
+      },
+      {
+        "name": "Lesser Nether Essence",
+        "slug": "lesser-nether-essence",
+        "kind": "ah",
+        "unit_copper": 8600,
+        "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
+      },
+      {
+        "name": "Vision Dust",
+        "slug": "vision-dust",
+        "kind": "ah",
+        "unit_copper": 981,
+        "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
+      },
+      {
+        "name": "Libram of Focus",
+        "slug": "libram-of-focus",
+        "kind": "ah",
+        "unit_copper": 93900,
+        "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
+      },
+      {
+        "name": "Pristine Black Diamond",
+        "slug": "pristine-black-diamond",
+        "kind": "ah",
+        "unit_copper": 157400,
+        "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
+      },
+      {
+        "name": "Skin of Shadow",
+        "slug": "skin-of-shadow",
+        "kind": "bop",
+        "unit_copper": null,
+        "note": "Bind on pickup. Drops in Scholomance. Not on the auction house."
+      },
+      {
+        "name": "Fel Crystal",
+        "slug": "fel-crystal",
+        "kind": "ah",
+        "unit_copper": 199900,
+        "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
+      },
+      {
+        "name": "Azerothium Bar",
+        "slug": "azerothium-bar",
+        "kind": "ah",
+        "unit_copper": 4990,
+        "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
+      },
+      {
+        "name": "Stranglevine",
+        "slug": "stranglevine",
+        "kind": "ah",
+        "unit_copper": 565,
+        "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
+      },
+      {
+        "name": "Nexus Crystal",
+        "slug": "nexus-crystal",
+        "kind": "ah",
+        "unit_copper": 555000,
+        "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
+      },
+      {
+        "name": "Torbernite",
+        "slug": "torbernite",
+        "kind": "ah",
+        "unit_copper": 24500,
+        "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
+      },
+      {
+        "name": "Essence of Earth",
+        "slug": "essence-of-earth",
+        "kind": "ah",
+        "unit_copper": 18000,
+        "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
+      },
+      {
+        "name": "Essence of Undeath",
+        "slug": "essence-of-undeath",
+        "kind": "ah",
+        "unit_copper": 8055,
+        "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
+      },
+      {
+        "name": "Cerulean Dye",
+        "slug": "cerulean-dye",
+        "kind": "ah",
+        "unit_copper": 10000,
+        "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
+      },
+      {
+        "name": "Magenta Dye",
+        "slug": "magenta-dye",
+        "kind": "ah",
+        "unit_copper": 3245,
+        "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
       }
     ],
     "rows": [
       {
         "slot": "Head",
         "slot_id": "head",
-        "enchant": "Lesser Arcanum of Voracity (Spirit variant)",
-        "also_fine": "Arcanum of Focus",
-        "stats": "+8 Spirit",
-        "mats": [
+        "in_total": true,
+        "options": [
           {
-            "qty": 1,
-            "name": "Libram of Voracity"
+            "enchant": "Lesser Arcanum of Voracity (Spirit)",
+            "stats": "+8 Spirit",
+            "score_stats": [
+              {
+                "type": "SPIRIT",
+                "value": 8
+              }
+            ],
+            "mats": [
+              {
+                "qty": 1,
+                "name": "Libram of Voracity"
+              },
+              {
+                "qty": 1,
+                "name": "Black Diamond"
+              },
+              {
+                "qty": 4,
+                "name": "Whipper Root Tuber"
+              },
+              {
+                "qty": 4,
+                "name": "Crystal Force"
+              },
+              {
+                "qty": 1,
+                "name": "Gold fee (Mathredis Firestar)"
+              }
+            ]
           },
           {
-            "qty": 1,
-            "name": "Black Diamond"
+            "enchant": "Lesser Arcanum of Voracity (Intellect)",
+            "stats": "+8 Intellect",
+            "score_stats": [
+              {
+                "type": "INTELLECT",
+                "value": 8
+              }
+            ],
+            "mats": [
+              {
+                "qty": 1,
+                "name": "Libram of Voracity"
+              },
+              {
+                "qty": 1,
+                "name": "Black Diamond"
+              },
+              {
+                "qty": 4,
+                "name": "Whipper Root Tuber"
+              },
+              {
+                "qty": 4,
+                "name": "Crystal Force"
+              },
+              {
+                "qty": 1,
+                "name": "Gold fee (Mathredis Firestar)"
+              }
+            ]
           },
           {
-            "qty": 4,
-            "name": "Whipper Root Tuber"
-          },
-          {
-            "qty": 4,
-            "name": "Crystal Force"
-          },
-          {
-            "qty": 1,
-            "name": "Gold fee (Mathredis Firestar)"
+            "enchant": "Arcanum of Focus",
+            "stats": "+8 healing and spell damage",
+            "score_stats": [
+              {
+                "type": "SPELL_HEALING_DONE",
+                "value": 8
+              }
+            ],
+            "mats": [
+              {
+                "qty": 1,
+                "name": "Libram of Focus"
+              },
+              {
+                "qty": 1,
+                "name": "Pristine Black Diamond"
+              },
+              {
+                "qty": 4,
+                "name": "Large Brilliant Shard"
+              },
+              {
+                "qty": 2,
+                "name": "Skin of Shadow"
+              }
+            ]
           }
-        ],
-        "in_total": true
+        ]
       },
       {
         "slot": "Neck",
         "slot_id": "neck",
-        "enchant": "Enchant Necklace - Healing Power",
-        "also_fine": "—",
-        "stats": "+11 Healing Power, +4 Spell Damage",
-        "mats": [
+        "in_total": true,
+        "options": [
           {
-            "qty": 3,
-            "name": "Greater Nether Essence"
+            "enchant": "Enchant Necklace - Healing Power",
+            "stats": "+11 healing, +4 spell damage",
+            "score_stats": [
+              {
+                "type": "SPELL_HEALING_DONE",
+                "value": 11
+              }
+            ],
+            "mats": [
+              {
+                "qty": 3,
+                "name": "Greater Nether Essence"
+              },
+              {
+                "qty": 5,
+                "name": "Large Radiant Shard"
+              },
+              {
+                "qty": 4,
+                "name": "Dream Dust"
+              },
+              {
+                "qty": 4,
+                "name": "Pyrite"
+              },
+              {
+                "qty": 4,
+                "name": "Rosecap"
+              }
+            ]
           },
           {
-            "qty": 5,
-            "name": "Large Radiant Shard"
-          },
-          {
-            "qty": 4,
-            "name": "Dream Dust"
-          },
-          {
-            "qty": 4,
-            "name": "Pyrite"
-          },
-          {
-            "qty": 4,
-            "name": "Rosecap"
+            "enchant": "Enchant Necklace - Spell Power",
+            "stats": "+6 spell damage and healing",
+            "score_stats": [
+              {
+                "type": "SPELL_HEALING_DONE",
+                "value": 6
+              }
+            ],
+            "mats": [
+              {
+                "qty": 5,
+                "name": "Greater Nether Essence"
+              },
+              {
+                "qty": 3,
+                "name": "Large Radiant Shard"
+              },
+              {
+                "qty": 8,
+                "name": "Dream Dust"
+              },
+              {
+                "qty": 4,
+                "name": "Cerulean Dye"
+              },
+              {
+                "qty": 4,
+                "name": "Magenta Dye"
+              }
+            ]
           }
-        ],
-        "in_total": true
+        ]
       },
       {
         "slot": "Shoulders",
         "slot_id": "shoulders",
-        "enchant": "None available (Zandalar Signets / Scourge Inscriptions are phase 2; Mantles of the Dawn are resist only)",
-        "also_fine": "—",
-        "stats": null,
+        "in_total": false,
+        "note": "No scoring enchant. Zandalar Signets and Scourge Inscriptions are phase 2, and Mantles of the Dawn are resistance only.",
         "mats": [],
-        "in_total": false
+        "options": []
       },
       {
         "slot": "Back",
         "slot_id": "back",
-        "enchant": "No scoring enchant. Optional filler: Greater Resistance",
-        "also_fine": "—",
-        "stats": "+5 all resistances",
+        "in_total": false,
+        "optional": true,
+        "note": "No scoring enchant. Optional filler: Greater Resistance (+5 all resistances).",
         "mats": [
           {
             "qty": 1,
@@ -1939,174 +2168,633 @@
             "name": "Ichor of Undeath"
           }
         ],
-        "in_total": false,
-        "optional": true
+        "options": []
       },
       {
         "slot": "Chest",
         "slot_id": "chest",
-        "enchant": "Enchant Chest - Greater Stats",
-        "also_fine": "Enchant Chest - Major Intellect",
-        "stats": "+4 Strength/Agility/Stamina/Intellect/Spirit",
-        "mats": [
+        "in_total": true,
+        "options": [
           {
-            "qty": 4,
-            "name": "Large Brilliant Shard"
+            "enchant": "Enchant Chest - Major Intellect",
+            "stats": "+10 Intellect",
+            "score_stats": [
+              {
+                "type": "INTELLECT",
+                "value": 10
+              }
+            ],
+            "mats": [
+              {
+                "qty": 3,
+                "name": "Greater Eternal Essence"
+              },
+              {
+                "qty": 1,
+                "name": "Small Brilliant Shard"
+              }
+            ]
           },
           {
-            "qty": 15,
-            "name": "Illusion Dust"
+            "enchant": "Enchant Chest - Greater Stats",
+            "stats": "+4 to all stats",
+            "score_stats": [
+              {
+                "type": "INTELLECT",
+                "value": 4
+              },
+              {
+                "type": "SPIRIT",
+                "value": 4
+              }
+            ],
+            "mats": [
+              {
+                "qty": 4,
+                "name": "Large Brilliant Shard"
+              },
+              {
+                "qty": 15,
+                "name": "Illusion Dust"
+              },
+              {
+                "qty": 10,
+                "name": "Greater Eternal Essence"
+              }
+            ]
           },
           {
-            "qty": 10,
-            "name": "Greater Eternal Essence"
+            "enchant": "Enchant Chest - Superior Intellect",
+            "stats": "+8 Intellect",
+            "score_stats": [
+              {
+                "type": "INTELLECT",
+                "value": 8
+              }
+            ],
+            "mats": [
+              {
+                "qty": 1,
+                "name": "Greater Nether Essence"
+              }
+            ]
+          },
+          {
+            "enchant": "Enchant Chest - Stats",
+            "stats": "+3 to all stats",
+            "score_stats": [
+              {
+                "type": "INTELLECT",
+                "value": 3
+              },
+              {
+                "type": "SPIRIT",
+                "value": 3
+              }
+            ],
+            "mats": [
+              {
+                "qty": 1,
+                "name": "Large Radiant Shard"
+              },
+              {
+                "qty": 1,
+                "name": "Dream Dust"
+              },
+              {
+                "qty": 1,
+                "name": "Greater Nether Essence"
+              }
+            ]
+          },
+          {
+            "enchant": "Enchant Chest - Greater Intellect",
+            "stats": "+6 Intellect",
+            "score_stats": [
+              {
+                "type": "INTELLECT",
+                "value": 6
+              }
+            ],
+            "mats": [
+              {
+                "qty": 1,
+                "name": "Lesser Mystic Essence"
+              }
+            ]
           }
-        ],
-        "in_total": true
+        ]
       },
       {
         "slot": "Wrists",
         "slot_id": "wrists",
-        "enchant": "Enchant Bracer - Superior Spirit",
-        "also_fine": "—",
-        "stats": "+9 Spirit",
-        "mats": [
+        "in_total": true,
+        "options": [
           {
-            "qty": 2,
-            "name": "Lesser Eternal Essence"
+            "enchant": "Enchant Bracer - Superior Spirit",
+            "stats": "+9 Spirit",
+            "score_stats": [
+              {
+                "type": "SPIRIT",
+                "value": 9
+              }
+            ],
+            "mats": [
+              {
+                "qty": 2,
+                "name": "Lesser Eternal Essence"
+              },
+              {
+                "qty": 7,
+                "name": "Dream Dust"
+              }
+            ]
           },
           {
-            "qty": 7,
-            "name": "Dream Dust"
+            "enchant": "Enchant Bracer - Healing Power",
+            "stats": "+24 healing, +8 spell damage",
+            "score_stats": [
+              {
+                "type": "SPELL_HEALING_DONE",
+                "value": 24
+              }
+            ],
+            "mats": [
+              {
+                "qty": 2,
+                "name": "Large Brilliant Shard"
+              },
+              {
+                "qty": 20,
+                "name": "Illusion Dust"
+              },
+              {
+                "qty": 4,
+                "name": "Greater Eternal Essence"
+              },
+              {
+                "qty": 6,
+                "name": "Living Essence"
+              }
+            ]
+          },
+          {
+            "enchant": "Enchant Bracer - Superior Intellect",
+            "stats": "+9 Intellect",
+            "score_stats": [
+              {
+                "type": "INTELLECT",
+                "value": 9
+              }
+            ],
+            "mats": [
+              {
+                "qty": 10,
+                "name": "Greater Eternal Essence"
+              }
+            ]
+          },
+          {
+            "enchant": "Enchant Bracer - Greater Spirit",
+            "stats": "+7 Spirit",
+            "score_stats": [
+              {
+                "type": "SPIRIT",
+                "value": 7
+              }
+            ],
+            "mats": [
+              {
+                "qty": 1,
+                "name": "Lesser Nether Essence"
+              },
+              {
+                "qty": 1,
+                "name": "Vision Dust"
+              }
+            ]
           }
-        ],
-        "in_total": true
+        ]
       },
       {
         "slot": "Hands",
         "slot_id": "hands",
-        "enchant": "Mystic Rugged Armor Kit (Leatherworking craft)",
-        "also_fine": "—",
-        "stats": "+6 Spell Power (+6 Healing), +40 armor",
-        "mats": [
+        "in_total": true,
+        "options": [
           {
-            "qty": 1,
-            "name": "Rugged Armor Kit"
-          },
-          {
-            "qty": 2,
-            "name": "Dream Dust"
-          },
-          {
-            "qty": 2,
-            "name": "Major Mana Potion"
-          },
-          {
-            "qty": 1,
-            "name": "Pristine Scale"
-          },
-          {
-            "qty": 1,
-            "name": "Fel Hide"
+            "enchant": "Mystic Rugged Armor Kit (Leatherworking craft)",
+            "stats": "+6 spell power (+6 healing), +40 armor",
+            "score_stats": [
+              {
+                "type": "SPELL_HEALING_DONE",
+                "value": 6
+              }
+            ],
+            "mats": [
+              {
+                "qty": 1,
+                "name": "Rugged Armor Kit"
+              },
+              {
+                "qty": 2,
+                "name": "Dream Dust"
+              },
+              {
+                "qty": 2,
+                "name": "Major Mana Potion"
+              },
+              {
+                "qty": 1,
+                "name": "Pristine Scale"
+              },
+              {
+                "qty": 1,
+                "name": "Fel Hide"
+              }
+            ]
           }
-        ],
-        "in_total": true
+        ]
       },
       {
         "slot": "Legs",
         "slot_id": "legs",
-        "enchant": "Lesser Arcanum of Voracity (Spirit variant)",
-        "also_fine": "—",
-        "stats": "+8 Spirit",
-        "mats": [
+        "in_total": true,
+        "options": [
           {
-            "qty": 1,
-            "name": "Libram of Voracity"
+            "enchant": "Lesser Arcanum of Voracity (Spirit)",
+            "stats": "+8 Spirit",
+            "score_stats": [
+              {
+                "type": "SPIRIT",
+                "value": 8
+              }
+            ],
+            "mats": [
+              {
+                "qty": 1,
+                "name": "Libram of Voracity"
+              },
+              {
+                "qty": 1,
+                "name": "Black Diamond"
+              },
+              {
+                "qty": 4,
+                "name": "Whipper Root Tuber"
+              },
+              {
+                "qty": 4,
+                "name": "Crystal Force"
+              },
+              {
+                "qty": 1,
+                "name": "Gold fee (Mathredis Firestar)"
+              }
+            ]
           },
           {
-            "qty": 1,
-            "name": "Black Diamond"
+            "enchant": "Lesser Arcanum of Voracity (Intellect)",
+            "stats": "+8 Intellect",
+            "score_stats": [
+              {
+                "type": "INTELLECT",
+                "value": 8
+              }
+            ],
+            "mats": [
+              {
+                "qty": 1,
+                "name": "Libram of Voracity"
+              },
+              {
+                "qty": 1,
+                "name": "Black Diamond"
+              },
+              {
+                "qty": 4,
+                "name": "Whipper Root Tuber"
+              },
+              {
+                "qty": 4,
+                "name": "Crystal Force"
+              },
+              {
+                "qty": 1,
+                "name": "Gold fee (Mathredis Firestar)"
+              }
+            ]
           },
           {
-            "qty": 4,
-            "name": "Whipper Root Tuber"
-          },
-          {
-            "qty": 4,
-            "name": "Crystal Force"
-          },
-          {
-            "qty": 1,
-            "name": "Gold fee (Mathredis Firestar)"
+            "enchant": "Arcanum of Focus",
+            "stats": "+8 healing and spell damage",
+            "score_stats": [
+              {
+                "type": "SPELL_HEALING_DONE",
+                "value": 8
+              }
+            ],
+            "mats": [
+              {
+                "qty": 1,
+                "name": "Libram of Focus"
+              },
+              {
+                "qty": 1,
+                "name": "Pristine Black Diamond"
+              },
+              {
+                "qty": 4,
+                "name": "Large Brilliant Shard"
+              },
+              {
+                "qty": 2,
+                "name": "Skin of Shadow"
+              }
+            ]
           }
-        ],
-        "in_total": true
+        ]
       },
       {
         "slot": "Feet",
         "slot_id": "feet",
-        "enchant": "Enchant Boots - Spirit",
-        "also_fine": "Enchant Boots - Lesser Spirit",
-        "stats": "+5 Spirit",
-        "mats": [
+        "in_total": true,
+        "options": [
           {
-            "qty": 2,
-            "name": "Greater Eternal Essence"
+            "enchant": "Enchant Boots - Spirit",
+            "stats": "+5 Spirit",
+            "score_stats": [
+              {
+                "type": "SPIRIT",
+                "value": 5
+              }
+            ],
+            "mats": [
+              {
+                "qty": 2,
+                "name": "Greater Eternal Essence"
+              },
+              {
+                "qty": 1,
+                "name": "Lesser Eternal Essence"
+              }
+            ]
           },
           {
-            "qty": 1,
-            "name": "Lesser Eternal Essence"
+            "enchant": "Enchant Boots - Lesser Spirit",
+            "stats": "+4 Spirit",
+            "score_stats": [
+              {
+                "type": "SPIRIT",
+                "value": 4
+              }
+            ],
+            "mats": [
+              {
+                "qty": 2,
+                "name": "Lesser Mystic Essence"
+              }
+            ]
+          },
+          {
+            "enchant": "Mystic Rugged Armor Kit (Leatherworking craft)",
+            "stats": "+6 spell power (+6 healing), +40 armor",
+            "score_stats": [
+              {
+                "type": "SPELL_HEALING_DONE",
+                "value": 6
+              }
+            ],
+            "mats": [
+              {
+                "qty": 1,
+                "name": "Rugged Armor Kit"
+              },
+              {
+                "qty": 2,
+                "name": "Dream Dust"
+              },
+              {
+                "qty": 2,
+                "name": "Major Mana Potion"
+              },
+              {
+                "qty": 1,
+                "name": "Pristine Scale"
+              },
+              {
+                "qty": 1,
+                "name": "Fel Hide"
+              }
+            ]
           }
-        ],
-        "in_total": true
+        ]
       },
       {
         "slot": "Main hand",
         "slot_id": "main-hand",
-        "enchant": "Enchant Weapon - Mighty Spirit",
-        "also_fine": "Enchant Weapon - Insight",
-        "stats": "+22 Spirit",
-        "mats": [
+        "in_total": true,
+        "note": "Includes two-hand enchants that can be applied to a staff.",
+        "options": [
           {
-            "qty": 10,
-            "name": "Large Brilliant Shard"
+            "enchant": "Enchant 2H Weapon - Mighty Healing Power",
+            "stats": "+100 healing, +34 spell damage",
+            "score_stats": [
+              {
+                "type": "SPELL_HEALING_DONE",
+                "value": 100
+              }
+            ],
+            "mats": [
+              {
+                "qty": 4,
+                "name": "Fel Crystal"
+              },
+              {
+                "qty": 6,
+                "name": "Greater Eternal Essence"
+              },
+              {
+                "qty": 4,
+                "name": "Azerothium Bar"
+              },
+              {
+                "qty": 4,
+                "name": "Stranglevine"
+              },
+              {
+                "qty": 4,
+                "name": "Nexus Crystal"
+              },
+              {
+                "qty": 4,
+                "name": "Torbernite"
+              }
+            ]
           },
           {
-            "qty": 8,
-            "name": "Greater Eternal Essence"
+            "enchant": "Enchant Weapon - Mighty Spirit",
+            "stats": "+22 Spirit",
+            "score_stats": [
+              {
+                "type": "SPIRIT",
+                "value": 22
+              }
+            ],
+            "mats": [
+              {
+                "qty": 10,
+                "name": "Large Brilliant Shard"
+              },
+              {
+                "qty": 8,
+                "name": "Greater Eternal Essence"
+              },
+              {
+                "qty": 15,
+                "name": "Illusion Dust"
+              }
+            ]
           },
           {
-            "qty": 15,
-            "name": "Illusion Dust"
+            "enchant": "Enchant 2H Weapon - Mighty Spell Power",
+            "stats": "+55 damage and healing",
+            "score_stats": [
+              {
+                "type": "SPELL_HEALING_DONE",
+                "value": 55
+              }
+            ],
+            "mats": [
+              {
+                "qty": 4,
+                "name": "Fel Crystal"
+              },
+              {
+                "qty": 6,
+                "name": "Greater Eternal Essence"
+              },
+              {
+                "qty": 4,
+                "name": "Essence of Earth"
+              },
+              {
+                "qty": 4,
+                "name": "Essence of Undeath"
+              },
+              {
+                "qty": 4,
+                "name": "Nexus Crystal"
+              },
+              {
+                "qty": 2,
+                "name": "Torbernite"
+              }
+            ]
+          },
+          {
+            "enchant": "Enchant Weapon - Mighty Intellect",
+            "stats": "+22 Intellect",
+            "score_stats": [
+              {
+                "type": "INTELLECT",
+                "value": 22
+              }
+            ],
+            "mats": [
+              {
+                "qty": 15,
+                "name": "Large Brilliant Shard"
+              },
+              {
+                "qty": 12,
+                "name": "Greater Eternal Essence"
+              },
+              {
+                "qty": 20,
+                "name": "Illusion Dust"
+              }
+            ]
+          },
+          {
+            "enchant": "Enchant 2H Weapon - Major Spirit",
+            "stats": "+9 Spirit",
+            "score_stats": [
+              {
+                "type": "SPIRIT",
+                "value": 9
+              }
+            ],
+            "mats": [
+              {
+                "qty": 12,
+                "name": "Greater Eternal Essence"
+              },
+              {
+                "qty": 2,
+                "name": "Large Brilliant Shard"
+              }
+            ]
+          },
+          {
+            "enchant": "Enchant 2H Weapon - Major Intellect",
+            "stats": "+9 Intellect",
+            "score_stats": [
+              {
+                "type": "INTELLECT",
+                "value": 9
+              }
+            ],
+            "mats": [
+              {
+                "qty": 12,
+                "name": "Greater Eternal Essence"
+              },
+              {
+                "qty": 2,
+                "name": "Large Brilliant Shard"
+              }
+            ]
           }
-        ],
-        "in_total": true
+        ]
       },
       {
         "slot": "Off hand",
         "slot_id": "off-hand",
-        "enchant": "Enchant Off Hand - Wisdom",
-        "also_fine": "—",
-        "stats": "+6 Intellect, +5 Spirit",
-        "mats": [
+        "in_total": true,
+        "options": [
           {
-            "qty": 6,
-            "name": "Large Brilliant Shard"
-          },
-          {
-            "qty": 18,
-            "name": "Illusion Dust"
-          },
-          {
-            "qty": 1,
-            "name": "Essence of Air"
-          },
-          {
-            "qty": 1,
-            "name": "Essence of Water"
+            "enchant": "Enchant Off Hand - Wisdom",
+            "stats": "+6 Intellect, +5 Spirit",
+            "score_stats": [
+              {
+                "type": "INTELLECT",
+                "value": 6
+              },
+              {
+                "type": "SPIRIT",
+                "value": 5
+              }
+            ],
+            "mats": [
+              {
+                "qty": 6,
+                "name": "Large Brilliant Shard"
+              },
+              {
+                "qty": 18,
+                "name": "Illusion Dust"
+              },
+              {
+                "qty": 1,
+                "name": "Essence of Air"
+              },
+              {
+                "qty": 1,
+                "name": "Essence of Water"
+              }
+            ]
           }
-        ],
-        "in_total": true
+        ]
       }
     ]
   },
@@ -2289,6 +2977,16 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Enchant slots rank the top three by score",
+      "changes": [
+        "Each enchant slot lists up to three enchants, ranked by the same score as the gear. The badge is the percent of that slot's highest-scoring enchant. The closed row shows that enchant and its material cost.",
+        "Chest is Enchant Chest - Major Intellect (+10 Intellect). It scores above Enchant Chest - Greater Stats on the current weights.",
+        "The weapon slot includes two-hand enchants that can be applied to a staff. Enchant 2H Weapon - Mighty Healing Power is the highest score. Enchant Weapon - Mighty Spirit is next.",
+        "Materials that were not already priced were read from thott.bot at 8:53 PM PT on December 9, 2026. Skin of Shadow and Whipper Root Tuber stay unpriced."
+      ]
+    },
     {
       "date": "2026-12-10",
       "title": "Two-hand weapons use both weapon slots",

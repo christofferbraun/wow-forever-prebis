@@ -7,8 +7,10 @@
  *
  * Reads each material's meta description at
  * https://thott.bot/auction-house/item/<slug> ("costs Ng on US Normal Horde … as of …").
- * Quest items and NPC fees are left alone. A crafted material with no listing
- * is priced from its recipe. Does not run in GitHub Actions: commits in this
+ * Only kind "ah" materials are fetched. Quest items, NPC fees, bind-on-pickup
+ * drops, and crafted materials are left alone. A crafted material is priced
+ * from its recipe. The reported total uses each slot's highest-scoring option.
+ * Does not run in GitHub Actions: commits in this
  * repo stay Christoffer Braun <chrisbraun99@gmail.com>.
  *
  * Exit 0  report finished, or --apply wrote the file
@@ -18,6 +20,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import vm from "node:vm";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PREBIS_PATH = resolve(ROOT, "data/prebis.json");
@@ -148,6 +151,30 @@ export function rowCopper(row, byName) {
   return total;
 }
 
+function loadScore() {
+  const context = vm.createContext({});
+  vm.runInContext(readFileSync(resolve(ROOT, "assets/score.js"), "utf8"), context);
+  return context.PrebisScore;
+}
+
+// The listed cost of a slot is its highest-scoring option. A note row with no
+// options keeps row.mats (the back's optional resistance enchant).
+export function bestEnchant(row, guide) {
+  const options = Array.isArray(row && row.options) ? row.options : [];
+  if (!options.length) return null;
+  const scoreApi = loadScore();
+  const cfg = scoreApi.config(guide);
+  let best = null;
+  let bestValue = -Infinity;
+  for (const option of options) {
+    const scored = scoreApi.score({ stats: option.score_stats || [], effects: option.effects || [] }, cfg);
+    if (!scored || !(scored.value > bestValue)) continue;
+    bestValue = scored.value;
+    best = option;
+  }
+  return best;
+}
+
 function sleep(ms) {
   return new Promise((resolvePromise) => setTimeout(resolvePromise, ms));
 }
@@ -229,8 +256,7 @@ async function main() {
   const stamps = [];
   const changes = [];
   for (const mat of enchants.materials) {
-    if (!mat || mat.kind === "quest" || mat.kind === "fee" || !mat.slug) continue;
-    if (mat.kind === "craft") continue;
+    if (!mat || mat.kind !== "ah" || !mat.slug) continue;
     await sleep(GAP_MS);
     const path = "/auction-house/item/" + mat.slug;
     if (!robotsAllows(robots, path)) {
@@ -292,10 +318,15 @@ async function main() {
   if (asOf && asOf !== previous) changes.push({ name: "prices.as_of", from: previous, to: asOf });
   if (!enchants.prices) enchants.prices = {};
   if (asOf) enchants.prices.as_of = asOf;
+  if (enchants.prices.added_as_of && asOf && Date.parse(enchants.prices.added_as_of) <= Date.parse(asOf)) {
+    delete enchants.prices.added_as_of;
+  }
 
   const total = (enchants.rows || []).reduce((sum, row) => {
     if (row.in_total === false) return sum;
-    return sum + (rowCopper(row, byName) || 0);
+    const best = bestEnchant(row, guide);
+    const priced = best ? { mats: best.mats } : row;
+    return sum + (rowCopper(priced, byName) || 0);
   }, 0);
   if (!changes.length) console.log("No price changes. All enchants " + formatCopper(total) + ".");
   else {

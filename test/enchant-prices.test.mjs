@@ -53,6 +53,9 @@ test("enchant materials resolve and the craft price matches its recipe", () => {
   for (const row of enchants.rows) {
     assert.ok(slots.has(row.slot_id), row.slot);
     for (const mat of row.mats || []) assert.ok(byName.has(mat.name), mat.name);
+    for (const option of row.options || []) {
+      for (const mat of option.mats || []) assert.ok(byName.has(mat.name), option.enchant + " " + mat.name);
+    }
   }
   const tuber = byName.get("Whipper Root Tuber");
   assert.equal(tuber.kind, "quest");
@@ -62,13 +65,15 @@ test("enchant materials resolve and the craft price matches its recipe", () => {
   assert.equal(force.unit_copper, recipeCopper(force, byName));
   assert.equal(enchants.rows.find((row) => row.slot_id === "back").in_total, false);
   assert.equal(enchants.rows.find((row) => row.slot_id === "shoulders").in_total, false);
-  assert.equal(enchants.rows.find((row) => row.slot_id === "wrists").enchant, "Enchant Bracer - Superior Spirit");
-  assert.equal(enchants.rows.find((row) => row.slot_id === "hands").enchant, "Mystic Rugged Armor Kit (Leatherworking craft)");
-  assert.equal(enchants.rows.find((row) => row.slot_id === "main-hand").enchant, "Enchant Weapon - Mighty Spirit");
+  assert.equal(byName.get("Skin of Shadow").kind, "bop");
+  assert.equal(byName.get("Skin of Shadow").unit_copper, null);
   for (const row of enchants.rows) {
-    const copper = rowCopper(row, byName);
-    if (row.in_total === false && !(row.mats || []).length) assert.equal(copper, 0);
-    if ((row.mats || []).some((mat) => byName.get(mat.name).unit_copper != null)) assert.equal(typeof copper, "number");
+    const lists = (row.options || []).map((option) => option.mats).concat([row.mats || []]);
+    for (const mats of lists) {
+      const copper = rowCopper({ mats }, byName);
+      if (!mats.length) assert.equal(copper, 0);
+      if (mats.some((mat) => byName.get(mat.name).unit_copper != null)) assert.equal(typeof copper, "number");
+    }
   }
 });
 
