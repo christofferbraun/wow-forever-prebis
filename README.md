@@ -24,7 +24,7 @@ Enchant prices are separate. `node scripts/refresh-enchant-prices.mjs` reads tho
 
 The page shows one section at a time. On a wide screen a side menu lists them; on a phone the same list opens from a Menu button. Pre-raid sections are At a glance, Character, How to read, Slots, Sets, Plan, Enchants, Notes, Sources, and Changes. The Raid BiS tab has Slots, Sets, and Changes. The choice is the URL hash. `#prebis` is the pre-raid list and `#raid` is the raid list. A link such as `#slot-wrists`, `#enchant-head`, or `#sets` opens that section and, when the target is a fold, opens the fold. `#raid-slots`, `#raid-sets`, and `#raid-changes` stay on the raid list. Open folds stay open when a checkbox re-renders the page.
 
-At a glance is one row per `at_a_glance[]` entry, with fill status, pick, source and odds, difficulty, and the best-scoring alternative with its % of BiS. A row that is not Pre-BiS also shows the piece the character has: its place on that slot's list (#1 is the pick, then the alternatives in list order) and its % of pre-BiS, scored the same way as the other badges, including paired rings and trinkets and set bonuses. Pre-BiS rows do not repeat that. A worn piece that is not on the list stays Open and, when the scorer can price it, shows the percent with "not on list". No schema field was added for the layout or for those marks.
+At a glance is one row per `at_a_glance[]` entry, with fill status, pick, source and odds, difficulty, and the best-scoring alternative with its % of BiS. A row that is not Pre-BiS also shows the piece the character has: its place on that slot's list (#1 is the pick, then the alternatives in list order) and its % of pre-BiS, scored the same way as the other badges, including paired rings and trinkets and set bonuses. Pre-BiS rows do not repeat that. A worn piece that is not on the list stays Open and, when the scorer can price it, shows the percent with "not on list". Slots that can take an enchant also show a manual Enchanted yes or no. That follows the Enchants list: a scored option, or the cloak's optional resistance recipe. Shoulders, the waist, rings, trinkets, and the relic have no control. The mark starts at No and does not change Open, Filled, Pre-BiS, the list number, or the percent. No schema field was added for the layout or for those marks.
 
 ## % of BiS
 
@@ -53,7 +53,7 @@ When the research job changes weights or the fight assumption, edit `scoring` in
 
 ## Progress
 
-Checkmarks are stored in this browser (`localStorage` key `wow-forever-prebis:have`). A slot counts as filled when its pick or any acceptable alternative is checked or equipped. Rings and trinkets need two different pieces. The page loads `data/*.json` with a cache-busting query so a synced file shows up without a hard refresh.
+Checkmarks are stored in this browser (`localStorage` key `wow-forever-prebis:have`). Enchanted yes/no marks use a separate key, `wow-forever-prebis:enchanted`, and do not change the checkmarks. A slot counts as filled when its pick or any acceptable alternative is checked or equipped. Rings and trinkets need two different pieces. The page loads `data/*.json` with a cache-busting query so a synced file shows up without a hard refresh.
 
 ## Pages
 
