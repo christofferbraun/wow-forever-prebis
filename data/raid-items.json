@@ -466,6 +466,35 @@
     "source": "https://timesaver.gg/guides/wow-forever/raids",
     "checked": "2026-12-09"
   },
+  "278274": {
+    "name": "Summitrider Footpads",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Feet",
+    "armor_type": "Leather",
+    "armor": 136,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 22
+      },
+      {
+        "type": "INTELLECT",
+        "value": 14
+      },
+      {
+        "type": "SPIRIT",
+        "value": 10
+      }
+    ],
+    "effects": [
+      "Equip: Improves your chance to hit by 1.8%."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278274",
+    "checked": "2026-12-10"
+  },
   "278280": {
     "name": "Tempestwing Circlet",
     "quality": "Epic",
@@ -753,6 +782,43 @@
     "set_name": null,
     "source": "https://timesaver.gg/guides/wow-forever/raids",
     "checked": "2026-12-09"
+  },
+  "278407": {
+    "name": "Gloves of Flourishing Grace",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Hands",
+    "armor_type": "Cloth",
+    "armor": 63,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 23
+      },
+      {
+        "type": "INTELLECT",
+        "value": 13
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 26
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 9
+      }
+    ],
+    "effects": [
+      "Equip: Increases healing done by up to 26 and damage done by up to 9 for all magical spells and effects."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278407",
+    "checked": "2026-12-10"
   },
   "278408": {
     "name": "Chaps of Faded Reverie",
@@ -1074,6 +1140,160 @@
     "source": "https://timesaver.gg/guides/wow-forever/raids",
     "checked": "2026-12-09"
   },
+  "278456": {
+    "name": "Rootbinder's Boots",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Feet",
+    "armor_type": "Leather",
+    "armor": 136,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 20
+      },
+      {
+        "type": "INTELLECT",
+        "value": 10
+      },
+      {
+        "type": "SPIRIT",
+        "value": 10
+      }
+    ],
+    "effects": [
+      "Use: Call upon nature's protection for 10 sec. The first enemy to strike you with a melee attack becomes Rooted for 10 sec. (6 Min Cooldown)"
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278456",
+    "checked": "2026-12-10"
+  },
+  "278457": {
+    "name": "Starsong Circlet",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Head",
+    "armor_type": "Leather",
+    "armor": 160,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 25
+      },
+      {
+        "type": "INTELLECT",
+        "value": 16
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 28
+      }
+    ],
+    "effects": [
+      "Equip: Your spells pierce 5 Magical Resistance."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278457",
+    "checked": "2026-12-10"
+  },
+  "278460": {
+    "name": "Idol of the Wild Court",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Relic",
+    "armor_type": "Miscellaneous",
+    "armor": null,
+    "stats": [],
+    "effects": [
+      "Equip: Wrath critical strikes extend the duration of your Insect Swarm on the target by 1 sec. Against Beasts, this duration is extended by an additional 2 sec."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278460",
+    "checked": "2026-12-10"
+  },
+  "278463": {
+    "name": "Shriekstep Slippers",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Feet",
+    "armor_type": "Cloth",
+    "armor": 69,
+    "stats": [
+      {
+        "type": "SPIRIT",
+        "value": 18
+      }
+    ],
+    "effects": [
+      "Equip: Improves your chance to hit by 1.2%.",
+      "Equip: Increases damage done by Shadow spells and effects by up to 34."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278463",
+    "checked": "2026-12-10"
+  },
+  "278495": {
+    "name": "King's Covenant",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Neck",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 10
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 25
+      }
+    ],
+    "effects": [
+      "Equip: Improves your chance to hit by 0.6%."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278495",
+    "checked": "2026-12-10"
+  },
+  "278498": {
+    "name": "Astraea's Promise",
+    "quality": "Epic",
+    "item_level": 75,
+    "required_level": 60,
+    "slot": "Finger",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "SPIRIT",
+        "value": 19
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 40
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 13
+      }
+    ],
+    "effects": [
+      "Equip: Increases healing done by up to 40 and damage done by up to 13 for all magical spells and effects."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278498",
+    "checked": "2026-12-10"
+  },
   "278501": {
     "name": "Blackthorne Boots",
     "quality": "Epic",
@@ -1110,6 +1330,39 @@
     "set_name": null,
     "source": "https://timesaver.gg/guides/wow-forever/raids",
     "checked": "2026-12-09"
+  },
+  "278505": {
+    "name": "Shackles of Lost Sisters",
+    "quality": "Epic",
+    "item_level": 75,
+    "required_level": 60,
+    "slot": "Wrist",
+    "armor_type": "Cloth",
+    "armor": 50,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 15
+      },
+      {
+        "type": "SPIRIT",
+        "value": 13
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 42
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 14
+      }
+    ],
+    "effects": [
+      "Equip: Increases healing done by up to 42 and damage done by up to 14 for all magical spells and effects."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278505",
+    "checked": "2026-12-10"
   },
   "278508": {
     "name": "Last Seer's Handwraps",
@@ -1243,6 +1496,43 @@
     "source": "https://rothirr.com/forever/raidloot/cloth.png",
     "checked": "2026-12-09"
   },
+  "278522": {
+    "name": "Footpads of the Sisterhood",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Feet",
+    "armor_type": "Leather",
+    "armor": 136,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 15
+      },
+      {
+        "type": "INTELLECT",
+        "value": 11
+      },
+      {
+        "type": "SPIRIT",
+        "value": 21
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 33
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 11
+      }
+    ],
+    "effects": [
+      "Equip: Increases healing done by up to 33 and damage done by up to 11 for all magical spells and effects."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278522",
+    "checked": "2026-12-10"
+  },
   "278539": {
     "name": "Astral Veil",
     "quality": "Epic",
@@ -1271,6 +1561,36 @@
     "set_name": null,
     "source": "https://rothirr.com/forever/raidloot/jewelry-and-cloaks.png",
     "checked": "2026-12-09"
+  },
+  "278541": {
+    "name": "Vest of Unshackled Beasts",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Chest",
+    "armor_type": "Cloth",
+    "armor": 100,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 23
+      },
+      {
+        "type": "INTELLECT",
+        "value": 25
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 18
+      }
+    ],
+    "effects": [
+      "Equip: Your spells pierce 5 Magical Resistance.",
+      "Equip: Increases damage done to Humanoids by magical spells and effects by up to 11."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278541",
+    "checked": "2026-12-10"
   },
   "278542": {
     "name": "Dreamsap Wristguards",
@@ -2000,6 +2320,40 @@
     "source": "https://rothirr.com/forever/raidloot/leather.png",
     "checked": "2026-12-09"
   },
+  "280213": {
+    "name": "Darkened Apotheosis Signet",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Finger",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 9
+      },
+      {
+        "type": "INTELLECT",
+        "value": 8
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 37
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 12
+      }
+    ],
+    "effects": [
+      "Equip: Increases healing done by up to 37 and damage done by up to 12 for all magical spells and effects.",
+      "Equip: Reduces the hit chance of Fear effects against you by 5%."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/280213",
+    "checked": "2026-12-10"
+  },
   "280965": {
     "name": "Grovekeeper Handguards",
     "quality": "Epic",
@@ -2032,12 +2386,16 @@
       {
         "type": "CRIT",
         "value": 1
+      },
+      {
+        "type": "NATURE_RESISTANCE",
+        "value": 7
       }
     ],
     "effects": [],
     "set_name": "Grovekeeper Raiment",
-    "source": "https://rothirr.com/forever/raidloot/druid-caster.png",
-    "checked": "2026-12-09"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/280965",
+    "checked": "2026-12-10"
   },
   "280967": {
     "name": "Grovekeeper Boots",
@@ -2063,12 +2421,16 @@
       {
         "type": "SPELL_DAMAGE_DONE",
         "value": 9
+      },
+      {
+        "type": "NATURE_RESISTANCE",
+        "value": 7
       }
     ],
     "effects": [],
     "set_name": "Grovekeeper Raiment",
-    "source": "https://rothirr.com/forever/raidloot/druid-caster.png",
-    "checked": "2026-12-09"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/280967",
+    "checked": "2026-12-10"
   },
   "280971": {
     "name": "Grovekeeper Legguards",
@@ -2098,12 +2460,16 @@
       {
         "type": "SPELL_DAMAGE_DONE",
         "value": 12
+      },
+      {
+        "type": "NATURE_RESISTANCE",
+        "value": 10
       }
     ],
     "effects": [],
     "set_name": "Grovekeeper Raiment",
-    "source": "https://rothirr.com/forever/raidloot/druid-caster.png",
-    "checked": "2026-12-09"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/280971",
+    "checked": "2026-12-10"
   },
   "280974": {
     "name": "Grovekeeper Chestguard",
@@ -2133,12 +2499,16 @@
       {
         "type": "SPELL_DAMAGE_DONE",
         "value": 12
+      },
+      {
+        "type": "NATURE_RESISTANCE",
+        "value": 10
       }
     ],
     "effects": [],
     "set_name": "Grovekeeper Raiment",
-    "source": "https://rothirr.com/forever/raidloot/druid-caster.png",
-    "checked": "2026-12-09"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/280974",
+    "checked": "2026-12-10"
   },
   "280976": {
     "name": "Grovekeeper Pauldrons",
@@ -2172,12 +2542,16 @@
       {
         "type": "SPELL_DAMAGE_DONE",
         "value": 9
+      },
+      {
+        "type": "NATURE_RESISTANCE",
+        "value": 7
       }
     ],
     "effects": [],
     "set_name": "Grovekeeper Raiment",
-    "source": "https://rothirr.com/forever/raidloot/druid-caster.png",
-    "checked": "2026-12-09"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/280976",
+    "checked": "2026-12-10"
   },
   "280977": {
     "name": "Grovekeeper Cover",
@@ -2211,12 +2585,16 @@
       {
         "type": "SPELL_DAMAGE_DONE",
         "value": 11
+      },
+      {
+        "type": "NATURE_RESISTANCE",
+        "value": 10
       }
     ],
     "effects": [],
     "set_name": "Grovekeeper Raiment",
-    "source": "https://rothirr.com/forever/raidloot/druid-caster.png",
-    "checked": "2026-12-09"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/280977",
+    "checked": "2026-12-10"
   },
   "280998": {
     "name": "Grovekeeper Cowl",
@@ -2242,14 +2620,18 @@
       {
         "type": "SPELL_POWER",
         "value": 18
+      },
+      {
+        "type": "NATURE_RESISTANCE",
+        "value": 10
       }
     ],
     "effects": [
       "Equip: Improves your chance to hit by 1.0%."
     ],
     "set_name": "Grovekeeper Eclipse",
-    "source": "https://rothirr.com/forever/raidloot/druid-caster.png",
-    "checked": "2026-12-09"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/280998",
+    "checked": "2026-12-10"
   },
   "280999": {
     "name": "Grovekeeper Shoulderpads",
@@ -2271,14 +2653,18 @@
       {
         "type": "SPELL_POWER",
         "value": 14
+      },
+      {
+        "type": "NATURE_RESISTANCE",
+        "value": 7
       }
     ],
     "effects": [
       "Equip: Your spells pierce 5 Magical Resistance."
     ],
     "set_name": "Grovekeeper Eclipse",
-    "source": "https://rothirr.com/forever/raidloot/druid-caster.png",
-    "checked": "2026-12-09"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/280999",
+    "checked": "2026-12-10"
   },
   "281000": {
     "name": "Grovekeeper Vest",
@@ -2304,14 +2690,18 @@
       {
         "type": "SPELL_POWER",
         "value": 18
+      },
+      {
+        "type": "NATURE_RESISTANCE",
+        "value": 10
       }
     ],
     "effects": [
       "Equip: Improves your chance to hit by 1.2%."
     ],
     "set_name": "Grovekeeper Eclipse",
-    "source": "https://rothirr.com/forever/raidloot/druid-caster.png",
-    "checked": "2026-12-09"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/281000",
+    "checked": "2026-12-10"
   },
   "281001": {
     "name": "Grovekeeper Trousers",
@@ -2337,12 +2727,16 @@
       {
         "type": "SPELL_POWER",
         "value": 22
+      },
+      {
+        "type": "NATURE_RESISTANCE",
+        "value": 10
       }
     ],
     "effects": [],
     "set_name": "Grovekeeper Eclipse",
-    "source": "https://rothirr.com/forever/raidloot/druid-caster.png",
-    "checked": "2026-12-09"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/281001",
+    "checked": "2026-12-10"
   },
   "281002": {
     "name": "Grovekeeper Stompers",
@@ -2368,14 +2762,18 @@
       {
         "type": "SPELL_POWER",
         "value": 14
+      },
+      {
+        "type": "NATURE_RESISTANCE",
+        "value": 7
       }
     ],
     "effects": [
       "Equip: Improves your chance to hit by 1.0%."
     ],
     "set_name": "Grovekeeper Eclipse",
-    "source": "https://rothirr.com/forever/raidloot/druid-caster.png",
-    "checked": "2026-12-09"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/281002",
+    "checked": "2026-12-10"
   },
   "281003": {
     "name": "Grovekeeper Grips",
@@ -2397,11 +2795,15 @@
       {
         "type": "SPELL_POWER",
         "value": 22
+      },
+      {
+        "type": "NATURE_RESISTANCE",
+        "value": 7
       }
     ],
     "effects": [],
     "set_name": "Grovekeeper Eclipse",
-    "source": "https://rothirr.com/forever/raidloot/druid-caster.png",
-    "checked": "2026-12-09"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/281003",
+    "checked": "2026-12-10"
   }
 }

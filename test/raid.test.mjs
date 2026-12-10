@@ -96,8 +96,11 @@ test("Grovekeeper Raiment 2-piece is priced and unpriced effects stay unpriced",
   assert.equal(Math.round(robe.result.ratio * 100), 75);
   assert.equal(robe.result.notes.map((note) => note.text).join(" "), "−2-pc");
   const boots = alt("feet", "Grovekeeper Boots");
-  assert.equal(Math.round(boots.result.ratio * 100), 66);
+  assert.equal(Math.round(boots.result.ratio * 100), 47);
   assert.equal(boots.result.notes.length, 0);
+  const wraps = alt("feet", "Footwraps of Serenity");
+  assert.equal(Math.round(wraps.result.ratio * 100), 71);
+  assert.equal(wraps.result.notes.length, 0);
   const hood = alt("head", "Hood of Twisted Renewal");
   assert.equal(Math.round(hood.result.ratio * 100), 85);
   assert.equal(hood.result.notes.length, 0);
@@ -121,13 +124,13 @@ test("equipped percent of the raid pick and downgrade notes", () => {
     shoulders: "84% of raid pick",
     back: "42% of raid pick",
     chest: "111% of raid pick",
-    wrists: "95% of raid pick",
+    wrists: "91% of raid pick",
     hands: "57% of raid pick",
     waist: "??% of raid pick",
     legs: "72% of raid pick",
-    feet: "95% of raid pick",
-    "ring-1": "76% of raid pick",
-    "ring-2": "209% of raid pick",
+    feet: "68% of raid pick",
+    "ring-1": "62% of raid pick",
+    "ring-2": "82% of raid pick",
     "main-hand": "61% of raid pick"
   };
   for (const [id, text] of Object.entries(expectPct)) {
@@ -140,25 +143,34 @@ test("equipped percent of the raid pick and downgrade notes", () => {
   assert.equal(notes("neck"), "Pre-raid pick scores higher|Equipped item scores higher");
   assert.equal(notes("chest"), "Pre-raid pick scores higher|Equipped item scores higher");
   assert.equal(notes("wrists"), "");
-  assert.equal(notes("feet"), "Pre-raid pick scores higher");
-  assert.equal(notes("ring-2"), "Pre-raid pick scores higher|Equipped item scores higher");
+  assert.equal(notes("feet"), "");
+  assert.equal(notes("ring-2"), "");
   assert.equal(notes("shoulders"), "");
   assert.equal(notes("back"), "");
   assert.equal(notes("hands"), "");
   assert.equal(notes("waist"), "");
   assert.equal(notes("main-hand"), "");
   assert.equal(slot("main-hand").pick.item, "Gallowsbough");
-  assert.equal(slot("ring-1").pick.item, "Votive Ring");
-  assert.equal(slot("ring-2").pick.item, "Dragonslayer's Signet");
+  assert.equal(slot("ring-1").pick.item, "Astraea's Promise");
+  assert.equal(slot("ring-2").pick.item, "Votive Ring");
+  assert.equal(slot("feet").pick.item, "Footpads of the Sisterhood");
+  assert.equal(slot("wrists").pick.item, "Shackles of Lost Sisters");
 });
 
-test("trinkets and the relic have no raid item, and the off hand is not a second pick", () => {
-  for (const id of ["trinket-1", "trinket-2", "relic"]) {
+test("trinkets have no raid item, the relic lists only the Balance idol, and the off hand is not a second pick", () => {
+  for (const id of ["trinket-1", "trinket-2"]) {
     assert.equal(slot(id).pick, null, id);
     assert.equal(slot(id).empty, true, id);
     assert.equal(slot(id).summaryNotes.length, 0, id);
     assert.equal(slot(id).standing.text, "", id);
   }
+  const relic = slot("relic");
+  assert.equal(relic.pick, null);
+  assert.equal(relic.empty, false);
+  assert.equal(relic.alternatives[0].item.item, "Idol of the Wild Court");
+  assert.equal(relic.alternatives[0].result, null);
+  assert.equal(relic.summaryNotes.length, 0);
+  assert.equal(relic.standing.text, "");
   assert.equal(slot("off-hand").pick, null);
   assert.equal(slot("off-hand").empty, false);
   assert.equal(slot("off-hand").covered, true);
@@ -176,7 +188,7 @@ test("a checked or equipped raid pick counts only toward the raid list", () => {
   assert.equal(head.status.word, "Raid BiS");
   assert.equal(worn.obtained, 1);
   const checked = raid.model(raidGuide, guide, raidItems, items, { equipped: [] }, { "votive ring": true });
-  const ring = checked.slots.find((entry) => entry.id === "ring-1");
+  const ring = checked.slots.find((entry) => entry.id === "ring-2");
   assert.equal(ring.status.word, "Raid BiS");
   const pre = page.summarize(guide, character, items, { "votive ring": true });
   assert.equal(pre.slots.find((entry) => entry.id === "head").bis, "90% of BiS");

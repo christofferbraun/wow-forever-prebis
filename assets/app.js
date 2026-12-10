@@ -2133,6 +2133,7 @@
       var summaryPick = "No raid item known yet";
       if (pick) summaryPick = pick.item;
       else if (slot.id === "off-hand") summaryPick = "Covered by the staff";
+      else if (slot.id === "relic") summaryPick = "No Restoration pick";
       var statusHtml = "";
       if (slot.status && slot.status.rank === "raid") {
         statusHtml = '<span class="ss-status"><span class="state raidbis">' + esc(slot.status.word) + "</span></span>";
@@ -2142,7 +2143,7 @@
       var bisHtml = slot.pick && slot.standing.text ? '<span class="ss-bis">' + raidBisSpan(slot.standing) + "</span>" : "";
       var summaryNote = noteSentence(slot.summaryNotes);
       var itemNote = noteSentence(slot.itemNotes);
-      var comparable = !!slot.pick;
+      var comparable = !!slot.pick || slot.id === "relic";
       var altRows = slot.alternatives.map(function (alt) {
         return raidRow(alt.item, owned, index, raidDb, pickParts, false, alt.result, comparable);
       }).join("");

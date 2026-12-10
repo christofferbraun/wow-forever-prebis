@@ -17,19 +17,19 @@
     {
       "id": "head",
       "name": "Head",
-      "blurb": "Headdress of Enduring Faith is the top priced score. Moonmist Mask's stats, with its 2% threat reduction valued at zero, score 245.9 against 249.0 for Headdress of Enduring Faith. The site shows Moonmist Mask as ??% because that effect cannot be priced. Grovekeeper Cover is the Raiment helm (token reported from Onyxia) and is not part of the best set setup.",
+      "blurb": "Headdress of Enduring Faith is the top priced score. Moonmist Mask's stats, with its 2% threat reduction valued at zero, score 245.9 against 249.0 for Headdress of Enduring Faith. The site shows Moonmist Mask as ??% because that effect cannot be priced. Grovekeeper Cover is the Raiment helm (token reported from Onyxia) and is not part of the best set setup. Starsong Circlet shows ??% because its spell pierce is not priced.",
       "pick": {
         "item": "Headdress of Enduring Faith",
         "item_id": 278318,
-        "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-        "confirmed": false
+        "where": "Elder Minderel, Hyjal Summit",
+        "confirmed": true
       },
       "alternatives": [
         {
           "item": "Hood of Twisted Renewal",
           "item_id": 278247,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Ancient of Decay, Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "Grovekeeper Cover",
@@ -40,14 +40,14 @@
         {
           "item": "Tempestwing Circlet",
           "item_id": 278280,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Sylvestris Dusksong, Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "Cowl of Winter's Grace",
           "item_id": 278313,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Elder Minderel, Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "Moonmist Mask",
@@ -64,6 +64,12 @@
         {
           "item": "Crown of the Hollow Queen",
           "item_id": 278615,
+          "where": "Chillhowl, Barrow Deeps",
+          "confirmed": true
+        },
+        {
+          "item": "Starsong Circlet",
+          "item_id": 278457,
           "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
           "confirmed": false
         }
@@ -72,25 +78,31 @@
     {
       "id": "neck",
       "name": "Neck",
-      "blurb": "Only weak healer necks are known (no healing necklace on the Rothirr image). Whisperchain Amulet scores 32.9; the pre-raid pick Jeweled Amulet of Cainwyn scores 128.6.",
+      "blurb": "Whisperchain Amulet is the top priced score (32.9). King's Covenant would score 52.6 if its 0.6% hit is valued at zero; that hit is not priced, so the row shows ??%. The pre-raid pick Jeweled Amulet of Cainwyn scores 128.6.",
       "pick": {
         "item": "Whisperchain Amulet",
         "item_id": 278453,
-        "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-        "confirmed": false
+        "where": "Kathris the Haunted, Hyjal Summit",
+        "confirmed": true
       },
       "alternatives": [
         {
-          "item": "Shockseed Amulet",
-          "item_id": 278546,
+          "item": "King's Covenant",
+          "item_id": 278495,
           "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
           "confirmed": false
         },
         {
+          "item": "Shockseed Amulet",
+          "item_id": 278546,
+          "where": "Sylvestris Dusksong, Hyjal Summit",
+          "confirmed": true
+        },
+        {
           "item": "Seed of Unreason",
           "item_id": 278271,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Ancient of Decay, Hyjal Summit",
+          "confirmed": true
         }
       ]
     },
@@ -102,7 +114,7 @@
         "item": "Grovekeeper Pauldrons",
         "item_id": 280976,
         "where": "Tier token: Kathris the Haunted, Hyjal Summit (Corrupted Pauldrons of the Warden)",
-        "confirmed": false
+        "confirmed": true
       },
       "alternatives": [
         {
@@ -114,8 +126,8 @@
         {
           "item": "Sunken Spaulders",
           "item_id": 278442,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Gharalis the Abyssal, Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "Spritewing Mantle",
@@ -126,8 +138,8 @@
         {
           "item": "Auroral Epaulets",
           "item_id": 278607,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Chillhowl, Barrow Deeps",
+          "confirmed": true
         },
         {
           "item": "Dreamless Sky Epaulets",
@@ -150,8 +162,8 @@
       "pick": {
         "item": "Shroud of Vitality",
         "item_id": 278317,
-        "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-        "confirmed": false
+        "where": "Elder Minderel, Hyjal Summit",
+        "confirmed": true
       },
       "alternatives": [
         {
@@ -171,7 +183,7 @@
     {
       "id": "chest",
       "name": "Chest",
-      "blurb": "Raiment piece with Grovekeeper Pauldrons. Robe of Unseen Whispers loses the 2-piece bonus (+10 Spirit) and scores 75%.",
+      "blurb": "Raiment piece with Grovekeeper Pauldrons. Robe of Unseen Whispers loses the 2-piece bonus (+10 Spirit) and scores 75%. Vest of Unshackled Beasts shows ??% (spell pierce and extra damage to Humanoids).",
       "pick": {
         "item": "Grovekeeper Chestguard",
         "item_id": 280974,
@@ -182,8 +194,8 @@
         {
           "item": "Robe of Unseen Whispers",
           "item_id": 278420,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Old Gloomlurker, Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "Echoesworn Brigandine",
@@ -194,14 +206,20 @@
         {
           "item": "Garb of Endless Gleam",
           "item_id": 278662,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Amethrax, Barrow Deeps",
+          "confirmed": true
         },
         {
           "item": "Starshaper Vestments",
           "item_id": 278307,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Anara Chillwind, Hyjal Summit",
+          "confirmed": true
+        },
+        {
+          "item": "Vest of Unshackled Beasts",
+          "item_id": 278541,
+          "where": "Elder Minderel, Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "Grovekeeper Vest",
@@ -212,8 +230,8 @@
         {
           "item": "Robe of Withered Boughs",
           "item_id": 278236,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Ancient of Decay, Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "Robe of Veiled Stars",
@@ -226,37 +244,43 @@
     {
       "id": "wrists",
       "name": "Wrists",
-      "blurb": "No Raiment wrist piece exists.",
+      "blurb": "Shackles of Lost Sisters (item level 75) scores 121.2. Moonwake Bands is 115.7 (95%). No Raiment wrist piece exists.",
       "pick": {
-        "item": "Moonwake Bands",
-        "item_id": 278210,
+        "item": "Shackles of Lost Sisters",
+        "item_id": 278505,
         "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
         "confirmed": false
       },
       "alternatives": [
         {
+          "item": "Moonwake Bands",
+          "item_id": 278210,
+          "where": "Bandalar, Hyjal Summit",
+          "confirmed": true
+        },
+        {
           "item": "Specterskin Bracers",
           "item_id": 278434,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Gharalis the Abyssal, Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "Rootsilk Cuffs",
           "item_id": 279511,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Barrow Deeps trash",
+          "confirmed": true
         },
         {
           "item": "Sporebloom Bracers",
           "item_id": 278250,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Ancient of Decay, Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "Dreamsap Wristguards",
           "item_id": 278542,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Elder Minderel, Hyjal Summit",
+          "confirmed": true
         }
       ]
     },
@@ -267,15 +291,15 @@
       "pick": {
         "item": "Hands of the Ancestors",
         "item_id": 278947,
-        "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-        "confirmed": false
+        "where": "Elder Tangleclaw, Barrow Deeps",
+        "confirmed": true
       },
       "alternatives": [
         {
           "item": "Last Seer's Handwraps",
           "item_id": 278508,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Old Gloomlurker, Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "Grovekeeper Handguards",
@@ -296,6 +320,12 @@
           "confirmed": false
         },
         {
+          "item": "Gloves of Flourishing Grace",
+          "item_id": 278407,
+          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
+          "confirmed": false
+        },
+        {
           "item": "Grovekeeper Grips",
           "item_id": 281003,
           "where": "Tier token (boss not yet known)",
@@ -310,21 +340,21 @@
       "pick": {
         "item": "Stagspeaker Sash",
         "item_id": 279491,
-        "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-        "confirmed": false
+        "where": "Gharalis the Abyssal, Hyjal Summit",
+        "confirmed": true
       },
       "alternatives": [
         {
           "item": "Belt of Restorative Gales",
           "item_id": 278272,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Sylvestris Dusksong, Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "Sash of the Broodmother",
           "item_id": 278548,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Onyxia, Onyxia's Lair",
+          "confirmed": true
         },
         {
           "item": "Springtide Sash",
@@ -335,14 +365,14 @@
         {
           "item": "Webwoven Sash",
           "item_id": 278659,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Khalith the Dreadspinner, Barrow Deeps",
+          "confirmed": true
         },
         {
           "item": "Wildkeeper's Cord",
           "item_id": 278204,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Bandalar, Hyjal Summit",
+          "confirmed": true
         }
       ]
     },
@@ -366,8 +396,8 @@
         {
           "item": "Moonscribe Trousers",
           "item_id": 278520,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Time-Lost Battalion, Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "Grovekeeper Trousers",
@@ -378,8 +408,8 @@
         {
           "item": "Dreadspun Legwraps",
           "item_id": 278934,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Khalith the Dreadspinner, Barrow Deeps",
+          "confirmed": true
         },
         {
           "item": "Chaps of Faded Reverie",
@@ -390,8 +420,8 @@
         {
           "item": "Miststalker Leggings",
           "item_id": 278414,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Old Gloomlurker, Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "Cabochon-Stitched Leggings",
@@ -402,32 +432,32 @@
         {
           "item": "Moonwoven Leggings",
           "item_id": 278203,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Bandalar, Hyjal Summit",
+          "confirmed": true
         }
       ]
     },
     {
       "id": "feet",
       "name": "Feet",
-      "blurb": "Footwraps of Serenity is the pick. Grovekeeper Boots is a Raiment piece and is not part of the best two-piece setup. Blackthorne Boots has a below-25%-health crit effect the model cannot price, so it shows ??%. Its other stats score 137.1.",
+      "blurb": "Footpads of the Sisterhood scores 191.3. Footwraps of Serenity is 136.4 (71%) and Grovekeeper Boots is 89.5 (47%). The worn set pieces are the Pauldrons and the Chestguard. Blackthorne Boots has a below-25%-health crit effect the model cannot price, so it shows ??%. Its other stats score 137.1.",
       "pick": {
-        "item": "Footwraps of Serenity",
-        "item_id": 278455,
+        "item": "Footpads of the Sisterhood",
+        "item_id": 278522,
         "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
         "confirmed": false
       },
       "alternatives": [
         {
-          "item": "Grovekeeper Boots",
-          "item_id": 280967,
-          "where": "Tier token: Tracker Stillwind, Hyjal Summit (boots token; Warden version not yet seen)",
+          "item": "Footwraps of Serenity",
+          "item_id": 278455,
+          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
           "confirmed": false
         },
         {
-          "item": "Moonstep Slippers",
-          "item_id": 278306,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
+          "item": "Grovekeeper Boots",
+          "item_id": 280967,
+          "where": "Tier token: Tracker Stillwind, Hyjal Summit (boots token; Warden version not yet seen)",
           "confirmed": false
         },
         {
@@ -443,24 +473,60 @@
           "confirmed": false
         },
         {
-          "item": "Footwraps of the Fallen Watch",
-          "item_id": 278254,
+          "item": "Shriekstep Slippers",
+          "item_id": 278463,
           "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
           "confirmed": false
+        },
+        {
+          "item": "Footwraps of the Fallen Watch",
+          "item_id": 278254,
+          "where": "Time-Lost Battalion, Hyjal Summit",
+          "confirmed": true
+        },
+        {
+          "item": "Summitrider Footpads",
+          "item_id": 278274,
+          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
+          "confirmed": false
+        },
+        {
+          "item": "Rootbinder's Boots",
+          "item_id": 278456,
+          "where": "Elder Sendariel, Hyjal Summit; Council of Thorns on the Wowhead Hyjal loot guide",
+          "confirmed": true
+        },
+        {
+          "item": "Moonstep Slippers",
+          "item_id": 278306,
+          "where": "Anara Chillwind, Hyjal Summit",
+          "confirmed": true
         }
       ]
     },
     {
       "id": "ring-1",
       "name": "Ring 1",
-      "blurb": "Unique-equipped.",
+      "blurb": "Astraea's Promise is Unique-Equipped, item level 75, and scores 155.7. Votive Ring is the second ring. Darkened Apotheosis Signet (The Wild King) shows ??% because of its 5% fear resistance.",
       "pick": {
-        "item": "Votive Ring",
-        "item_id": 278519,
+        "item": "Astraea's Promise",
+        "item_id": 278498,
         "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
         "confirmed": false
       },
       "alternatives": [
+        {
+          "item": "Votive Ring",
+          "item_id": 278519,
+          "where": "Bandalar, Hyjal Summit",
+          "confirmed": true
+        },
+        {
+          "item": "Darkened Apotheosis Signet",
+          "item_id": 280213,
+          "where": "The Wild King, Hyjal Summit",
+          "confirmed": true
+        },
         {
           "item": "Dragonslayer's Signet",
           "item_id": 18403,
@@ -470,8 +536,8 @@
         {
           "item": "Ring of Feral Hunger",
           "item_id": 279512,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Barrow Deeps trash",
+          "confirmed": true
         },
         {
           "item": "Nighthunt Signet",
@@ -488,27 +554,39 @@
         {
           "item": "Ring of Violet Diamonds",
           "item_id": 278921,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Amethrax, Barrow Deeps",
+          "confirmed": true
         }
       ]
     },
     {
       "id": "ring-2",
       "name": "Ring 2",
-      "blurb": "Onyxia head quest reward. The pre-raid rings score higher (Ring of Nature's Cycles 105.3, High Clerist's Seal 101.3).",
+      "blurb": "Votive Ring from Bandalar. Dragonslayer's Signet is the Head of Onyxia quest reward.",
       "pick": {
-        "item": "Dragonslayer's Signet",
-        "item_id": 18403,
-        "where": "Onyxia's Lair: Head of Onyxia quest reward (choice)",
+        "item": "Votive Ring",
+        "item_id": 278519,
+        "where": "Bandalar, Hyjal Summit",
         "confirmed": true
       },
       "alternatives": [
         {
+          "item": "Darkened Apotheosis Signet",
+          "item_id": 280213,
+          "where": "The Wild King, Hyjal Summit",
+          "confirmed": true
+        },
+        {
+          "item": "Dragonslayer's Signet",
+          "item_id": 18403,
+          "where": "Onyxia's Lair: Head of Onyxia quest reward (choice)",
+          "confirmed": true
+        },
+        {
           "item": "Ring of Feral Hunger",
           "item_id": 279512,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Barrow Deeps trash",
+          "confirmed": true
         },
         {
           "item": "Nighthunt Signet",
@@ -525,8 +603,8 @@
         {
           "item": "Ring of Violet Diamonds",
           "item_id": 278921,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Amethrax, Barrow Deeps",
+          "confirmed": true
         }
       ]
     },
@@ -551,8 +629,8 @@
       "pick": {
         "item": "Gallowsbough",
         "item_id": 278664,
-        "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-        "confirmed": false
+        "where": "Khalith the Dreadspinner, Barrow Deeps",
+        "confirmed": true
       },
       "alternatives": [
         {
@@ -564,26 +642,26 @@
         {
           "item": "Matron's Call",
           "item_id": 278551,
-          "where": "probably Onyxia's Lair (Onyxia Whelpling proc; unconfirmed)",
-          "confirmed": false
+          "where": "Onyxia, Onyxia's Lair",
+          "confirmed": true
         },
         {
           "item": "Bandalar's Grasp",
           "item_id": 278209,
-          "where": "probably Bandalar, Hyjal Summit (name match, unconfirmed)",
-          "confirmed": false
+          "where": "Bandalar, Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "Soulrip Staff",
           "item_id": 278229,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Kathris the Haunted, Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "The Tangleclaw",
           "item_id": 278668,
-          "where": "probably Elder Tangleclaw, Barrow Deeps (name match, unconfirmed)",
-          "confirmed": false
+          "where": "Elder Tangleclaw, Barrow Deeps",
+          "confirmed": true
         },
         {
           "item": "Dream's Divide",
@@ -602,17 +680,24 @@
         {
           "item": "Despair's End",
           "item_id": 278405,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Nythus the Dreambound, Hyjal Summit",
+          "confirmed": true
         }
       ]
     },
     {
       "id": "relic",
       "name": "Relic",
-      "blurb": "No Druid idol found in raid data yet (weapons.png has only Shaman totems).",
+      "blurb": "Idol of the Wild Court is the raid idol found so far. It extends Insect Swarm after a Wrath critical strike, a Balance effect, and that effect is not priced. Restoration has no relic pick.",
       "pick": null,
-      "alternatives": []
+      "alternatives": [
+        {
+          "item": "Idol of the Wild Court",
+          "item_id": 278460,
+          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
+          "confirmed": false
+        }
+      ]
     }
   ],
   "sets": [
@@ -649,7 +734,7 @@
           "text": "Swiftmend cooldown reduced by 3 sec."
         }
       ],
-      "decision": "Two pieces (Pauldrons and Chestguard) total 1223.1 across the six tier slots against 1149.5 for four pieces, 1176.2 for three and 1212.9 for none."
+      "decision": "Two pieces (Pauldrons and Chestguard) total 1277.9 across the six tier slots against 1267.8 for none, 1264.4 for Chestguard and Legguards, 1225.3 for three and 1188.6 for four."
     }
   ],
   "sources": [
@@ -699,6 +784,19 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "New raid drops",
+      "changes": [
+        "Feet pick is Footpads of the Sisterhood (191.3). Footwraps of Serenity is an alternative.",
+        "Wrists pick is Shackles of Lost Sisters (item level 75, 121.2). Moonwake Bands is 95%.",
+        "Ring 1 is Astraea's Promise (item level 75, Unique-Equipped, 155.7). Ring 2 is Votive Ring. Dragonslayer's Signet is an alternative.",
+        "With those pieces the Pauldrons and Chestguard 2-piece totals 1277.9 across the six tier slots, against 1267.8 for no set pieces.",
+        "Added alternatives the scorer cannot price: Darkened Apotheosis Signet, King's Covenant, Rootbinder's Boots, Summitrider Footpads, Shriekstep Slippers, Starsong Circlet, Vest of Unshackled Beasts, and Idol of the Wild Court. Gloves of Flourishing Grace scores 74.8 and sits low on the hands list.",
+        "Drop bosses filled from Wowhead Forever tooltips and the Dec 10 Hyjal Summit and Barrow Deeps loot guides.",
+        "Grovekeeper records now include the Nature Resistance printed on the tooltips. It is not scored."
+      ]
+    },
     {
       "date": "2026-12-10",
       "title": "Restoration weights",
