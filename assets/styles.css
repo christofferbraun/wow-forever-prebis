@@ -433,37 +433,16 @@ details > summary::-webkit-details-marker { display: none; }
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
-.gench-switch {
-  display: inline-flex;
-  flex: none;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  overflow: hidden;
-  background: var(--bg);
-}
-.gench-btn {
-  min-height: 44px;
-  min-width: 2.75rem;
-  padding: 0 0.75rem;
-  border: 0;
-  background: transparent;
-  color: var(--faint);
-  font: inherit;
+.gench-value {
+  min-width: 0;
+  color: var(--muted);
   font-size: 0.85rem;
   font-weight: 650;
-  cursor: pointer;
+  line-height: 1.25;
+  text-align: right;
+  overflow-wrap: break-word;
 }
-.gench-btn + .gench-btn { border-left: 1px solid var(--line); }
-.gench-btn[aria-pressed="true"] {
-  background: var(--bg-raised);
-  color: var(--muted);
-}
-.gench-btn.yes[aria-pressed="true"] {
-  background: var(--leaf-soft);
-  color: var(--leaf);
-}
-.gench-btn:hover { color: var(--text); }
-.gench-btn.yes[aria-pressed="true"]:hover { color: var(--leaf); }
+.gench-value.on { color: var(--leaf); }
 .ga-pick { grid-area: pick; }
 .ga-loc { grid-area: loc; }
 .ga-where { grid-area: where; }
@@ -572,17 +551,18 @@ details > summary::-webkit-details-marker { display: none; }
   }
   .gench {
     grid-area: state;
+    flex-direction: column;
+    align-items: flex-start;
     align-self: start;
     justify-self: start;
     justify-content: flex-start;
-    gap: 0.4rem;
-    margin-top: 1.2rem;
+    gap: 0.05rem;
+    margin-top: 1.45rem;
+    max-width: 100%;
     min-height: 0;
   }
-  .gench-btn {
-    min-height: 1.45rem;
-    min-width: 1.7rem;
-    padding: 0.02rem 0.4rem;
+  .gench-value {
+    text-align: left;
     font-size: 0.75rem;
   }
   .grow.ghead {

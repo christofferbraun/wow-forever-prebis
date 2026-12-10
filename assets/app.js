@@ -3,7 +3,6 @@
 
   var STORAGE_KEY = "wow-forever-prebis:have";
   var RAID_STORAGE_KEY = "wow-forever-prebis:raid-have";
-  var ENCHANT_STORAGE_KEY = "wow-forever-prebis:enchanted";
   var hasDocument = typeof document !== "undefined";
   var app = hasDocument ? document.getElementById("app") : null;
   var WIDE = hasDocument && typeof window.matchMedia === "function"
@@ -12,7 +11,6 @@
   var scoring = { cfg: null, sets: new Map() };
   var glanceView = { sort: "slot", dir: "asc", location: "" };
   var glanceFocus = "";
-  var enchantFocus = null;
   var page = { guide: null, character: null, items: null, owned: null, raidGuide: null, raidItems: null };
   var renderedView = "";
   var viewToken = 0;
@@ -92,14 +90,6 @@
     localStorage.setItem(storageKey || STORAGE_KEY, JSON.stringify(compact));
   }
 
-  function loadEnchanted() {
-    return loadOwned(ENCHANT_STORAGE_KEY);
-  }
-
-  function saveEnchanted(enchanted) {
-    saveOwned(enchanted || {}, ENCHANT_STORAGE_KEY);
-  }
-
   // A scored enchant, or an optional recipe that can actually be applied.
   // The cloak's Greater Resistance filler counts. Shoulders do not: that row
   // has no option and no materials. Rings, trinkets, the waist, and the relic
@@ -123,25 +113,33 @@
     return ids;
   }
 
-  function enchantControlHtml(slotLabel, slotId, on) {
-    var yes = !!on;
-    return '<span class="gench">' +
-      '<span class="gench-label">Enchanted</span>' +
-      '<span class="gench-switch" role="group" aria-label="' + esc(slotLabel) + ' enchanted">' +
-      '<button type="button" class="gench-btn" data-enchant="' + esc(slotId) + '" data-on="0" aria-pressed="' +
-      (yes ? "false" : "true") + '">No</button>' +
-      '<button type="button" class="gench-btn yes" data-enchant="' + esc(slotId) + '" data-on="1" aria-pressed="' +
-      (yes ? "true" : "false") + '">Yes</button>' +
-      "</span></span>";
+  function enchantName(enchant) {
+    if (!enchant || typeof enchant !== "object") return "";
+    if (enchant.name) return String(enchant.name);
+    var display = String(enchant.display || "").replace(/^Enchanted:\s*/i, "");
+    if (display) return display;
+    if (enchant.id != null) return "Enchant " + enchant.id;
+    return "";
   }
 
-  function glanceEnchantHtml(guide, slotId, slotLabel, enchanted) {
+  function glanceEnchantHtml(guide, slotId, slotLabel, worn, tracked) {
     var allowed = false;
     enchantableSlotIds(guide).forEach(function (id) {
       if (id === slotId) allowed = true;
     });
-    if (!allowed) return "";
-    return enchantControlHtml(slotLabel || slotId, slotId, enchanted && enchanted[slotId]);
+    if (!allowed || !tracked) return "";
+    var enchant = worn && worn.enchant;
+    var name = enchantName(enchant);
+    if (!name) {
+      return '<span class="gench">' +
+        '<span class="gench-label">Enchanted</span>' +
+        '<span class="gench-value">No</span></span>';
+    }
+    var title = enchant && enchant.display && enchant.display !== name ? String(enchant.display) : "";
+    return '<span class="gench">' +
+      '<span class="gench-label">Enchanted</span>' +
+      '<span class="gench-value on"' + (title ? ' title="' + esc(title) + '"' : "") + ">" +
+      esc(name) + "</span></span>";
   }
 
   function formatDate(iso) {
@@ -699,7 +697,7 @@
     return glanceView.dir === "desc" ? "descending" : "ascending";
   }
 
-  function renderGlance(guide, assignment, catalog, db, lead, wearing, enchanted) {
+  function renderGlance(guide, assignment, catalog, db, lead, wearing) {
     var bySlot = new Map();
     guide.slots.forEach(function (slot) { bySlot.set(slot.id, slot); });
     var groupRank = {};
@@ -765,6 +763,12 @@
       return cmp * dir;
     });
 
+    var enchantTracked = false;
+    if (wearing) {
+      wearing.forEach(function (entry) {
+        if (entry && Object.prototype.hasOwnProperty.call(entry, "enchant")) enchantTracked = true;
+      });
+    }
     var options = '<option value="">All</option>' + locations.map(function (loc) {
       return '<option value="' + esc(loc) + '"' + (loc === glanceView.location ? " selected" : "") + ">" + esc(loc) + "</option>";
     }).join("");
@@ -772,7 +776,8 @@
       var row = model.row;
       var source = row.where + " · " + row.odds;
       var stateClass = model.status.rank === "prebis" ? " prebis" : model.status.rank === "filled" ? " on" : "";
-      var enchHtml = glanceEnchantHtml(guide, row.slot_id, row.slot, enchanted);
+      var worn = wearing && wearing.get(row.slot_id);
+      var enchHtml = glanceEnchantHtml(guide, row.slot_id, row.slot, worn, enchantTracked);
       return (
         '<div class="grow" data-slot="' + esc(row.slot) + '" data-location="' + esc(model.location) + '" data-status="' + esc(model.status.word) + '" data-difficulty="' + esc(row.difficulty) + '">' +
         '<span class="gstate"><span class="state' + stateClass + '">' + esc(model.status.word) + "</span>" +
@@ -817,7 +822,7 @@
         '<p class="note">' + esc(guide.slots_intro) + "</p>" +
         '<p class="note">Open: nothing in the slot is checked or equipped. Filled: an alternative is checked or equipped. Pre-BiS: the pick is checked or equipped. Rings and trinkets need two different items. Their summary says Pre-BiS only when both picks are obtained, and shows a count such as 1/2 when only one of the two is covered. A higher stat on an alternative is marked in green.</p>' +
         '<p class="note">The percent beside a slot\'s status is the equipped item, on the same score as the rest of the list. A single slot is compared with that slot\'s pick. Rings and trinkets use the Ring 1 and Trinket 1 pick, labeled R1, R2, T1, and T2; a dash is an empty piece of the pair. A two-hand weapon is scored against the main-hand pick plus the off-hand pick, and the off hand then reads Covered. An empty slot shows no percent. ??% of BiS means the equipped item cannot be priced.</p>' +
-        '<p class="note">At a glance, a row that is not Pre-BiS also names how good the piece you have is. The pick is #1 and each alternative follows in the same order as the slot list. Beside Filled, that number and its % of pre-BiS use the item this row was given, including the shared ring and trinket pairing. A worn piece that is not on the list stays Open and, when it can be scored, shows that percent with "not on list". Slots that can take an enchant, including the cloak, have a manual Enchanted yes or no. It starts at No and does not change the status or the percent.</p>' +
+        '<p class="note">At a glance, a row that is not Pre-BiS also names how good the piece you have is. The pick is #1 and each alternative follows in the same order as the slot list. Beside Filled, that number and its % of pre-BiS use the item this row was given, including the shared ring and trinket pairing. A worn piece that is not on the list stays Open and, when it can be scored, shows that percent with "not on list". Slots that can take an enchant, including the cloak, show the enchant on the equipped item, or No when that item has none. The name comes from the character sync. It does not change the status or the percent.</p>' +
         scoringNote(guide) +
         '<p class="note">' + esc(guide.difficulty_legend.intro) + '</p><ul class="legend">' + legend + "</ul>" +
         '<p class="note">' + esc(guide.reals_note) + "</p>"
@@ -1765,7 +1770,7 @@
     applyPane(opts || { scroll: false });
   }
 
-  function render(guide, character, itemDb, owned, enchanted) {
+  function render(guide, character, itemDb, owned) {
     var index = equippedIndex(character);
     var wearing = wearingBySlot(character);
     var catalog = buildCatalog(guide);
@@ -1809,7 +1814,7 @@
     app.innerHTML =
       headerHtml("prebis", esc(guide.meta.title), filled + "/" + total, total, filled, "Slots covered") +
       shellOpen("prebis", PREBIS_NAV) +
-      renderGlance(guide, assignment, catalog, db, metaHtml, wearing, enchanted) +
+      renderGlance(guide, assignment, catalog, db, metaHtml, wearing) +
       renderCharacter(character) +
       renderAbout(guide) +
       '<div id="slots"' + paneAttrs("slots") + ">" +
@@ -1822,7 +1827,7 @@
       fold("notes", "Horde notes", '<ul class="plain">' + notes + "</ul>") +
       fold("sources", "Sources", '<p class="note">' + esc(guide.sources_intro) + '</p><ul class="plain">' + sources + "</ul>") +
       fold("changelog", "Changes", changes, "changelog") +
-      '<p class="foot">Checkmarks and enchanted marks stay in this browser. Item stats come from data/items.json.</p></div></div>';
+      '<p class="foot">Checkmarks stay in this browser. Enchants come from the character sync. Item stats come from data/items.json.</p></div></div>';
 
     openIds.forEach(function (id) {
       var node = document.getElementById(id);
@@ -1834,19 +1839,7 @@
       input.addEventListener("change", function () {
         owned[input.getAttribute("data-item")] = input.checked;
         saveOwned(owned);
-        render(guide, character, itemDb, owned, enchanted);
-      });
-    });
-    app.querySelectorAll("button[data-enchant]").forEach(function (button) {
-      button.addEventListener("click", function () {
-        var id = button.getAttribute("data-enchant");
-        var on = button.getAttribute("data-on") === "1";
-        if (!enchanted || !!enchanted[id] === on) return;
-        if (on) enchanted[id] = true;
-        else delete enchanted[id];
-        saveEnchanted(enchanted);
-        enchantFocus = { id: id, on: on ? "1" : "0" };
-        render(guide, character, itemDb, owned, enchanted);
+        render(guide, character, itemDb, owned);
       });
     });
     var toggle = document.getElementById("toggle-slots");
@@ -1869,7 +1862,7 @@
       clear.addEventListener("click", function () {
         Object.keys(owned).forEach(function (key) { delete owned[key]; });
         saveOwned(owned);
-        render(guide, character, itemDb, owned, enchanted);
+        render(guide, character, itemDb, owned);
       });
     }
     var locSelect = document.getElementById("glance-location");
@@ -1877,7 +1870,7 @@
       locSelect.addEventListener("change", function () {
         glanceView.location = locSelect.value;
         glanceFocus = "filter";
-        render(guide, character, itemDb, owned, enchanted);
+        render(guide, character, itemDb, owned);
       });
     }
     app.querySelectorAll(".ghead button[data-sort]").forEach(function (button) {
@@ -1889,7 +1882,7 @@
           glanceView.dir = "asc";
         }
         glanceFocus = "sort:" + key;
-        render(guide, character, itemDb, owned, enchanted);
+        render(guide, character, itemDb, owned);
       });
     });
     applyWide();
@@ -1904,17 +1897,8 @@
     } else if (glanceFocus === "filter") {
       var filterEl = document.getElementById("glance-location");
       if (filterEl) filterEl.focus();
-    } else if (enchantFocus) {
-      var focusId = enchantFocus.id;
-      var focusOn = enchantFocus.on;
-      var focusBtn = null;
-      app.querySelectorAll("button[data-enchant]").forEach(function (button) {
-        if (button.getAttribute("data-enchant") === focusId && button.getAttribute("data-on") === focusOn) focusBtn = button;
-      });
-      if (focusBtn) focusBtn.focus();
     }
     glanceFocus = "";
-    enchantFocus = null;
   }
 
   function fetchJson(path) {
@@ -2300,7 +2284,7 @@
   }
 
   function showPrebis() {
-    render(page.guide, page.character, page.items, page.owned, page.enchanted);
+    render(page.guide, page.character, page.items, page.owned);
   }
 
   function showRaid() {
@@ -2348,11 +2332,8 @@
       statusRank: statusRank,
       enchantViews: enchantViews,
       scoringSetNames: scoringSetNames,
-      enchantStorageKey: ENCHANT_STORAGE_KEY,
       enchantableSlotIds: enchantableSlotIds,
-      glanceEnchantHtml: glanceEnchantHtml,
-      loadEnchanted: loadEnchanted,
-      saveEnchanted: saveEnchanted
+      glanceEnchantHtml: glanceEnchantHtml
     };
     globalThis.PrebisRaid = {
       model: raidModel,
@@ -2381,7 +2362,6 @@
     page.character = results[1];
     page.items = results[2];
     page.owned = loadOwned();
-    page.enchanted = loadEnchanted();
     routeHash();
   }).catch(function (err) {
     app.className = "error";

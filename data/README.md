@@ -232,7 +232,7 @@ An item is "obtained" when its checkbox is stored in the browser or it matches `
 
 ## `character.json`
 
-Written by `scripts/sync_character.py`. The page fetches it and ignores a missing file. Do not hand-edit it during a sync window; the hourly job overwrites it when level, gear, or specs change.
+Written by `scripts/sync_character.py`. The page fetches it and ignores a missing file. Do not hand-edit it during a sync window; the hourly job overwrites it when level, gear, enchants, or specs change.
 
 ```json
 {
@@ -253,7 +253,24 @@ Written by `scripts/sync_character.py`. The page fetches it and ignores a missin
     }
   ],
   "equipped": [
-    { "slot": "HEAD", "item_id": 10751, "name": "Gemburst Circlet", "quality": null }
+    {
+      "slot": "HEAD",
+      "item_id": 10751,
+      "name": "Gemburst Circlet",
+      "quality": null,
+      "enchant": null
+    },
+    {
+      "slot": "CHEST",
+      "item_id": 13346,
+      "name": "Robes of the Exalted",
+      "quality": "RARE",
+      "enchant": {
+        "id": 1893,
+        "name": "Enchant Chest - Major Intellect",
+        "display": "Enchanted: Intellect +10"
+      }
+    }
   ]
 }
 ```
@@ -268,9 +285,9 @@ Written by `scripts/sync_character.py`. The page fetches it and ignores a missin
 | `last_login` | `last_login_timestamp` from the profile, in milliseconds, or `null`. A login-only change is not committed. |
 | `armory` | Forever armory URL. |
 | `specs` | One entry per `specialization_groups[]` item: `{active, trees: [{name, points}]}`. `name` is `specialization_name`, `points` is `spent_points`. A spec change is committed. |
-| `equipped` | `{slot, item_id, name, quality}`. `slot` is the Blizzard `slot.type` (`HEAD`, `NECK`, `SHOULDER`, `BACK`, `CHEST`, `WRIST`, `HANDS`, `WAIST`, `LEGS`, `FEET`, `FINGER_1`, `FINGER_2`, `TRINKET_1`, `TRINKET_2`, `MAIN_HAND`, `OFF_HAND`, `RANGED`). `quality` is `quality.type` or `null`. |
+| `equipped` | `{slot, item_id, name, quality, enchant}`. `slot` is the Blizzard `slot.type` (`HEAD`, `NECK`, `SHOULDER`, `BACK`, `CHEST`, `WRIST`, `HANDS`, `WAIST`, `LEGS`, `FEET`, `FINGER_1`, `FINGER_2`, `TRINKET_1`, `TRINKET_2`, `MAIN_HAND`, `OFF_HAND`, `RANGED`). `quality` is `quality.type` or `null`. `enchant` is `null` when the item has no enchantment. Otherwise it is `{id, name, display}`: `id` is `enchantment_id`, `name` is `source_item.name` (or `null` when Blizzard omits the source item), and `display` is `display_string` (for example `Enchanted: Intellect +10`). A permanent enchant wins over a temporary oil. An enchant change is committed. The API href on `source_item` is not stored. |
 
-The page maps those slot types onto the guide slots (`RANGED` is the relic). A worn item fills a slot when its `item_id` matches a listed id, or when the name matches ignoring case. The manual checkbox is separate and still stored in the browser. The character card shows both spec groups, for example `Resto 11/33 (inactive)` and `Balance 32/13 (active)`.
+The page maps those slot types onto the guide slots (`RANGED` is the relic). A worn item fills a slot when its `item_id` matches a listed id, or when the name matches ignoring case. The manual checkbox is separate and still stored in the browser. On At a glance, an enchantable slot shows `enchant.name`, or No when `enchant` is null. A file written before enchants were recorded has no `enchant` key, and those rows stay blank. The character card shows both spec groups, for example `Resto 11/33 (inactive)` and `Balance 32/13 (active)`.
 
 ## Updating
 

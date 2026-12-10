@@ -7,82 +7,83 @@ import vm from "node:vm";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const guide = JSON.parse(readFileSync(resolve(ROOT, "data/prebis.json"), "utf8"));
+const items = JSON.parse(readFileSync(resolve(ROOT, "data/items.json"), "utf8"));
+const character = JSON.parse(readFileSync(resolve(ROOT, "data/character.json"), "utf8"));
 
 const ENCHANTABLE = ["head", "neck", "back", "chest", "wrists", "hands", "legs", "feet", "main-hand", "off-hand"];
 const PLAIN = ["shoulders", "waist", "ring-1", "ring-2", "trinket-1", "trinket-2", "relic"];
 
 function loadPage() {
-  const store = new Map();
-  const localStorage = {
-    getItem(key) {
-      return store.has(key) ? store.get(key) : null;
-    },
-    setItem(key, value) {
-      store.set(key, String(value));
-    }
-  };
-  const context = vm.createContext({ console, localStorage });
+  const context = vm.createContext({ console });
   for (const file of ["assets/stats.js", "assets/score.js", "assets/app.js"]) {
     vm.runInContext(readFileSync(resolve(ROOT, file), "utf8"), context);
   }
-  return { page: context.PrebisSlots, store };
+  return context.PrebisSlots;
 }
 
-const { page, store } = loadPage();
+const page = loadPage();
 
-function enchantNames() {
-  const names = [];
-  for (const row of guide.enchants.rows) {
-    if (row.note) names.push(row.note);
-    for (const option of row.options || []) {
-      if (option.enchant) names.push(option.enchant);
-      if (option.stats) names.push(option.stats);
-    }
-  }
-  return names;
-}
+const major = {
+  id: 1893,
+  name: "Enchant Chest - Major Intellect",
+  display: "Enchanted: Intellect +10"
+};
 
-test("only slots that can take an enchant get a glance control", () => {
+test("only slots that can take an enchant get a glance line", () => {
   assert.deepEqual(Array.from(page.enchantableSlotIds(guide)), ENCHANTABLE);
   for (const id of PLAIN) {
-    assert.equal(page.glanceEnchantHtml(guide, id, id, { [id]: true }), "", id);
+    assert.equal(page.glanceEnchantHtml(guide, id, id, { enchant: major }, true), "", id);
   }
 });
 
-test("the control is yes or no and does not name the enchant", () => {
-  const names = enchantNames();
-  assert.ok(names.length > 10);
-  for (const id of ENCHANTABLE) {
-    const html = page.glanceEnchantHtml(guide, id, id, {});
-    assert.match(html, /aria-pressed="true">No</, id);
-    assert.match(html, /aria-pressed="false">Yes</, id);
-    assert.equal(html.includes("%"), false, id);
-    assert.equal(html.toLowerCase().includes("of bis"), false, id);
-    for (const name of names) assert.equal(html.includes(name), false, id + " shows " + name);
-  }
-  const yes = page.glanceEnchantHtml(guide, "chest", "Chest", { chest: true });
-  assert.match(yes, /aria-pressed="false">No</);
-  assert.match(yes, /aria-pressed="true">Yes</);
-  assert.equal(yes.includes("Major Intellect"), false);
+test("a synced enchant shows its name and not a manual switch", () => {
+  const html = page.glanceEnchantHtml(guide, "chest", "Chest", { enchant: major }, true);
+  assert.match(html, /Enchant Chest - Major Intellect/);
+  assert.match(html, /title="Enchanted: Intellect \+10"/);
+  assert.equal(html.includes("<button"), false);
+  assert.equal(html.includes("%"), false);
+  assert.equal(html.toLowerCase().includes("of bis"), false);
+  assert.equal(html.includes("Greater Stats"), false);
 });
 
-test("enchant marks use their own key, default to no, and leave checkmarks alone", () => {
-  assert.equal(page.enchantStorageKey, "wow-forever-prebis:enchanted");
-  assert.notEqual(page.enchantStorageKey, "wow-forever-prebis:have");
-  store.set("wow-forever-prebis:have", JSON.stringify({ "living crown": true }));
-  assert.equal(JSON.stringify(page.loadEnchanted()), "{}");
+test("a worn item with no enchant says No", () => {
+  const html = page.glanceEnchantHtml(guide, "head", "Head", { enchant: null }, true);
+  assert.match(html, /Enchanted/);
+  assert.match(html, />No</);
+  assert.equal(html.includes("<button"), false);
+  assert.equal(html.includes("Major Intellect"), false);
+});
 
-  page.saveEnchanted({ head: true, back: true, chest: false });
-  assert.equal(store.get("wow-forever-prebis:have"), JSON.stringify({ "living crown": true }));
-  assert.deepEqual(JSON.parse(store.get(page.enchantStorageKey)), { head: true, back: true });
+test("an empty enchantable slot says No once the sync records enchants", () => {
+  const html = page.glanceEnchantHtml(guide, "off-hand", "Off hand", undefined, true);
+  assert.match(html, />No</);
+});
 
-  const again = page.loadEnchanted();
-  assert.equal(again.head, true);
-  assert.equal(again.back, true);
-  assert.equal(again.chest, undefined);
-  assert.equal(again.shoulders, undefined);
+test("older character files without an enchant field leave the line blank", () => {
+  assert.equal(page.glanceEnchantHtml(guide, "chest", "Chest", { name: "Robes of the Exalted" }, false), "");
+  assert.equal(page.glanceEnchantHtml(guide, "chest", "Chest", null, false), "");
+});
 
-  store.set(page.enchantStorageKey, "{");
-  assert.equal(JSON.stringify(page.loadEnchanted()), "{}");
-  assert.equal(store.get("wow-forever-prebis:have"), JSON.stringify({ "living crown": true }));
+test("a display string is shown when the enchant has no name", () => {
+  const html = page.glanceEnchantHtml(
+    guide,
+    "wrists",
+    "Wrists",
+    { enchant: { id: null, name: null, display: "Enchanted: Spirit +9" } },
+    true
+  );
+  assert.match(html, />Spirit \+9</);
+  assert.match(html, /title="Enchanted: Spirit \+9"/);
+});
+
+test("an enchant does not change Filled, Open, or the percent", () => {
+  const plain = structuredClone(character);
+  for (const row of plain.equipped) row.enchant = null;
+  const enchanted = structuredClone(plain);
+  const chest = enchanted.equipped.find((row) => row.slot === "CHEST");
+  chest.enchant = major;
+  const before = page.summarize(guide, plain, items, {});
+  const after = page.summarize(guide, enchanted, items, {});
+  const stamp = (view) => view.slots.map((row) => [row.id, row.status, row.pct, row.hold && row.hold.text]);
+  assert.deepEqual(stamp(before), stamp(after));
 });

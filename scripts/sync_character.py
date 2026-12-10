@@ -4,8 +4,13 @@
 Uses BLIZZARD_CLIENT_ID and BLIZZARD_CLIENT_SECRET. The secrets are never
 printed. When they are missing, the script logs that and exits 0.
 
-The file is rewritten only when level, equipped gear, or specs differ from
-the copy already on disk. synced_at and last_login alone do not count.
+The file is rewritten only when level, equipped gear, enchants, or specs
+differ from the copy already on disk. synced_at and last_login alone do not
+count.
+
+Enchant data is the equipment payload's enchantments array: display_string,
+enchantment_id, and source_item.name. That is the field the guild tracker
+shows when an item tooltip says "Enchanted: …". Unenchanted items omit it.
 """
 
 from __future__ import annotations
@@ -101,6 +106,46 @@ def api_get(token: str, path: str) -> dict:
     )
 
 
+def _text(value: object) -> str | None:
+    if not isinstance(value, str):
+        return None
+    text = value.strip()
+    return text or None
+
+
+def _int(value: object) -> int | None:
+    if isinstance(value, bool) or not isinstance(value, int):
+        return None
+    return value
+
+
+def enchant_from(entry: dict) -> dict | None:
+    """The permanent enchant on one worn item, or the first listed enchant.
+
+    A temporary weapon oil is kept when the item has no permanent enchant.
+    The source item's API href is not stored.
+    """
+    chosen = None
+    for raw in entry.get("enchantments") or []:
+        if not isinstance(raw, dict):
+            continue
+        display = _text(raw.get("display_string"))
+        if not display:
+            continue
+        source = raw.get("source_item") if isinstance(raw.get("source_item"), dict) else {}
+        slot = raw.get("enchantment_slot") if isinstance(raw.get("enchantment_slot"), dict) else {}
+        record = {
+            "id": _int(raw.get("enchantment_id")),
+            "name": _text(source.get("name")),
+            "display": display,
+        }
+        if chosen is None:
+            chosen = record
+        if slot.get("type") == "PERMANENT":
+            return record
+    return chosen
+
+
 def equipped_from(payload: dict) -> list[dict]:
     order = {slot: index for index, slot in enumerate(SLOT_ORDER)}
     rows = []
@@ -116,6 +161,7 @@ def equipped_from(payload: dict) -> list[dict]:
                 "item_id": item.get("id"),
                 "name": entry.get("name"),
                 "quality": quality,
+                "enchant": enchant_from(entry),
             }
         )
     rows.sort(key=lambda row: (order.get(row["slot"], len(order)), str(row["slot"])))
@@ -169,6 +215,7 @@ def snapshot(document: dict | None) -> dict | None:
                 "item_id": entry.get("item_id"),
                 "name": entry.get("name"),
                 "quality": entry.get("quality"),
+                "enchant": entry.get("enchant"),
             }
         )
     return {
@@ -223,7 +270,7 @@ def main() -> int:
     existing = load_existing()
     if snapshot(existing) == snapshot(document):
         log(
-            "No change in level, gear, or specs. "
+            "No change in level, gear, enchants, or specs. "
             f"level={document.get('level')} equipped={len(document['equipped'])} "
             f"spec_groups={len(document['specs'])}"
         )
