@@ -1,0 +1,145 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import vm from "node:vm";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const guide = JSON.parse(readFileSync(resolve(ROOT, "data/prebis.json"), "utf8"));
+const items = JSON.parse(readFileSync(resolve(ROOT, "data/items.json"), "utf8"));
+const character = JSON.parse(readFileSync(resolve(ROOT, "data/character.json"), "utf8"));
+
+function loadPage() {
+  const context = vm.createContext({ console });
+  for (const file of ["assets/stats.js", "assets/score.js", "assets/app.js"]) {
+    vm.runInContext(readFileSync(resolve(ROOT, file), "utf8"), context);
+  }
+  return context.PrebisSlots;
+}
+
+const page = loadPage();
+
+function byId(rows, id) {
+  return rows.find((row) => row.id === id);
+}
+
+function viewOf(equipped, owned) {
+  const characterView = structuredClone(character);
+  if (equipped) characterView.equipped = equipped;
+  return page.summarize(guide, characterView, items, owned || {});
+}
+
+test("synced gear keeps Open, Filled, and Pre-BiS, and adds the list number and percent", () => {
+  const view = page.summarize(guide, character, items, {});
+  const slots = Object.fromEntries(view.slots.map((row) => [row.id, row]));
+
+  assert.equal(slots.head.status, "Filled");
+  assert.equal(slots.head.hold.pick, 3);
+  assert.equal(slots.head.hold.item, "Bad Hat");
+  assert.equal(slots.head.hold.pct, 81);
+  assert.equal(slots.head.hold.offList, false);
+  assert.equal(slots.head.hold.text, "#3 · 81% of pre-BiS");
+  assert.equal(slots.head.pct, slots.head.hold.pct);
+
+  assert.equal(slots.shoulders.status, "Filled");
+  assert.equal(slots.shoulders.hold.pick, 5);
+  assert.equal(slots.shoulders.hold.item, "Ironfeather Shoulders");
+  assert.equal(slots.shoulders.hold.pct, 70);
+  assert.equal(slots.shoulders.hold.text, "#5 · 70% of pre-BiS");
+
+  assert.equal(slots.wrists.status, "Filled");
+  assert.equal(slots.wrists.hold.pick, 2);
+  assert.equal(slots.wrists.hold.text, "#2 · 76% of pre-BiS");
+
+  assert.equal(slots["ring-1"].status, "Pre-BiS");
+  assert.equal(slots["ring-1"].hold, null);
+
+  assert.equal(slots["ring-2"].status, "Filled");
+  assert.equal(slots["ring-2"].hold.pick, 3);
+  assert.equal(slots["ring-2"].hold.item, "Ring of Nature's Cycles");
+  assert.equal(slots["ring-2"].hold.pct, 93);
+  assert.equal(slots["ring-2"].hold.text, "#3 · 93% of pre-BiS");
+  assert.equal(slots["ring-2"].pct, slots["ring-2"].hold.pct);
+
+  assert.equal(slots.neck.status, "Open");
+  assert.equal(slots.neck.hold.offList, true);
+  assert.equal(slots.neck.hold.pick, null);
+  assert.equal(slots.neck.hold.pct, 58);
+  assert.equal(slots.neck.hold.text, "not on list · 58% of pre-BiS");
+
+  assert.equal(slots["main-hand"].status, "Open");
+  assert.equal(slots["main-hand"].hold.offList, true);
+  assert.equal(slots["main-hand"].hold.pct, 77);
+  assert.equal(slots["main-hand"].hold.text, "not on list · 77% of pre-BiS");
+
+  assert.equal(slots["off-hand"].status, "Open");
+  assert.equal(slots["off-hand"].hold, null);
+  assert.equal(slots.waist.status, "Open");
+  assert.equal(slots.waist.hold, null);
+  assert.equal(slots.relic.status, "Open");
+  assert.equal(slots.relic.hold, null);
+});
+
+test("a trinket on the list is numbered on the slot it was paired to", () => {
+  const view = page.summarize(guide, character, items, {});
+  const first = byId(view.slots, "trinket-1");
+  const second = byId(view.slots, "trinket-2");
+  assert.equal(first.status, "Filled");
+  assert.equal(first.hold.item, "Mindtap Talisman");
+  assert.equal(first.hold.pick, 4);
+  assert.equal(first.hold.estimate, true);
+  assert.equal(first.hold.pct, 27);
+  assert.equal(first.hold.text, "#4 · ≈27% of pre-BiS");
+  assert.equal(second.status, "Open");
+  assert.equal(second.hold, null);
+});
+
+test("an unpriced list piece still shows its number", () => {
+  const view = viewOf([], { "ankh of life": true });
+  const trinket = byId(view.slots, "trinket-1");
+  assert.equal(trinket.status, "Filled");
+  assert.equal(trinket.hold.pick, 9);
+  assert.equal(trinket.hold.priced, false);
+  assert.equal(trinket.hold.text, "#9 · ??% of pre-BiS");
+  assert.equal(byId(view.slots, "trinket-2").status, "Open");
+  assert.equal(byId(view.slots, "trinket-2").hold, null);
+});
+
+test("paired slots number the item on the slot the assignment gave it", () => {
+  const only = viewOf([{ slot: "FINGER_2", item_id: 275740, name: "Ring of Nature's Cycles" }]);
+  const ring1 = byId(only.slots, "ring-1");
+  const ring2 = byId(only.slots, "ring-2");
+  assert.equal(ring1.status, "Filled");
+  assert.equal(ring1.hold.pick, 3);
+  assert.equal(ring1.hold.item, "Ring of Nature's Cycles");
+  assert.equal(ring1.hold.pct, 93);
+  assert.equal(ring1.hold.text, "#3 · 93% of pre-BiS");
+  assert.equal(ring2.status, "Open");
+  assert.equal(ring2.hold, null);
+
+  const both = viewOf([
+    { slot: "FINGER_1", item_id: 18395, name: "Emerald Flame Ring" },
+    { slot: "FINGER_2", item_id: 22334, name: "Band of Mending" }
+  ]);
+  assert.equal(byId(both.slots, "ring-1").status, "Pre-BiS");
+  assert.equal(byId(both.slots, "ring-1").hold, null);
+  assert.equal(byId(both.slots, "ring-2").status, "Pre-BiS");
+  assert.equal(byId(both.slots, "ring-2").hold, null);
+});
+
+test("a checked pick is Pre-BiS and drops the number", () => {
+  const view = page.summarize(guide, character, items, { "living crown": true });
+  const head = byId(view.slots, "head");
+  assert.equal(head.status, "Pre-BiS");
+  assert.equal(head.hold, null);
+  assert.equal(head.bis, "81% of BiS");
+});
+
+test("an empty character has no glance marks", () => {
+  const view = viewOf([]);
+  for (const slot of view.slots) {
+    assert.equal(slot.status, "Open", slot.id);
+    assert.equal(slot.hold, null, slot.id);
+  }
+});

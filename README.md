@@ -22,7 +22,9 @@ Enchant prices are separate. `node scripts/refresh-enchant-prices.mjs` reads tho
 
 ## Layout
 
-The page opens with an **At a glance** table: one row per `at_a_glance[]` entry with fill status, pick, source and odds, difficulty, and the best-scoring alternative with its % of BiS. Everything else is folded: "How to read this list" (summary, slot notes, the % of BiS method, difficulty legend, Reals note), one fold per slot section with the full pick and alternatives table, and folds for the farming plan, set bonuses, enchants, Horde notes, sources, and changes. A link to `#<id>` (for example `#slot-wrists` or `#sets`) opens that fold. Open folds stay open when a checkbox re-renders the page. No schema field was added for the layout; the glance rows still come from `at_a_glance[]`.
+The page shows one section at a time. On a wide screen a side menu lists them; on a phone the same list opens from a Menu button. Pre-raid sections are At a glance, Character, How to read, Slots, Sets, Plan, Enchants, Notes, Sources, and Changes. The Raid BiS tab has Slots, Sets, and Changes. The choice is the URL hash. `#prebis` is the pre-raid list and `#raid` is the raid list. A link such as `#slot-wrists`, `#enchant-head`, or `#sets` opens that section and, when the target is a fold, opens the fold. `#raid-slots`, `#raid-sets`, and `#raid-changes` stay on the raid list. Open folds stay open when a checkbox re-renders the page.
+
+At a glance is one row per `at_a_glance[]` entry, with fill status, pick, source and odds, difficulty, and the best-scoring alternative with its % of BiS. A row that is not Pre-BiS also shows the piece the character has: its place on that slot's list (#1 is the pick, then the alternatives in list order) and its % of pre-BiS, scored the same way as the other badges, including paired rings and trinkets and set bonuses. Pre-BiS rows do not repeat that. A worn piece that is not on the list stays Open and, when the scorer can price it, shows the percent with "not on list". No schema field was added for the layout or for those marks.
 
 ## % of BiS
 

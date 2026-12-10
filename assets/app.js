@@ -14,6 +14,28 @@
   var page = { guide: null, character: null, items: null, owned: null, raidGuide: null, raidItems: null };
   var renderedView = "";
   var viewToken = 0;
+  var menuOpen = false;
+  var headerSyncBound = false;
+  var NAV_WIDE = hasDocument && typeof window.matchMedia === "function"
+    ? window.matchMedia("(min-width: 1100px)")
+    : { matches: false, addEventListener: function () {} };
+  var PREBIS_NAV = [
+    ["glance", "At a glance"],
+    ["character", "Character"],
+    ["about", "How to read"],
+    ["slots", "Slots"],
+    ["sets", "Sets"],
+    ["plan", "Plan"],
+    ["enchants", "Enchants"],
+    ["notes", "Notes"],
+    ["sources", "Sources"],
+    ["changelog", "Changes"]
+  ];
+  var RAID_NAV = [
+    ["raid-slots", "Slots"],
+    ["raid-sets", "Sets"],
+    ["raid-changes", "Changes"]
+  ];
 
   var BLIZZARD_SLOT = {
     HEAD: "head",
@@ -553,7 +575,7 @@
 
   function renderCharacter(character) {
     if (!character || !character.name) {
-      return '<section class="block" id="character"><h2>Character</h2><p class="note">No character sync yet.</p></section>';
+      return '<section class="block" id="character"' + paneAttrs("character") + '><h2>Character</h2><p class="note">No character sync yet.</p></section>';
     }
     var specs = (character.specs || [])
       .map(function (spec) {
@@ -573,7 +595,7 @@
     if (character.level != null) compactBits.push("Level " + esc(character.level));
     if (active) compactBits.push(esc(specLabel(active).replace(" (active)", "")));
     return (
-      '<section class="block" id="character">' +
+      '<section class="block" id="character"' + paneAttrs("character") + ">" +
       '<div class="char-compact"><p class="char-line"><span class="char-name">' +
       esc(character.name) +
       "</span> <span class=\"muted\">" +
@@ -596,7 +618,7 @@
 
   function fold(id, title, inner, extraClass) {
     return (
-      '<details class="block fold-block' + (extraClass ? " " + extraClass : "") + '" id="' + esc(id) + '"><summary><h2>' +
+      '<details class="block fold-block' + (extraClass ? " " + extraClass : "") + '" id="' + esc(id) + '"' + paneAttrs(id) + '><summary><h2>' +
       title +
       "</h2></summary>" +
       inner +
@@ -623,7 +645,7 @@
     return glanceView.dir === "desc" ? "descending" : "ascending";
   }
 
-  function renderGlance(guide, assignment, catalog, db) {
+  function renderGlance(guide, assignment, catalog, db, lead, wearing) {
     var bySlot = new Map();
     guide.slots.forEach(function (slot) { bySlot.set(slot.id, slot); });
     var groupRank = {};
@@ -660,6 +682,7 @@
         location: glanceLocation(row, slot),
         pickHtml: pickHtml,
         altHtml: altHtml,
+        hold: slot ? glanceHold(slot, guide, assignment, wearing, db) : null,
         section: slot ? slot.section : row.slot_id
       };
     });
@@ -697,7 +720,8 @@
       var stateClass = model.status.rank === "prebis" ? " prebis" : model.status.rank === "filled" ? " on" : "";
       return (
         '<div class="grow" data-slot="' + esc(row.slot) + '" data-location="' + esc(model.location) + '" data-status="' + esc(model.status.word) + '" data-difficulty="' + esc(row.difficulty) + '">' +
-        '<span class="state' + stateClass + '">' + esc(model.status.word) + "</span>" +
+        '<span class="gstate"><span class="state' + stateClass + '">' + esc(model.status.word) + "</span>" +
+        holdMarkup(model.hold) + "</span>" +
         '<a class="gslot" href="#slot-' + esc(model.section) + '">' + esc(row.slot) + "</a>" +
         '<span class="gpick">' + model.pickHtml + "</span>" +
         '<span class="gloc"><span class="gloc-label">Location </span>' + esc(model.location) + "</span>" +
@@ -708,7 +732,7 @@
     }).join("");
     var empty = shown.length ? "" : '<p class="note glance-empty">No pieces in this location.</p>';
     return (
-      '<section class="block" id="glance"><div class="glance-bar"><h2>At a glance</h2>' +
+      '<section class="block" id="glance"' + paneAttrs("glance") + ">" + (lead || "") + '<div class="glance-bar"><h2>At a glance</h2>' +
       '<label class="loc-filter" for="glance-location">Location <select id="glance-location">' + options + "</select></label></div>" +
       '<div class="glance"><div class="grow ghead">' +
       '<button type="button" class="gsort ga-state" data-sort="status" aria-sort="' + sortAria("status") + '">Status</button>' +
@@ -737,6 +761,7 @@
         '<p class="note">' + esc(guide.slots_intro) + "</p>" +
         '<p class="note">Open: nothing in the slot is checked or equipped. Filled: an alternative is checked or equipped. Pre-BiS: the pick is checked or equipped. Rings and trinkets need two different items. Their summary says Pre-BiS only when both picks are obtained, and shows a count such as 1/2 when only one of the two is covered. A higher stat on an alternative is marked in green.</p>' +
         '<p class="note">The percent beside a slot\'s status is the equipped item, on the same score as the rest of the list. A single slot is compared with that slot\'s pick. Rings and trinkets use the Ring 1 and Trinket 1 pick, labeled R1, R2, T1, and T2; a dash is an empty piece of the pair. A two-hand weapon is scored against the main-hand pick plus the off-hand pick, and the off hand then reads Covered. An empty slot shows no percent. ??% of BiS means the equipped item cannot be priced.</p>' +
+        '<p class="note">At a glance, a row that is not Pre-BiS also names how good the piece you have is. The pick is #1 and each alternative follows in the same order as the slot list. Beside Filled, that number and its % of pre-BiS use the item this row was given, including the shared ring and trinket pairing. A worn piece that is not on the list stays Open and, when it can be scored, shows that percent with "not on list".</p>' +
         scoringNote(guide) +
         '<p class="note">' + esc(guide.difficulty_legend.intro) + '</p><ul class="legend">' + legend + "</ul>" +
         '<p class="note">' + esc(guide.reals_note) + "</p>"
@@ -875,7 +900,7 @@
       .join("");
   }
 
-  function renderSets(guide, owned, index, catalog) {
+  function renderSets(guide, owned, index, catalog, paneId) {
     var sets = Array.isArray(guide.sets) ? guide.sets : [];
     if (!sets.length) return "";
     var body = sets
@@ -931,7 +956,7 @@
         );
       })
       .join("");
-    return fold("sets", "Set bonuses", (guide.sets_intro ? '<p class="note">' + esc(guide.sets_intro) + "</p>" : "") + body);
+    return fold(paneId || "sets", "Set bonuses", (guide.sets_intro ? '<p class="note">' + esc(guide.sets_intro) + "</p>" : "") + body);
   }
 
   function formatCopper(copper) {
@@ -1191,6 +1216,90 @@
     return '<span class="ss-status"' + title + '><span class="state' + cls + '">' + esc(status.word) + "</span>" + count + "</span>";
   }
 
+  function listIndex(slot, item) {
+    if (!slot || !item) return null;
+    var key = norm(item.item || item.name);
+    var found = null;
+    slotItems(slot).forEach(function (entry, index) {
+      if (found == null && norm(entry.item) === key) found = index + 1;
+    });
+    return found;
+  }
+
+  function onGroupList(slot, guide, item) {
+    if (!slot || !item) return false;
+    var members = slot.group ? groupOf(slot, guide.slots || []) : [slot];
+    var found = false;
+    members.forEach(function (member) {
+      if (listIndex(member, item) != null) found = true;
+    });
+    return found;
+  }
+
+  function holdTitle(result) {
+    var noteText = (result.notes || []).map(function (note) { return note.text; }).filter(Boolean).join(", ");
+    return result.title + (noteText ? " " + noteText + "." : "");
+  }
+
+  // What the character has, when the row is not already Pre-BiS.
+  // Filled: the item assignment gave this slot, numbered on that slot's list (#1 is the pick).
+  // Open: a worn piece that is not on the list, and only when the scorer can price it.
+  function glanceHold(slot, guide, assignment, wearing, db) {
+    if (!slot) return null;
+    var status = fillStatus(slot, assignment);
+    if (status.rank === "prebis") return null;
+    if (status.rank === "filled") {
+      var got = assignment.get(slot.id);
+      var ref = referencePick(slot, guide);
+      var result = scoring.cfg && ref && got ? compare(got, ref, db) : null;
+      var priced = !!(result && isFinite(result.ratio));
+      var hold = {
+        pick: listIndex(slot, got),
+        offList: false,
+        pct: priced ? Math.round(result.ratio * 100) : null,
+        estimate: !!(priced && result.estimate),
+        priced: priced,
+        item: got ? got.item : "",
+        title: priced ? holdTitle(result) : "Not priced"
+      };
+      hold.text = holdText(hold);
+      return hold;
+    }
+    var standing = equippedStanding(slot, guide, wearing, db);
+    if (!standing || standing.state !== "score" || standing.pct == null) return null;
+    if (onGroupList(slot, guide, standing.item || { item: standing.name })) return null;
+    var openHold = {
+      pick: null,
+      offList: true,
+      pct: standing.pct,
+      estimate: !!standing.estimate,
+      priced: true,
+      item: standing.name || "",
+      title: standing.title || ""
+    };
+    openHold.text = holdText(openHold);
+    return openHold;
+  }
+
+  function holdText(hold) {
+    if (!hold) return "";
+    var pct = hold.priced ? (hold.estimate ? "≈" : "") + hold.pct + "%" : "??%";
+    var phrase = pct + " of pre-BiS";
+    if (hold.offList) return "not on list · " + phrase;
+    if (hold.pick == null) return phrase;
+    return "#" + hold.pick + " · " + phrase;
+  }
+
+  function holdMarkup(hold) {
+    if (!hold) return "";
+    var pct = hold.priced ? (hold.estimate ? "≈" : "") + hold.pct + "%" : "??%";
+    var cls = "pct" + (hold.priced ? (hold.pct >= 100 ? " hi" : "") : " none");
+    var lead = hold.offList ? "not on list" : "#" + hold.pick;
+    var leadCls = hold.offList ? "ghold-k off" : "ghold-k num";
+    return '<span class="ghold" title="' + esc(hold.title) + '"><span class="' + leadCls + '">' + esc(lead) +
+      '</span><span class="sep"> · </span><span class="' + cls + '">' + esc(pct) + '</span> <span class="ghold-of">of pre-BiS</span></span>';
+  }
+
   function summarizeCharacter(guide, character, itemDb, owned) {
     var db = indexItems(itemDb);
     scoring = { cfg: typeof PrebisScore === "undefined" ? null : PrebisScore.config(guide), sets: setIndex(guide) };
@@ -1209,7 +1318,8 @@
           bis: bisPhrase(standing),
           standing: standing.state,
           pct: standing.pct == null ? null : standing.pct,
-          estimate: !!standing.estimate
+          estimate: !!standing.estimate,
+          hold: glanceHold(slot, guide, assignment, wearing, db)
         };
       }),
       sections: sections(guide.slots).map(function (section) {
@@ -1465,13 +1575,138 @@
     }
   }
 
-  function openFromHash() {
-    var id = decodeURIComponent(location.hash.slice(1));
-    var node = id ? document.getElementById(id) : null;
-    if (node && node.tagName === "DETAILS") {
-      node.open = true;
-      node.scrollIntoView();
+  function hashId() {
+    var raw = location.hash ? location.hash.slice(1) : "";
+    if (!raw) return "";
+    try { return decodeURIComponent(raw); }
+    catch (err) { return raw; }
+  }
+
+  function isRaidHash() {
+    var id = hashId();
+    return id === "raid" || id.indexOf("raid-") === 0;
+  }
+
+  function paneForLocation() {
+    var id = hashId();
+    if (isRaidHash()) {
+      if (id === "raid-sets") return "raid-sets";
+      if (id === "raid-changes") return "raid-changes";
+      return "raid-slots";
     }
+    if (!id || id === "prebis") return "glance";
+    if (id.indexOf("slot-") === 0) return "slots";
+    if (id.indexOf("enchant-") === 0) return "enchants";
+    var known = false;
+    PREBIS_NAV.forEach(function (item) { if (item[0] === id) known = true; });
+    return known ? id : "glance";
+  }
+
+  function paneAttrs(id) {
+    return ' data-pane="' + esc(id) + '"' + (paneForLocation() === id ? "" : " hidden");
+  }
+
+  function viewKey() {
+    return (isRaidHash() ? "raid" : "prebis") + ":" + paneForLocation();
+  }
+
+  function sideNav(items) {
+    var pane = paneForLocation();
+    var links = items.map(function (item) {
+      var on = item[0] === pane;
+      return '<a href="#' + item[0] + '" data-pane="' + item[0] + '"' +
+        (on ? ' aria-current="page"' : "") + ">" + esc(item[1]) + "</a>";
+    }).join("");
+    return '<nav class="sidenav" id="sidenav" aria-label="Sections"><p class="sidenav-label">Sections</p>' + links + "</nav>";
+  }
+
+  function headerHtml(tab, title, countHtml, max, now, label) {
+    var pct = max ? Math.round((now / max) * 100) : 0;
+    return '<header class="top"><div class="top-row">' +
+      '<button type="button" class="menu-btn" id="menu-btn" aria-expanded="' + (menuOpen ? "true" : "false") +
+      '" aria-controls="sidenav"><span class="menu-bars" aria-hidden="true"></span><span class="menu-word">Menu</span></button>' +
+      tabBar(tab) +
+      '</div><div class="top-line"><h1>' + title + '</h1><span class="count">' + countHtml + "</span></div>" +
+      '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + max + '" aria-valuenow="' + now +
+      '" aria-label="' + esc(label) + '"><span style="width:' + pct + '%"></span></div></header>';
+  }
+
+  function shellOpen(tab, items) {
+    return '<div class="shell">' + sideNav(items) + '<div class="backdrop" id="nav-backdrop"></div><div class="wrap" id="panel-' + tab + '">';
+  }
+
+  function setMenu(open) {
+    menuOpen = !!open && !NAV_WIDE.matches;
+    document.body.classList.toggle("menu-open", menuOpen);
+    var btn = document.getElementById("menu-btn");
+    if (btn) btn.setAttribute("aria-expanded", menuOpen ? "true" : "false");
+  }
+
+  function syncHeaderOffset() {
+    var header = document.querySelector(".top");
+    if (header) document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+    if (NAV_WIDE.matches && menuOpen) setMenu(false);
+    if (!headerSyncBound) {
+      headerSyncBound = true;
+      window.addEventListener("resize", syncHeaderOffset);
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") setMenu(false);
+      });
+      NAV_WIDE.addEventListener("change", syncHeaderOffset);
+    }
+  }
+
+  // Opens the fold named by the hash. Nested folds (a slot, an enchant) also scroll into view.
+  function openFromHash(scroll) {
+    var id = hashId();
+    if (!id || id === "prebis" || id === "raid") return;
+    var node = document.getElementById(id);
+    if (!node) return;
+    var walker = node;
+    while (walker && walker !== document.body) {
+      if (walker.tagName === "DETAILS") walker.open = true;
+      walker = walker.parentElement;
+    }
+    if (scroll) window.requestAnimationFrame(function () { node.scrollIntoView({ block: "start" }); });
+  }
+
+  function applyPane(opts) {
+    var pane = paneForLocation();
+    var openPane = opts && (opts.scroll || opts.openPane);
+    app.querySelectorAll(".wrap > [data-pane]").forEach(function (node) {
+      var on = node.getAttribute("data-pane") === pane;
+      if (on) node.removeAttribute("hidden");
+      else node.setAttribute("hidden", "");
+      if (on && openPane && node.tagName === "DETAILS") node.open = true;
+    });
+    app.querySelectorAll("#sidenav a").forEach(function (link) {
+      if (link.getAttribute("data-pane") === pane) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+    app.dataset.pane = pane;
+    renderedView = viewKey();
+    if (opts && opts.scroll) {
+      var id = hashId();
+      var node = id ? document.getElementById(id) : null;
+      if (node && node.getAttribute("data-pane") !== pane) openFromHash(true);
+      else window.scrollTo(0, 0);
+    }
+    syncHeaderOffset();
+  }
+
+  function bindShell(opts) {
+    var btn = document.getElementById("menu-btn");
+    if (btn) btn.addEventListener("click", function () { setMenu(!menuOpen); });
+    var backdrop = document.getElementById("nav-backdrop");
+    if (backdrop) backdrop.addEventListener("click", function () { setMenu(false); });
+    app.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      link.addEventListener("click", function () {
+        setMenu(false);
+        var node = document.getElementById(link.getAttribute("href").slice(1));
+        if (node && node.tagName === "DETAILS") node.open = true;
+      });
+    });
+    applyPane(opts || { scroll: false });
   }
 
   function render(guide, character, itemDb, owned) {
@@ -1483,9 +1718,9 @@
     var assignment = assignmentFor(guide, owned, index);
     var filled = assignment.size;
     var total = guide.slots.length;
-    var pct = total ? Math.round((filled / total) * 100) : 0;
     document.title = guide.meta.title;
-    var scrollY = rememberScroll("prebis");
+    var sameView = app.dataset.view === "prebis";
+    var scrollY = rememberScroll(viewKey());
     app.dataset.view = "prebis";
 
     var plan = (guide.farming_plan.steps || []).map(function (step) { return "<li>" + esc(step) + "</li>"; }).join("");
@@ -1504,38 +1739,24 @@
       .join("");
 
     var openIds = [];
-    app.querySelectorAll("details[id]").forEach(function (node) { if (node.open) openIds.push(node.id); });
-    var firstRender = !app.querySelector("details[id]");
-
-    var navLinks = [["glance", "Glance"], ["slots", "Slots"], ["sets", "Sets"], ["plan", "Plan"], ["enchants", "Enchants"], ["notes", "Notes"], ["sources", "Sources"], ["changelog", "Changes"]]
-      .map(function (link) { return '<a href="#' + link[0] + '">' + link[1] + "</a>"; })
-      .join('<span class="dot"> · </span>');
-
-    app.className = "";
-    app.innerHTML =
-      '<header class="top">' + tabBar("prebis") + '<div class="top-line"><h1>' +
-      esc(guide.meta.title) +
-      '</h1><span class="count">' +
-      filled +
-      "/" +
-      total +
-      '</span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' +
-      total +
-      '" aria-valuenow="' +
-      filled +
-      '" aria-label="Slots covered"><span style="width:' +
-      pct +
-      '%"></span></div></header>' +
-      '<div class="wrap" id="panel-prebis"><p class="nav">' + navLinks + "</p>" +
-      '<ul class="meta intro-meta"><li>Updated ' +
+    if (sameView) {
+      app.querySelectorAll("details[id]").forEach(function (node) { if (node.open) openIds.push(node.id); });
+    }
+    var firstPaint = !sameView;
+    var metaHtml = '<ul class="meta intro-meta"><li>Updated ' +
       esc(formatDate(guide.meta.updated)) +
       "</li><li>Raids open " +
       esc(formatDate(guide.meta.raid_open)) +
-      "</li></ul>" +
+      "</li></ul>";
+
+    app.className = "";
+    app.innerHTML =
+      headerHtml("prebis", esc(guide.meta.title), filled + "/" + total, total, filled, "Slots covered") +
+      shellOpen("prebis", PREBIS_NAV) +
+      renderGlance(guide, assignment, catalog, db, metaHtml, wearing) +
       renderCharacter(character) +
-      renderGlance(guide, assignment, catalog, db) +
       renderAbout(guide) +
-      '<div id="slots">' +
+      '<div id="slots"' + paneAttrs("slots") + ">" +
       '<div class="slot-tools"><h2>Slots</h2><span class="tools"><button type="button" class="linkish" id="toggle-slots">Open all</button><button type="button" class="linkish" id="clear-checks">Clear checkmarks</button></span></div>' +
       renderSlots(guide, owned, index, wearing, db, assignment) +
       "</div>" +
@@ -1545,25 +1766,19 @@
       fold("notes", "Horde notes", '<ul class="plain">' + notes + "</ul>") +
       fold("sources", "Sources", '<p class="note">' + esc(guide.sources_intro) + '</p><ul class="plain">' + sources + "</ul>") +
       fold("changelog", "Changes", changes, "changelog") +
-      '<p class="foot">Checkmarks stay in this browser. Item stats come from data/items.json.</p></div>';
+      '<p class="foot">Checkmarks stay in this browser. Item stats come from data/items.json.</p></div></div>';
 
     openIds.forEach(function (id) {
       var node = document.getElementById(id);
       if (node) node.open = true;
     });
-    if (firstRender) openFromHash();
+    bindShell({ openPane: firstPaint });
 
     app.querySelectorAll('input[type="checkbox"][data-item]').forEach(function (input) {
       input.addEventListener("change", function () {
         owned[input.getAttribute("data-item")] = input.checked;
         saveOwned(owned);
         render(guide, character, itemDb, owned);
-      });
-    });
-    app.querySelectorAll('a[href^="#"]').forEach(function (link) {
-      link.addEventListener("click", function () {
-        var node = document.getElementById(link.getAttribute("href").slice(1));
-        if (node && node.tagName === "DETAILS") node.open = true;
       });
     });
     var toggle = document.getElementById("toggle-slots");
@@ -1611,6 +1826,10 @@
     });
     applyWide();
     if (scrollY) window.scrollTo(0, scrollY);
+    else if (firstPaint) {
+      var deepNode = hashId() ? document.getElementById(hashId()) : null;
+      if (deepNode && deepNode.getAttribute("data-pane") !== paneForLocation()) openFromHash(true);
+    }
     if (glanceFocus.indexOf("sort:") === 0) {
       var sortBtn = app.querySelector('.ghead button[data-sort="' + glanceFocus.slice(5) + '"]');
       if (sortBtn) sortBtn.focus();
@@ -1814,8 +2033,8 @@
     var model = raidModel(raidGuide, prebisGuide, raidItemDb, prebisItemDb, character, owned);
     var raidDb = indexItems(raidItemDb);
     var index = equippedIndex(character);
-    var pct = model.total ? Math.round((model.obtained / model.total) * 100) : 0;
-    var scrollY = rememberScroll("raid");
+    var sameView = app.dataset.view === "raid";
+    var scrollY = rememberScroll(viewKey());
     app.dataset.view = "raid";
     document.title = raidGuide.meta && raidGuide.meta.title ? raidGuide.meta.title : "Raid BiS";
     var updated = "";
@@ -1904,32 +2123,33 @@
       });
     });
     var openIds = [];
-    app.querySelectorAll("details[id]").forEach(function (node) { if (node.open) openIds.push(node.id); });
+    if (sameView) {
+      app.querySelectorAll("details[id]").forEach(function (node) { if (node.open) openIds.push(node.id); });
+    }
+    var firstPaint = !sameView;
 
     app.className = "";
     app.innerHTML =
-      '<header class="top">' + tabBar("raid") +
-      '<div class="top-line"><h1>' + esc(raidGuide.meta.title) + '</h1><span class="count">' +
-      model.obtained + "/" + model.total + "</span></div>" +
-      '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + model.total +
-      '" aria-valuenow="' + model.obtained + '" aria-label="Raid picks obtained"><span style="width:' + pct +
-      '%"></span></div></header>' +
-      '<div class="wrap" id="panel-raid">' +
+      headerHtml("raid", esc(raidGuide.meta.title), model.obtained + "/" + model.total, model.total, model.obtained, "Raid picks obtained") +
+      shellOpen("raid", RAID_NAV) +
+      '<div id="raid-slots"' + paneAttrs("raid-slots") + ">" +
       '<p class="note raid-updated">Last updated ' + esc(updated) + ".</p>" +
       '<p class="note">' + esc(raidGuide.meta.summary || "") + "</p>" +
       who +
-      '<div id="raid-slots"><div class="slot-tools"><h2>Slots</h2><span class="tools">' +
+      '<div class="slot-tools"><h2>Slots</h2><span class="tools">' +
       '<button type="button" class="linkish" id="toggle-slots">Open all</button>' +
       '<button type="button" class="linkish" id="clear-checks">Clear checkmarks</button></span></div>' +
       rows + "</div>" +
-      renderSets(raidGuide, owned, index, catalog) +
-      (changeBody ? '<div class="block"><h2>Changes</h2><div class="changelog">' + changeBody + "</div></div>" : "") +
-      '<p class="foot">Raid checkmarks stay in this browser and are separate from the pre-raid list. Item stats come from data/raid-items.json.</p></div>';
+      renderSets(raidGuide, owned, index, catalog, "raid-sets") +
+      '<section class="block" id="raid-changes"' + paneAttrs("raid-changes") + '><h2>Changes</h2><div class="changelog">' +
+      (changeBody || '<p class="note">No changes yet.</p>') + "</div></section>" +
+      '<p class="foot">Raid checkmarks stay in this browser and are separate from the pre-raid list. Item stats come from data/raid-items.json.</p></div></div>';
 
     openIds.forEach(function (id) {
       var node = document.getElementById(id);
       if (node) node.open = true;
     });
+    bindShell({ openPane: firstPaint });
     app.querySelectorAll('input[type="checkbox"][data-item]').forEach(function (input) {
       input.addEventListener("change", function () {
         owned[input.getAttribute("data-item")] = input.checked;
@@ -1962,6 +2182,10 @@
     }
     applyWide();
     if (scrollY) window.scrollTo(0, scrollY);
+    else if (firstPaint) {
+      var deepNode = hashId() ? document.getElementById(hashId()) : null;
+      if (deepNode && deepNode.getAttribute("data-pane") !== paneForLocation()) openFromHash(true);
+    }
   }
 
   function renderRaidShell(message) {
@@ -1970,9 +2194,10 @@
     app.className = "";
     document.title = "Restoration Druid Raid BiS — WoW Forever";
     app.innerHTML =
-      '<header class="top">' + tabBar("raid") +
-      '<div class="top-line"><h1>Restoration Druid Raid BiS — WoW Forever</h1></div></header>' +
-      '<p class="loading">' + esc(message) + "</p>";
+      headerHtml("raid", "Restoration Druid Raid BiS — WoW Forever", "", 0, 0, "Raid picks obtained") +
+      shellOpen("raid", RAID_NAV) +
+      '<p class="loading">' + esc(message) + "</p></div></div>";
+    bindShell({ scroll: false });
   }
 
   function loadRaidData() {
@@ -1998,7 +2223,6 @@
 
   function showPrebis() {
     render(page.guide, page.character, page.items, page.owned);
-    if (location.hash && location.hash !== "#prebis" && location.hash !== "#raid") openFromHash();
   }
 
   function showRaid() {
@@ -2006,11 +2230,11 @@
     if (!page.raidGuide || !page.raidItems) renderRaidShell("Loading the raid list…");
     loadRaidData().then(function () {
       if (token !== viewToken) return;
-      if (location.hash !== "#raid") return;
+      if (!isRaidHash()) return;
       renderRaid(page.raidGuide, page.guide, page.raidItems, page.items, page.character, loadOwned(RAID_STORAGE_KEY));
     }).catch(function (err) {
       if (token !== viewToken) return;
-      if (location.hash !== "#raid") return;
+      if (!isRaidHash()) return;
       page.raidLoading = null;
       renderRaidShell(err && err.message ? err.message : "The raid list failed to load.");
     });
@@ -2018,13 +2242,18 @@
 
   function routeHash() {
     if (!page.guide) return;
-    if (location.hash === "#raid") {
+    setMenu(false);
+    if (isRaidHash()) {
+      if (app.dataset.view === "raid" && page.raidGuide && page.raidItems && app.querySelector("#panel-raid [data-pane]")) {
+        applyPane({ scroll: true });
+        return;
+      }
       showRaid();
       return;
     }
     viewToken += 1;
     if (app.dataset.view !== "prebis") showPrebis();
-    else openFromHash();
+    else applyPane({ scroll: true });
   }
 
   function scoringSetNames() {
