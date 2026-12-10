@@ -1,10 +1,10 @@
 {
-  "synced_at": "2026-12-09T05:40:30Z",
+  "synced_at": "2026-12-10T09:32:25Z",
   "name": "Goballistic Prfrslifeafk",
   "region": "US",
   "ruleset": "Normal",
   "level": 60,
-  "last_login": 1796794618000,
+  "last_login": 1796884929000,
   "armory": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/goballistic-prfrslifeafk",
   "specs": [
     {
@@ -61,14 +61,14 @@
     },
     {
       "slot": "CHEST",
-      "item_id": 15066,
-      "name": "Ironfeather Breastplate",
+      "item_id": 13346,
+      "name": "Robes of the Exalted",
       "quality": "RARE"
     },
     {
       "slot": "WRIST",
-      "item_id": 13208,
-      "name": "Bleak Howler Armguards",
+      "item_id": 226782,
+      "name": "Feralheart Bindings",
       "quality": "RARE"
     },
     {
