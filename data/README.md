@@ -82,7 +82,7 @@ Dates are `YYYY-MM-DD` unless a source's own update line is not a plain date (`s
 | `farming_plan` | object | `{intro, steps[]}`. `steps` are the numbered plan, without the numbers. |
 | `sets_intro` | string | Line above the Set bonuses section. |
 | `sets` | array | One object per item set that touches the list. See `sets[]` below. |
-| `enchants` | object | `{intro, rows[]}`. Each row is `{slot, enchant, also_fine}`. Use `"—"` when the source has no swap. |
+| `enchants` | object | Enchant list, materials, and rough prices. See `enchants` below. |
 | `notes` | string[] | Horde notes, one bullet each. |
 | `sources_intro` | string | Line above the source list. |
 | `sources` | array | `{name, url, updated, read_on}`. |
@@ -191,6 +191,39 @@ When the summary cell names more than one item, set `pick` to the full cell text
 Item links: a non-null `item_id` links to `https://www.wowhead.com/forever/item=<id>`. `null` links to `https://www.wowhead.com/forever/search?q=<name>`. Do not guess Forever-only ids (Pix Xizzix pieces, Restoration Feralheart names, new crafts). The Restoration Feralheart pieces stay at `item_id: null`; their stats live in `items.json` under name slugs. The same name must keep the same id everywhere it appears.
 
 An item is "obtained" when its checkbox is stored in the browser or it matches `character.json`.
+
+## `enchants`
+
+```json
+{
+  "intro": "Sentence under the Enchants heading.",
+  "worth_cutoff": 85,
+  "prices": { "as_of": "2026-12-09T17:53:00-08:00", "source": "thott.bot, US Normal Horde" },
+  "materials": [
+    { "name": "Dream Dust", "slug": "dream-dust", "kind": "ah", "unit_copper": 3297, "note": null }
+  ],
+  "rows": [
+    {
+      "slot": "Head",
+      "slot_id": "head",
+      "enchant": "Lesser Arcanum of Voracity (Spirit variant)",
+      "also_fine": "Arcanum of Focus",
+      "stats": "+8 Spirit",
+      "mats": [{ "qty": 4, "name": "Dream Dust" }],
+      "in_total": true
+    }
+  ]
+}
+```
+
+- `slot_id` matches `slots[].id`. The page scores the piece equipped in that slot.
+- `also_fine` is `"—"` when there is no substitute. `stats` is the enchant line, or null.
+- `mats[]` is `{qty, name}`. `name` matches `materials[].name`. Prices are not copied onto the row.
+- `in_total` is false for a row left out of the all-enchants total. Shoulders have no enchant. The back row is `optional: true` and is a resistance filler, so it is left out of that total. A worth-enchanting total still includes an optional row when the equipped piece qualifies.
+- `materials[].kind` is `ah`, `craft`, `fee`, or `quest`. `unit_copper` is the price of one, or null when the mat is not priced. 100 copper is 1 silver, 100 silver is 1 gold. `slug` is the thott.bot path segment (`https://thott.bot/auction-house/item/<slug>`). `note` is a short source note, shown as a tooltip. `component: true` marks a mat that exists only to price a craft. `craft` is `{yield, inputs: [{name, qty}]}`.
+- `prices.as_of` is the auction snapshot instant. `prices.source` is the house. The page says the prices are rough and refreshed weekly, counts Whipper Root Tubers and says they are quest items and not priced, and says an optional row is outside the all-enchants total.
+- Worth enchanting is not stored. The page computes it from `character.json` and the % of BiS scorer. At `worth_cutoff` or higher is yes. Below that is no. Unknown means the slot is empty, the main hand is a fishing pole or another non-weapon, or the scorer cannot price the piece (no `items.json` record, or an effect it does not read). The percent is the equipped piece against that slot's pick, with the same set-bonus adjustment as the slot table.
+- `node scripts/refresh-enchant-prices.mjs` rewrites `unit_copper` and `prices.as_of` from thott.bot. It does not change layout, picks, or the changelog. See `scripts/README.md`.
 
 ## `character.json`
 

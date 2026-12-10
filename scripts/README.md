@@ -45,3 +45,18 @@ Commit `data/prebis.json`, `data/items.json`, and `data/source-state.json` when 
 Finding a guide that is not already in `sources[]` is still a web search. Weekly is enough.
 
 Blizzard item stats are used only when `BLIZZARD_CLIENT_ID` and `BLIZZARD_CLIENT_SECRET` are set. The script never prints them.
+
+## Enchant prices
+
+`scripts/refresh-enchant-prices.mjs` refreshes the rough Horde auction prices on the enchant list. It uses Node's standard library. There is no GitHub workflow for it: a scheduled commit would be authored by the Actions bot, and commits in this repo stay `Christoffer Braun <chrisbraun99@gmail.com>`.
+
+```bash
+node scripts/refresh-enchant-prices.mjs
+node scripts/refresh-enchant-prices.mjs --apply
+```
+
+The report lists each material whose price changed. `--apply` writes `materials[].unit_copper` and `enchants.prices.as_of` in `data/prebis.json`. It does not change enchant picks, the changelog, or `meta.updated`.
+
+Each auction mat is read from `https://thott.bot/auction-house/item/<slug>`, using the page's meta description (`costs 32g 64s on US Normal Horde … as of 5:53 PM PT on December 9, 2026`). The script checks `robots.txt` first and skips a disallowed path. Quest items (`kind: "quest"`) and NPC fees (`kind: "fee"`) are not fetched. A `kind: "craft"` mat with no listing is repriced from `craft.inputs` and `craft.yield` (`Math.round(sum / yield)`). If that mat is listed, the report prints the listing and the stored price stays the craft cost.
+
+Run it about once a week, then commit `data/prebis.json` when prices moved. The Enchants section shows `prices.as_of` in Eastern Time, so the page does not need a changelog line for a price refresh. Worth enchanting is computed when the page loads, from `data/character.json` and the % of BiS scorer, and does not need a refresh.

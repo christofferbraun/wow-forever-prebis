@@ -5,7 +5,7 @@
     "class": "Druid",
     "spec": "Restoration",
     "race": "Tauren",
-    "updated": "2026-12-06",
+    "updated": "2026-12-10",
     "raid_open": "2026-12-09",
     "summary": "Compiled from sixteen Forever guides dated Nov 9 – Dec 5, 2026. Each slot's pick is its highest score under the % of BiS weights after set bonuses; the guides' own picks are noted in the slot text. Eight slots come from the Tier 0.5 chain or Pix Xizzix."
   },
@@ -1650,52 +1650,463 @@
     }
   ],
   "enchants": {
-    "intro": "Healing Power on hands, wrists, and the weapon. Spirit on the other slots in this table. Spirit is weighted higher in Forever because Bloom scales with it. Where sources disagree, the right-hand column is an acceptable substitute.",
+    "intro": "Best enchant per slot at the Dec 8 Swing Timer weights. Mats and a rough cost are listed under each one. A slot is worth enchanting when the equipped piece is 85% of that slot's pre-BiS pick or higher.",
+    "worth_cutoff": 85,
+    "prices": {
+      "as_of": "2026-12-09T17:53:00-08:00",
+      "source": "thott.bot, US Normal Horde"
+    },
+    "materials": [
+      {
+        "name": "Libram of Voracity",
+        "slug": "libram-of-voracity",
+        "kind": "ah",
+        "unit_copper": 326400
+      },
+      {
+        "name": "Black Diamond",
+        "slug": "black-diamond",
+        "kind": "ah",
+        "unit_copper": 20
+      },
+      {
+        "name": "Whipper Root Tuber",
+        "slug": "whipper-root-tuber",
+        "kind": "quest",
+        "unit_copper": null,
+        "note": "Soulbound quest item from Felwood (Cenarion Plant Salve on Corrupted Whipper Roots). Not on the auction house."
+      },
+      {
+        "name": "Crystal Force",
+        "slug": "crystal-force",
+        "kind": "craft",
+        "unit_copper": 1972,
+        "craft": {
+          "yield": 6,
+          "inputs": [
+            {
+              "name": "Green Power Crystal",
+              "qty": 10
+            },
+            {
+              "name": "Blue Power Crystal",
+              "qty": 10
+            }
+          ]
+        },
+        "note": "No auction listings. Priced as one sixth of 10 Green Power Crystals and 10 Blue Power Crystals, the Un'Goro pylon craft."
+      },
+      {
+        "name": "Green Power Crystal",
+        "slug": "green-power-crystal",
+        "kind": "ah",
+        "unit_copper": 590,
+        "component": true
+      },
+      {
+        "name": "Blue Power Crystal",
+        "slug": "blue-power-crystal",
+        "kind": "ah",
+        "unit_copper": 593,
+        "component": true
+      },
+      {
+        "name": "Gold fee (Mathredis Firestar)",
+        "kind": "fee",
+        "unit_copper": 300000,
+        "note": "NPC turn-in fee at Mathredis Firestar. Not an auction item."
+      },
+      {
+        "name": "Greater Nether Essence",
+        "slug": "greater-nether-essence",
+        "kind": "ah",
+        "unit_copper": 30700
+      },
+      {
+        "name": "Large Radiant Shard",
+        "slug": "large-radiant-shard",
+        "kind": "ah",
+        "unit_copper": 19300
+      },
+      {
+        "name": "Dream Dust",
+        "slug": "dream-dust",
+        "kind": "ah",
+        "unit_copper": 3297
+      },
+      {
+        "name": "Pyrite",
+        "slug": "pyrite",
+        "kind": "ah",
+        "unit_copper": 1004
+      },
+      {
+        "name": "Rosecap",
+        "slug": "rosecap",
+        "kind": "ah",
+        "unit_copper": 1556
+      },
+      {
+        "name": "Lesser Eternal Essence",
+        "slug": "lesser-eternal-essence",
+        "kind": "ah",
+        "unit_copper": 16800
+      },
+      {
+        "name": "Heart of Fire",
+        "slug": "heart-of-fire",
+        "kind": "ah",
+        "unit_copper": 7200
+      },
+      {
+        "name": "Core of Earth",
+        "slug": "core-of-earth",
+        "kind": "ah",
+        "unit_copper": 535
+      },
+      {
+        "name": "Globe of Water",
+        "slug": "globe-of-water",
+        "kind": "ah",
+        "unit_copper": 3400
+      },
+      {
+        "name": "Breath of Wind",
+        "slug": "breath-of-wind",
+        "kind": "ah",
+        "unit_copper": 8280
+      },
+      {
+        "name": "Ichor of Undeath",
+        "slug": "ichor-of-undeath",
+        "kind": "ah",
+        "unit_copper": 399
+      },
+      {
+        "name": "Large Brilliant Shard",
+        "slug": "large-brilliant-shard",
+        "kind": "ah",
+        "unit_copper": 31300
+      },
+      {
+        "name": "Illusion Dust",
+        "slug": "illusion-dust",
+        "kind": "ah",
+        "unit_copper": 1759
+      },
+      {
+        "name": "Greater Eternal Essence",
+        "slug": "greater-eternal-essence",
+        "kind": "ah",
+        "unit_copper": 43100
+      },
+      {
+        "name": "Rugged Armor Kit",
+        "slug": "rugged-armor-kit",
+        "kind": "ah",
+        "unit_copper": 9199
+      },
+      {
+        "name": "Major Mana Potion",
+        "slug": "major-mana-potion",
+        "kind": "ah",
+        "unit_copper": 29500
+      },
+      {
+        "name": "Pristine Scale",
+        "slug": "pristine-scale",
+        "kind": "ah",
+        "unit_copper": 9170
+      },
+      {
+        "name": "Fel Hide",
+        "slug": "fel-hide",
+        "kind": "ah",
+        "unit_copper": 94900
+      },
+      {
+        "name": "Essence of Air",
+        "slug": "essence-of-air",
+        "kind": "ah",
+        "unit_copper": 20000
+      },
+      {
+        "name": "Essence of Water",
+        "slug": "essence-of-water",
+        "kind": "ah",
+        "unit_copper": 50500
+      }
+    ],
     "rows": [
       {
         "slot": "Head",
-        "enchant": "Lesser Arcanum of Voracity (+8 Spirit)",
-        "also_fine": "Arcanum of Focus"
+        "slot_id": "head",
+        "enchant": "Lesser Arcanum of Voracity (Spirit variant)",
+        "also_fine": "Arcanum of Focus",
+        "stats": "+8 Spirit",
+        "mats": [
+          {
+            "qty": 1,
+            "name": "Libram of Voracity"
+          },
+          {
+            "qty": 1,
+            "name": "Black Diamond"
+          },
+          {
+            "qty": 4,
+            "name": "Whipper Root Tuber"
+          },
+          {
+            "qty": 4,
+            "name": "Crystal Force"
+          },
+          {
+            "qty": 1,
+            "name": "Gold fee (Mathredis Firestar)"
+          }
+        ],
+        "in_total": true
       },
       {
         "slot": "Neck",
-        "enchant": "Enchant Necklace – Healing Power",
-        "also_fine": "—"
+        "slot_id": "neck",
+        "enchant": "Enchant Necklace - Healing Power",
+        "also_fine": "—",
+        "stats": "+11 Healing Power, +4 Spell Damage",
+        "mats": [
+          {
+            "qty": 3,
+            "name": "Greater Nether Essence"
+          },
+          {
+            "qty": 5,
+            "name": "Large Radiant Shard"
+          },
+          {
+            "qty": 4,
+            "name": "Dream Dust"
+          },
+          {
+            "qty": 4,
+            "name": "Pyrite"
+          },
+          {
+            "qty": 4,
+            "name": "Rosecap"
+          }
+        ],
+        "in_total": true
+      },
+      {
+        "slot": "Shoulders",
+        "slot_id": "shoulders",
+        "enchant": "None available (Zandalar Signets / Scourge Inscriptions are phase 2; Mantles of the Dawn are resist only)",
+        "also_fine": "—",
+        "stats": null,
+        "mats": [],
+        "in_total": false
+      },
+      {
+        "slot": "Back",
+        "slot_id": "back",
+        "enchant": "No scoring enchant. Optional filler: Greater Resistance",
+        "also_fine": "—",
+        "stats": "+5 all resistances",
+        "mats": [
+          {
+            "qty": 1,
+            "name": "Lesser Eternal Essence"
+          },
+          {
+            "qty": 1,
+            "name": "Heart of Fire"
+          },
+          {
+            "qty": 1,
+            "name": "Core of Earth"
+          },
+          {
+            "qty": 1,
+            "name": "Globe of Water"
+          },
+          {
+            "qty": 1,
+            "name": "Breath of Wind"
+          },
+          {
+            "qty": 1,
+            "name": "Ichor of Undeath"
+          }
+        ],
+        "in_total": false,
+        "optional": true
       },
       {
         "slot": "Chest",
-        "enchant": "Greater Stats (+4 all stats)",
-        "also_fine": "Mystic Rugged Armor Kit"
+        "slot_id": "chest",
+        "enchant": "Enchant Chest - Greater Stats",
+        "also_fine": "Enchant Chest - Major Intellect",
+        "stats": "+4 Strength/Agility/Stamina/Intellect/Spirit",
+        "mats": [
+          {
+            "qty": 4,
+            "name": "Large Brilliant Shard"
+          },
+          {
+            "qty": 15,
+            "name": "Illusion Dust"
+          },
+          {
+            "qty": 10,
+            "name": "Greater Eternal Essence"
+          }
+        ],
+        "in_total": true
       },
       {
         "slot": "Wrists",
-        "enchant": "Healing Power (+24 healing)",
-        "also_fine": "Superior Spirit"
+        "slot_id": "wrists",
+        "enchant": "Enchant Bracer - Superior Spirit",
+        "also_fine": "—",
+        "stats": "+9 Spirit",
+        "mats": [
+          {
+            "qty": 2,
+            "name": "Lesser Eternal Essence"
+          },
+          {
+            "qty": 7,
+            "name": "Dream Dust"
+          }
+        ],
+        "in_total": true
       },
       {
         "slot": "Hands",
-        "enchant": "Healing Power (+35 healing)",
-        "also_fine": "Mystic Rugged Armor Kit"
+        "slot_id": "hands",
+        "enchant": "Mystic Rugged Armor Kit (Leatherworking craft)",
+        "also_fine": "—",
+        "stats": "+6 Spell Power (+6 Healing), +40 armor",
+        "mats": [
+          {
+            "qty": 1,
+            "name": "Rugged Armor Kit"
+          },
+          {
+            "qty": 2,
+            "name": "Dream Dust"
+          },
+          {
+            "qty": 2,
+            "name": "Major Mana Potion"
+          },
+          {
+            "qty": 1,
+            "name": "Pristine Scale"
+          },
+          {
+            "qty": 1,
+            "name": "Fel Hide"
+          }
+        ],
+        "in_total": true
       },
       {
         "slot": "Legs",
-        "enchant": "Lesser Arcanum of Voracity (+8 Spirit)",
-        "also_fine": "Arcanum of Focus"
+        "slot_id": "legs",
+        "enchant": "Lesser Arcanum of Voracity (Spirit variant)",
+        "also_fine": "—",
+        "stats": "+8 Spirit",
+        "mats": [
+          {
+            "qty": 1,
+            "name": "Libram of Voracity"
+          },
+          {
+            "qty": 1,
+            "name": "Black Diamond"
+          },
+          {
+            "qty": 4,
+            "name": "Whipper Root Tuber"
+          },
+          {
+            "qty": 4,
+            "name": "Crystal Force"
+          },
+          {
+            "qty": 1,
+            "name": "Gold fee (Mathredis Firestar)"
+          }
+        ],
+        "in_total": true
       },
       {
         "slot": "Feet",
-        "enchant": "Spirit (+5)",
-        "also_fine": "Mystic Rugged Armor Kit"
+        "slot_id": "feet",
+        "enchant": "Enchant Boots - Spirit",
+        "also_fine": "Enchant Boots - Lesser Spirit",
+        "stats": "+5 Spirit",
+        "mats": [
+          {
+            "qty": 2,
+            "name": "Greater Eternal Essence"
+          },
+          {
+            "qty": 1,
+            "name": "Lesser Eternal Essence"
+          }
+        ],
+        "in_total": true
       },
       {
         "slot": "Main hand",
-        "enchant": "Healing Power (+55 healing)",
-        "also_fine": "Mighty Spirit"
+        "slot_id": "main-hand",
+        "enchant": "Enchant Weapon - Mighty Spirit",
+        "also_fine": "Enchant Weapon - Insight",
+        "stats": "+22 Spirit",
+        "mats": [
+          {
+            "qty": 10,
+            "name": "Large Brilliant Shard"
+          },
+          {
+            "qty": 8,
+            "name": "Greater Eternal Essence"
+          },
+          {
+            "qty": 15,
+            "name": "Illusion Dust"
+          }
+        ],
+        "in_total": true
       },
       {
         "slot": "Off hand",
-        "enchant": "Wisdom (+6 Int, +5 Spirit)",
-        "also_fine": "Excellent Spirit"
+        "slot_id": "off-hand",
+        "enchant": "Enchant Off Hand - Wisdom",
+        "also_fine": "—",
+        "stats": "+6 Intellect, +5 Spirit",
+        "mats": [
+          {
+            "qty": 6,
+            "name": "Large Brilliant Shard"
+          },
+          {
+            "qty": 18,
+            "name": "Illusion Dust"
+          },
+          {
+            "qty": 1,
+            "name": "Essence of Air"
+          },
+          {
+            "qty": 1,
+            "name": "Essence of Water"
+          }
+        ],
+        "in_total": true
       }
     ]
   },
@@ -1878,6 +2289,16 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Enchant materials and costs",
+      "changes": [
+        "Each enchant lists its materials and a rough Horde auction cost. Prices are the Dec 9, 2026 US Normal Horde snapshot from thott.bot. Eight Whipper Root Tubers are quest items and are not priced.",
+        "A slot is worth enchanting when the equipped piece is 85% of that slot's pre-BiS pick or higher. Below that is no. An empty slot, a non-weapon main hand, or a piece the scorer cannot price is unknown. The percent uses the same scoring as the rest of the page, including set bonuses.",
+        "Wrists are Superior Spirit, hands are the Mystic Rugged Armor Kit, and the main hand is Mighty Spirit. Shoulders and the back are listed. The back line is an optional resistance enchant and is not in the all-enchants total.",
+        "Courier's Clasp is scored from 10 Intellect, 7 Spirit, and 8 spell power (Wowhead Forever). Its humanoid-damage rider is omitted, because copying that line makes the scorer leave the item unpriced. Quel'dorai Channeling Rod stats are from the same source, so the equipped main hand can be scored."
+      ]
+    },
     {
       "date": "2026-12-06",
       "title": "Trinket 2 is the second score",

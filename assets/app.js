@@ -876,27 +876,196 @@
     return fold("sets", "Set bonuses", (guide.sets_intro ? '<p class="note">' + esc(guide.sets_intro) + "</p>" : "") + body);
   }
 
-  function renderEnchants(enchants) {
-    var rows = enchants.rows
-      .map(function (row) {
-        return (
-          "<tr><td data-label=\"Slot\">" +
-          esc(row.slot) +
-          "</td><td data-label=\"Enchant\">" +
-          esc(row.enchant) +
-          "</td><td data-label=\"Also fine\">" +
-          esc(row.also_fine) +
-          "</td></tr>"
-        );
-      })
-      .join("");
+  function formatCopper(copper) {
+    if (copper == null || !Number.isFinite(copper)) return "—";
+    copper = Math.round(copper);
+    if (copper <= 0) return "0g";
+    var gold = Math.floor(copper / 10000);
+    var silver = Math.floor((copper % 10000) / 100);
+    var coins = copper % 100;
+    if (gold > 0) return gold + "g" + (silver ? " " + silver + "s" : "");
+    if (silver > 0) return silver + "s" + (coins ? " " + coins + "c" : "");
+    return coins + "c";
+  }
+
+  function formatPriceWhen(iso) {
+    if (!iso) return "";
+    var date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return String(iso);
+    var map = {};
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true
+    }).formatToParts(date).forEach(function (part) {
+      if (part.type !== "literal") map[part.type] = part.value;
+    });
+    return map.month + " " + Number(map.day) + ", " + map.year + ", " + map.hour + ":" + map.minute + " " + map.dayPeriod + " ET";
+  }
+
+  function materialIndex(enchants) {
+    var map = new Map();
+    (enchants.materials || []).forEach(function (mat) {
+      if (mat && mat.name) map.set(mat.name, mat);
+    });
+    return map;
+  }
+
+  function rowCopper(row, mats) {
+    var total = 0;
+    var priced = false;
+    (row.mats || []).forEach(function (mat) {
+      var src = mats.get(mat.name);
+      if (!src || src.unit_copper == null) return;
+      priced = true;
+      total += Number(mat.qty) * Number(src.unit_copper);
+    });
+    if (!priced) return (row.mats || []).length ? null : 0;
+    return total;
+  }
+
+  function slotById(guide, id) {
+    var found = null;
+    (guide.slots || []).forEach(function (slot) {
+      if (slot.id === id) found = slot;
+    });
+    return found;
+  }
+
+  // A fishing pole is a weapon slot in the client and still is not a piece to enchant.
+  // Any other main-hand record whose slot is not a weapon is treated the same way.
+  function nonWeaponMainHand(record, equipped) {
+    var name = String((equipped && equipped.name) || (record && record.name) || "");
+    if (/fishing pole/i.test(name)) return true;
+    if (!record || !record.slot) return false;
+    return record.slot !== "Main Hand" && record.slot !== "One-Hand" && record.slot !== "Two-Hand";
+  }
+
+  function enchantStanding(row, guide, wearing, db) {
+    var cutoff = Number(guide.enchants && guide.enchants.worth_cutoff);
+    if (!Number.isFinite(cutoff)) cutoff = 85;
+    var slot = slotById(guide, row.slot_id);
+    var equipped = wearing && row.slot_id ? wearing.get(row.slot_id) : null;
+    if (!slot || !slot.pick || !equipped || !equipped.name) return { state: "unknown", empty: true };
+    var item = { item: equipped.name, item_id: equipped.item_id };
+    var record = lookupRecord(item, db);
+    if (row.slot_id === "main-hand" && nonWeaponMainHand(record, equipped)) {
+      return { state: "unknown", name: equipped.name, item: item };
+    }
+    var result = scoring.cfg ? compare(item, slot.pick, db) : null;
+    if (!result) return { state: "unknown", name: equipped.name, item: item };
+    var pct = Math.round(result.ratio * 100);
+    return {
+      state: pct >= cutoff ? "yes" : "no",
+      name: equipped.name,
+      item: item,
+      pct: pct,
+      estimate: result.estimate,
+      title: result.title
+    };
+  }
+
+  function joinList(names) {
+    if (names.length <= 1) return names[0] || "";
+    if (names.length === 2) return names[0] + " and " + names[1];
+    return names.slice(0, -1).join(", ") + ", and " + names[names.length - 1];
+  }
+
+  function renderEnchants(guide, wearing, db) {
+    var enchants = guide.enchants || { rows: [] };
+    var mats = materialIndex(enchants);
+    var cutoff = Number(enchants.worth_cutoff);
+    if (!Number.isFinite(cutoff)) cutoff = 85;
+    var all = 0;
+    var worth = 0;
+    var worthNames = [];
+    var unknownNames = [];
+    var tuberCount = 0;
+    var optionalSlots = [];
+    var rows = (enchants.rows || []).map(function (row) {
+      var copper = rowCopper(row, mats);
+      var standing = enchantStanding(row, guide, wearing, db);
+      if (row.in_total !== false && copper) all += copper;
+      if (standing.state === "yes" && copper) {
+        worth += copper;
+        worthNames.push(row.slot);
+      }
+      if (standing.state === "unknown") unknownNames.push(row.slot);
+      if (row.optional && row.in_total === false) optionalSlots.push(row.slot);
+      (row.mats || []).forEach(function (mat) {
+        if (mat.name === "Whipper Root Tuber") tuberCount += Number(mat.qty) || 0;
+      });
+      var metaBits = [];
+      if (row.stats) metaBits.push(esc(row.stats));
+      if (row.optional) metaBits.push("Optional");
+      if (row.also_fine && row.also_fine !== "—" && row.also_fine !== "-") metaBits.push("Also fine: " + esc(row.also_fine));
+      var matHtml = (row.mats || []).map(function (mat) {
+        var src = mats.get(mat.name);
+        var tag = "";
+        if (src && src.kind === "quest") tag = ' <span class="muted">(not priced)</span>';
+        else if (src && src.kind === "craft") tag = ' <span class="muted">(crafted)</span>';
+        var title = src && src.note ? ' title="' + esc(src.note) + '"' : "";
+        return "<span" + title + ">" + esc((mat.qty == null ? "" : mat.qty + " ") + mat.name) + tag + "</span>";
+      }).join('<span class="sep"> · </span>');
+      var worthWord = standing.state === "yes" ? "Yes" : standing.state === "no" ? "No" : "Unknown";
+      var worthTitle = standing.state === "yes"
+        ? "Equipped piece is " + cutoff + "% of this slot's pre-BiS pick or higher."
+        : standing.state === "no"
+          ? "Equipped piece is below " + cutoff + "% of this slot's pre-BiS pick."
+          : "Nothing is equipped, the main hand is not a weapon, or the scorer cannot price the piece.";
+      var gear = '<span class="worth ' + standing.state + '" title="' + esc(worthTitle) + '">' + worthWord + "</span>";
+      if (standing.empty) {
+        gear += ' <span class="sep">·</span> <span class="muted">Nothing equipped</span>';
+      } else if (standing.item) {
+        var pct = standing.pct == null
+          ? '<span class="pct none" title="Not priced">??%</span>'
+          : '<span class="pct' + (standing.pct >= 100 ? " hi" : "") + '" title="' + esc(standing.title || "") + '">' +
+            (standing.estimate ? "≈" : "") + standing.pct + "%</span>";
+        gear += ' <span class="sep">·</span> ' + itemLink(standing.item) + " " + pct;
+      }
+      var costText = !(row.mats || []).length ? "—" : formatCopper(copper);
+      return (
+        '<article class="ench">' +
+        '<p class="ench-slot">' + esc(row.slot) + "</p>" +
+        '<p class="ench-cost">' + esc(costText) + "</p>" +
+        '<p class="ench-name">' + esc(row.enchant) + "</p>" +
+        (metaBits.length ? '<p class="ench-meta">' + metaBits.join(' <span class="sep">·</span> ') + "</p>" : "") +
+        (matHtml ? '<p class="ench-mats">' + matHtml + "</p>" : "") +
+        '<p class="ench-gear">' + gear + "</p></article>"
+      );
+    }).join("");
+
+    var prices = enchants.prices || {};
+    var when = formatPriceWhen(prices.as_of);
+    var source = prices.source ? " (" + prices.source + ")" : "";
+    var note = "Rough prices from " + (when || "an unknown date") + source + ", refreshed weekly.";
+    if (tuberCount) {
+      note += " " + tuberCount + " Whipper Root Tuber" + (tuberCount === 1 ? " is a quest item" : "s are quest items") + " and not priced.";
+    }
+    optionalSlots.forEach(function (name) {
+      note += " The " + name.toLowerCase() + " enchant is optional and is not included in the all-enchants total.";
+    });
+    var which = worthNames.length
+      ? joinList(worthNames)
+      : "No equipped piece is at " + cutoff + "% or higher.";
+    var unknown = unknownNames.length
+      ? joinList(unknownNames) + (unknownNames.length === 1 ? " is" : " are") + " unknown and left out of the worth-enchanting total."
+      : "";
     return fold(
       "enchants",
       "Enchants",
-      '<p class="note">' + esc(enchants.intro) +
-        '</p><table class="enchants"><thead><tr><th>Slot</th><th>Enchant</th><th>Also fine</th></tr></thead><tbody>' +
-        rows +
-        "</tbody></table>"
+      '<p class="note">' + esc(enchants.intro || "") + "</p>" +
+      '<div class="ench-sum">' +
+      '<p class="ench-total"><span>All enchants</span><strong>' + esc(formatCopper(all)) + "</strong></p>" +
+      '<p class="ench-total"><span>Worth enchanting</span><strong>' + esc(formatCopper(worth)) + "</strong></p>" +
+      '<p class="ench-which">' + esc(which) + "</p>" +
+      (unknown ? '<p class="ench-which">' + esc(unknown) + "</p>" : "") +
+      '<p class="note">' + esc(note) + "</p></div>" +
+      '<div class="enchant-list">' + rows + "</div>"
     );
   }
 
@@ -982,7 +1151,7 @@
       "</div>" +
       fold("plan", "Farming plan", '<p class="note">' + esc(guide.farming_plan.intro) + "</p><ol>" + plan + "</ol>") +
       renderSets(guide, owned, index, catalog) +
-      renderEnchants(guide.enchants) +
+      renderEnchants(guide, wearing, db) +
       fold("notes", "Horde notes", '<ul class="plain">' + notes + "</ul>") +
       fold("sources", "Sources", '<p class="note">' + esc(guide.sources_intro) + '</p><ul class="plain">' + sources + "</ul>") +
       fold("changelog", "Changes", changes, "changelog") +

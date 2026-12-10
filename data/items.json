@@ -3412,5 +3412,71 @@
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/252486",
     "checked": "2026-12-05"
+  },
+  "279833": {
+    "name": "Courier's Clasp",
+    "quality": "Rare",
+    "item_level": 55,
+    "required_level": 48,
+    "slot": "Neck",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 10
+      },
+      {
+        "type": "SPIRIT",
+        "value": 7
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 8
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://www.wowhead.com/forever/item=279833&xml",
+    "checked": "2026-12-10"
+  },
+  "18311": {
+    "name": "Quel'dorai Channeling Rod",
+    "quality": "Rare",
+    "item_level": 58,
+    "required_level": 53,
+    "slot": "Two-Hand",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 8
+      },
+      {
+        "type": "INTELLECT",
+        "value": 18
+      },
+      {
+        "type": "SPIRIT",
+        "value": 8
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 124
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 41
+      },
+      {
+        "type": "MANA_REGEN",
+        "value": 8
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://www.wowhead.com/forever/item=18311&xml",
+    "checked": "2026-12-10"
   }
 }

@@ -204,18 +204,57 @@ ol, ul.plain { margin: 0.4rem 0 0; padding-left: 1.15rem; }
 ul.plain { list-style: none; padding-left: 0; }
 li { margin: 0.28rem 0; }
 
-table.enchants {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 0.45rem;
+.ench-sum { margin-top: 0.55rem; }
+.ench-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-top: 0.15rem;
 }
-table.enchants th, table.enchants td {
-  text-align: left;
-  vertical-align: top;
-  padding: 0.35rem 0.45rem 0.35rem 0;
+.ench-total strong { font-variant-numeric: tabular-nums; font-weight: 650; }
+.ench-which { margin-top: 0.12rem; color: var(--muted); font-size: 0.88rem; }
+
+.enchant-list { margin-top: 0.45rem; }
+.ench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "slot cost"
+    "name name"
+    "meta meta"
+    "mats mats"
+    "gear gear";
+  gap: 0.1rem 0.75rem;
+  padding: 0.55rem 0;
   border-top: 1px solid var(--line);
+  min-width: 0;
 }
-table.enchants th { color: var(--faint); font-size: 0.75rem; font-weight: 600; }
+.ench-slot, .ench-cost, .ench-name, .ench-meta, .ench-mats, .ench-gear { margin: 0; min-width: 0; }
+.ench-slot {
+  grid-area: slot;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ench-cost {
+  grid-area: cost;
+  justify-self: end;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.ench-name, .ench-meta, .ench-mats, .ench-gear { overflow-wrap: break-word; }
+.ench-name { grid-area: name; font-weight: 650; }
+.ench-meta { grid-area: meta; color: var(--muted); }
+.ench-mats { grid-area: mats; color: var(--muted); font-size: 0.92rem; }
+.ench-gear { grid-area: gear; }
+.worth { font-weight: 650; }
+.worth.yes { color: var(--up); }
+.worth.no { color: var(--muted); }
+.worth.unknown { color: var(--faint); }
 
 button.linkish {
   background: none;
@@ -418,6 +457,24 @@ details > summary::-webkit-details-marker { display: none; }
   body.wide details.alts { border-top: 0; }
   body.wide details.alts > summary { display: none; }
 
+  .ench {
+    grid-template-columns: 6.8rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      "slot name cost"
+      "slot meta meta"
+      "slot mats mats"
+      "slot gear gear";
+    column-gap: 0.85rem;
+    align-items: start;
+  }
+  .ench-slot {
+    color: var(--text);
+    font-size: inherit;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .ench-cost { padding-top: 0.05rem; }
+
 }
 
 @media (max-width: 640px) {
@@ -508,14 +565,4 @@ details > summary::-webkit-details-marker { display: none; }
   .worn { margin-top: 0.4rem; color: var(--muted); }
   .stack { padding: 0.35rem 0 0.55rem; border-top: 1px solid var(--line); }
 
-  table.enchants thead { display: none; }
-  table.enchants, table.enchants tbody, table.enchants tr, table.enchants td { display: block; width: 100%; }
-  table.enchants tr { padding: 0.45rem 0; border-top: 1px solid var(--line); }
-  table.enchants td { border: 0; padding: 0.12rem 0; }
-  table.enchants td::before {
-    content: attr(data-label);
-    display: block;
-    color: var(--faint);
-    font-size: 0.75rem;
-  }
 }

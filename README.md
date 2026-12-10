@@ -6,7 +6,7 @@ There is no build step. `index.html` loads `assets/stats.js`, `assets/score.js`,
 
 ## Data
 
-- `data/prebis.json` — picks, alternatives, plan, enchants, notes, sources, and changelog. Schema and tone rules: `data/README.md`.
+- `data/prebis.json` — picks, alternatives, plan, enchants, notes, sources, and changelog. Enchant rows include materials and rough auction prices. Schema and tone rules: `data/README.md`.
 - `data/items.json` — Forever item stats keyed by id. A daily research job edits this file. Missing stats render as —.
 - `data/character.json` — equipped gear, level, and both talent builds for Goballistic Prfrslifeafk. A worn item fills a slot when its id or name matches the pick or an alternative.
 
@@ -15,6 +15,8 @@ There is no build step. `index.html` loads `assets/stats.js`, `assets/score.js`,
 `.github/workflows/sync-character.yml` uses the repo secrets `BLIZZARD_CLIENT_ID` and `BLIZZARD_CLIENT_SECRET` and never prints them. If the secrets are missing, the script logs that and exits successfully. It runs at minute 17 of every hour and on demand, and commits `data/character.json` only when level, gear, or specs change. It does not fetch item stats. Blizzard updates equipped gear on logout.
 
 Item stats are not synced by the hourly workflow. `node scripts/refresh.mjs` checks the guide's sources, fills missing Forever item stats, and re-scores the list. It does not run in GitHub Actions: a scheduled commit would be authored by the Actions bot, and commits in this repo stay `Christoffer Braun <chrisbraun99@gmail.com>`. Run it locally. See `scripts/README.md`. Rules for the item rows are in `data/README.md`.
+
+Enchant prices are separate. `node scripts/refresh-enchant-prices.mjs` reads thott.bot and rewrites the material prices in `data/prebis.json`. Run it about once a week. It also has no workflow. The page decides whether a slot is worth enchanting from the synced gear and the % of BiS scorer: 85% of that slot's pick or higher.
 
 ## Layout
 
