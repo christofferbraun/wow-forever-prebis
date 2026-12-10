@@ -1650,7 +1650,7 @@
     }
   ],
   "enchants": {
-    "intro": "Best enchant per slot at the Dec 8 Swing Timer weights. Mats and a rough cost are listed under each one. A slot is worth enchanting when the equipped piece is 85% of that slot's pre-BiS pick or higher.",
+    "intro": "Best enchant per slot at the Dec 8 Swing Timer weights. Mats and a rough cost are listed under each one. A slot is worth enchanting when the equipped piece is 85% of that slot's pre-BiS pick or higher. A two-hand weapon is scored against the main-hand and off-hand picks together.",
     "worth_cutoff": 85,
     "prices": {
       "as_of": "2026-12-09T17:53:00-08:00",
@@ -2289,6 +2289,14 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Two-hand weapons use both weapon slots",
+      "changes": [
+        "A two-hand weapon is compared with the main-hand pick plus the off-hand pick, the same pairing the notes use for a staff against Gift of the Elven Magi plus Penelope's Rose. It is not compared with the main-hand pick alone.",
+        "While a two-hand weapon is equipped, the off-hand row is not a separate enchant and is left out of the worth-enchanting total."
+      ]
+    },
     {
       "date": "2026-12-10",
       "title": "Enchant materials and costs",

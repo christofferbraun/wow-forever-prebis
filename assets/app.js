@@ -945,9 +945,54 @@
     return record.slot !== "Main Hand" && record.slot !== "One-Hand" && record.slot !== "Two-Hand";
   }
 
+  function mainHandHeld(wearing, db) {
+    var equipped = wearing && wearing.get("main-hand");
+    if (!equipped || !equipped.name) return null;
+    var item = { item: equipped.name, item_id: equipped.item_id };
+    var record = lookupRecord(item, db);
+    var name = String(equipped.name || (record && record.name) || "");
+    return {
+      item: item,
+      record: record,
+      name: equipped.name,
+      fishing: /fishing pole/i.test(name),
+      twoHand: (record && record.slot === "Two-Hand") || /fishing pole/i.test(name)
+    };
+  }
+
+  // A staff replaces both weapon slots. The notes score one against Gift of the Elven Magi
+  // plus Penelope's Rose, not against the main-hand pick alone. The slot table does not
+  // list two-handers, so this is the comparison the guide already uses for them.
+  function twoHandStanding(held, guide, db, cutoff) {
+    var weapon = scoring.cfg && typeof PrebisScore !== "undefined" ? PrebisScore.score(held.record, scoring.cfg) : null;
+    var main = slotById(guide, "main-hand");
+    var off = slotById(guide, "off-hand");
+    var mainScore = scoring.cfg && main && main.pick ? PrebisScore.score(lookupRecord(main.pick, db), scoring.cfg) : null;
+    var offScore = scoring.cfg && off && off.pick ? PrebisScore.score(lookupRecord(off.pick, db), scoring.cfg) : null;
+    if (!weapon || !mainScore || !offScore || !(mainScore.value + offScore.value > 0)) {
+      return { state: "unknown", name: held.name, item: held.item, twoHand: true };
+    }
+    var base = mainScore.value + offScore.value;
+    var pct = Math.round((weapon.value / base) * 100);
+    var estimate = weapon.estimate || mainScore.estimate || offScore.estimate;
+    return {
+      state: pct >= cutoff ? "yes" : "no",
+      name: held.name,
+      item: held.item,
+      pct: pct,
+      estimate: estimate,
+      twoHand: true,
+      title: "Score " + weapon.value.toFixed(1) + " vs " + base.toFixed(1) + " for " + main.pick.item + " plus " + off.pick.item + (estimate ? ". Includes estimates." : ".")
+    };
+  }
+
   function enchantStanding(row, guide, wearing, db) {
     var cutoff = Number(guide.enchants && guide.enchants.worth_cutoff);
     if (!Number.isFinite(cutoff)) cutoff = 85;
+    var held = mainHandHeld(wearing, db);
+    if (row.slot_id === "off-hand" && held && held.twoHand) {
+      return { state: "covered", name: held.name, item: held.item };
+    }
     var slot = slotById(guide, row.slot_id);
     var equipped = wearing && row.slot_id ? wearing.get(row.slot_id) : null;
     if (!slot || !slot.pick || !equipped || !equipped.name) return { state: "unknown", empty: true };
@@ -955,6 +1000,9 @@
     var record = lookupRecord(item, db);
     if (row.slot_id === "main-hand" && nonWeaponMainHand(record, equipped)) {
       return { state: "unknown", name: equipped.name, item: item };
+    }
+    if (row.slot_id === "main-hand" && record && record.slot === "Two-Hand") {
+      return twoHandStanding(held, guide, db, cutoff);
     }
     var result = scoring.cfg ? compare(item, slot.pick, db) : null;
     if (!result) return { state: "unknown", name: equipped.name, item: item };
@@ -1011,14 +1059,18 @@
         var title = src && src.note ? ' title="' + esc(src.note) + '"' : "";
         return "<span" + title + ">" + esc((mat.qty == null ? "" : mat.qty + " ") + mat.name) + tag + "</span>";
       }).join('<span class="sep"> · </span>');
-      var worthWord = standing.state === "yes" ? "Yes" : standing.state === "no" ? "No" : "Unknown";
-      var worthTitle = standing.state === "yes"
-        ? "Equipped piece is " + cutoff + "% of this slot's pre-BiS pick or higher."
-        : standing.state === "no"
-          ? "Equipped piece is below " + cutoff + "% of this slot's pre-BiS pick."
-          : "Nothing is equipped, the main hand is not a weapon, or the scorer cannot price the piece.";
+      var worthWord = standing.state === "yes" ? "Yes" : standing.state === "no" ? "No" : standing.state === "covered" ? "Not applicable" : "Unknown";
+      var worthTitle = standing.state === "covered"
+        ? "A two-hand weapon fills both weapon slots, so the off hand is not enchanted separately."
+        : standing.state === "yes"
+          ? (standing.twoHand ? "The two-hand weapon is " + cutoff + "% of the main-hand plus off-hand picks or higher." : "Equipped piece is " + cutoff + "% of this slot's pre-BiS pick or higher.")
+          : standing.state === "no"
+            ? (standing.twoHand ? "The two-hand weapon is below " + cutoff + "% of the main-hand plus off-hand picks." : "Equipped piece is below " + cutoff + "% of this slot's pre-BiS pick.")
+            : "Nothing is equipped, the main hand is not a weapon, or the scorer cannot price the piece.";
       var gear = '<span class="worth ' + standing.state + '" title="' + esc(worthTitle) + '">' + worthWord + "</span>";
-      if (standing.empty) {
+      if (standing.state === "covered" && standing.item) {
+        gear += ' <span class="sep">·</span> Covered by ' + itemLink(standing.item);
+      } else if (standing.empty) {
         gear += ' <span class="sep">·</span> <span class="muted">Nothing equipped</span>';
       } else if (standing.item) {
         var pct = standing.pct == null

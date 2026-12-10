@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import vm from "node:vm";
 import {
   descriptionFromHtml,
   parseAuctionMeta,
@@ -69,4 +70,20 @@ test("enchant materials resolve and the craft price matches its recipe", () => {
     if (row.in_total === false && !(row.mats || []).length) assert.equal(copper, 0);
     if ((row.mats || []).some((mat) => byName.get(mat.name).unit_copper != null)) assert.equal(typeof copper, "number");
   }
+});
+
+test("a two-hand staff is scored against the main-hand and off-hand picks together", () => {
+  const context = vm.createContext({});
+  vm.runInContext(readFileSync(resolve(ROOT, "assets/score.js"), "utf8"), context);
+  const score = context.PrebisScore;
+  const items = JSON.parse(readFileSync(resolve(ROOT, "data/items.json"), "utf8"));
+  const cfg = score.config(guide);
+  const rod = score.score(items["18311"], cfg).value;
+  const gift = score.score(items["13360"], cfg).value;
+  const rose = score.score(items["15805"], cfg).value;
+  const pair = gift + rose;
+  assert.equal(Math.round(pair * 10) / 10, 255.1);
+  assert.equal(Math.round((rod / pair) * 100), 77);
+  assert.ok(Math.round((rod / pair) * 100) < guide.enchants.worth_cutoff);
+  assert.ok(Math.round((rod / gift) * 100) > guide.enchants.worth_cutoff);
 });

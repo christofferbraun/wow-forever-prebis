@@ -254,7 +254,7 @@ li { margin: 0.28rem 0; }
 .worth { font-weight: 650; }
 .worth.yes { color: var(--up); }
 .worth.no { color: var(--muted); }
-.worth.unknown { color: var(--faint); }
+.worth.unknown, .worth.covered { color: var(--faint); }
 
 button.linkish {
   background: none;

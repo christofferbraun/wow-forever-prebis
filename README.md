@@ -16,7 +16,7 @@ There is no build step. `index.html` loads `assets/stats.js`, `assets/score.js`,
 
 Item stats are not synced by the hourly workflow. `node scripts/refresh.mjs` checks the guide's sources, fills missing Forever item stats, and re-scores the list. It does not run in GitHub Actions: a scheduled commit would be authored by the Actions bot, and commits in this repo stay `Christoffer Braun <chrisbraun99@gmail.com>`. Run it locally. See `scripts/README.md`. Rules for the item rows are in `data/README.md`.
 
-Enchant prices are separate. `node scripts/refresh-enchant-prices.mjs` reads thott.bot and rewrites the material prices in `data/prebis.json`. Run it about once a week. It also has no workflow. The page decides whether a slot is worth enchanting from the synced gear and the % of BiS scorer: 85% of that slot's pick or higher.
+Enchant prices are separate. `node scripts/refresh-enchant-prices.mjs` reads thott.bot and rewrites the material prices in `data/prebis.json`. Run it about once a week. It also has no workflow. The page decides whether a slot is worth enchanting from the synced gear and the % of BiS scorer: 85% of that slot's pick or higher. A two-hand weapon is compared with the main-hand and off-hand picks together, and the off-hand row is not a separate enchant while it is worn.
 
 ## Layout
 
