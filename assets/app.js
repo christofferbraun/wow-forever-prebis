@@ -2,6 +2,7 @@
   "use strict";
 
   var STORAGE_KEY = "wow-forever-prebis:have";
+  var RAID_STORAGE_KEY = "wow-forever-prebis:raid-have";
   var hasDocument = typeof document !== "undefined";
   var app = hasDocument ? document.getElementById("app") : null;
   var WIDE = hasDocument && typeof window.matchMedia === "function"
@@ -10,6 +11,9 @@
   var scoring = { cfg: null, sets: new Map() };
   var glanceView = { sort: "slot", dir: "asc", location: "" };
   var glanceFocus = "";
+  var page = { guide: null, character: null, items: null, owned: null, raidGuide: null, raidItems: null };
+  var renderedView = "";
+  var viewToken = 0;
 
   var BLIZZARD_SLOT = {
     HEAD: "head",
@@ -46,9 +50,9 @@
       .replace(/\s+/g, " ");
   }
 
-  function loadOwned() {
+  function loadOwned(storageKey) {
     try {
-      var raw = localStorage.getItem(STORAGE_KEY);
+      var raw = localStorage.getItem(storageKey || STORAGE_KEY);
       var parsed = raw ? JSON.parse(raw) : {};
       return parsed && typeof parsed === "object" ? parsed : {};
     } catch (err) {
@@ -56,12 +60,12 @@
     }
   }
 
-  function saveOwned(owned) {
+  function saveOwned(owned, storageKey) {
     var compact = {};
     Object.keys(owned).forEach(function (key) {
       if (owned[key]) compact[key] = true;
     });
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(compact));
+    localStorage.setItem(storageKey || STORAGE_KEY, JSON.stringify(compact));
   }
 
   function formatDate(iso) {
@@ -390,10 +394,11 @@
     return Math.round(value * 100) + "%";
   }
 
-  function bonusSum(bonuses) {
+  function bonusSum(bonuses, ctx) {
+    var cfg = (ctx || scoring).cfg;
     var out = { value: 0, estimate: false, unpriced: [] };
     bonuses.forEach(function (bonus) {
-      var priced = PrebisScore.bonusValue(bonus.text, scoring.cfg);
+      var priced = PrebisScore.bonusValue(bonus.text, cfg);
       if (priced) {
         out.value += priced.value;
         out.estimate = out.estimate || priced.estimate;
@@ -409,18 +414,20 @@
   }
 
   // Score of an item against a reference pick, after the set bonuses a swap would turn off or on.
-  function compare(item, ref, db) {
-    var base = PrebisScore.score(lookupRecord(ref, db), scoring.cfg);
-    var alt = PrebisScore.score(lookupRecord(item, db), scoring.cfg);
+  // ctx, when passed, is a separate {cfg, sets} so another list cannot change the pre-raid scores.
+  function compare(item, ref, db, ctx) {
+    var active = ctx || scoring;
+    var base = PrebisScore.score(lookupRecord(ref, db), active.cfg);
+    var alt = PrebisScore.score(lookupRecord(item, db), active.cfg);
     if (!base || !alt) return null;
-    var refSet = scoring.sets.get(norm(ref.item));
-    var altSet = scoring.sets.get(norm(item.item));
+    var refSet = active.sets.get(norm(ref.item));
+    var altSet = active.sets.get(norm(item.item));
     var adjust = 0;
     var estimate = alt.estimate || base.estimate;
     var notes = [];
     if (altSet !== refSet && isSetPick(refSet, ref)) {
       var have = refSet.picks.length;
-      var lost = bonusSum((refSet.bonuses || []).filter(function (bonus) { return bonus.count === have; }));
+      var lost = bonusSum((refSet.bonuses || []).filter(function (bonus) { return bonus.count === have; }), active);
       if (lost.value) {
         adjust -= lost.value;
         estimate = estimate || lost.estimate;
@@ -432,7 +439,7 @@
     }
     if (altSet && altSet !== refSet && !isSetPick(altSet, item)) {
       var worn = (altSet.picks || []).length;
-      var gain = bonusSum((altSet.bonuses || []).filter(function (bonus) { return bonus.count === worn + 1; }));
+      var gain = bonusSum((altSet.bonuses || []).filter(function (bonus) { return bonus.count === worn + 1; }), active);
       if (gain.value) {
         adjust += gain.value;
         estimate = estimate || gain.estimate;
@@ -1352,7 +1359,8 @@
     var total = guide.slots.length;
     var pct = total ? Math.round((filled / total) * 100) : 0;
     document.title = guide.meta.title;
-    var scrollY = window.scrollY;
+    var scrollY = rememberScroll("prebis");
+    app.dataset.view = "prebis";
 
     var plan = (guide.farming_plan.steps || []).map(function (step) { return "<li>" + esc(step) + "</li>"; }).join("");
     var notes = (guide.notes || []).map(function (note) { return "<li>" + esc(note) + "</li>"; }).join("");
@@ -1379,7 +1387,7 @@
 
     app.className = "";
     app.innerHTML =
-      '<header class="top"><div class="top-line"><h1>' +
+      '<header class="top">' + tabBar("prebis") + '<div class="top-line"><h1>' +
       esc(guide.meta.title) +
       '</h1><span class="count">' +
       filled +
@@ -1392,7 +1400,7 @@
       '" aria-label="Slots covered"><span style="width:' +
       pct +
       '%"></span></div></header>' +
-      '<div class="wrap"><p class="nav">' + navLinks + "</p>" +
+      '<div class="wrap" id="panel-prebis"><p class="nav">' + navLinks + "</p>" +
       '<ul class="meta intro-meta"><li>Updated ' +
       esc(formatDate(guide.meta.updated)) +
       "</li><li>Raids open " +
@@ -1491,16 +1499,432 @@
     return fetch(path + "?t=" + Date.now(), { cache: "no-store" });
   }
 
+  function tabBar(active) {
+    function tab(id, href, label) {
+      var on = active === id;
+      return '<a role="tab" href="' + href + '" id="tab-' + id + '" aria-controls="panel-' + id + '" aria-selected="' +
+        (on ? "true" : "false") + '"' + (on ? ' aria-current="page"' : "") + ">" + label + "</a>";
+    }
+    return '<div class="tabs" role="tablist" aria-label="List">' +
+      tab("prebis", "#prebis", "Pre-raid BiS") +
+      tab("raid", "#raid", "Raid BiS") +
+      "</div>";
+  }
+
+  function rememberScroll(next) {
+    var y = renderedView === next ? window.scrollY : 0;
+    renderedView = next;
+    return y;
+  }
+
+  function roundScore(scored) {
+    return scored ? Math.round(scored.value * 10) / 10 : null;
+  }
+
+  function scoreBeats(higher, lower) {
+    var a = roundScore(higher);
+    var b = roundScore(lower);
+    return a != null && b != null && a > b;
+  }
+
+  function listedRaidItems(slot) {
+    return [slot.pick].concat(slot.alternatives || []).filter(Boolean);
+  }
+
+  function raidContext(prebisGuide, raidGuide) {
+    return {
+      cfg: typeof PrebisScore === "undefined" ? null : PrebisScore.config(prebisGuide),
+      sets: setIndex(raidGuide)
+    };
+  }
+
+  function lookupEither(item, primary, secondary) {
+    return lookupRecord(item, primary) || lookupRecord(item, secondary);
+  }
+
+  function raidStatus(slot, owned, index) {
+    if (!slot.pick) return null;
+    if (isObtained(slot.pick, owned, index)) return { rank: "raid", word: "Raid BiS" };
+    var haveAlt = (slot.alternatives || []).some(function (item) { return isObtained(item, owned, index); });
+    if (haveAlt) return { rank: "filled", word: "Filled" };
+    return { rank: "open", word: "Open" };
+  }
+
+  function downgradeNotes(bestScore, preScore, equippedScore) {
+    var notes = [];
+    if (scoreBeats(preScore, bestScore)) notes.push("Pre-raid pick scores higher");
+    if (scoreBeats(equippedScore, bestScore)) notes.push("Equipped item scores higher");
+    return notes;
+  }
+
+  // Raid list scored with the pre-raid weights. Set bonuses come only from the raid guide.
+  function raidModel(raidGuide, prebisGuide, raidItemDb, prebisItemDb, character, owned) {
+    var ctx = raidContext(prebisGuide, raidGuide);
+    var raidDb = indexItems(raidItemDb);
+    var preDb = indexItems(prebisItemDb);
+    var wearing = wearingBySlot(character);
+    var index = equippedIndex(character);
+    var ownedMap = owned || {};
+    var preById = {};
+    (prebisGuide.slots || []).forEach(function (slot) { preById[slot.id] = slot; });
+    var held = mainHandHeld(wearing, preDb);
+    var slots = (raidGuide.slots || []).map(function (slot) {
+      var pick = slot.pick || null;
+      var pickScore = pick && ctx.cfg ? PrebisScore.score(lookupRecord(pick, raidDb), ctx.cfg) : null;
+      var alternatives = (slot.alternatives || []).map(function (item) {
+        return {
+          item: item,
+          result: pick && ctx.cfg ? compare(item, pick, raidDb, ctx) : null
+        };
+      });
+      var equipped = wearing.get(slot.id) || null;
+      var equippedItem = equipped && equipped.name ? { item: equipped.name, item_id: equipped.item_id } : null;
+      var equippedScore = equippedItem && ctx.cfg ? PrebisScore.score(lookupEither(equippedItem, raidDb, preDb), ctx.cfg) : null;
+      var preSlot = preById[slot.id];
+      var prePick = preSlot && preSlot.pick ? preSlot.pick : null;
+      var preScore = prePick && ctx.cfg ? PrebisScore.score(lookupRecord(prePick, preDb), ctx.cfg) : null;
+      var best = pick || (slot.alternatives || [])[0] || null;
+      var bestScore = best && ctx.cfg ? PrebisScore.score(lookupRecord(best, raidDb), ctx.cfg) : null;
+      var notes = bestScore ? downgradeNotes(bestScore, preScore, equippedScore) : [];
+      var covered = slot.id === "off-hand" && held && held.twoHand;
+      var standing = { text: "", kind: "empty", title: "" };
+      if (covered && !pick) {
+        standing = {
+          text: "Covered",
+          kind: "none",
+          title: "Covered by " + held.name + "."
+        };
+      } else if (equippedItem && pick) {
+        if (!equippedScore || !pickScore) {
+          standing = { text: "??% of raid pick", kind: "none", title: "Not priced" };
+        } else {
+          var pct = Math.round((equippedScore.value / pickScore.value) * 100);
+          var estimate = equippedScore.estimate || pickScore.estimate;
+          standing = {
+            text: (estimate ? "≈" : "") + pct + "% of raid pick",
+            kind: pct >= 100 ? "hi" : "score",
+            title: "Score " + equippedScore.value.toFixed(1) + " vs " + pickScore.value.toFixed(1) + " for " + pick.item + (estimate ? ". Includes estimates." : "."),
+            pct: pct
+          };
+        }
+      }
+      return {
+        id: slot.id,
+        name: slot.name,
+        blurb: slot.blurb || "",
+        pick: pick,
+        alternatives: alternatives,
+        equipped: equippedItem,
+        covered: covered,
+        coveredBy: covered ? held.name : "",
+        standing: standing,
+        summaryNotes: pick ? notes : [],
+        itemNotes: pick ? [] : notes,
+        empty: !listedRaidItems(slot).length,
+        status: raidStatus(slot, ownedMap, index)
+      };
+    });
+    var withPick = slots.filter(function (slot) { return slot.pick; });
+    var obtained = withPick.filter(function (slot) { return slot.status && slot.status.rank === "raid"; }).length;
+    return { slots: slots, obtained: obtained, total: withPick.length, ctx: ctx };
+  }
+
+  function confirmTag(item) {
+    if (!item || item.confirmed == null) return "";
+    return item.confirmed
+      ? '<span class="tag confirm">Confirmed</span>'
+      : '<span class="tag unconfirmed">Unconfirmed</span>';
+  }
+
+  function raidBisSpan(standing) {
+    if (!standing || !standing.text) return "";
+    var cls = "pct";
+    if (standing.kind === "hi") cls += " hi";
+    else if (standing.kind !== "score") cls += " none";
+    var title = standing.title ? ' title="' + esc(standing.title) + '"' : "";
+    return '<span class="' + cls + '"' + title + ">" + esc(standing.text) + "</span>";
+  }
+
+  function noteSentence(notes) {
+    if (!notes || !notes.length) return "";
+    return notes.map(function (note) { return note + "."; }).join(" ");
+  }
+
+  function raidPct(result, comparable) {
+    if (!comparable) return "";
+    return '<span class="pcts">' + pctHtml(result) + "</span>";
+  }
+
+  function raidRow(item, owned, index, db, pickParts, isPick, result, comparable) {
+    var equipped = isEquipped(item, index);
+    return (
+      '<div class="row raid' + (isPick ? " pick" : "") + '">' +
+      '<div class="have">' + checkbox(item, owned) + "</div>" +
+      '<div class="name">' + itemLink(item) +
+      (equipped ? '<span class="tag">equipped</span>' : "") +
+      setTag(item, db) +
+      (isPick ? "" : raidPct(result, comparable)) +
+      "</div>" +
+      '<div class="where">' + esc(item.where) + confirmTag(item) + "</div>" +
+      '<div class="stats">' + statsHtml(item, db, isPick ? null : pickParts) + "</div></div>"
+    );
+  }
+
+  function raidStack(item, owned, index, db, pickParts, result, comparable) {
+    var equipped = isEquipped(item, index);
+    return (
+      '<div class="stack">' +
+      '<div class="stack-top"><div class="stack-name">' + itemLink(item) +
+      (equipped ? '<span class="tag">Equipped</span>' : "") +
+      setTag(item, db) +
+      raidPct(result, comparable) +
+      '</div><div class="stack-check">' + checkbox(item, owned) + "</div></div>" +
+      '<p class="where">' + esc(item.where) + '</p><p class="odds-line">' + confirmTag(item) + "</p>" +
+      '<p class="stats">' + statsHtml(item, db, pickParts) + "</p></div>"
+    );
+  }
+
+  function renderRaid(raidGuide, prebisGuide, raidItemDb, prebisItemDb, character, owned) {
+    var model = raidModel(raidGuide, prebisGuide, raidItemDb, prebisItemDb, character, owned);
+    var raidDb = indexItems(raidItemDb);
+    var index = equippedIndex(character);
+    var pct = model.total ? Math.round((model.obtained / model.total) * 100) : 0;
+    var scrollY = rememberScroll("raid");
+    app.dataset.view = "raid";
+    document.title = raidGuide.meta && raidGuide.meta.title ? raidGuide.meta.title : "Raid BiS";
+    var updated = "";
+    var changes = raidGuide.changelog || [];
+    if (raidGuide.meta && raidGuide.meta.updated) updated = formatDate(raidGuide.meta.updated);
+    else if (changes[0]) updated = formatDate(changes[0].date);
+    var changeBody = changes.map(function (entry) {
+      var items = (entry.changes || []).map(function (change) { return "<li>" + esc(change) + "</li>"; }).join("");
+      var label = entry.title ? esc(entry.title) + " " : "";
+      return "<details><summary>" + label + '<span class="muted">' + esc(formatDate(entry.date)) + "</span></summary><ul>" + items + "</ul></details>";
+    }).join("");
+    var who = character && character.name
+      ? '<p class="note">Equipped percents use ' + esc(character.name) +
+        (character.synced_at ? ", synced " + esc(formatSync(character.synced_at)) : "") + ".</p>"
+      : "";
+    var rows = model.slots.map(function (slot) {
+      var pick = slot.pick;
+      var pickParts = pick ? PrebisStats.parts(lookupRecord(pick, raidDb)) : [];
+      var summaryPick = "No raid item known yet";
+      if (pick) summaryPick = pick.item;
+      else if (slot.id === "off-hand") summaryPick = "Covered by the staff";
+      var statusHtml = "";
+      if (slot.status && slot.status.rank === "raid") {
+        statusHtml = '<span class="ss-status"><span class="state raidbis">' + esc(slot.status.word) + "</span></span>";
+      } else if (slot.status) {
+        statusHtml = statusMarkup(slot.status);
+      }
+      var bisHtml = slot.pick && slot.standing.text ? '<span class="ss-bis">' + raidBisSpan(slot.standing) + "</span>" : "";
+      var summaryNote = noteSentence(slot.summaryNotes);
+      var itemNote = noteSentence(slot.itemNotes);
+      var comparable = !!slot.pick;
+      var altRows = slot.alternatives.map(function (alt) {
+        return raidRow(alt.item, owned, index, raidDb, pickParts, false, alt.result, comparable);
+      }).join("");
+      var altCards = slot.alternatives.map(function (alt) {
+        return raidStack(alt.item, owned, index, raidDb, pickParts, alt.result, comparable);
+      }).join("");
+      var itemNoteHtml = itemNote ? '<p class="note raid-warn">' + esc(itemNote) + "</p>" : "";
+      var worn = "";
+      if (slot.equipped && (!pick || norm(slot.equipped.item) !== norm(pick.item))) {
+        worn = '<p class="note">Wearing ' + itemLink(slot.equipped) + "</p>";
+      } else if (slot.covered && slot.coveredBy) {
+        worn = '<p class="note">Wearing ' + esc(slot.coveredBy) + ", which covers the off hand.</p>";
+      }
+      var emptyCopy = slot.empty ? '<p class="note">No raid item known yet.</p>' : "";
+      var deskBody = slot.empty
+        ? emptyCopy + (slot.blurb ? '<p class="note">' + esc(slot.blurb) + "</p>" : "") + worn
+        : (slot.blurb ? '<p class="note">' + esc(slot.blurb) + "</p>" : "") +
+          worn +
+          itemNoteHtml +
+          '<div class="row head raid" aria-hidden="true"><span></span><span>Item</span><span>Source</span><span>Stats</span></div>' +
+          (pick ? raidRow(pick, owned, index, raidDb, null, true, null, false) : "") +
+          (altRows
+            ? '<details class="alts"><summary>' + altCountLabel(slot.alternatives.length) + '</summary><div class="alt-body">' + altRows + "</div></details>"
+            : "");
+      var pickCard = pick
+        ? '<article class="card"><div class="card-head"><h3>' + esc(slot.name) + '</h3><div class="card-status">' +
+          (slot.equipped && norm(slot.equipped.item) === norm(pick.item) ? '<span class="tag">Equipped</span>' : "") +
+          checkbox(pick, owned) + "</div></div>" +
+          '<p class="pick-name">' + itemLink(pick) + setTag(pick, raidDb) + "</p>" +
+          '<p class="where">' + esc(pick.where) + '</p><p class="odds-line">' + confirmTag(pick) + "</p>" +
+          '<p class="stats">' + statsHtml(pick, raidDb, null) + "</p>" + worn +
+          (altCards
+            ? '<details class="alts"><summary>' + altCountLabel(slot.alternatives.length) + '</summary><div class="alt-body">' + altCards + "</div></details>"
+            : "") +
+          "</article>"
+        : '<article class="card"><div class="card-head"><h3>' + esc(slot.name) + "</h3></div>" +
+          '<p class="note">' + (slot.empty ? "No raid item known yet." : esc(summaryPick)) + "</p>" +
+          (slot.blurb ? '<p class="note">' + esc(slot.blurb) + "</p>" : "") +
+          worn + itemNoteHtml + altCards + "</article>";
+      return (
+        '<details class="slot-group" id="raid-slot-' + esc(slot.id) + '"><summary class="slot-sum"><span class="ss-name">' +
+        esc(slot.name) + '</span><span class="ss-pick">' + esc(summaryPick) + '</span><span class="ss-meta">' +
+        bisHtml + statusHtml + "</span>" +
+        (summaryNote ? '<span class="ss-note">' + esc(summaryNote) + "</span>" : "") +
+        "</summary>" +
+        '<section class="slot desk">' + deskBody + "</section>" +
+        '<div class="cards">' + pickCard + "</div></details>"
+      );
+    }).join("");
+    var catalog = new Map();
+    (raidGuide.slots || []).forEach(function (slot) {
+      listedRaidItems(slot).forEach(function (item) {
+        var key = norm(item.item);
+        if (!catalog.has(key) || (catalog.get(key).item_id == null && item.item_id != null)) catalog.set(key, item);
+      });
+    });
+    var openIds = [];
+    app.querySelectorAll("details[id]").forEach(function (node) { if (node.open) openIds.push(node.id); });
+
+    app.className = "";
+    app.innerHTML =
+      '<header class="top">' + tabBar("raid") +
+      '<div class="top-line"><h1>' + esc(raidGuide.meta.title) + '</h1><span class="count">' +
+      model.obtained + "/" + model.total + "</span></div>" +
+      '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + model.total +
+      '" aria-valuenow="' + model.obtained + '" aria-label="Raid picks obtained"><span style="width:' + pct +
+      '%"></span></div></header>' +
+      '<div class="wrap" id="panel-raid">' +
+      '<p class="note raid-updated">Last updated ' + esc(updated) + ".</p>" +
+      '<p class="note">' + esc(raidGuide.meta.summary || "") + "</p>" +
+      who +
+      '<div id="raid-slots"><div class="slot-tools"><h2>Slots</h2><span class="tools">' +
+      '<button type="button" class="linkish" id="toggle-slots">Open all</button>' +
+      '<button type="button" class="linkish" id="clear-checks">Clear checkmarks</button></span></div>' +
+      rows + "</div>" +
+      renderSets(raidGuide, owned, index, catalog) +
+      (changeBody ? '<div class="block"><h2>Changes</h2><div class="changelog">' + changeBody + "</div></div>" : "") +
+      '<p class="foot">Raid checkmarks stay in this browser and are separate from the pre-raid list. Item stats come from data/raid-items.json.</p></div>';
+
+    openIds.forEach(function (id) {
+      var node = document.getElementById(id);
+      if (node) node.open = true;
+    });
+    app.querySelectorAll('input[type="checkbox"][data-item]').forEach(function (input) {
+      input.addEventListener("change", function () {
+        owned[input.getAttribute("data-item")] = input.checked;
+        saveOwned(owned, RAID_STORAGE_KEY);
+        renderRaid(raidGuide, prebisGuide, raidItemDb, prebisItemDb, character, owned);
+      });
+    });
+    var toggle = document.getElementById("toggle-slots");
+    if (toggle) {
+      var slotFolds = app.querySelectorAll("#raid-slots details.slot-group");
+      var syncLabel = function () {
+        var allOpen = Array.prototype.every.call(slotFolds, function (node) { return node.open; });
+        toggle.textContent = allOpen ? "Close all" : "Open all";
+      };
+      slotFolds.forEach(function (node) { node.addEventListener("toggle", syncLabel); });
+      syncLabel();
+      toggle.addEventListener("click", function () {
+        var open = toggle.textContent === "Open all";
+        slotFolds.forEach(function (node) { node.open = open; });
+        syncLabel();
+      });
+    }
+    var clear = document.getElementById("clear-checks");
+    if (clear) {
+      clear.addEventListener("click", function () {
+        Object.keys(owned).forEach(function (key) { delete owned[key]; });
+        saveOwned(owned, RAID_STORAGE_KEY);
+        renderRaid(raidGuide, prebisGuide, raidItemDb, prebisItemDb, character, owned);
+      });
+    }
+    applyWide();
+    if (scrollY) window.scrollTo(0, scrollY);
+  }
+
+  function renderRaidShell(message) {
+    app.dataset.view = "raid";
+    renderedView = "";
+    app.className = "";
+    document.title = "Restoration Druid Raid BiS — WoW Forever";
+    app.innerHTML =
+      '<header class="top">' + tabBar("raid") +
+      '<div class="top-line"><h1>Restoration Druid Raid BiS — WoW Forever</h1></div></header>' +
+      '<p class="loading">' + esc(message) + "</p>";
+  }
+
+  function loadRaidData() {
+    if (page.raidGuide && page.raidItems) return Promise.resolve(page);
+    if (!page.raidLoading) {
+      page.raidLoading = Promise.all([
+        fetchJson("data/raidbis.json").then(function (response) {
+          if (!response.ok) throw new Error("Could not load data/raidbis.json");
+          return response.json();
+        }),
+        fetchJson("data/raid-items.json").then(function (response) {
+          if (!response.ok) throw new Error("Could not load data/raid-items.json");
+          return response.json();
+        })
+      ]).then(function (results) {
+        page.raidGuide = results[0];
+        page.raidItems = results[1];
+        return page;
+      });
+    }
+    return page.raidLoading;
+  }
+
+  function showPrebis() {
+    render(page.guide, page.character, page.items, page.owned);
+    if (location.hash && location.hash !== "#prebis" && location.hash !== "#raid") openFromHash();
+  }
+
+  function showRaid() {
+    var token = ++viewToken;
+    if (!page.raidGuide || !page.raidItems) renderRaidShell("Loading the raid list…");
+    loadRaidData().then(function () {
+      if (token !== viewToken) return;
+      if (location.hash !== "#raid") return;
+      renderRaid(page.raidGuide, page.guide, page.raidItems, page.items, page.character, loadOwned(RAID_STORAGE_KEY));
+    }).catch(function (err) {
+      if (token !== viewToken) return;
+      if (location.hash !== "#raid") return;
+      page.raidLoading = null;
+      renderRaidShell(err && err.message ? err.message : "The raid list failed to load.");
+    });
+  }
+
+  function routeHash() {
+    if (!page.guide) return;
+    if (location.hash === "#raid") {
+      showRaid();
+      return;
+    }
+    viewToken += 1;
+    if (app.dataset.view !== "prebis") showPrebis();
+    else openFromHash();
+  }
+
+  function scoringSetNames() {
+    var names = [];
+    scoring.sets.forEach(function (set) {
+      if (names.indexOf(set.name) === -1) names.push(set.name);
+    });
+    return names;
+  }
+
   if (!hasDocument && typeof globalThis !== "undefined") {
     globalThis.PrebisSlots = {
       summarize: summarizeCharacter,
-      statusRank: statusRank
+      statusRank: statusRank,
+      scoringSetNames: scoringSetNames
+    };
+    globalThis.PrebisRaid = {
+      model: raidModel,
+      storageKey: RAID_STORAGE_KEY,
+      prebisStorageKey: STORAGE_KEY
     };
   }
 
   if (app) {
   WIDE.addEventListener("change", applyWide);
-  window.addEventListener("hashchange", openFromHash);
+  window.addEventListener("hashchange", routeHash);
 
   Promise.all([
     fetchJson("data/prebis.json").then(function (response) {
@@ -1514,7 +1938,11 @@
       return response.ok ? response.json() : {};
     }).catch(function () { return {}; })
   ]).then(function (results) {
-    render(results[0], results[1], results[2], loadOwned());
+    page.guide = results[0];
+    page.character = results[1];
+    page.items = results[2];
+    page.owned = loadOwned();
+    routeHash();
   }).catch(function (err) {
     app.className = "error";
     app.textContent = err && err.message ? err.message : "The list failed to load.";
