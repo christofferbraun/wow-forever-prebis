@@ -35,43 +35,42 @@ test("synced gear keeps Open, Filled, and Pre-BiS, and adds the list number and 
   const slots = Object.fromEntries(view.slots.map((row) => [row.id, row]));
 
   assert.equal(slots.head.status, "Filled");
-  assert.equal(slots.head.hold.pick, 3);
+  assert.equal(slots.head.hold.pick, 4);
   assert.equal(slots.head.hold.item, "Bad Hat");
-  assert.equal(slots.head.hold.pct, 81);
+  assert.equal(slots.head.hold.pct, 90);
   assert.equal(slots.head.hold.offList, false);
-  assert.equal(slots.head.hold.text, "#3 · 81% of pre-BiS");
+  assert.equal(slots.head.hold.text, "#4 · 90% of pre-BiS");
   assert.equal(slots.head.pct, slots.head.hold.pct);
 
   assert.equal(slots.shoulders.status, "Filled");
   assert.equal(slots.shoulders.hold.pick, 5);
   assert.equal(slots.shoulders.hold.item, "Ironfeather Shoulders");
-  assert.equal(slots.shoulders.hold.pct, 70);
-  assert.equal(slots.shoulders.hold.text, "#5 · 70% of pre-BiS");
+  assert.equal(slots.shoulders.hold.pct, 77);
+  assert.equal(slots.shoulders.hold.text, "#5 · ≈77% of pre-BiS");
 
-  assert.equal(slots.wrists.status, "Filled");
-  assert.equal(slots.wrists.hold.pick, 2);
-  assert.equal(slots.wrists.hold.text, "#2 · 76% of pre-BiS");
+  assert.equal(slots.wrists.status, "Pre-BiS");
+  assert.equal(slots.wrists.hold, null);
 
   assert.equal(slots["ring-1"].status, "Pre-BiS");
   assert.equal(slots["ring-1"].hold, null);
 
   assert.equal(slots["ring-2"].status, "Filled");
   assert.equal(slots["ring-2"].hold.pick, 3);
-  assert.equal(slots["ring-2"].hold.item, "Ring of Nature's Cycles");
-  assert.equal(slots["ring-2"].hold.pct, 93);
-  assert.equal(slots["ring-2"].hold.text, "#3 · 93% of pre-BiS");
-  assert.equal(slots["ring-2"].pct, slots["ring-2"].hold.pct);
+  assert.equal(slots["ring-2"].hold.item, "Emerald Flame Ring");
+  assert.equal(slots["ring-2"].hold.pct, 92);
+  assert.equal(slots["ring-2"].hold.text, "#3 · 92% of pre-BiS");
+  assert.equal(slots["ring-2"].bis, "100% of BiS");
 
   assert.equal(slots.neck.status, "Open");
   assert.equal(slots.neck.hold.offList, true);
   assert.equal(slots.neck.hold.pick, null);
-  assert.equal(slots.neck.hold.pct, 58);
-  assert.equal(slots.neck.hold.text, "not on list · 58% of pre-BiS");
+  assert.equal(slots.neck.hold.pct, 61);
+  assert.equal(slots.neck.hold.text, "not on list · 61% of pre-BiS");
 
   assert.equal(slots["main-hand"].status, "Open");
   assert.equal(slots["main-hand"].hold.offList, true);
-  assert.equal(slots["main-hand"].hold.pct, 77);
-  assert.equal(slots["main-hand"].hold.text, "not on list · 77% of pre-BiS");
+  assert.equal(slots["main-hand"].hold.pct, 74);
+  assert.equal(slots["main-hand"].hold.text, "not on list · 74% of pre-BiS");
 
   assert.equal(slots["off-hand"].status, "Open");
   assert.equal(slots["off-hand"].hold, null);
@@ -87,10 +86,10 @@ test("a trinket on the list is numbered on the slot it was paired to", () => {
   const second = byId(view.slots, "trinket-2");
   assert.equal(first.status, "Filled");
   assert.equal(first.hold.item, "Mindtap Talisman");
-  assert.equal(first.hold.pick, 4);
+  assert.equal(first.hold.pick, 3);
   assert.equal(first.hold.estimate, true);
-  assert.equal(first.hold.pct, 27);
-  assert.equal(first.hold.text, "#4 · ≈27% of pre-BiS");
+  assert.equal(first.hold.pct, 23);
+  assert.equal(first.hold.text, "#3 · ≈23% of pre-BiS");
   assert.equal(second.status, "Open");
   assert.equal(second.hold, null);
 });
@@ -107,20 +106,20 @@ test("an unpriced list piece still shows its number", () => {
 });
 
 test("paired slots number the item on the slot the assignment gave it", () => {
-  const only = viewOf([{ slot: "FINGER_2", item_id: 275740, name: "Ring of Nature's Cycles" }]);
+  const only = viewOf([{ slot: "FINGER_2", item_id: 18395, name: "Emerald Flame Ring" }]);
   const ring1 = byId(only.slots, "ring-1");
   const ring2 = byId(only.slots, "ring-2");
   assert.equal(ring1.status, "Filled");
   assert.equal(ring1.hold.pick, 3);
-  assert.equal(ring1.hold.item, "Ring of Nature's Cycles");
-  assert.equal(ring1.hold.pct, 93);
-  assert.equal(ring1.hold.text, "#3 · 93% of pre-BiS");
+  assert.equal(ring1.hold.item, "Emerald Flame Ring");
+  assert.equal(ring1.hold.pct, 92);
+  assert.equal(ring1.hold.text, "#3 · 92% of pre-BiS");
   assert.equal(ring2.status, "Open");
   assert.equal(ring2.hold, null);
 
   const both = viewOf([
-    { slot: "FINGER_1", item_id: 18395, name: "Emerald Flame Ring" },
-    { slot: "FINGER_2", item_id: 22334, name: "Band of Mending" }
+    { slot: "FINGER_1", item_id: 275740, name: "Ring of Nature's Cycles" },
+    { slot: "FINGER_2", item_id: 284079, name: "High Clerist's Seal" }
   ]);
   assert.equal(byId(both.slots, "ring-1").status, "Pre-BiS");
   assert.equal(byId(both.slots, "ring-1").hold, null);
@@ -133,7 +132,7 @@ test("a checked pick is Pre-BiS and drops the number", () => {
   const head = byId(view.slots, "head");
   assert.equal(head.status, "Pre-BiS");
   assert.equal(head.hold, null);
-  assert.equal(head.bis, "81% of BiS");
+  assert.equal(head.bis, "90% of BiS");
 });
 
 test("an empty character has no glance marks", () => {

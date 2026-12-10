@@ -87,8 +87,8 @@ test("a two-hand staff is scored against the main-hand and off-hand picks togeth
   const gift = score.score(items["13360"], cfg).value;
   const rose = score.score(items["15805"], cfg).value;
   const pair = gift + rose;
-  assert.equal(Math.round(pair * 10) / 10, 255.1);
-  assert.equal(Math.round((rod / pair) * 100), 77);
+  assert.equal(Math.round(pair * 10) / 10, 318.5);
+  assert.equal(Math.round((rod / pair) * 100), 74);
   assert.ok(Math.round((rod / pair) * 100) < guide.enchants.worth_cutoff);
   assert.ok(Math.round((rod / gift) * 100) > guide.enchants.worth_cutoff);
 });

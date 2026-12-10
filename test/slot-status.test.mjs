@@ -39,19 +39,19 @@ test("synced gear shows equipped % of BiS beside Open, Filled, or Pre-BiS", () =
 
   const actual = view.sections.map((row) => [row.id, row.label, row.bis]);
   const expected = [
-      ["head", "Filled", "81% of BiS"],
-      ["neck", "Open", "58% of BiS"],
-      ["shoulders", "Filled", "70% of BiS"],
-      ["back", "Filled", "80% of BiS"],
-      ["chest", "Filled", "91% of BiS"],
-      ["wrists", "Filled", "76% of BiS"],
-      ["hands", "Filled", "54% of BiS"],
+      ["head", "Filled", "90% of BiS"],
+      ["neck", "Open", "61% of BiS"],
+      ["shoulders", "Filled", "≈77% of BiS"],
+      ["back", "Filled", "58% of BiS"],
+      ["chest", "Filled", "88% of BiS"],
+      ["wrists", "Pre-BiS", "100% of BiS"],
+      ["hands", "Filled", "≈57% of BiS"],
       ["waist", "Open", "??% of BiS"],
-      ["legs", "Filled", "63% of BiS"],
-      ["feet", "Filled", "58% of BiS"],
-      ["rings", "Filled", "R1 100% · R2 93% of BiS"],
-      ["trinkets", "Filled 1/2", "T1 ??% · T2 ≈27% of BiS"],
-      ["main-hand", "Open", "77% of BiS"],
+      ["legs", "Filled", "87% of BiS"],
+      ["feet", "Filled", "≈62% of BiS"],
+      ["rings", "Filled", "R1 92% · R2 100% of BiS"],
+      ["trinkets", "Filled 1/2", "T1 ??% · T2 ≈23% of BiS"],
+      ["main-hand", "Open", "74% of BiS"],
       ["off-hand", "Open", "Covered"],
       ["relic", "Open", "??% of BiS"]
     ];
@@ -63,14 +63,14 @@ test("synced gear shows equipped % of BiS beside Open, Filled, or Pre-BiS", () =
   }
 
   assert.equal(slots["ring-1"].status, "Pre-BiS");
-  assert.equal(slots["ring-1"].bis, "100% of BiS");
+  assert.equal(slots["ring-1"].bis, "92% of BiS");
   assert.equal(slots["ring-2"].status, "Filled");
-  assert.equal(slots["ring-2"].bis, "93% of BiS");
+  assert.equal(slots["ring-2"].bis, "100% of BiS");
   assert.equal(sections.rings.label, "Filled");
   assert.equal(slots["trinket-1"].status, "Filled");
   assert.equal(slots["trinket-2"].status, "Open");
-  assert.equal(slots["main-hand"].pct, 77);
-  assert.equal(slots["main-hand"].bis, "77% of BiS");
+  assert.equal(slots["main-hand"].pct, 74);
+  assert.equal(slots["main-hand"].bis, "74% of BiS");
   assert.ok(slots["main-hand"].pct < guide.enchants.worth_cutoff);
   assert.equal(slots["off-hand"].standing, "covered");
   assert.equal(slots["off-hand"].bis, "Covered");
@@ -82,21 +82,21 @@ test("a checked pick is Pre-BiS while the percent stays on the equipped item", (
   const view = page.summarize(guide, character, items, { "living crown": true });
   const head = byId(view.slots, "head");
   assert.equal(head.status, "Pre-BiS");
-  assert.equal(head.bis, "81% of BiS");
+  assert.equal(head.bis, "90% of BiS");
 });
 
 test("paired summaries use Pre-BiS only when both picks are obtained", () => {
-  const emeraldOnly = structuredClone(character);
-  emeraldOnly.equipped = [{ slot: "FINGER_1", item_id: 18395, name: "Emerald Flame Ring" }];
-  const one = page.summarize(guide, emeraldOnly, items, {});
+  const onePick = structuredClone(character);
+  onePick.equipped = [{ slot: "FINGER_2", item_id: 275740, name: "Ring of Nature's Cycles" }];
+  const one = page.summarize(guide, onePick, items, {});
   assert.equal(byId(one.sections, "rings").label, "Pre-BiS 1/2");
-  assert.equal(byId(one.sections, "rings").bis, "R1 100% · R2 — of BiS");
+  assert.equal(byId(one.sections, "rings").bis, "R1 — · R2 100% of BiS");
   assert.equal(byId(one.slots, "ring-1").status, "Pre-BiS");
   assert.equal(byId(one.slots, "ring-2").status, "Open");
 
   const both = page.summarize(guide, character, items, {
-    "emerald flame ring": true,
-    "band of mending": true
+    "ring of nature's cycles": true,
+    "high clerist's seal": true
   });
   assert.equal(byId(both.sections, "rings").label, "Pre-BiS");
   assert.equal(byId(both.slots, "ring-1").status, "Pre-BiS");
@@ -115,7 +115,7 @@ test("an empty slot has no percent, and a staff covers the off hand", () => {
   const staff = structuredClone(character);
   staff.equipped = [{ slot: "MAIN_HAND", item_id: 18311, name: "Quel'dorai Channeling Rod" }];
   const held = page.summarize(guide, staff, items, {});
-  assert.equal(byId(held.slots, "main-hand").bis, "77% of BiS");
+  assert.equal(byId(held.slots, "main-hand").bis, "74% of BiS");
   assert.equal(byId(held.slots, "off-hand").status, "Open");
   assert.equal(byId(held.slots, "off-hand").bis, "Covered");
 });

@@ -17,7 +17,7 @@
     {
       "id": "head",
       "name": "Head",
-      "blurb": "Headdress of Enduring Faith is the top priced score. Moonmist Mask scores 151.9 vs 150.6 if its 2% threat reduction is valued at zero, but the site shows it as ??% because that effect cannot be priced. Grovekeeper Cover is the Raiment helm (token reported from Onyxia) and is not part of the best set setup.",
+      "blurb": "Headdress of Enduring Faith is the top priced score. Moonmist Mask's stats, with its 2% threat reduction valued at zero, score 245.9 against 249.0 for Headdress of Enduring Faith. The site shows Moonmist Mask as ??% because that effect cannot be priced. Grovekeeper Cover is the Raiment helm (token reported from Onyxia) and is not part of the best set setup.",
       "pick": {
         "item": "Headdress of Enduring Faith",
         "item_id": 278318,
@@ -25,12 +25,6 @@
         "confirmed": false
       },
       "alternatives": [
-        {
-          "item": "Moonmist Mask",
-          "item_id": 278929,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
-        },
         {
           "item": "Hood of Twisted Renewal",
           "item_id": 278247,
@@ -56,6 +50,12 @@
           "confirmed": false
         },
         {
+          "item": "Moonmist Mask",
+          "item_id": 278929,
+          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
+          "confirmed": false
+        },
+        {
           "item": "Grovekeeper Cowl",
           "item_id": 280998,
           "where": "Tier token (boss not yet known)",
@@ -72,7 +72,7 @@
     {
       "id": "neck",
       "name": "Neck",
-      "blurb": "Only weak healer necks are known (no healing necklace on the Rothirr image). Whisperchain Amulet scores 32.8; the pre-raid pick Jeweled Amulet of Cainwyn scores 88.6.",
+      "blurb": "Only weak healer necks are known (no healing necklace on the Rothirr image). Whisperchain Amulet scores 32.9; the pre-raid pick Jeweled Amulet of Cainwyn scores 128.6.",
       "pick": {
         "item": "Whisperchain Amulet",
         "item_id": 278453,
@@ -97,24 +97,24 @@
     {
       "id": "shoulders",
       "name": "Shoulders",
-      "blurb": "Cloth. Grovekeeper Pauldrons (token: Kathris the Haunted) is 90%; taking it as a 2nd Raiment piece instead of the boots is 4 points lower overall.",
+      "blurb": "Grovekeeper Pauldrons is the pick and one of the two Raiment pieces, with Grovekeeper Chestguard. The token is Kathris the Haunted. Shoulders of the First Priestess is the next priced score, at 85%.",
       "pick": {
-        "item": "Shoulders of the First Priestess",
-        "item_id": 279487,
-        "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
+        "item": "Grovekeeper Pauldrons",
+        "item_id": 280976,
+        "where": "Tier token: Kathris the Haunted, Hyjal Summit (Corrupted Pauldrons of the Warden)",
         "confirmed": false
       },
       "alternatives": [
         {
-          "item": "Sunken Spaulders",
-          "item_id": 278442,
+          "item": "Shoulders of the First Priestess",
+          "item_id": 279487,
           "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
           "confirmed": false
         },
         {
-          "item": "Grovekeeper Pauldrons",
-          "item_id": 280976,
-          "where": "Tier token: Kathris the Haunted, Hyjal Summit (Corrupted Pauldrons of the Warden)",
+          "item": "Sunken Spaulders",
+          "item_id": 278442,
+          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
           "confirmed": false
         },
         {
@@ -155,23 +155,23 @@
       },
       "alternatives": [
         {
-          "item": "Astral Veil",
-          "item_id": 278539,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
-        },
-        {
           "item": "Shroud of Bygone Thrones",
           "item_id": 278514,
           "where": "Old Gloomlurker, Hyjal Summit",
           "confirmed": true
+        },
+        {
+          "item": "Astral Veil",
+          "item_id": 278539,
+          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
+          "confirmed": false
         }
       ]
     },
     {
       "id": "chest",
       "name": "Chest",
-      "blurb": "Raiment piece #1 of the 2-piece setup. Robe of Unseen Whispers scores 6.3 more on its own, but losing the 2-piece bonus (+10 Spirit = 29.4) puts it at 82%.",
+      "blurb": "Raiment piece with Grovekeeper Pauldrons. Robe of Unseen Whispers loses the 2-piece bonus (+10 Spirit) and scores 75%.",
       "pick": {
         "item": "Grovekeeper Chestguard",
         "item_id": 280974,
@@ -192,14 +192,14 @@
           "confirmed": false
         },
         {
-          "item": "Starshaper Vestments",
-          "item_id": 278307,
+          "item": "Garb of Endless Gleam",
+          "item_id": 278662,
           "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
           "confirmed": false
         },
         {
-          "item": "Garb of Endless Gleam",
-          "item_id": 278662,
+          "item": "Starshaper Vestments",
+          "item_id": 278307,
           "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
           "confirmed": false
         },
@@ -306,17 +306,17 @@
     {
       "id": "waist",
       "name": "Waist",
-      "blurb": "Belt of Restorative Gales is not on the Rothirr image; it is in the game data per timesaver.gg. Best Rothirr-listed waist: Stagspeaker Sash.",
+      "blurb": "Stagspeaker Sash is the pick. Belt of Restorative Gales is not on the Rothirr image; it is in the game data per timesaver.gg.",
       "pick": {
-        "item": "Belt of Restorative Gales",
-        "item_id": 278272,
+        "item": "Stagspeaker Sash",
+        "item_id": 279491,
         "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
         "confirmed": false
       },
       "alternatives": [
         {
-          "item": "Stagspeaker Sash",
-          "item_id": 279491,
+          "item": "Belt of Restorative Gales",
+          "item_id": 278272,
           "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
           "confirmed": false
         },
@@ -370,26 +370,26 @@
           "confirmed": false
         },
         {
-          "item": "Chaps of Faded Reverie",
-          "item_id": 278408,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
-        },
-        {
           "item": "Grovekeeper Trousers",
           "item_id": 281001,
           "where": "Tier token (boss not yet known)",
           "confirmed": false
         },
         {
-          "item": "Miststalker Leggings",
-          "item_id": 278414,
+          "item": "Dreadspun Legwraps",
+          "item_id": 278934,
           "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
           "confirmed": false
         },
         {
-          "item": "Dreadspun Legwraps",
-          "item_id": 278934,
+          "item": "Chaps of Faded Reverie",
+          "item_id": 278408,
+          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
+          "confirmed": false
+        },
+        {
+          "item": "Miststalker Leggings",
+          "item_id": 278414,
           "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
           "confirmed": false
         },
@@ -410,17 +410,23 @@
     {
       "id": "feet",
       "name": "Feet",
-      "blurb": "Raiment piece #2. Blackthorne Boots (item level 75) would score 96.8 if its below-25%-health crit effect is valued at zero; the site shows ??% for it.",
+      "blurb": "Footwraps of Serenity is the pick. Grovekeeper Boots is a Raiment piece and is not part of the best two-piece setup. Blackthorne Boots has a below-25%-health crit effect the model cannot price, so it shows ??%. Its other stats score 137.1.",
       "pick": {
-        "item": "Grovekeeper Boots",
-        "item_id": 280967,
-        "where": "Tier token: Tracker Stillwind, Hyjal Summit (boots token; Warden version not yet seen)",
+        "item": "Footwraps of Serenity",
+        "item_id": 278455,
+        "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
         "confirmed": false
       },
       "alternatives": [
         {
-          "item": "Footwraps of Serenity",
-          "item_id": 278455,
+          "item": "Grovekeeper Boots",
+          "item_id": 280967,
+          "where": "Tier token: Tracker Stillwind, Hyjal Summit (boots token; Warden version not yet seen)",
+          "confirmed": false
+        },
+        {
+          "item": "Moonstep Slippers",
+          "item_id": 278306,
           "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
           "confirmed": false
         },
@@ -439,12 +445,6 @@
         {
           "item": "Footwraps of the Fallen Watch",
           "item_id": 278254,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
-        },
-        {
-          "item": "Moonstep Slippers",
-          "item_id": 278306,
           "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
           "confirmed": false
         }
@@ -496,7 +496,7 @@
     {
       "id": "ring-2",
       "name": "Ring 2",
-      "blurb": "Onyxia head quest reward. Both pre-raid rings score higher (Emerald Flame Ring 66.0, Band of Mending 64.7).",
+      "blurb": "Onyxia head quest reward. The pre-raid rings score higher (Ring of Nature's Cycles 105.3, High Clerist's Seal 101.3).",
       "pick": {
         "item": "Dragonslayer's Signet",
         "item_id": 18403,
@@ -547,7 +547,7 @@
     {
       "id": "main-hand",
       "name": "Main hand",
-      "blurb": "Two-hand staff, 308.7. Best one-hand + off-hand: Fang of the Forlorn + Despair's End 274.1 (89%), or Fang + pre-raid Penelope's Rose 287.9. Matron's Call shows ??% (Onyxia Whelpling proc).",
+      "blurb": "Two-hand staff, 389.5. Best one-hand + off-hand: Fang of the Forlorn + Despair's End 318.0 (82%), or Fang + pre-raid Penelope's Rose 362.3. Matron's Call shows ??% (Onyxia Whelpling proc).",
       "pick": {
         "item": "Gallowsbough",
         "item_id": 278664,
@@ -628,8 +628,8 @@
         "Grovekeeper Boots"
       ],
       "picks": [
-        "Grovekeeper Chestguard",
-        "Grovekeeper Boots"
+        "Grovekeeper Pauldrons",
+        "Grovekeeper Chestguard"
       ],
       "bonuses": [
         {
@@ -649,7 +649,7 @@
           "text": "Swiftmend cooldown reduced by 3 sec."
         }
       ],
-      "decision": "Two pieces (Chestguard + Boots) total 785.1 across the six tier slots against 778.4 for four pieces, 774.9 for three and 766.1 for none."
+      "decision": "Two pieces (Pauldrons and Chestguard) total 1223.1 across the six tier slots against 1149.5 for four pieces, 1176.2 for three and 1212.9 for none."
     }
   ],
   "sources": [
@@ -701,11 +701,18 @@
   "changelog": [
     {
       "date": "2026-12-10",
+      "title": "Restoration weights",
+      "changes": [
+        "The shared Restoration weights moved to the Dec 10 Swing Timer row. The best Grovekeeper setup is Pauldrons and Chestguard (1223.1 across the six tier slots), so the feet pick is Footwraps of Serenity. Stagspeaker Sash is the waist pick."
+      ]
+    },
+    {
+      "date": "2026-12-10",
       "changes": [
         "Raid BiS list created from the Rothirr raid loot images, the timesaver.gg game-data table and Wowhead Forever tooltips."
       ],
       "title": "List created"
     }
   ],
-  "sets_intro": "The list wears two Grovekeeper Raiment pieces, Chestguard and Boots. The 2-piece bonus is +10 Spirit and the 4-piece bonus is +26 healing. The 3-piece and 5-piece bonuses are not priced."
+  "sets_intro": "The list wears two Grovekeeper Raiment pieces, Pauldrons and Chestguard. The 2-piece bonus is +10 Spirit and the 4-piece bonus is +26 healing. The 3-piece and 5-piece bonuses are not priced."
 }
