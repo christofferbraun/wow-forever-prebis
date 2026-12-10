@@ -4,6 +4,8 @@ Static Restoration Druid pre-raid list for World of Warcraft: Forever. GitHub Pa
 
 There is no build step. `index.html` loads `assets/stats.js`, `assets/score.js`, and `assets/app.js`, which renders the page from `data/prebis.json`, `data/character.json`, and `data/items.json`.
 
+A **Raid BiS** tab, opened with `#raid`, is a separate Restoration list. It reads `data/raidbis.json` and `data/raid-items.json` only after that tab is opened, scores them with the same weights as the pre-raid list, and keeps its own checkmarks (`wow-forever-prebis:raid-have`). It does not change the pre-raid list, its checkmarks, or its percentages. Slots with no raid item yet say so. A raid pick that scores below the pre-raid pick or the equipped item is marked on that row.
+
 ## Data
 
 - `data/prebis.json` — picks, alternatives, plan, enchants, notes, sources, and changelog. Enchant rows include materials and rough auction prices. Schema and tone rules: `data/README.md`.

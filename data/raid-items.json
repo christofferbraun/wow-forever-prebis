@@ -1,0 +1,2407 @@
+{
+  "18403": {
+    "name": "Dragonslayer's Signet",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Finger",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 11
+      },
+      {
+        "type": "INTELLECT",
+        "value": 11
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 7
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      },
+      {
+        "type": "FIRE_RESISTANCE",
+        "value": 6
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://timesaver.gg/guides/wow-forever/raids",
+    "checked": "2026-12-09"
+  },
+  "278203": {
+    "name": "Moonwoven Leggings",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Legs",
+    "armor_type": "Cloth",
+    "armor": 88,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 22
+      },
+      {
+        "type": "INTELLECT",
+        "value": 15
+      },
+      {
+        "type": "MANA_REGEN",
+        "value": 12
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 22
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 7
+      }
+    ],
+    "effects": [
+      "Equip: Increases healing done by up to 22 and damage done by up to 7 for all magical spells and effects. This effect is doubled at Night."
+    ],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/cloth.png",
+    "checked": "2026-12-09"
+  },
+  "278204": {
+    "name": "Wildkeeper's Cord",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Waist",
+    "armor_type": "Leather",
+    "armor": 111,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 18
+      },
+      {
+        "type": "INTELLECT",
+        "value": 14
+      },
+      {
+        "type": "MANA_REGEN",
+        "value": 5
+      }
+    ],
+    "effects": [
+      "Equip: Improves your chance to hit by 1.5%."
+    ],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/leather.png",
+    "checked": "2026-12-09"
+  },
+  "278209": {
+    "name": "Bandalar's Grasp",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "One-Hand",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 11
+      },
+      {
+        "type": "SPIRIT",
+        "value": 10
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 94
+      }
+    ],
+    "effects": [
+      "Equip: Increases damage done to Demons by magical spells and effects by up to 18."
+    ],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/weapons.png",
+    "checked": "2026-12-09"
+  },
+  "278210": {
+    "name": "Moonwake Bands",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Wrist",
+    "armor_type": "Cloth",
+    "armor": 44,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "INTELLECT",
+        "value": 10
+      },
+      {
+        "type": "SPIRIT",
+        "value": 12
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 15
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/cloth.png",
+    "checked": "2026-12-09"
+  },
+  "278223": {
+    "name": "Fang of the Forlorn",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Main Hand",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 13
+      },
+      {
+        "type": "SPIRIT",
+        "value": 12
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 176
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 58
+      }
+    ],
+    "effects": [
+      "Equip: Increases healing done by up to 18 and damage done by up to 6 for all magical spells and effects while in Snowy areas."
+    ],
+    "set_name": null,
+    "source": "https://timesaver.gg/guides/wow-forever/raids",
+    "checked": "2026-12-09"
+  },
+  "278229": {
+    "name": "Soulrip Staff",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Two-Hand",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 21
+      },
+      {
+        "type": "INTELLECT",
+        "value": 15
+      },
+      {
+        "type": "SPIRIT",
+        "value": 31
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 94
+      }
+    ],
+    "effects": [
+      "Equip: Chance on harmful spell cast to deal 82 to 114 Shadow damage to the target and drain 98 Mana. Deals 3 times as much damage to Undead."
+    ],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/weapons.png",
+    "checked": "2026-12-09"
+  },
+  "278236": {
+    "name": "Robe of Withered Boughs",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Chest",
+    "armor_type": "Cloth",
+    "armor": 100,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 20
+      },
+      {
+        "type": "INTELLECT",
+        "value": 17
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 30
+      }
+    ],
+    "effects": [
+      "Equip: Reduces the hit chance of Root and Snare effects against you by 15%."
+    ],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/cloth.png",
+    "checked": "2026-12-09"
+  },
+  "278247": {
+    "name": "Hood of Twisted Renewal",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Head",
+    "armor_type": "Cloth",
+    "armor": 81,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 21
+      },
+      {
+        "type": "SPIRIT",
+        "value": 21
+      },
+      {
+        "type": "CRIT",
+        "value": 2
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/cloth.png",
+    "checked": "2026-12-09"
+  },
+  "278250": {
+    "name": "Sporebloom Bracers",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Wrist",
+    "armor_type": "Leather",
+    "armor": 86,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 13
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 26
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 9
+      }
+    ],
+    "effects": [
+      "Equip: Restores 30 Health per 5 sec in Swamp areas."
+    ],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/leather.png",
+    "checked": "2026-12-09"
+  },
+  "278254": {
+    "name": "Footwraps of the Fallen Watch",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Feet",
+    "armor_type": "Cloth",
+    "armor": 69,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 20
+      },
+      {
+        "type": "SPIRIT",
+        "value": 14
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 19
+      }
+    ],
+    "effects": [
+      "Equip: Increases damage done to Undead by magical spells and effects by up to 19."
+    ],
+    "set_name": null,
+    "source": "https://timesaver.gg/guides/wow-forever/raids",
+    "checked": "2026-12-09"
+  },
+  "278255": {
+    "name": "Echoesworn Brigandine",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Chest",
+    "armor_type": "Leather",
+    "armor": 197,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 26
+      },
+      {
+        "type": "INTELLECT",
+        "value": 20
+      },
+      {
+        "type": "SPIRIT",
+        "value": 18
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 37
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 12
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/leather.png",
+    "checked": "2026-12-09"
+  },
+  "278263": {
+    "name": "Spritewing Mantle",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Shoulder",
+    "armor_type": "Cloth",
+    "armor": 75,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 25
+      },
+      {
+        "type": "INTELLECT",
+        "value": 14
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 24
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 8
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/cloth.png",
+    "checked": "2026-12-09"
+  },
+  "278271": {
+    "name": "Seed of Unreason",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Neck",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "SPIRIT",
+        "value": 9
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [
+      "Equip: +36 Attack Power."
+    ],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/jewelry-and-cloaks.png",
+    "checked": "2026-12-09"
+  },
+  "278272": {
+    "name": "Belt of Restorative Gales",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Waist",
+    "armor_type": "Cloth",
+    "armor": 56,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 14
+      },
+      {
+        "type": "SPIRIT",
+        "value": 14
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 57
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 19
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://timesaver.gg/guides/wow-forever/raids",
+    "checked": "2026-12-09"
+  },
+  "278280": {
+    "name": "Tempestwing Circlet",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Head",
+    "armor_type": "Cloth",
+    "armor": 81,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 20
+      },
+      {
+        "type": "INTELLECT",
+        "value": 27
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 9
+      },
+      {
+        "type": "CRIT",
+        "value": 1.5
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://timesaver.gg/guides/wow-forever/raids",
+    "checked": "2026-12-09"
+  },
+  "278299": {
+    "name": "Robe of Veiled Stars",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Chest",
+    "armor_type": "Cloth",
+    "armor": 100,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 21
+      },
+      {
+        "type": "INTELLECT",
+        "value": 13
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 37
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 12
+      }
+    ],
+    "effects": [
+      "Equip: Decreases all threat generated by 4%."
+    ],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/cloth.png",
+    "checked": "2026-12-09"
+  },
+  "278306": {
+    "name": "Moonstep Slippers",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Feet",
+    "armor_type": "Cloth",
+    "armor": 69,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 24
+      },
+      {
+        "type": "MANA_REGEN",
+        "value": 7
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 31
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 10
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/cloth.png",
+    "checked": "2026-12-09"
+  },
+  "278307": {
+    "name": "Starshaper Vestments",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Chest",
+    "armor_type": "Leather",
+    "armor": 197,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 21
+      },
+      {
+        "type": "INTELLECT",
+        "value": 31
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 18
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://timesaver.gg/guides/wow-forever/raids",
+    "checked": "2026-12-09"
+  },
+  "278313": {
+    "name": "Cowl of Winter's Grace",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Head",
+    "armor_type": "Leather",
+    "armor": 160,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 23
+      },
+      {
+        "type": "INTELLECT",
+        "value": 21
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 24
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 8
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/leather.png",
+    "checked": "2026-12-09"
+  },
+  "278317": {
+    "name": "Shroud of Vitality",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Back",
+    "armor_type": null,
+    "armor": 50,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 8
+      },
+      {
+        "type": "INTELLECT",
+        "value": 7
+      },
+      {
+        "type": "SPIRIT",
+        "value": 14
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 35
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 12
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://timesaver.gg/guides/wow-forever/raids",
+    "checked": "2026-12-09"
+  },
+  "278318": {
+    "name": "Headdress of Enduring Faith",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Head",
+    "armor_type": "Cloth",
+    "armor": 81,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 22
+      },
+      {
+        "type": "INTELLECT",
+        "value": 15
+      },
+      {
+        "type": "SPIRIT",
+        "value": 29
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 31
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 10
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://timesaver.gg/guides/wow-forever/raids",
+    "checked": "2026-12-09"
+  },
+  "278395": {
+    "name": "Band of the Bound Wyrm",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Finger",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 15
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 14
+      }
+    ],
+    "effects": [
+      "Equip: Improves your chance to hit by 1.2%.",
+      "Equip: Increases damage done to Demons by magical spells and effects by up to 12."
+    ],
+    "set_name": null,
+    "source": "https://timesaver.gg/guides/wow-forever/raids",
+    "checked": "2026-12-09"
+  },
+  "278405": {
+    "name": "Despair's End",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Off Hand",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 14
+      },
+      {
+        "type": "INTELLECT",
+        "value": 13
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 33
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 11
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://timesaver.gg/guides/wow-forever/raids",
+    "checked": "2026-12-09"
+  },
+  "278408": {
+    "name": "Chaps of Faded Reverie",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Legs",
+    "armor_type": "Leather",
+    "armor": 173,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 19
+      },
+      {
+        "type": "MANA_REGEN",
+        "value": 10
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 62
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 21
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://timesaver.gg/guides/wow-forever/raids",
+    "checked": "2026-12-09"
+  },
+  "278414": {
+    "name": "Miststalker Leggings",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Legs",
+    "armor_type": "Leather",
+    "armor": 173,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 26
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 36
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/leather.png",
+    "checked": "2026-12-09"
+  },
+  "278420": {
+    "name": "Robe of Unseen Whispers",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 55,
+    "slot": "Chest",
+    "armor_type": "Cloth",
+    "armor": 100,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 23
+      },
+      {
+        "type": "INTELLECT",
+        "value": 18
+      },
+      {
+        "type": "SPIRIT",
+        "value": 19
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 40
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 13
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/cloth.png",
+    "checked": "2026-12-09"
+  },
+  "278430": {
+    "name": "Rothide Handguards",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Hands",
+    "armor_type": "Leather",
+    "armor": 123,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 18
+      },
+      {
+        "type": "INTELLECT",
+        "value": 14
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 37
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 12
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/leather.png",
+    "checked": "2026-12-09"
+  },
+  "278434": {
+    "name": "Specterskin Bracers",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Wrist",
+    "armor_type": "Cloth",
+    "armor": 44,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "SPIRIT",
+        "value": 13
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 26
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 9
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/cloth.png",
+    "checked": "2026-12-09"
+  },
+  "278441": {
+    "name": "Dreamless Sky Epaulets",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Shoulder",
+    "armor_type": "Cloth",
+    "armor": 75,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 13
+      },
+      {
+        "type": "INTELLECT",
+        "value": 18
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 20
+      }
+    ],
+    "effects": [
+      "Equip: Improves your chance to hit by 1.0%."
+    ],
+    "set_name": null,
+    "source": "https://timesaver.gg/guides/wow-forever/raids",
+    "checked": "2026-12-09"
+  },
+  "278442": {
+    "name": "Sunken Spaulders",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Shoulder",
+    "armor_type": "Leather",
+    "armor": 148,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 15
+      },
+      {
+        "type": "SPIRIT",
+        "value": 21
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 24
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 8
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/leather.png",
+    "checked": "2026-12-09"
+  },
+  "278448": {
+    "name": "Lucid Slumber Leggings",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Legs",
+    "armor_type": "Cloth",
+    "armor": 88,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 19
+      },
+      {
+        "type": "INTELLECT",
+        "value": 17
+      },
+      {
+        "type": "SPIRIT",
+        "value": 27
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 35
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 12
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://timesaver.gg/guides/wow-forever/raids",
+    "checked": "2026-12-09"
+  },
+  "278453": {
+    "name": "Whisperchain Amulet",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Neck",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 20
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 7
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://timesaver.gg/guides/wow-forever/raids",
+    "checked": "2026-12-09"
+  },
+  "278455": {
+    "name": "Footwraps of Serenity",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Feet",
+    "armor_type": "Cloth",
+    "armor": 69,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 21
+      },
+      {
+        "type": "SPIRIT",
+        "value": 17
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 20
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 7
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://timesaver.gg/guides/wow-forever/raids",
+    "checked": "2026-12-09"
+  },
+  "278501": {
+    "name": "Blackthorne Boots",
+    "quality": "Epic",
+    "item_level": 75,
+    "required_level": 60,
+    "slot": "Feet",
+    "armor_type": "Cloth",
+    "armor": 79,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 12
+      },
+      {
+        "type": "INTELLECT",
+        "value": 12
+      },
+      {
+        "type": "SPIRIT",
+        "value": 11
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 37
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 12
+      }
+    ],
+    "effects": [
+      "Equip: Improves your chance to get a critical strike or heal by 6.0% against targets below 25% Health."
+    ],
+    "set_name": null,
+    "source": "https://timesaver.gg/guides/wow-forever/raids",
+    "checked": "2026-12-09"
+  },
+  "278508": {
+    "name": "Last Seer's Handwraps",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Hands",
+    "armor_type": "Cloth",
+    "armor": 63,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 15
+      },
+      {
+        "type": "INTELLECT",
+        "value": 21
+      },
+      {
+        "type": "SPIRIT",
+        "value": 10
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 33
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 11
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/cloth.png",
+    "checked": "2026-12-09"
+  },
+  "278514": {
+    "name": "Shroud of Bygone Thrones",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Back",
+    "armor_type": null,
+    "armor": 50,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 12
+      },
+      {
+        "type": "INTELLECT",
+        "value": 11
+      },
+      {
+        "type": "STRENGTH",
+        "value": 11
+      },
+      {
+        "type": "AGILITY",
+        "value": 11
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/jewelry-and-cloaks.png",
+    "checked": "2026-12-09"
+  },
+  "278519": {
+    "name": "Votive Ring",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Finger",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "INTELLECT",
+        "value": 10
+      },
+      {
+        "type": "SPIRIT",
+        "value": 11
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 33
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 11
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/jewelry-and-cloaks.png",
+    "checked": "2026-12-09"
+  },
+  "278520": {
+    "name": "Moonscribe Trousers",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Legs",
+    "armor_type": "Cloth",
+    "armor": 88,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 17
+      },
+      {
+        "type": "INTELLECT",
+        "value": 31
+      },
+      {
+        "type": "SPIRIT",
+        "value": 10
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 26
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/cloth.png",
+    "checked": "2026-12-09"
+  },
+  "278539": {
+    "name": "Astral Veil",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Back",
+    "armor_type": null,
+    "armor": 50,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "INTELLECT",
+        "value": 10
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 18
+      }
+    ],
+    "effects": [
+      "Equip: Improves your chance to hit by 1.1%."
+    ],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/jewelry-and-cloaks.png",
+    "checked": "2026-12-09"
+  },
+  "278542": {
+    "name": "Dreamsap Wristguards",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Wrist",
+    "armor_type": "Leather",
+    "armor": 86,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 7
+      },
+      {
+        "type": "INTELLECT",
+        "value": 10
+      },
+      {
+        "type": "SPIRIT",
+        "value": 11
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 12
+      }
+    ],
+    "effects": [
+      "Equip: Improves your chance to hit by 1.0%."
+    ],
+    "set_name": null,
+    "source": "https://timesaver.gg/guides/wow-forever/raids",
+    "checked": "2026-12-09"
+  },
+  "278546": {
+    "name": "Shockseed Amulet",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Neck",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 13
+      },
+      {
+        "type": "INTELLECT",
+        "value": 10
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [
+      "Equip: Your spells pierce 3 Magical Resistance."
+    ],
+    "set_name": null,
+    "source": "https://timesaver.gg/guides/wow-forever/raids",
+    "checked": "2026-12-09"
+  },
+  "278547": {
+    "name": "Nighthunt Signet",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Finger",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "INTELLECT",
+        "value": 12
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 6
+      },
+      {
+        "type": "STRENGTH",
+        "value": 9
+      },
+      {
+        "type": "AGILITY",
+        "value": 9
+      }
+    ],
+    "effects": [
+      "Equip: Your spells pierce 2 Magical Resistance."
+    ],
+    "set_name": null,
+    "source": "https://timesaver.gg/guides/wow-forever/raids",
+    "checked": "2026-12-09"
+  },
+  "278548": {
+    "name": "Sash of the Broodmother",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Waist",
+    "armor_type": "Cloth",
+    "armor": 56,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 16
+      },
+      {
+        "type": "SPIRIT",
+        "value": 15
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 42
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 14
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/cloth.png",
+    "checked": "2026-12-09"
+  },
+  "278551": {
+    "name": "Matron's Call",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Main Hand",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 11
+      },
+      {
+        "type": "SPIRIT",
+        "value": 10
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 176
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 58
+      }
+    ],
+    "effects": [
+      "Equip: Healing spells have a chance to call forth an Onyxia Whelpling to protect you in battle for 15 sec. (45s cooldown)"
+    ],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/weapons.png",
+    "checked": "2026-12-09"
+  },
+  "278607": {
+    "name": "Auroral Epaulets",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Shoulder",
+    "armor_type": "Leather",
+    "armor": 148,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 21
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 26
+      }
+    ],
+    "effects": [
+      "Equip: Improves your chance to hit by 1.0%."
+    ],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/leather.png",
+    "checked": "2026-12-09"
+  },
+  "278615": {
+    "name": "Crown of the Hollow Queen",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Head",
+    "armor_type": "Cloth",
+    "armor": 81,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 23
+      },
+      {
+        "type": "INTELLECT",
+        "value": 18
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 29
+      }
+    ],
+    "effects": [
+      "Equip: Your spells pierce 3 Magical Resistance."
+    ],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/cloth.png",
+    "checked": "2026-12-09"
+  },
+  "278659": {
+    "name": "Webwoven Sash",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Waist",
+    "armor_type": "Cloth",
+    "armor": 56,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 16
+      },
+      {
+        "type": "SPIRIT",
+        "value": 24
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 13
+      }
+    ],
+    "effects": [
+      "Equip: Improves your chance to hit by 1.0%."
+    ],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/cloth.png",
+    "checked": "2026-12-09"
+  },
+  "278662": {
+    "name": "Garb of Endless Gleam",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Chest",
+    "armor_type": "Cloth",
+    "armor": 100,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 26
+      },
+      {
+        "type": "SPIRIT",
+        "value": 18
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 29
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 10
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/cloth.png",
+    "checked": "2026-12-09"
+  },
+  "278663": {
+    "name": "Cabochon-Stitched Leggings",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Legs",
+    "armor_type": "Leather",
+    "armor": 173,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 23
+      },
+      {
+        "type": "INTELLECT",
+        "value": 24
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 15
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/leather.png",
+    "checked": "2026-12-09"
+  },
+  "278664": {
+    "name": "Gallowsbough",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Two-Hand",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 22
+      },
+      {
+        "type": "INTELLECT",
+        "value": 31
+      },
+      {
+        "type": "SPIRIT",
+        "value": 21
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 176
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 58
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/weapons.png",
+    "checked": "2026-12-09"
+  },
+  "278668": {
+    "name": "The Tangleclaw",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Main Hand",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "INTELLECT",
+        "value": 8
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 94
+      }
+    ],
+    "effects": [
+      "Equip: Your spells pierce 3 Magical Resistance.",
+      "Equip: Increases damage done to Beasts by magical spells and effects by up to 14."
+    ],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/weapons.png",
+    "checked": "2026-12-09"
+  },
+  "278921": {
+    "name": "Ring of Violet Diamonds",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Finger",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "SPELL_POWER",
+        "value": 19
+      },
+      {
+        "type": "STRENGTH",
+        "value": 16
+      }
+    ],
+    "effects": [
+      "Equip: Reduces chance to be Dodged or Parried by 1.0%."
+    ],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/jewelry-and-cloaks.png",
+    "checked": "2026-12-09"
+  },
+  "278929": {
+    "name": "Moonmist Mask",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Head",
+    "armor_type": "Leather",
+    "armor": 160,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 14
+      },
+      {
+        "type": "INTELLECT",
+        "value": 19
+      },
+      {
+        "type": "SPIRIT",
+        "value": 27
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 29
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 10
+      }
+    ],
+    "effects": [
+      "Equip: Decreases all threat generated by 2%."
+    ],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/leather.png",
+    "checked": "2026-12-09"
+  },
+  "278934": {
+    "name": "Dreadspun Legwraps",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Legs",
+    "armor_type": "Cloth",
+    "armor": 88,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 20
+      },
+      {
+        "type": "SPIRIT",
+        "value": 20
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 21
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/cloth.png",
+    "checked": "2026-12-09"
+  },
+  "278947": {
+    "name": "Hands of the Ancestors",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Hands",
+    "armor_type": "Leather",
+    "armor": 123,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 16
+      },
+      {
+        "type": "SPIRIT",
+        "value": 16
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 53
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 18
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/leather.png",
+    "checked": "2026-12-09"
+  },
+  "279485": {
+    "name": "Gloves of Unbound Thought",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Hands",
+    "armor_type": "Leather",
+    "armor": 123,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 14
+      },
+      {
+        "type": "INTELLECT",
+        "value": 26
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 12
+      },
+      {
+        "type": "CRIT",
+        "value": 0.5
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/leather.png",
+    "checked": "2026-12-09"
+  },
+  "279487": {
+    "name": "Shoulders of the First Priestess",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Shoulder",
+    "armor_type": "Cloth",
+    "armor": 75,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 16
+      },
+      {
+        "type": "SPIRIT",
+        "value": 24
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 35
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 12
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://timesaver.gg/guides/wow-forever/raids",
+    "checked": "2026-12-09"
+  },
+  "279491": {
+    "name": "Stagspeaker Sash",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Waist",
+    "armor_type": "Cloth",
+    "armor": 56,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 15
+      },
+      {
+        "type": "INTELLECT",
+        "value": 12
+      },
+      {
+        "type": "SPIRIT",
+        "value": 21
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 29
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 10
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/cloth.png",
+    "checked": "2026-12-09"
+  },
+  "279511": {
+    "name": "Rootsilk Cuffs",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Wrist",
+    "armor_type": "Cloth",
+    "armor": 44,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 13
+      },
+      {
+        "type": "INTELLECT",
+        "value": 12
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 22
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 7
+      },
+      {
+        "type": "ARMOR",
+        "value": 110
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/cloth.png",
+    "checked": "2026-12-09"
+  },
+  "279512": {
+    "name": "Ring of Feral Hunger",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Finger",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 12
+      },
+      {
+        "type": "INTELLECT",
+        "value": 10
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 13
+      },
+      {
+        "type": "STRENGTH",
+        "value": 13
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/jewelry-and-cloaks.png",
+    "checked": "2026-12-09"
+  },
+  "279513": {
+    "name": "Dream's Divide",
+    "quality": "Epic",
+    "item_level": 62,
+    "required_level": 57,
+    "slot": "Main Hand",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 11
+      },
+      {
+        "type": "INTELLECT",
+        "value": 7
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 90
+      }
+    ],
+    "effects": [
+      "Equip: Improves your chance to hit by 1.0%."
+    ],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/weapons.png",
+    "checked": "2026-12-09"
+  },
+  "279514": {
+    "name": "Springtide Sash",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Waist",
+    "armor_type": "Leather",
+    "armor": 111,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 16
+      },
+      {
+        "type": "INTELLECT",
+        "value": 24
+      },
+      {
+        "type": "MANA_REGEN",
+        "value": 4
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 24
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 8
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://rothirr.com/forever/raidloot/leather.png",
+    "checked": "2026-12-09"
+  },
+  "280965": {
+    "name": "Grovekeeper Handguards",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Hands",
+    "armor_type": "Leather",
+    "armor": 123,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 16
+      },
+      {
+        "type": "INTELLECT",
+        "value": 16
+      },
+      {
+        "type": "SPIRIT",
+        "value": 8
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 15
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 5
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [],
+    "set_name": "Grovekeeper Raiment",
+    "source": "https://rothirr.com/forever/raidloot/druid-caster.png",
+    "checked": "2026-12-09"
+  },
+  "280967": {
+    "name": "Grovekeeper Boots",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Feet",
+    "armor_type": "Leather",
+    "armor": 136,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 16
+      },
+      {
+        "type": "INTELLECT",
+        "value": 23
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 26
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 9
+      }
+    ],
+    "effects": [],
+    "set_name": "Grovekeeper Raiment",
+    "source": "https://rothirr.com/forever/raidloot/druid-caster.png",
+    "checked": "2026-12-09"
+  },
+  "280971": {
+    "name": "Grovekeeper Legguards",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Legs",
+    "armor_type": "Leather",
+    "armor": 173,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 21
+      },
+      {
+        "type": "INTELLECT",
+        "value": 20
+      },
+      {
+        "type": "SPIRIT",
+        "value": 17
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 35
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 12
+      }
+    ],
+    "effects": [],
+    "set_name": "Grovekeeper Raiment",
+    "source": "https://rothirr.com/forever/raidloot/druid-caster.png",
+    "checked": "2026-12-09"
+  },
+  "280974": {
+    "name": "Grovekeeper Chestguard",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Chest",
+    "armor_type": "Leather",
+    "armor": 197,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 21
+      },
+      {
+        "type": "INTELLECT",
+        "value": 20
+      },
+      {
+        "type": "SPIRIT",
+        "value": 17
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 35
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 12
+      }
+    ],
+    "effects": [],
+    "set_name": "Grovekeeper Raiment",
+    "source": "https://rothirr.com/forever/raidloot/druid-caster.png",
+    "checked": "2026-12-09"
+  },
+  "280976": {
+    "name": "Grovekeeper Pauldrons",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Shoulder",
+    "armor_type": "Leather",
+    "armor": 148,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 16
+      },
+      {
+        "type": "INTELLECT",
+        "value": 13
+      },
+      {
+        "type": "SPIRIT",
+        "value": 12
+      },
+      {
+        "type": "MANA_REGEN",
+        "value": 4
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 26
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 9
+      }
+    ],
+    "effects": [],
+    "set_name": "Grovekeeper Raiment",
+    "source": "https://rothirr.com/forever/raidloot/druid-caster.png",
+    "checked": "2026-12-09"
+  },
+  "280977": {
+    "name": "Grovekeeper Cover",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Head",
+    "armor_type": "Leather",
+    "armor": 160,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 20
+      },
+      {
+        "type": "INTELLECT",
+        "value": 17
+      },
+      {
+        "type": "SPIRIT",
+        "value": 16
+      },
+      {
+        "type": "MANA_REGEN",
+        "value": 5
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 33
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 11
+      }
+    ],
+    "effects": [],
+    "set_name": "Grovekeeper Raiment",
+    "source": "https://rothirr.com/forever/raidloot/druid-caster.png",
+    "checked": "2026-12-09"
+  },
+  "280998": {
+    "name": "Grovekeeper Cowl",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Head",
+    "armor_type": "Leather",
+    "armor": 160,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 23
+      },
+      {
+        "type": "INTELLECT",
+        "value": 20
+      },
+      {
+        "type": "SPIRIT",
+        "value": 13
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 18
+      }
+    ],
+    "effects": [
+      "Equip: Improves your chance to hit by 1.0%."
+    ],
+    "set_name": "Grovekeeper Eclipse",
+    "source": "https://rothirr.com/forever/raidloot/druid-caster.png",
+    "checked": "2026-12-09"
+  },
+  "280999": {
+    "name": "Grovekeeper Shoulderpads",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Shoulder",
+    "armor_type": "Leather",
+    "armor": 148,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 16
+      },
+      {
+        "type": "INTELLECT",
+        "value": 17
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 14
+      }
+    ],
+    "effects": [
+      "Equip: Your spells pierce 5 Magical Resistance."
+    ],
+    "set_name": "Grovekeeper Eclipse",
+    "source": "https://rothirr.com/forever/raidloot/druid-caster.png",
+    "checked": "2026-12-09"
+  },
+  "281000": {
+    "name": "Grovekeeper Vest",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Chest",
+    "armor_type": "Leather",
+    "armor": 197,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 20
+      },
+      {
+        "type": "INTELLECT",
+        "value": 17
+      },
+      {
+        "type": "SPIRIT",
+        "value": 16
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 18
+      }
+    ],
+    "effects": [
+      "Equip: Improves your chance to hit by 1.2%."
+    ],
+    "set_name": "Grovekeeper Eclipse",
+    "source": "https://rothirr.com/forever/raidloot/druid-caster.png",
+    "checked": "2026-12-09"
+  },
+  "281001": {
+    "name": "Grovekeeper Trousers",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Legs",
+    "armor_type": "Leather",
+    "armor": 173,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 21
+      },
+      {
+        "type": "INTELLECT",
+        "value": 20
+      },
+      {
+        "type": "SPIRIT",
+        "value": 14
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 22
+      }
+    ],
+    "effects": [],
+    "set_name": "Grovekeeper Eclipse",
+    "source": "https://rothirr.com/forever/raidloot/druid-caster.png",
+    "checked": "2026-12-09"
+  },
+  "281002": {
+    "name": "Grovekeeper Stompers",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Feet",
+    "armor_type": "Leather",
+    "armor": 136,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 16
+      },
+      {
+        "type": "INTELLECT",
+        "value": 13
+      },
+      {
+        "type": "SPIRIT",
+        "value": 12
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 14
+      }
+    ],
+    "effects": [
+      "Equip: Improves your chance to hit by 1.0%."
+    ],
+    "set_name": "Grovekeeper Eclipse",
+    "source": "https://rothirr.com/forever/raidloot/druid-caster.png",
+    "checked": "2026-12-09"
+  },
+  "281003": {
+    "name": "Grovekeeper Grips",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Hands",
+    "armor_type": "Leather",
+    "armor": 123,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 16
+      },
+      {
+        "type": "INTELLECT",
+        "value": 16
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 22
+      }
+    ],
+    "effects": [],
+    "set_name": "Grovekeeper Eclipse",
+    "source": "https://rothirr.com/forever/raidloot/druid-caster.png",
+    "checked": "2026-12-09"
+  }
+}

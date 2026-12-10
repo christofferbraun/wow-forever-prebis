@@ -587,3 +587,53 @@ details > summary::-webkit-details-marker { display: none; }
   .stack { padding: 0.35rem 0 0.55rem; border-top: 1px solid var(--line); }
 
 }
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.15rem;
+  margin: 0 0 0.2rem;
+}
+.tabs a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 650;
+  font-size: 0.92rem;
+  padding: 0.12rem 0 0.18rem;
+  border-bottom: 2px solid transparent;
+}
+.tabs a[aria-selected="true"] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+.tabs a:hover { color: var(--text); }
+
+.tag.confirm { color: var(--up); }
+.tag.unconfirmed { color: var(--faint); font-weight: 500; }
+.state.raidbis { color: var(--accent); font-weight: 650; }
+.ss-note, .raid-warn {
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.ss-note {
+  flex: 1 1 100%;
+  overflow-wrap: anywhere;
+}
+.raid-updated { margin-top: 0.7rem; }
+
+@media (min-width: 900px) {
+  .row.raid, .row.head.raid {
+    grid-template-columns: 1.35rem minmax(8.5rem, 1.15fr) minmax(12rem, 1.55fr) minmax(11rem, 1.2fr);
+    grid-template-areas: "check name where stats";
+  }
+}
+
+@media (max-width: 640px) {
+  .tabs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
