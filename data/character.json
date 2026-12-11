@@ -1,10 +1,10 @@
 {
-  "synced_at": "2026-12-10T19:08:17Z",
+  "synced_at": "2026-12-11T01:14:13Z",
   "name": "Goballistic Prfrslifeafk",
   "region": "US",
   "ruleset": "Normal",
   "level": 60,
-  "last_login": 1796884929000,
+  "last_login": 1796941469000,
   "armory": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/goballistic-prfrslifeafk",
   "specs": [
     {
@@ -143,8 +143,15 @@
     },
     {
       "slot": "MAIN_HAND",
-      "item_id": 18311,
-      "name": "Quel'dorai Channeling Rod",
+      "item_id": 18491,
+      "name": "Lorespinner",
+      "quality": "RARE",
+      "enchant": null
+    },
+    {
+      "slot": "OFF_HAND",
+      "item_id": 15805,
+      "name": "Penelope's Rose",
       "quality": "RARE",
       "enchant": null
     },
