@@ -67,12 +67,14 @@ test("synced gear keeps Open, Filled, and Pre-BiS, and adds the list number and 
   assert.equal(slots.neck.hold.pct, 58);
   assert.equal(slots.neck.hold.text, "not on list · 58% of pre-BiS");
 
-  assert.equal(slots["main-hand"].status, "Open");
-  assert.equal(slots["main-hand"].hold.offList, true);
-  assert.equal(slots["main-hand"].hold.pct, 77);
-  assert.equal(slots["main-hand"].hold.text, "not on list · 77% of pre-BiS");
+  assert.equal(slots["main-hand"].status, "Filled");
+  assert.equal(slots["main-hand"].hold.offList, false);
+  assert.equal(slots["main-hand"].hold.pick, 3);
+  assert.equal(slots["main-hand"].hold.item, "Lorespinner");
+  assert.equal(slots["main-hand"].hold.pct, 87);
+  assert.equal(slots["main-hand"].hold.text, "#3 · 87% of pre-BiS");
 
-  assert.equal(slots["off-hand"].status, "Open");
+  assert.equal(slots["off-hand"].status, "Pre-BiS");
   assert.equal(slots["off-hand"].hold, null);
   assert.equal(slots.waist.status, "Open");
   assert.equal(slots.waist.hold, null);

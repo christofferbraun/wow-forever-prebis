@@ -51,8 +51,8 @@ test("synced gear shows equipped % of BiS beside Open, Filled, or Pre-BiS", () =
       ["feet", "Filled", "58% of BiS"],
       ["rings", "Filled", "R1 100% · R2 93% of BiS"],
       ["trinkets", "Filled 1/2", "T1 ??% · T2 ≈27% of BiS"],
-      ["main-hand", "Open", "77% of BiS"],
-      ["off-hand", "Open", "Covered"],
+      ["main-hand", "Filled", "87% of BiS"],
+      ["off-hand", "Pre-BiS", "100% of BiS"],
       ["relic", "Open", "??% of BiS"]
     ];
   assert.equal(actual.length, expected.length);
@@ -69,11 +69,12 @@ test("synced gear shows equipped % of BiS beside Open, Filled, or Pre-BiS", () =
   assert.equal(sections.rings.label, "Filled");
   assert.equal(slots["trinket-1"].status, "Filled");
   assert.equal(slots["trinket-2"].status, "Open");
-  assert.equal(slots["main-hand"].pct, 77);
-  assert.equal(slots["main-hand"].bis, "77% of BiS");
-  assert.ok(slots["main-hand"].pct < guide.enchants.worth_cutoff);
-  assert.equal(slots["off-hand"].standing, "covered");
-  assert.equal(slots["off-hand"].bis, "Covered");
+  assert.equal(slots["main-hand"].pct, 87);
+  assert.equal(slots["main-hand"].bis, "87% of BiS");
+  assert.ok(slots["main-hand"].pct >= guide.enchants.worth_cutoff);
+  assert.equal(slots["off-hand"].status, "Pre-BiS");
+  assert.equal(slots["off-hand"].standing, "score");
+  assert.equal(slots["off-hand"].bis, "100% of BiS");
   assert.equal(slots["trinket-2"].estimate, true);
   assert.equal(byId(view.slots, "waist").standing, "unpriced");
 });

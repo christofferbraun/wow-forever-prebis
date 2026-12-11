@@ -131,7 +131,7 @@ test("equipped percent of the raid pick and downgrade notes", () => {
     feet: "72% of raid pick",
     "ring-1": "69% of raid pick",
     "ring-2": "69% of raid pick",
-    "main-hand": "64% of raid pick"
+    "main-hand": "50% of raid pick"
   };
   for (const [id, text] of Object.entries(expectPct)) {
     assert.equal(slot(id).standing.text, text, id);
@@ -173,9 +173,9 @@ test("trinkets have no raid item, the relic lists only the Balance idol, and the
   assert.equal(relic.standing.text, "");
   assert.equal(slot("off-hand").pick, null);
   assert.equal(slot("off-hand").empty, false);
-  assert.equal(slot("off-hand").covered, true);
+  assert.equal(slot("off-hand").covered, false);
   assert.equal(slot("off-hand").summaryNotes.length, 0);
-  assert.equal(slot("off-hand").itemNotes.join("|"), "Pre-raid pick scores higher");
+  assert.equal(slot("off-hand").itemNotes.join("|"), "Pre-raid pick scores higher|Equipped item scores higher");
   assert.equal(slot("off-hand").alternatives[0].item.item, "Despair's End");
   assert.equal(slot("off-hand").alternatives[0].result, null);
 });

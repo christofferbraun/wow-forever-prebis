@@ -392,5 +392,146 @@ class SiteTrinketScoreTests(unittest.TestCase):
         self.assertIn("Keeping recorded", note)
 
 
+def trees(*pairs):
+    return [{"name": name, "points": points} for name, points in pairs]
+
+
+def spec_groups(active_trees, inactive_trees=None):
+    groups = [{"active": True, "trees": active_trees}]
+    if inactive_trees is not None:
+        groups.append({"active": False, "trees": inactive_trees})
+    return groups
+
+
+class BalanceSkipTests(unittest.TestCase):
+    def test_the_active_tree_with_the_most_points_names_the_spec(self):
+        balance = spec_groups(trees(("Balance", 38), ("Restoration", 13)), trees(("Balance", 11), ("Restoration", 40)))
+        resto = spec_groups(trees(("Balance", 11), ("Restoration", 40)), trees(("Balance", 38), ("Restoration", 13)))
+        self.assertEqual(sync.primary_tree_name(balance), "Balance")
+        self.assertTrue(sync.balance_active(balance))
+        self.assertEqual(sync.primary_tree_name(resto), "Restoration")
+        self.assertFalse(sync.balance_active(resto))
+        self.assertFalse(sync.balance_active(spec_groups(trees(("Feral Combat", 40), ("Restoration", 11)))))
+        self.assertIsNone(sync.primary_tree_name(spec_groups(trees(("Balance", 20), ("Restoration", 20)))))
+        self.assertFalse(sync.balance_active([{"active": False, "trees": trees(("Balance", 51))}]))
+        self.assertFalse(sync.balance_active(None))
+
+    def test_balance_keeps_recorded_gear_enchants_and_does_not_score_trinkets(self):
+        enchant = {"id": 1893, "name": "Enchant Chest - Major Intellect", "display": "Enchanted: Intellect +10"}
+        oil = {"id": 2624, "name": "Minor Mana Oil", "display": "Enchanted: Minor Mana Oil"}
+        old = document(
+            [
+                row("CHEST", 13346, "Robes of the Exalted", enchant),
+                row("LEGS", 13206, "Wolfshear Leggings"),
+                row("TRINKET_1", 276744, "Zarla's Snack Pouch"),
+                row("TRINKET_2", 18371, "Mindtap Talisman"),
+                row("MAIN_HAND", 18491, "Lorespinner"),
+                row("OFF_HAND", 15805, "Penelope's Rose"),
+            ]
+        )
+        old["specs"] = spec_groups(trees(("Balance", 11), ("Restoration", 40)))
+        new = document(
+            [
+                row("LEGS", 17751, "Brusslehide Leggings"),
+                row("CHEST", 13346, "Robes of the Exalted", oil),
+                row("TRINKET_1", 1, "Better Healing"),
+                row("TRINKET_2", 2, "Also Better"),
+                row("MAIN_HAND", 22458, "Moonshadow Stave"),
+            ]
+        )
+        new["level"] = 60
+        new["specs"] = spec_groups(
+            trees(("Balance", 38), ("Restoration", 13)),
+            trees(("Balance", 11), ("Restoration", 40)),
+        )
+        new["synced_at"] = "2026-12-11T06:23:48Z"
+
+        def refuse(_rows):
+            raise AssertionError("trinkets are not scored while Balance is active")
+
+        resolved, note = sync.resolve_sync(old, new, refuse)
+        by_slot = {entry["slot"]: entry for entry in resolved["equipped"]}
+        self.assertEqual(by_slot["LEGS"]["item_id"], 13206)
+        self.assertEqual(by_slot["MAIN_HAND"]["name"], "Lorespinner")
+        self.assertEqual(by_slot["OFF_HAND"]["name"], "Penelope's Rose")
+        self.assertEqual(by_slot["TRINKET_1"]["name"], "Zarla's Snack Pouch")
+        self.assertEqual(by_slot["TRINKET_2"]["name"], "Mindtap Talisman")
+        self.assertEqual(by_slot["CHEST"]["enchant"], enchant)
+        self.assertNotIn("OFF_HAND", {entry["slot"] for entry in new["equipped"]})
+        self.assertIn("OFF_HAND", by_slot)
+        self.assertIn("Balance is the active spec", note)
+        self.assertEqual(resolved["level"], 60)
+        self.assertTrue(resolved["specs"][0]["active"])
+        self.assertEqual(resolved["specs"][0]["trees"][0]["points"], 38)
+        self.assertEqual(sync.snapshot(old), sync.snapshot(resolved))
+
+    def test_a_balance_level_change_can_commit_without_replacing_gear(self):
+        old = document([row("MAIN_HAND", 18491, "Lorespinner"), row("OFF_HAND", 15805, "Penelope's Rose")])
+        old["specs"] = spec_groups(trees(("Restoration", 40), ("Balance", 11)))
+        new = document([row("MAIN_HAND", 22458, "Moonshadow Stave")])
+        new["level"] = 61
+        new["specs"] = spec_groups(trees(("balance", 38), ("Restoration", 13)))
+        resolved, note = sync.resolve_sync(old, new, lambda _rows: (_ for _ in ()).throw(AssertionError("no score")))
+        by_slot = {entry["slot"]: entry for entry in resolved["equipped"]}
+        self.assertEqual(by_slot["MAIN_HAND"]["name"], "Lorespinner")
+        self.assertEqual(by_slot["OFF_HAND"]["name"], "Penelope's Rose")
+        self.assertEqual(resolved["level"], 61)
+        self.assertNotEqual(sync.snapshot(old), sync.snapshot(resolved))
+        self.assertIn("enchants stay", note)
+
+    def test_an_active_flag_flip_with_the_same_gear_is_not_a_commit(self):
+        gear = [row("LEGS", 13206, "Wolfshear Leggings")]
+        recorded = document(gear)
+        recorded["specs"] = spec_groups(trees(("Balance", 11), ("Restoration", 40)))
+        flipped = document(gear)
+        flipped["specs"] = spec_groups(trees(("Balance", 38), ("Restoration", 13)))
+        flipped["synced_at"] = "later"
+        flipped["last_login"] = 99
+        self.assertNotEqual(recorded["specs"], flipped["specs"])
+        self.assertEqual(sync.snapshot(recorded), sync.snapshot(flipped))
+
+    def test_restoration_still_updates_other_slots_and_keeps_a_lower_trinket_pair(self):
+        old = document(
+            [
+                row("LEGS", 13206, "Wolfshear Leggings"),
+                row("TRINKET_1", 1, "Healing One"),
+                row("TRINKET_2", 2, "Healing Two"),
+                row("MAIN_HAND", 18311, "Quel'dorai Channeling Rod"),
+            ]
+        )
+        old["specs"] = spec_groups(trees(("Balance", 38), ("Restoration", 13)))
+        new = document(
+            [
+                row("LEGS", 999, "New Legs"),
+                row("TRINKET_1", 3, "Travel One"),
+                row("TRINKET_2", 4, "Travel Two"),
+                row("MAIN_HAND", 18491, "Lorespinner"),
+                row("OFF_HAND", 15805, "Penelope's Rose"),
+            ]
+        )
+        new["specs"] = spec_groups(trees(("Balance", 11), ("Restoration", 40)))
+        table = {
+            ("id", 1): (30.0, False),
+            ("id", 2): (30.0, False),
+            ("id", 3): (1.0, False),
+            ("id", 4): (1.0, False),
+        }
+        resolved, note = sync.resolve_sync(old, new, scores_for(table))
+        by_slot = {entry["slot"]: entry for entry in resolved["equipped"]}
+        self.assertEqual(by_slot["LEGS"]["name"], "New Legs")
+        self.assertEqual(by_slot["MAIN_HAND"]["name"], "Lorespinner")
+        self.assertEqual(by_slot["OFF_HAND"]["name"], "Penelope's Rose")
+        self.assertEqual(by_slot["TRINKET_1"]["name"], "Healing One")
+        self.assertEqual(by_slot["TRINKET_2"]["name"], "Healing Two")
+        self.assertIn("scores lower", note)
+
+    def test_balance_with_no_recorded_gear_records_the_profile(self):
+        new = document([row("MAIN_HAND", 22458, "Moonshadow Stave")])
+        new["specs"] = spec_groups(trees(("Balance", 38), ("Restoration", 13)))
+        resolved, note = sync.resolve_sync(None, new, lambda _rows: (_ for _ in ()).throw(AssertionError("no score")))
+        self.assertEqual(resolved["equipped"][0]["name"], "Moonshadow Stave")
+        self.assertIn("no gear was recorded yet", note)
+
+
 if __name__ == "__main__":
     unittest.main()

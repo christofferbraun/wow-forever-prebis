@@ -34,7 +34,7 @@ jobs:
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
         run: python3 scripts/sync_character.py
 
-      - name: Commit when gear, level, specs, or enchants changed
+      - name: Commit when gear, level, or enchants changed
         run: |
           if git diff --quiet -- data/character.json; then
             echo "No character.json change to commit."

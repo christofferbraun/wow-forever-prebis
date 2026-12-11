@@ -4,11 +4,14 @@
 Uses BLIZZARD_CLIENT_ID and BLIZZARD_CLIENT_SECRET. The secrets are never
 printed. When they are missing, the script logs that and exits 0.
 
-The file is rewritten only when level, equipped gear, enchants, or specs
-differ from the copy already on disk. synced_at and last_login alone do not
-count.
+The file is rewritten only when level, equipped gear, or enchants differ from
+the copy already on disk. synced_at, last_login, and spec info alone do not
+count, including which spec is marked active. A write still stores the latest
+level and spec info.
 
-Trinkets are a pair. The two slots can swap, so they are scored together with
+While the active spec's talent tree with the most points is Balance, the
+recorded gear and enchants stay as they are. The trinket rule applies on
+Restoration syncs: the two slots can swap, so they are scored together with
 assets/score.js, data/prebis.json, and data/items.json. When the equipped pair
 scores lower than the pair already recorded, or the site cannot show that the
 new pair is as good, the recorded trinkets stay. Every other slot, including
@@ -266,7 +269,11 @@ def build_document(profile: dict, equipment: dict, specializations: dict, synced
 
 
 def snapshot(document: dict | None) -> dict | None:
-    """Fields that should create a commit. synced_at and last_login are ignored."""
+    """Fields that should create a commit.
+
+    synced_at, last_login, and specs are ignored. Which spec is marked active
+    is not a commit by itself. Gear rows include their enchants.
+    """
     if not document:
         return None
     equipped = []
@@ -284,9 +291,87 @@ def snapshot(document: dict | None) -> dict | None:
         )
     return {
         "level": document.get("level"),
-        "specs": document.get("specs"),
         "equipped": equipped,
     }
+
+
+def _tree_points(value: object) -> int | float | None:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return value
+
+
+def primary_tree_name(specs: object) -> str | None:
+    """Talent tree with the most points in the active spec group.
+
+    None when no group is active, no tree has a point total, or two trees tie
+    for the most points. The name is the specialization name the profile sent.
+    """
+    if not isinstance(specs, list):
+        return None
+    active = None
+    for group in specs:
+        if isinstance(group, dict) and group.get("active") is True:
+            active = group
+            break
+    if not active:
+        return None
+    best_name = None
+    best_points = None
+    tie = False
+    for tree in active.get("trees") or []:
+        if not isinstance(tree, dict):
+            continue
+        points = _tree_points(tree.get("points"))
+        name = _text(tree.get("name"))
+        if points is None or not name:
+            continue
+        if best_points is None or points > best_points:
+            best_name = name
+            best_points = points
+            tie = False
+        elif points == best_points and name.casefold() != best_name.casefold():
+            tie = True
+    if tie:
+        return None
+    return best_name
+
+
+def balance_active(specs: object) -> bool:
+    """True when the active spec's highest-point tree is Balance."""
+    name = primary_tree_name(specs)
+    return isinstance(name, str) and name.casefold() == "balance"
+
+
+def keep_recorded_gear(existing: dict | None, document: dict) -> tuple[dict, str]:
+    """Balance is active: keep the recorded equipped list, including enchants.
+
+    Level and specs on the returned document still come from the profile.
+    With no recorded gear, the profile's equipped list is kept.
+    """
+    recorded = []
+    if existing:
+        for entry in existing.get("equipped") or []:
+            if isinstance(entry, dict):
+                recorded.append(copy.deepcopy(entry))
+    if not recorded:
+        return document, (
+            "Balance is the active spec, and no gear was recorded yet, "
+            "so the equipped list is recorded."
+        )
+    updated = dict(document)
+    updated["equipped"] = _sort_equipped(recorded)
+    return updated, (
+        "Balance is the active spec, so recorded gear and enchants stay. "
+        "Level and spec info can still update. The trinket rule applies when Restoration is active."
+    )
+
+
+def resolve_sync(existing: dict | None, document: dict, score_entries) -> tuple[dict, str]:
+    """Balance keeps recorded gear. Otherwise the trinket rule runs."""
+    if balance_active(document.get("specs")):
+        return keep_recorded_gear(existing, document)
+    return resolve_document(existing, document, score_entries)
 
 
 def load_existing() -> dict | None:
@@ -521,11 +606,11 @@ def main() -> int:
 
     document = build_document(profile, equipment, specializations, checked)
     existing = load_existing()
-    document, trinket_note = resolve_document(existing, document, score_with_node)
+    document, trinket_note = resolve_sync(existing, document, score_with_node)
     log(trinket_note)
     if snapshot(existing) == snapshot(document):
         log(
-            "No change in level, gear, enchants, or specs. "
+            "No change in level, gear, or enchants. "
             f"level={document.get('level')} equipped={len(document['equipped'])} "
             f"spec_groups={len(document['specs'])}"
         )
