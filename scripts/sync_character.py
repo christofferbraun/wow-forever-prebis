@@ -14,8 +14,10 @@ recorded gear and enchants stay as they are. The trinket rule applies on
 Restoration syncs: the two slots can swap, so they are scored together with
 assets/score.js, data/prebis.json, and data/items.json. When the equipped pair
 scores lower than the pair already recorded, or the site cannot show that the
-new pair is as good, the recorded trinkets stay. Every other slot, including
-enchants, follows the profile.
+new pair is as good, the recorded trinkets stay. An unlisted trinket shown as
+??% may be replaced by a trinket that is on the pre-BiS trinket list and has a
+numeric score. A scored or listed recorded trinket is not replaced by a worse
+or unscorable one. Every other slot, including enchants, follows the profile.
 
 Enchant data is the equipment payload's enchantments array: display_string,
 enchantment_id, and source_item.name. That is the field the guild tracker
@@ -435,17 +437,54 @@ def _same_trinkets(old: list[dict], new: list[dict]) -> bool:
     return Counter(trinket_key(entry) for entry in old) == Counter(trinket_key(entry) for entry in new)
 
 
+def listed_trinket_keys(guide: dict | None = None) -> set[tuple]:
+    """Item keys on the pre-BiS trinket lists: each pick and alternative.
+
+    A key is the same identity trinket_key uses. Both the id and the name are
+    stored so a profile row matches whether or not it has an item id.
+    """
+    if guide is None:
+        guide = json.loads((ROOT / "data" / "prebis.json").read_text(encoding="utf-8"))
+    keys: set[tuple] = set()
+    for slot in guide.get("slots") or []:
+        if not isinstance(slot, dict):
+            continue
+        if slot.get("id") not in ("trinket-1", "trinket-2") and slot.get("group") != "trinkets":
+            continue
+        rows = []
+        pick = slot.get("pick")
+        if isinstance(pick, dict):
+            rows.append(pick)
+        for alt in slot.get("alternatives") or []:
+            if isinstance(alt, dict):
+                rows.append(alt)
+        for row in rows:
+            item_id = row.get("item_id")
+            if isinstance(item_id, int) and not isinstance(item_id, bool):
+                keys.add(("id", item_id))
+            name = row.get("item") or row.get("name")
+            if isinstance(name, str) and name.strip():
+                keys.add(("name", " ".join(name.split()).casefold()))
+    return keys
+
+
 def _pair_verdict(
     old: list[dict],
     new: list[dict],
     scores: dict[tuple, tuple[float | None, bool]],
+    listed: set[tuple] | None = None,
 ) -> str:
-    """'replace', 'lower', or 'unscored'.
+    """'replace', 'listed-replace', 'lower', or 'unscored'.
 
     Shared items cancel, including a trinket the site cannot score. Empty
     slots score 0. The equipped pair is recorded when every trinket that
     would change has a number and the new sum is at least the old sum.
+    An unlisted ??% trinket may be replaced by a listed trinket that has a
+    number. A scored or listed recorded trinket is not given up for a worse
+    or unscorable one.
     """
+    if listed is None:
+        listed = listed_trinket_keys()
     old_counts = Counter(trinket_key(entry) for entry in old)
     new_counts = Counter(trinket_key(entry) for entry in new)
     shared = old_counts & new_counts
@@ -461,6 +500,8 @@ def _pair_verdict(
             return 0.0
         return scores[key][0]
 
+    if _unlisted_upgrade(old_left, new_left, value, listed):
+        return "listed-replace"
     old_vals = [value(key) for key in old_left]
     new_vals = [value(key) for key in new_left]
     if any(item is None for item in old_vals + new_vals):
@@ -468,6 +509,37 @@ def _pair_verdict(
     if sum(new_vals) >= sum(old_vals):
         return "replace"
     return "lower"
+
+
+def _unlisted_upgrade(old_left, new_left, value, listed: set[tuple]) -> bool:
+    """True when each unlisted ??% recorded trinket can swap for a listed scored one.
+
+    The listed incoming used for those swaps are the lowest scores, so the
+    trinkets that remain are the best ones to compare with a scored recorded
+    trinket. The swap is allowed only when that remainder is not worse.
+    """
+
+    def unlisted_unscored(key: tuple | None) -> bool:
+        return key is not None and value(key) is None and key not in listed
+
+    def listed_numeric(key: tuple | None) -> bool:
+        return key is not None and value(key) is not None and key in listed
+
+    junk = [key for key in old_left if unlisted_unscored(key)]
+    if not junk:
+        return False
+    cover_indexes = sorted(
+        (index for index, key in enumerate(new_left) if listed_numeric(key)),
+        key=lambda index: value(new_left[index]),
+    )
+    if len(cover_indexes) < len(junk):
+        return False
+    drop_new = set(cover_indexes[: len(junk)])
+    old_vals = [value(key) for key in old_left if not unlisted_unscored(key)]
+    new_vals = [value(key) for index, key in enumerate(new_left) if index not in drop_new]
+    if any(item is None for item in old_vals + new_vals):
+        return False
+    return sum(new_vals) >= sum(old_vals)
 
 
 def _format_value(scored: tuple[float | None, bool] | None) -> str:
@@ -497,6 +569,11 @@ def _decision_message(
     equipped = _format_pair(new, scores)
     if verdict == "replace":
         return f"Recording equipped trinkets. Recorded: {recorded}. Equipped: {equipped}."
+    if verdict == "listed-replace":
+        return (
+            "Recording equipped trinkets. An unlisted trinket shown as ??% is replaced by a listed "
+            f"trinket with a score. Recorded: {recorded}. Equipped: {equipped}."
+        )
     if verdict == "unscored":
         return (
             "Keeping recorded trinkets because the equipped pair is not clearly as good. "
@@ -570,14 +647,14 @@ def resolve_document(existing: dict | None, document: dict, score_entries) -> tu
         return document, "Equipped trinkets match the recorded pair; recording the profile copy."
     try:
         scores = score_entries(old + new)
-        verdict = _pair_verdict(old, new, scores)
+        verdict = _pair_verdict(old, new, scores, listed_trinket_keys())
     except Exception as exc:  # noqa: BLE001 — a scoring failure must not drop recorded trinkets
         return with_trinkets(document, old), (
             "Keeping recorded trinkets because they could not be scored against the equipped pair "
             f"({exc})."
         )
     message = _decision_message(verdict, old, new, scores)
-    if verdict == "replace":
+    if verdict in ("replace", "listed-replace"):
         return document, message
     return with_trinkets(document, old), message
 

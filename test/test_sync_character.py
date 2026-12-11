@@ -392,6 +392,131 @@ class SiteTrinketScoreTests(unittest.TestCase):
         self.assertIn("Keeping recorded", note)
 
 
+class ListedTrinketUpgradeTests(unittest.TestCase):
+    def test_serenity_field_is_listed_and_zarla_is_not(self):
+        listed = sync.listed_trinket_keys()
+        self.assertIn(("id", 272439), listed)
+        self.assertIn(("id", 18371), listed)
+        self.assertNotIn(("id", 276744), listed)
+        self.assertNotIn(("id", 11122), listed)
+        self.assertNotIn(("id", 274648), listed)
+
+    def test_an_unlisted_unscored_trinket_is_replaced_by_a_listed_scored_one(self):
+        old = document(
+            [
+                row("TRINKET_1", 276744, "Zarla's Snack Pouch"),
+                row("TRINKET_2", 18371, "Mindtap Talisman"),
+                row("MAIN_HAND", 18491, "Lorespinner"),
+            ]
+        )
+        new = document(
+            [
+                row("TRINKET_1", 272439, "Serenity Field"),
+                row("TRINKET_2", 18371, "Mindtap Talisman"),
+                row("MAIN_HAND", 18491, "Lorespinner"),
+                row("OFF_HAND", 15805, "Penelope's Rose"),
+            ]
+        )
+        resolved, note = sync.resolve_document(old, new, sync.score_with_node)
+        by_slot = {entry["slot"]: entry for entry in resolved["equipped"]}
+        self.assertEqual(by_slot["TRINKET_1"]["item_id"], 272439)
+        self.assertEqual(by_slot["TRINKET_1"]["name"], "Serenity Field")
+        self.assertEqual(by_slot["TRINKET_2"]["item_id"], 18371)
+        self.assertEqual(by_slot["MAIN_HAND"]["name"], "Lorespinner")
+        self.assertEqual(by_slot["OFF_HAND"]["name"], "Penelope's Rose")
+        self.assertIn("unlisted", note)
+        self.assertIn("Serenity Field", note)
+        self.assertIn("Recording equipped", note)
+
+    def test_a_listed_unscored_trinket_is_not_replaced(self):
+        listed = {("id", 1713), ("id", 272439), ("id", 2)}
+        old = document([row("TRINKET_1", 1713, "Ankh of Life"), row("TRINKET_2", 2, "Kept")])
+        new = document([row("TRINKET_1", 272439, "Serenity Field"), row("TRINKET_2", 2, "Kept")])
+        table = {("id", 1713): (None, False), ("id", 2): (20.0, False), ("id", 272439): (31.6, True)}
+        verdict = sync._pair_verdict(
+            sync.trinket_entries(old),
+            sync.trinket_entries(new),
+            table,
+            listed,
+        )
+        self.assertEqual(verdict, "unscored")
+
+    def test_movement_trinkets_do_not_replace_a_scored_or_listed_pair(self):
+        listed = {("id", 18371), ("id", 272439)}
+        old = document(
+            [row("TRINKET_1", 276744, "Zarla's Snack Pouch"), row("TRINKET_2", 18371, "Mindtap Talisman")]
+        )
+        new = document(
+            [row("TRINKET_1", 274648, "The Desert Rose"), row("TRINKET_2", 11122, "Carrot on a Stick")]
+        )
+        table = {
+            ("id", 276744): (None, False),
+            ("id", 18371): (24.1, True),
+            ("id", 274648): (None, False),
+            ("id", 11122): (None, False),
+        }
+        verdict = sync._pair_verdict(
+            sync.trinket_entries(old),
+            sync.trinket_entries(new),
+            table,
+            listed,
+        )
+        self.assertEqual(verdict, "unscored")
+
+    def test_an_off_list_score_does_not_replace_an_unlisted_unscored_trinket(self):
+        listed = {("id", 272439)}
+        old = document([row("TRINKET_1", 276744, "Zarla's Snack Pouch")])
+        new = document([row("TRINKET_1", 50, "Odd Stat Stick")])
+        table = {("id", 276744): (None, False), ("id", 50): (40.0, False)}
+        verdict = sync._pair_verdict(
+            sync.trinket_entries(old),
+            sync.trinket_entries(new),
+            table,
+            listed,
+        )
+        self.assertEqual(verdict, "unscored")
+
+    def test_a_scored_recorded_trinket_is_not_traded_for_a_worse_one(self):
+        listed = {("id", 272439), ("id", 11819), ("id", 18371)}
+        old = document(
+            [row("TRINKET_1", 276744, "Zarla's Snack Pouch"), row("TRINKET_2", 18371, "Mindtap Talisman")]
+        )
+        new = document([row("TRINKET_1", 272439, "Serenity Field"), row("TRINKET_2", 11819, "Second Wind")])
+        table = {
+            ("id", 276744): (None, False),
+            ("id", 18371): (30.0, True),
+            ("id", 272439): (12.0, True),
+            ("id", 11819): (10.0, True),
+        }
+        verdict = sync._pair_verdict(
+            sync.trinket_entries(old),
+            sync.trinket_entries(new),
+            table,
+            listed,
+        )
+        self.assertEqual(verdict, "unscored")
+
+    def test_two_unlisted_unscored_trinkets_can_both_become_listed_scored_ones(self):
+        listed = {("id", 272439), ("id", 11819)}
+        old = document(
+            [row("TRINKET_1", 276744, "Zarla's Snack Pouch"), row("TRINKET_2", 11122, "Carrot on a Stick")]
+        )
+        new = document([row("TRINKET_1", 272439, "Serenity Field"), row("TRINKET_2", 11819, "Second Wind")])
+        table = {
+            ("id", 276744): (None, False),
+            ("id", 11122): (None, False),
+            ("id", 272439): (31.6, True),
+            ("id", 11819): (26.4, True),
+        }
+        verdict = sync._pair_verdict(
+            sync.trinket_entries(old),
+            sync.trinket_entries(new),
+            table,
+            listed,
+        )
+        self.assertEqual(verdict, "listed-replace")
+
+
 def trees(*pairs):
     return [{"name": name, "points": points} for name, points in pairs]
 

@@ -50,7 +50,7 @@ test("synced gear shows equipped % of BiS beside Open, Filled, or Pre-BiS", () =
       ["legs", "Filled", "63% of BiS"],
       ["feet", "Filled", "58% of BiS"],
       ["rings", "Filled", "R1 100% · R2 93% of BiS"],
-      ["trinkets", "Filled 1/2", "T1 ??% · T2 ≈27% of BiS"],
+      ["trinkets", "Filled", "T1 ≈36% · T2 ≈27% of BiS"],
       ["main-hand", "Filled", "87% of BiS"],
       ["off-hand", "Pre-BiS", "100% of BiS"],
       ["relic", "Open", "??% of BiS"]
@@ -68,7 +68,9 @@ test("synced gear shows equipped % of BiS beside Open, Filled, or Pre-BiS", () =
   assert.equal(slots["ring-2"].bis, "93% of BiS");
   assert.equal(sections.rings.label, "Filled");
   assert.equal(slots["trinket-1"].status, "Filled");
-  assert.equal(slots["trinket-2"].status, "Open");
+  assert.equal(slots["trinket-1"].bis, "≈36% of BiS");
+  assert.equal(slots["trinket-2"].status, "Pre-BiS");
+  assert.equal(slots["trinket-2"].bis, "≈27% of BiS");
   assert.equal(slots["main-hand"].pct, 87);
   assert.equal(slots["main-hand"].bis, "87% of BiS");
   assert.ok(slots["main-hand"].pct >= guide.enchants.worth_cutoff);

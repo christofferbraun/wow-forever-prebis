@@ -92,7 +92,7 @@ test("a trinket on the list is numbered on the slot it was paired to", () => {
   assert.equal(first.hold.estimate, true);
   assert.equal(first.hold.pct, 27);
   assert.equal(first.hold.text, "#4 · ≈27% of pre-BiS");
-  assert.equal(second.status, "Open");
+  assert.equal(second.status, "Pre-BiS");
   assert.equal(second.hold, null);
 });
 
