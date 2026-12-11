@@ -1,10 +1,10 @@
 {
-  "synced_at": "2026-12-11T01:14:13Z",
+  "synced_at": "2026-12-11T21:24:25Z",
   "name": "Goballistic Prfrslifeafk",
   "region": "US",
   "ruleset": "Normal",
   "level": 60,
-  "last_login": 1796941469000,
+  "last_login": 1797024193000,
   "armory": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/goballistic-prfrslifeafk",
   "specs": [
     {
@@ -87,15 +87,19 @@
     },
     {
       "slot": "HANDS",
-      "item_id": 252551,
-      "name": "Mender's Leather Gauntlets",
-      "quality": "RARE",
-      "enchant": null
+      "item_id": 226784,
+      "name": "Feralheart Gauntlets",
+      "quality": "EPIC",
+      "enchant": {
+        "id": 8492,
+        "name": "Mystic Rugged Armor Kit",
+        "display": "Enchanted: Spell Power +6 and Armor +40"
+      }
     },
     {
       "slot": "WAIST",
-      "item_id": 16716,
-      "name": "Wildheart Belt",
+      "item_id": 226780,
+      "name": "Feralheart Cord",
       "quality": "RARE",
       "enchant": null
     },
@@ -136,9 +140,9 @@
     },
     {
       "slot": "TRINKET_2",
-      "item_id": 18371,
-      "name": "Mindtap Talisman",
-      "quality": "RARE",
+      "item_id": 19288,
+      "name": "Darkmoon Card: Blue Dragon",
+      "quality": "EPIC",
       "enchant": null
     },
     {
@@ -153,7 +157,11 @@
       "item_id": 15805,
       "name": "Penelope's Rose",
       "quality": "RARE",
-      "enchant": null
+      "enchant": {
+        "id": 7661,
+        "name": "Enchant Off-Hand - Wisdom",
+        "display": "Enchanted: +6 Intellect and +5 Spirit"
+      }
     },
     {
       "slot": "RANGED",
