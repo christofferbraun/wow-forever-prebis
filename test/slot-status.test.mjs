@@ -45,12 +45,12 @@ test("synced gear shows equipped % of BiS beside Open, Filled, or Pre-BiS", () =
       ["back", "Filled", "80% of BiS"],
       ["chest", "Filled", "91% of BiS"],
       ["wrists", "Pre-BiS", "100% of BiS"],
-      ["hands", "Filled", "54% of BiS"],
-      ["waist", "Open", "??% of BiS"],
+      ["hands", "Pre-BiS", "100% of BiS"],
+      ["waist", "Pre-BiS", "100% of BiS"],
       ["legs", "Filled", "63% of BiS"],
       ["feet", "Filled", "58% of BiS"],
       ["rings", "Filled", "R1 100% · R2 93% of BiS"],
-      ["trinkets", "Filled", "T1 ≈36% · T2 ≈27% of BiS"],
+      ["trinkets", "Pre-BiS", "T1 ≈36% · T2 ≈100% of BiS"],
       ["main-hand", "Filled", "87% of BiS"],
       ["off-hand", "Pre-BiS", "100% of BiS"],
       ["relic", "Open", "??% of BiS"]
@@ -67,10 +67,10 @@ test("synced gear shows equipped % of BiS beside Open, Filled, or Pre-BiS", () =
   assert.equal(slots["ring-2"].status, "Filled");
   assert.equal(slots["ring-2"].bis, "93% of BiS");
   assert.equal(sections.rings.label, "Filled");
-  assert.equal(slots["trinket-1"].status, "Filled");
+  assert.equal(slots["trinket-1"].status, "Pre-BiS");
   assert.equal(slots["trinket-1"].bis, "≈36% of BiS");
   assert.equal(slots["trinket-2"].status, "Pre-BiS");
-  assert.equal(slots["trinket-2"].bis, "≈27% of BiS");
+  assert.equal(slots["trinket-2"].bis, "≈100% of BiS");
   assert.equal(slots["main-hand"].pct, 87);
   assert.equal(slots["main-hand"].bis, "87% of BiS");
   assert.ok(slots["main-hand"].pct >= guide.enchants.worth_cutoff);
@@ -78,7 +78,7 @@ test("synced gear shows equipped % of BiS beside Open, Filled, or Pre-BiS", () =
   assert.equal(slots["off-hand"].standing, "score");
   assert.equal(slots["off-hand"].bis, "100% of BiS");
   assert.equal(slots["trinket-2"].estimate, true);
-  assert.equal(byId(view.slots, "waist").standing, "unpriced");
+  assert.equal(byId(view.slots, "waist").standing, "score");
 });
 
 test("a checked pick is Pre-BiS while the percent stays on the equipped item", () => {

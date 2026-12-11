@@ -1,0 +1,477 @@
+{
+  "meta": {
+    "title": "Balance Druid — affordable set",
+    "updated": "2026-12-11",
+    "summary": "A second set for open-world gold farming and casual damage. Restoration stays the main spec. Picks are quests, cheap auction buys, Leatherworking crafts, and short dungeon drops. No raid loot.",
+    "price_market": "Normal Horde US",
+    "price_checked": "2026-12-11",
+    "price_source": "https://ahledger.com/",
+    "total_gold": 104.31,
+    "total_note": "About 105g on Normal Horde US for five auction pieces, checked 11 Dec 2026: Ironfeather Shoulders 7g 61s, Ironfeather Breastplate 22g 99s, Runecloth Cuffs 1g 81s, Ironfeather Leggings 52g, Idol of the Moon 19g 90s. Every other pick is a quest or a dungeon drop. The bracer enchant is not in that figure."
+  },
+  "scoring": {
+    "weights": {
+      "spell_damage": 1,
+      "nature_damage": 0.38,
+      "arcane_damage": 0.62,
+      "spell_hit_pct": 0,
+      "spell_crit_pct": 9.5,
+      "intellect": 0.22
+    },
+    "raid_reference": {
+      "spell_hit_pct": 10.6,
+      "note": "Swing Timer's 10 Dec 2026 raid weight, measured on a level 63 boss. Not used for these scores."
+    },
+    "sources": [
+      {
+        "name": "Swing Timer stat weights, Balance Druid, 10 Dec 2026",
+        "url": "https://swingtimer.com/wow-forever/stat-weights/",
+        "used_for": "Intellect 0.22 spell damage, 1% spell crit 9.5 spell damage. The published 1% spell hit weight is 10.6 and is stored only as a raid reference."
+      },
+      {
+        "name": "Swing Timer hit cap, 10 Dec 2026",
+        "url": "https://swingtimer.com/wow-forever/hit-cap/",
+        "used_for": "Spells miss 4% against a target of your level. Nature's Reach 2/2 already gives 4% hit, so spell hit on gear is scored at 0 for this farming list."
+      },
+      {
+        "name": "WowForever BiS List, Balance pre-raid, 11 Dec 2026",
+        "url": "https://wowforeverbislist.com/preraid/druid/balance/",
+        "used_for": "Nature damage 0.38 and arcane damage 0.62 of a point of spell damage. Generic spell damage is 1."
+      }
+    ],
+    "note": "Healing, spirit, and mana per 5 are not in this weight set. A bonus that only affects one spell, such as Moonfire or Insect Swarm, is left unscored. The Restoration weights are a different model and are not used here."
+  },
+  "sets": [
+    {
+      "name": "Ironfeather Armor",
+      "pieces": ["Ironfeather Shoulders", "Ironfeather Breastplate"],
+      "bonus": "2 pieces: +20 spell damage",
+      "source": "AHledger item pages for 15067 and 15066, Forever set data, 11 Dec 2026",
+      "note": "The 20 spell damage is not inside either item's score. Wear both."
+    }
+  ],
+  "tier05": {
+    "status": "unconfirmed",
+    "summary": "Each Mokvar trade-in is documented as one choice. Whether the Balance pieces can be bought as well as the Restoration pieces is not confirmed.",
+    "confirmed": "Forever Wiki lists four versions (Balance, Restoration, Feral DPS, Feral Tank). At each of the four turn-ins the reward is choose one: bracers, then belt and gloves, then boots, legs and shoulders, then head and chest. Different versions count toward the same set bonuses. The gold fees are 220g. Balance bracers are Feralheart Wraps; the Restoration bracers are Feralheart Bindings. The head and chest come out of Astral Helm and Chestpiece Set for Balance and Mender's Helm and Chestpiece Set for Restoration.",
+    "unconfirmed": "Players on the official forum say that after you unlock one version, Mokvar sells the others for gold, and that finishing the chain unlocks every specialization. No quest text, vendor price, repeatable turn-in, or second Wildheart requirement was found to confirm that. This list does not count on a second Feralheart set.",
+    "sources": [
+      {
+        "name": "Forever Wiki, Druid Tier 0.5",
+        "url": "https://www.foreverwiki.net/tier-0-5/druid/"
+      },
+      {
+        "name": "Blizzard forum, Tier .5 Druid Set, 3 Dec 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/tier-5-druid-set/2437203"
+      }
+    ]
+  },
+  "slots": [
+    {
+      "id": "head",
+      "name": "Head",
+      "pick": {
+        "item": "Crimson Felt Hat",
+        "item_id": 18727,
+        "where": "Magistrate Barthilas, Stratholme",
+        "cost": "Dungeon, about 15%",
+        "cost_gold": null,
+        "note": "30 spell damage and 10 intellect. The hat to come out of Stratholme with."
+      },
+      "alternatives": [
+        {
+          "item": "Bad Hat",
+          "item_id": 260212,
+          "where": "Quest Deadliest Catch, Azshara",
+          "cost": "Quest",
+          "cost_gold": null,
+          "note": "Easier than Stratholme and much less spell damage. Wear it until the hat drops."
+        },
+        {
+          "item": "Insightful Hood",
+          "item_id": 18490,
+          "where": "Cho'Rush the Observer, Dire Maul North",
+          "cost": "Dungeon, about 42%",
+          "cost_gold": null,
+          "note": "8 spell damage, 15 intellect, and 1% crit. Weaker than the felt hat."
+        }
+      ]
+    },
+    {
+      "id": "neck",
+      "name": "Neck",
+      "pick": {
+        "item": "Arcane Crystal Pendant",
+        "item_id": 20037,
+        "where": "Quest Destroy Morphaz, Sunken Temple",
+        "cost": "Quest",
+        "cost_gold": null,
+        "note": "16 spell damage and 6 intellect. One Sunken Temple clear."
+      },
+      "alternatives": [
+        {
+          "item": "Chains of the Lich",
+          "item_id": 23125,
+          "where": "Balzaphon, Stratholme",
+          "cost": "Dungeon, about 28%",
+          "cost_gold": null,
+          "note": "22 spell damage. Balzaphon is not a normal live-side boss, so this is the backup."
+        }
+      ]
+    },
+    {
+      "id": "shoulders",
+      "name": "Shoulders",
+      "pick": {
+        "item": "Ironfeather Shoulders",
+        "item_id": 15067,
+        "where": "Leatherworking 225, or the auction house",
+        "cost": "About 8g",
+        "cost_gold": 7.61,
+        "note": "Normal Horde US minimum 7g 61s on 11 Dec 2026. Pattern reagents are 80 Ironfeather, 24 Rugged Leather, 2 Jade, and Rune Thread. Half of the Ironfeather pair."
+      },
+      "alternatives": [
+        {
+          "item": "Mantle of the Scarlet Crusade",
+          "item_id": 22405,
+          "where": "Cannon Master Willey, Stratholme",
+          "cost": "Dungeon, about 17%",
+          "cost_gold": null,
+          "note": "Free, and the same dungeon as the hat. Less spell damage, and no set bonus."
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "name": "Back",
+      "pick": {
+        "item": "Spritecaster Cape",
+        "item_id": 11623,
+        "where": "Houndmaster Grebmar, Blackrock Depths",
+        "cost": "Dungeon, about 25%",
+        "cost_gold": null,
+        "note": "14 spell damage. Grebmar is at the start of the dungeon."
+      },
+      "alternatives": [
+        {
+          "item": "Amplifying Cloak",
+          "item_id": 18350,
+          "where": "Magister Kalendris, Dire Maul West",
+          "cost": "Dungeon, about 19%",
+          "cost_gold": null,
+          "note": "15 spell damage. A longer dungeon for one more point."
+        }
+      ]
+    },
+    {
+      "id": "chest",
+      "name": "Chest",
+      "pick": {
+        "item": "Ironfeather Breastplate",
+        "item_id": 15066,
+        "where": "Leatherworking 245, or the auction house",
+        "cost": "About 23g",
+        "cost_gold": 22.99,
+        "note": "Normal Horde US minimum 22g 99s on 11 Dec 2026. With the shoulders, the pair adds 20 spell damage that is not in this score."
+      },
+      "alternatives": [
+        {
+          "item": "Fernpulse Jerkin",
+          "item_id": 15786,
+          "where": "Quest High Chief Winterfall, Winterspring",
+          "cost": "Quest",
+          "cost_gold": null,
+          "note": "26 spell damage and no gold. It does not complete Ironfeather Armor."
+        },
+        {
+          "item": "Robes of Dark Summons",
+          "item_id": 280057,
+          "where": "Impaan the Imprisoner, Blackmaw Hold",
+          "cost": "Dungeon, about 32%",
+          "cost_gold": null,
+          "note": "21 spell damage and 1.8% hit. Hit is not scored for open-world targets."
+        }
+      ]
+    },
+    {
+      "id": "wrists",
+      "name": "Wrists",
+      "pick": {
+        "item": "Runecloth Cuffs",
+        "item_id": 254123,
+        "where": "Tailoring craft, bought on the auction house",
+        "cost": "About 2g",
+        "cost_gold": 1.81,
+        "note": "Normal Horde US minimum 1g 81s on 11 Dec 2026. 11 spell damage and 10 intellect. He does not need Tailoring."
+      },
+      "alternatives": [
+        {
+          "item": "Verek's Loyal Wraps",
+          "item_id": 276884,
+          "where": "Verek, Blackrock Depths",
+          "cost": "Dungeon, about 31%",
+          "cost_gold": null,
+          "note": "7 spell damage. Free if the cuffs are not on the auction house."
+        }
+      ]
+    },
+    {
+      "id": "hands",
+      "name": "Hands",
+      "pick": {
+        "item": "Hands of Power",
+        "item_id": 13253,
+        "where": "Quartermaster Zigris, Lower Blackrock Spire",
+        "cost": "Dungeon, about 10%",
+        "cost_gold": null,
+        "note": "23 spell damage and 9 intellect. Zigris is in the first part of the spire."
+      },
+      "alternatives": [
+        {
+          "item": "Gloves of the Greatfather",
+          "item_id": 17721,
+          "where": "Leatherworking 145, Feast of Winter Veil pattern",
+          "cost": "Holiday pattern",
+          "cost_gold": null,
+          "note": "24 spell damage and 10 nature damage. No listing on the houses checked 11 Dec 2026, and the pattern is a Winter Veil drop, so this is not the plan until the holiday."
+        }
+      ]
+    },
+    {
+      "id": "waist",
+      "name": "Waist",
+      "pick": {
+        "item": "Ban'thok Sash",
+        "item_id": 11662,
+        "where": "Ok'thor the Breaker, Blackrock Depths",
+        "cost": "Dungeon, about 25%",
+        "cost_gold": null,
+        "note": "12 spell damage, 10 intellect, and 1% hit. Ok'thor is in the Ring of Law."
+      },
+      "alternatives": [
+        {
+          "item": "Girdle of Insight",
+          "item_id": 18504,
+          "where": "Leatherworking 270, or the auction house",
+          "cost": "About 41g",
+          "cost_gold": 40.99,
+          "note": "Normal Horde US minimum 40g 99s on 11 Dec 2026. More intellect than the sash. Left off the total because the sash is free."
+        }
+      ]
+    },
+    {
+      "id": "legs",
+      "name": "Legs",
+      "pick": {
+        "item": "Ironfeather Leggings",
+        "item_id": 252486,
+        "where": "Leatherworking 280, or the auction house",
+        "cost": "About 52g",
+        "cost_gold": 52,
+        "note": "Normal Horde US minimum 52g on 11 Dec 2026. 38 spell damage, 18 intellect, and 1% crit. The pattern drops from Firebrand Invoker in Blackrock Spire."
+      },
+      "alternatives": [
+        {
+          "item": "Skyshroud Leggings",
+          "item_id": 13170,
+          "where": "Highlord Omokk, Lower Blackrock Spire",
+          "cost": "Dungeon, about 15%",
+          "cost_gold": null,
+          "note": "30 spell damage. The free pair while the crafted legs are the upgrade."
+        }
+      ]
+    },
+    {
+      "id": "feet",
+      "name": "Feet",
+      "pick": {
+        "item": "Waterspout Boots",
+        "item_id": 18322,
+        "where": "Hydrospawn, Dire Maul East",
+        "cost": "Dungeon, about 19%",
+        "cost_gold": null,
+        "note": "22 spell damage on leather. A jump run, not a gold buy."
+      },
+      "alternatives": [
+        {
+          "item": "Omnicast Boots",
+          "item_id": 11822,
+          "where": "Golem Lord Argelmach, Blackrock Depths",
+          "cost": "Dungeon, about 21%",
+          "cost_gold": null,
+          "note": "20 spell damage. Same boss as Second Wind."
+        }
+      ]
+    },
+    {
+      "id": "ring-1",
+      "name": "Ring 1",
+      "pick": {
+        "item": "Eye of Orgrimmar",
+        "item_id": 12545,
+        "where": "Quest The Princess Saved?, Blackrock Depths",
+        "cost": "Quest",
+        "cost_gold": null,
+        "note": "18 spell damage, 7 intellect, and 2 spell penetration. Horde quest. Spell penetration is not in the score."
+      },
+      "alternatives": [
+        {
+          "item": "The Postmaster's Seal",
+          "item_id": 13392,
+          "where": "Postmaster Malown, Stratholme",
+          "cost": "Dungeon",
+          "cost_gold": null,
+          "note": "13 spell damage. The stand-in until the princess quest is done, and the other ring after that."
+        }
+      ]
+    },
+    {
+      "id": "ring-2",
+      "name": "Ring 2",
+      "pick": {
+        "item": "The Postmaster's Seal",
+        "item_id": 13392,
+        "where": "Postmaster Malown, Stratholme",
+        "cost": "Dungeon",
+        "cost_gold": null,
+        "note": "13 spell damage and 3 intellect. Same dungeon as the hat."
+      },
+      "alternatives": [
+        {
+          "item": "Rosewine Circle",
+          "item_id": 13178,
+          "where": "Urok Doomhowl, Lower Blackrock Spire",
+          "cost": "Dungeon, about 24%",
+          "cost_gold": null,
+          "note": "8 spell damage. Weaker, and it drops in the same wing as Hands of Power."
+        }
+      ]
+    },
+    {
+      "id": "trinket-1",
+      "name": "Trinket 1",
+      "pick": {
+        "item": "Second Wind",
+        "item_id": 11819,
+        "where": "Golem Lord Argelmach, Blackrock Depths",
+        "cost": "Dungeon, about 23%",
+        "cost_gold": null,
+        "note": "5 spell damage, plus a mana restore on a 15 minute cooldown. The mana use is not in the score. Same boss as the boots."
+      },
+      "alternatives": [
+        {
+          "item": "Briarwood Reed",
+          "item_id": 12930,
+          "where": "Jed Runewatcher, Upper Blackrock Spire",
+          "cost": "Rare spawn, about 34% when up",
+          "cost_gold": null,
+          "note": "15 spell damage, doubled in marsh and swamp. The score uses 15. Do not camp him; take it if he is up."
+        }
+      ]
+    },
+    {
+      "id": "trinket-2",
+      "name": "Trinket 2",
+      "pick": {
+        "item": "Eye of the Beast",
+        "item_id": 13968,
+        "where": "Quest For The Horde!, after Rend in Upper Blackrock Spire",
+        "cost": "One quest clear",
+        "cost_gold": null,
+        "note": "1% spell crit. The 7% hit use for 20 seconds is not in the score. One Upper Blackrock Spire clear, not a gold buy."
+      },
+      "alternatives": [
+        {
+          "item": "Briarwood Reed",
+          "item_id": 12930,
+          "where": "Jed Runewatcher, Upper Blackrock Spire",
+          "cost": "Rare spawn, about 34% when up",
+          "cost_gold": null,
+          "note": "The other trinket if the Rend quest is not done yet. Unique, so it fills only one slot."
+        }
+      ]
+    },
+    {
+      "id": "main-hand",
+      "name": "Main hand",
+      "pick": {
+        "item": "Lorespinner",
+        "item_id": 18491,
+        "where": "Quest Lethtendris's Web, Dire Maul",
+        "cost": "Already owned",
+        "cost_gold": null,
+        "note": "41 spell damage. The Restoration set uses the same dagger, so move it when you swap. No second copy to buy."
+      },
+      "alternatives": [
+        {
+          "item": "Charstone Dirk",
+          "item_id": 17710,
+          "where": "Princess Theradras, Maraudon",
+          "cost": "Dungeon",
+          "cost_gold": null,
+          "note": "38 spell damage and 11 intellect. Farm this only if the Restoration set should keep Lorespinner."
+        }
+      ]
+    },
+    {
+      "id": "off-hand",
+      "name": "Off hand",
+      "pick": {
+        "item": "Spirit of Aquementas",
+        "item_id": 11904,
+        "where": "Quest It's Dangerous to Go Alone, Un'Goro Crater",
+        "cost": "Quest",
+        "cost_gold": null,
+        "note": "21 spell damage. Leaves Penelope's Rose on the Restoration set."
+      },
+      "alternatives": [
+        {
+          "item": "Obsidian Bauble",
+          "item_id": 18316,
+          "where": "Pusillin, Dire Maul East",
+          "cost": "Dungeon, about 21%",
+          "cost_gold": null,
+          "note": "15 spell damage, 9 intellect, and 0.5% crit. The chase through Dire Maul East."
+        }
+      ]
+    },
+    {
+      "id": "relic",
+      "name": "Relic",
+      "pick": {
+        "item": "Idol of the Moon",
+        "item_id": 23197,
+        "where": "World drop, bought on the auction house",
+        "cost": "About 20g",
+        "cost_gold": 19.9,
+        "note": "Normal Horde US minimum 19g 90s on 11 Dec 2026. Adds 33 damage to Moonfire only, so the caster score leaves it blank."
+      },
+      "alternatives": [
+        {
+          "item": "Swarming Idol",
+          "item_id": 272430,
+          "where": "Pix Xizzix, Stranglethorn Vale",
+          "cost": "Tarnished Undermine Reals, price not confirmed",
+          "cost_gold": null,
+          "note": "Adds 2 seconds to Insect Swarm. The real price was not confirmed, so it is not in the gold total, and the effect is not scored."
+        }
+      ]
+    }
+  ],
+  "enchants": [
+    {
+      "slot": "Wrists",
+      "enchant": "Enchant Bracer - Greater Intellect",
+      "effect": "+7 intellect",
+      "cost": "Not in the 105g",
+      "note": "The formula was 29g 99s minimum on Normal Horde US on 11 Dec 2026, and it also drops from Vilebranch Shadowcaster in the Hinterlands. Paying an enchanter for one pair costs less than buying the formula. The reagent list was not confirmed, so no mat gold is added."
+    },
+    {
+      "slot": "Weapon",
+      "enchant": "Enchant Weapon - Spell Power",
+      "effect": "+30 spell damage",
+      "cost": "Left off",
+      "note": "The formula binds when picked up. It is the strong weapon enchant, not the cheap one. This set leaves the weapon unenchanted."
+    }
+  ]
+}

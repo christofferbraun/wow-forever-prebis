@@ -3,6 +3,7 @@
 
   var STORAGE_KEY = "wow-forever-prebis:have";
   var RAID_STORAGE_KEY = "wow-forever-prebis:raid-have";
+  var BALANCE_STORAGE_KEY = "wow-forever-prebis:balance-have";
   var hasDocument = typeof document !== "undefined";
   var app = hasDocument ? document.getElementById("app") : null;
   var WIDE = hasDocument && typeof window.matchMedia === "function"
@@ -11,7 +12,7 @@
   var scoring = { cfg: null, sets: new Map() };
   var glanceView = { sort: "slot", dir: "asc", location: "" };
   var glanceFocus = "";
-  var page = { guide: null, character: null, items: null, owned: null, raidGuide: null, raidItems: null };
+  var page = { guide: null, character: null, items: null, owned: null, raidGuide: null, raidItems: null, balanceGuide: null, balanceItems: null };
   var renderedView = "";
   var viewToken = 0;
   var menuOpen = false;
@@ -35,6 +36,11 @@
     ["raid-slots", "Slots"],
     ["raid-sets", "Sets"],
     ["raid-changes", "Changes"]
+  ];
+  var BALANCE_NAV = [
+    ["balance-slots", "Slots"],
+    ["balance-enchants", "Enchants"],
+    ["balance-notes", "Notes"]
   ];
 
   var BLIZZARD_SLOT = {
@@ -1648,8 +1654,18 @@
     return id === "raid" || id.indexOf("raid-") === 0;
   }
 
+  function isBalanceHash() {
+    var id = hashId();
+    return id === "balance" || id.indexOf("balance-") === 0;
+  }
+
   function paneForLocation() {
     var id = hashId();
+    if (isBalanceHash()) {
+      if (id === "balance-enchants") return "balance-enchants";
+      if (id === "balance-notes") return "balance-notes";
+      return "balance-slots";
+    }
     if (isRaidHash()) {
       if (id === "raid-sets") return "raid-sets";
       if (id === "raid-changes") return "raid-changes";
@@ -1668,7 +1684,8 @@
   }
 
   function viewKey() {
-    return (isRaidHash() ? "raid" : "prebis") + ":" + paneForLocation();
+    var which = isBalanceHash() ? "balance" : (isRaidHash() ? "raid" : "prebis");
+    return which + ":" + paneForLocation();
   }
 
   function sideNav(items) {
@@ -1720,7 +1737,7 @@
   // Opens the fold named by the hash. Nested folds (a slot, an enchant) also scroll into view.
   function openFromHash(scroll) {
     var id = hashId();
-    if (!id || id === "prebis" || id === "raid") return;
+    if (!id || id === "prebis" || id === "raid" || id === "balance") return;
     var node = document.getElementById(id);
     if (!node) return;
     var walker = node;
@@ -1913,6 +1930,7 @@
     }
     return '<div class="tabs" role="tablist" aria-label="List">' +
       tab("prebis", "#prebis", "Pre-raid BiS") +
+      tab("balance", "#balance", "Balance") +
       tab("raid", "#raid", "Raid BiS") +
       "</div>";
   }
@@ -2250,6 +2268,243 @@
     }
   }
 
+  function balanceLookup(item, balanceDb, sharedDb) {
+    return lookupRecord(item, balanceDb) || lookupRecord(item, sharedDb);
+  }
+
+  function balanceScoreText(scored) {
+    if (!scored) return '<span class="muted">not scored</span>';
+    return '<span class="state">' + (Math.round(scored.value * 10) / 10) + "</span>";
+  }
+
+  function balanceModel(guide, balanceItemDb, sharedItemDb) {
+    var cfg = typeof PrebisScore === "undefined" ? null : PrebisScore.casterConfig(guide);
+    var balanceDb = indexItems(balanceItemDb);
+    var sharedDb = indexItems(sharedItemDb);
+    var slots = (guide.slots || []).map(function (slot) {
+      function priced(item) {
+        var record = balanceLookup(item, balanceDb, sharedDb);
+        var scored = cfg && typeof PrebisScore !== "undefined" ? PrebisScore.scoreCaster(record, cfg) : null;
+        return { item: item, score: scored ? Math.round(scored.value * 10) / 10 : null };
+      }
+      return {
+        id: slot.id,
+        name: slot.name,
+        pick: priced(slot.pick),
+        alternatives: (slot.alternatives || []).map(priced)
+      };
+    });
+    return { slots: slots, cfg: cfg };
+  }
+
+  function balanceRow(item, owned, index, balanceDb, sharedDb, isPick) {
+    var recordDb = balanceLookup(item, balanceDb, sharedDb) ? balanceDb : sharedDb;
+    var shown = balanceLookup(item, balanceDb, sharedDb);
+    var cfg = page.balanceGuide ? PrebisScore.casterConfig(page.balanceGuide) : null;
+    var scored = shown && cfg ? PrebisScore.scoreCaster(shown, cfg) : null;
+    var equipped = isEquipped(item, index);
+    return (
+      '<div class="row raid' + (isPick ? " pick" : "") + '">' +
+      '<div class="have">' + checkbox(item, owned) + "</div>" +
+      '<div class="name">' + itemLink(item) +
+      (equipped ? '<span class="tag">equipped</span>' : "") +
+      setTag(item, recordDb) + " " + balanceScoreText(scored) + "</div>" +
+      '<div class="where">' + esc(item.where) + '<span class="tag">' + esc(item.cost || "") + "</span></div>" +
+      '<div class="stats">' + statsHtml(item, balanceLookup(item, balanceDb, sharedDb) === lookupRecord(item, balanceDb) && lookupRecord(item, balanceDb) ? balanceDb : sharedDb, null) + "</div></div>"
+    );
+  }
+
+  function balanceStack(item, owned, index, balanceDb, sharedDb) {
+    var primary = lookupRecord(item, balanceDb) ? balanceDb : sharedDb;
+    var shown = balanceLookup(item, balanceDb, sharedDb);
+    var cfg = page.balanceGuide ? PrebisScore.casterConfig(page.balanceGuide) : null;
+    var scored = shown && cfg ? PrebisScore.scoreCaster(shown, cfg) : null;
+    var equipped = isEquipped(item, index);
+    return (
+      '<div class="stack">' +
+      '<div class="stack-top"><div class="stack-name">' + itemLink(item) +
+      (equipped ? '<span class="tag">Equipped</span>' : "") +
+      " " + balanceScoreText(scored) +
+      '</div><div class="stack-check">' + checkbox(item, owned) + "</div></div>" +
+      '<p class="where">' + esc(item.where) + '</p><p class="odds-line"><span class="tag">' + esc(item.cost || "") + "</span></p>" +
+      (item.note ? '<p class="note">' + esc(item.note) + "</p>" : "") +
+      '<p class="stats">' + statsHtml(item, primary, null) + "</p></div>"
+    );
+  }
+
+  function renderBalance(guide, balanceItemDb, sharedItemDb, character, owned) {
+    var model = balanceModel(guide, balanceItemDb, sharedItemDb);
+    var balanceDb = indexItems(balanceItemDb);
+    var sharedDb = indexItems(sharedItemDb);
+    var index = equippedIndex(character);
+    var sameView = app.dataset.view === "balance";
+    var scrollY = rememberScroll(viewKey());
+    app.dataset.view = "balance";
+    document.title = guide.meta && guide.meta.title ? guide.meta.title : "Balance";
+    var got = 0;
+    model.slots.forEach(function (slot) { if (isObtained(slot.pick.item, owned, index)) got += 1; });
+    var rows = model.slots.map(function (slot) {
+      var pick = slot.pick.item;
+      var altRows = slot.alternatives.map(function (alt) {
+        return balanceRow(alt.item, owned, index, balanceDb, sharedDb, false);
+      }).join("");
+      var altCards = slot.alternatives.map(function (alt) {
+        return balanceStack(alt.item, owned, index, balanceDb, sharedDb);
+      }).join("");
+      var desk = '<p class="note">' + esc(pick.note || "") + "</p>" +
+        '<div class="row head raid" aria-hidden="true"><span></span><span>Item</span><span>Source</span><span>Stats</span></div>' +
+        balanceRow(pick, owned, index, balanceDb, sharedDb, true) +
+        (altRows ? '<details class="alts"><summary>' + altCountLabel(slot.alternatives.length) + '</summary><div class="alt-body">' + altRows + "</div></details>" : "");
+      var card = '<article class="card"><div class="card-head"><h3>' + esc(slot.name) + '</h3><div class="card-status">' +
+        checkbox(pick, owned) + "</div></div>" +
+        '<p class="pick-name">' + itemLink(pick) + " " +
+        balanceScoreText(slot.pick.score == null ? null : { value: slot.pick.score }) + "</p>" +
+        '<p class="where">' + esc(pick.where) + '</p><p class="odds-line"><span class="tag">' + esc(pick.cost || "") + "</span></p>" +
+        '<p class="note">' + esc(pick.note || "") + "</p>" +
+        '<p class="stats">' + statsHtml(pick, lookupRecord(pick, balanceDb) ? balanceDb : sharedDb, null) + "</p>" +
+        (altCards ? '<details class="alts"><summary>' + altCountLabel(slot.alternatives.length) + '</summary><div class="alt-body">' + altCards + "</div></details>" : "") +
+        "</article>";
+      return '<details class="slot-group" id="balance-slot-' + esc(slot.id) + '"><summary class="slot-sum"><span class="ss-name">' +
+        esc(slot.name) + '</span><span class="ss-pick">' + esc(pick.item) + " · " + esc(pick.cost || "") + "</span></summary>" +
+        '<section class="slot desk">' + desk + "</section>" +
+        '<div class="cards">' + card + "</div></details>";
+    }).join("");
+    var enchantRows = (guide.enchants || []).map(function (row) {
+      return "<li><strong>" + esc(row.slot) + ".</strong> " + esc(row.enchant) + " (" + esc(row.effect) + "). " +
+        esc(row.cost) + ". " + esc(row.note) + "</li>";
+    }).join("");
+    var weight = guide.scoring && guide.scoring.weights;
+    var weightLine = weight
+      ? "Spell damage " + weight.spell_damage + ", nature damage " + weight.nature_damage +
+        ", arcane damage " + weight.arcane_damage + ", spell hit " + weight.spell_hit_pct +
+        ", 1% spell crit " + weight.spell_crit_pct + ", intellect " + weight.intellect + "."
+      : "";
+    var sources = ((guide.scoring && guide.scoring.sources) || []).map(function (src) {
+      return '<li><a href="' + esc(src.url) + '" target="_blank" rel="noopener noreferrer">' + esc(src.name) + "</a>. " + esc(src.used_for) + "</li>";
+    }).join("");
+    var tier = guide.tier05 || {};
+    var tierSources = (tier.sources || []).map(function (src) {
+      return '<li><a href="' + esc(src.url) + '" target="_blank" rel="noopener noreferrer">' + esc(src.name) + "</a></li>";
+    }).join("");
+    var setLine = (guide.sets || []).map(function (set) {
+      return esc(set.name) + ": " + esc(set.bonus) + ". " + esc(set.note || "");
+    }).join(" ");
+    var openIds = [];
+    if (sameView) app.querySelectorAll("details[id]").forEach(function (node) { if (node.open) openIds.push(node.id); });
+    var firstPaint = !sameView;
+    app.className = "";
+    app.innerHTML =
+      headerHtml("balance", esc(guide.meta.title), got + "/" + model.slots.length, model.slots.length, got, "Balance picks obtained") +
+      shellOpen("balance", BALANCE_NAV) +
+      '<div id="balance-slots"' + paneAttrs("balance-slots") + ">" +
+      '<p class="note">' + esc(guide.meta.summary || "") + "</p>" +
+      '<p class="note">' + esc(guide.meta.total_note || "") + "</p>" +
+      (setLine ? '<p class="note">' + setLine + "</p>" : "") +
+      '<div class="slot-tools"><h2>Slots</h2><span class="tools">' +
+      '<button type="button" class="linkish" id="toggle-slots">Open all</button>' +
+      '<button type="button" class="linkish" id="clear-checks">Clear checkmarks</button></span></div>' +
+      rows + "</div>" +
+      '<section class="block" id="balance-enchants"' + paneAttrs("balance-enchants") + "><h2>Enchants</h2><ul>" +
+      enchantRows + "</ul></section>" +
+      '<section class="block" id="balance-notes"' + paneAttrs("balance-notes") + "><h2>Notes</h2>" +
+      '<p class="note">' + esc(weightLine) + " " + esc((guide.scoring && guide.scoring.note) || "") + "</p>" +
+      "<ul>" + sources + "</ul>" +
+      '<h2>Tier 0.5</h2><p class="note">' + esc(tier.summary || "") + "</p>" +
+      '<p class="note">' + esc(tier.confirmed || "") + "</p>" +
+      '<p class="note">' + esc(tier.unconfirmed || "") + "</p>" +
+      "<ul>" + tierSources + "</ul></section>" +
+      '<p class="foot">Balance checkmarks stay in this browser. They are separate from the Restoration lists. Prices are Normal Horde US auction minimums from AHledger on 11 Dec 2026.</p></div></div>';
+    openIds.forEach(function (id) {
+      var node = document.getElementById(id);
+      if (node) node.open = true;
+    });
+    bindShell({ openPane: firstPaint });
+    app.querySelectorAll('input[type="checkbox"][data-item]').forEach(function (input) {
+      input.addEventListener("change", function () {
+        owned[input.getAttribute("data-item")] = input.checked;
+        saveOwned(owned, BALANCE_STORAGE_KEY);
+        renderBalance(guide, balanceItemDb, sharedItemDb, character, owned);
+      });
+    });
+    var toggle = document.getElementById("toggle-slots");
+    if (toggle) {
+      var slotFolds = app.querySelectorAll("#balance-slots details.slot-group");
+      var syncLabel = function () {
+        var allOpen = Array.prototype.every.call(slotFolds, function (node) { return node.open; });
+        toggle.textContent = allOpen ? "Close all" : "Open all";
+      };
+      slotFolds.forEach(function (node) { node.addEventListener("toggle", syncLabel); });
+      syncLabel();
+      toggle.addEventListener("click", function () {
+        var open = toggle.textContent === "Open all";
+        slotFolds.forEach(function (node) { node.open = open; });
+        syncLabel();
+      });
+    }
+    var clear = document.getElementById("clear-checks");
+    if (clear) {
+      clear.addEventListener("click", function () {
+        Object.keys(owned).forEach(function (key) { delete owned[key]; });
+        saveOwned(owned, BALANCE_STORAGE_KEY);
+        renderBalance(guide, balanceItemDb, sharedItemDb, character, owned);
+      });
+    }
+    applyWide();
+    if (scrollY) window.scrollTo(0, scrollY);
+    else if (firstPaint) {
+      var deepNode = hashId() ? document.getElementById(hashId()) : null;
+      if (deepNode && deepNode.getAttribute("data-pane") !== paneForLocation()) openFromHash(true);
+    }
+  }
+
+  function renderBalanceShell(message) {
+    app.dataset.view = "balance";
+    renderedView = "";
+    app.className = "";
+    document.title = "Balance Druid — affordable set";
+    app.innerHTML =
+      headerHtml("balance", "Balance Druid — affordable set", "", 0, 0, "Balance picks obtained") +
+      shellOpen("balance", BALANCE_NAV) +
+      '<p class="loading">' + esc(message) + "</p></div></div>";
+    bindShell({ scroll: false });
+  }
+
+  function loadBalanceData() {
+    if (page.balanceGuide && page.balanceItems) return Promise.resolve(page);
+    if (!page.balanceLoading) {
+      page.balanceLoading = Promise.all([
+        fetchJson("data/balance.json").then(function (response) {
+          if (!response.ok) throw new Error("Could not load data/balance.json");
+          return response.json();
+        }),
+        fetchJson("data/balance-items.json").then(function (response) {
+          if (!response.ok) throw new Error("Could not load data/balance-items.json");
+          return response.json();
+        })
+      ]).then(function (results) {
+        page.balanceGuide = results[0];
+        page.balanceItems = results[1];
+        return page;
+      });
+    }
+    return page.balanceLoading;
+  }
+
+  function showBalance() {
+    var token = ++viewToken;
+    if (!page.balanceGuide || !page.balanceItems) renderBalanceShell("Loading the Balance list…");
+    loadBalanceData().then(function () {
+      if (token !== viewToken) return;
+      if (!isBalanceHash()) return;
+      renderBalance(page.balanceGuide, page.balanceItems, page.items, page.character, loadOwned(BALANCE_STORAGE_KEY));
+    }).catch(function (err) {
+      if (token !== viewToken) return;
+      if (!isBalanceHash()) return;
+      page.balanceLoading = null;
+      renderBalanceShell(err && err.message ? err.message : "The Balance list failed to load.");
+    });
+  }
+
   function renderRaidShell(message) {
     app.dataset.view = "raid";
     renderedView = "";
@@ -2305,6 +2560,14 @@
   function routeHash() {
     if (!page.guide) return;
     setMenu(false);
+    if (isBalanceHash()) {
+      if (app.dataset.view === "balance" && page.balanceGuide && page.balanceItems && app.querySelector("#panel-balance [data-pane]")) {
+        applyPane({ scroll: true });
+        return;
+      }
+      showBalance();
+      return;
+    }
     if (isRaidHash()) {
       if (app.dataset.view === "raid" && page.raidGuide && page.raidItems && app.querySelector("#panel-raid [data-pane]")) {
         applyPane({ scroll: true });
@@ -2339,6 +2602,10 @@
       model: raidModel,
       storageKey: RAID_STORAGE_KEY,
       prebisStorageKey: STORAGE_KEY
+    };
+    globalThis.PrebisBalance = {
+      model: balanceModel,
+      storageKey: BALANCE_STORAGE_KEY
     };
   }
 

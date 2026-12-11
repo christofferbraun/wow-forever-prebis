@@ -1,0 +1,367 @@
+{
+  "18727": {
+    "name": "Crimson Felt Hat",
+    "quality": "Rare",
+    "item_level": 59,
+    "required_level": 54,
+    "slot": "Head",
+    "armor_type": "Cloth",
+    "armor": 68,
+    "stats": [
+      {"type": "STAMINA", "value": 8},
+      {"type": "INTELLECT", "value": 10},
+      {"type": "SPIRIT", "value": 10},
+      {"type": "SPELL_DAMAGE_DONE", "value": 30}
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/18727",
+    "checked": "2026-12-11"
+  },
+  "20037": {
+    "name": "Arcane Crystal Pendant",
+    "quality": "Rare",
+    "item_level": 52,
+    "required_level": null,
+    "slot": "Neck",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {"type": "INTELLECT", "value": 6},
+      {"type": "SPELL_DAMAGE_DONE", "value": 16}
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/20037",
+    "checked": "2026-12-11"
+  },
+  "23125": {
+    "name": "Chains of the Lich",
+    "quality": "Rare",
+    "item_level": 60,
+    "required_level": 55,
+    "slot": "Neck",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {"type": "SPELL_DAMAGE_DONE", "value": 22}
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/23125",
+    "checked": "2026-12-11"
+  },
+  "11623": {
+    "name": "Spritecaster Cape",
+    "quality": "Rare",
+    "item_level": 52,
+    "required_level": 47,
+    "slot": "Back",
+    "armor_type": "Cloth",
+    "armor": 37,
+    "stats": [
+      {"type": "STAMINA", "value": 5},
+      {"type": "INTELLECT", "value": 6},
+      {"type": "SPIRIT", "value": 6},
+      {"type": "SPELL_DAMAGE_DONE", "value": 14}
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/11623",
+    "checked": "2026-12-11"
+  },
+  "15786": {
+    "name": "Fernpulse Jerkin",
+    "quality": "Uncommon",
+    "item_level": 59,
+    "required_level": null,
+    "slot": "Chest",
+    "armor_type": "Leather",
+    "armor": 152,
+    "stats": [
+      {"type": "STAMINA", "value": 5},
+      {"type": "INTELLECT", "value": 8},
+      {"type": "SPELL_DAMAGE_DONE", "value": 26}
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/15786",
+    "checked": "2026-12-11"
+  },
+  "280057": {
+    "name": "Robes of Dark Summons",
+    "quality": "Rare",
+    "item_level": 59,
+    "required_level": 54,
+    "slot": "Chest",
+    "armor_type": "Cloth",
+    "armor": 84,
+    "stats": [
+      {"type": "STAMINA", "value": 14},
+      {"type": "SPELL_HIT", "value": 1.8},
+      {"type": "SPELL_DAMAGE_DONE", "value": 21}
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/280057",
+    "checked": "2026-12-11"
+  },
+  "254123": {
+    "name": "Runecloth Cuffs",
+    "quality": "Uncommon",
+    "item_level": 57,
+    "required_level": 52,
+    "slot": "Wrist",
+    "armor_type": "Cloth",
+    "armor": 32,
+    "stats": [
+      {"type": "INTELLECT", "value": 10},
+      {"type": "SPELL_DAMAGE_DONE", "value": 11}
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/254123",
+    "checked": "2026-12-11"
+  },
+  "13253": {
+    "name": "Hands of Power",
+    "quality": "Rare",
+    "item_level": 60,
+    "required_level": 55,
+    "slot": "Hands",
+    "armor_type": "Cloth",
+    "armor": 53,
+    "stats": [
+      {"type": "INTELLECT", "value": 9},
+      {"type": "SPIRIT", "value": 8},
+      {"type": "SPELL_DAMAGE_DONE", "value": 23}
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13253",
+    "checked": "2026-12-11"
+  },
+  "17721": {
+    "name": "Gloves of the Greatfather",
+    "quality": "Uncommon",
+    "item_level": 38,
+    "required_level": 33,
+    "slot": "Hands",
+    "armor_type": "Leather",
+    "armor": 66,
+    "stats": [
+      {"type": "SPELL_DAMAGE_DONE", "value": 24},
+      {"type": "NATURE_SPELL_DAMAGE", "value": 10}
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/17721",
+    "checked": "2026-12-11"
+  },
+  "11662": {
+    "name": "Ban'thok Sash",
+    "quality": "Rare",
+    "item_level": 54,
+    "required_level": 49,
+    "slot": "Waist",
+    "armor_type": "Cloth",
+    "armor": 43,
+    "stats": [
+      {"type": "STAMINA", "value": 10},
+      {"type": "INTELLECT", "value": 10},
+      {"type": "SPELL_HIT", "value": 1},
+      {"type": "SPELL_DAMAGE_DONE", "value": 12}
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/11662",
+    "checked": "2026-12-11"
+  },
+  "18504": {
+    "name": "Girdle of Insight",
+    "quality": "Rare",
+    "item_level": 62,
+    "required_level": 57,
+    "slot": "Waist",
+    "armor_type": "Leather",
+    "armor": 98,
+    "stats": [
+      {"type": "STAMINA", "value": 9},
+      {"type": "INTELLECT", "value": 23},
+      {"type": "SPELL_DAMAGE_DONE", "value": 15}
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/18504",
+    "checked": "2026-12-11"
+  },
+  "13170": {
+    "name": "Skyshroud Leggings",
+    "quality": "Rare",
+    "item_level": 60,
+    "required_level": 55,
+    "slot": "Legs",
+    "armor_type": "Cloth",
+    "armor": 75,
+    "stats": [
+      {"type": "STAMINA", "value": 11},
+      {"type": "INTELLECT", "value": 12},
+      {"type": "SPELL_DAMAGE_DONE", "value": 30}
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13170",
+    "checked": "2026-12-11"
+  },
+  "18322": {
+    "name": "Waterspout Boots",
+    "quality": "Rare",
+    "item_level": 58,
+    "required_level": 53,
+    "slot": "Feet",
+    "armor_type": "Leather",
+    "armor": 114,
+    "stats": [
+      {"type": "INTELLECT", "value": 8},
+      {"type": "SPIRIT", "value": 9},
+      {"type": "SPELL_DAMAGE_DONE", "value": 22}
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/18322",
+    "checked": "2026-12-11"
+  },
+  "11822": {
+    "name": "Omnicast Boots",
+    "quality": "Rare",
+    "item_level": 59,
+    "required_level": 54,
+    "slot": "Feet",
+    "armor_type": "Cloth",
+    "armor": 58,
+    "stats": [
+      {"type": "STAMINA", "value": 8},
+      {"type": "INTELLECT", "value": 12},
+      {"type": "SPELL_DAMAGE_DONE", "value": 20}
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/11822",
+    "checked": "2026-12-11"
+  },
+  "12545": {
+    "name": "Eye of Orgrimmar",
+    "quality": "Rare",
+    "item_level": 60,
+    "required_level": null,
+    "slot": "Finger",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {"type": "INTELLECT", "value": 7},
+      {"type": "SPELL_DAMAGE_DONE", "value": 18}
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/12545",
+    "checked": "2026-12-11"
+  },
+  "12930": {
+    "name": "Briarwood Reed",
+    "quality": "Rare",
+    "item_level": 60,
+    "required_level": 55,
+    "slot": "Trinket",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {"type": "SPELL_DAMAGE_DONE", "value": 15}
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/12930",
+    "checked": "2026-12-11"
+  },
+  "13968": {
+    "name": "Eye of the Beast",
+    "quality": "Rare",
+    "item_level": 63,
+    "required_level": null,
+    "slot": "Trinket",
+    "armor_type": null,
+    "armor": null,
+    "stats": [],
+    "effects": [
+      "Equip: Improves your chance to get a Critical Strike with Spells by 1.0%."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13968",
+    "checked": "2026-12-11"
+  },
+  "11904": {
+    "name": "Spirit of Aquementas",
+    "quality": "Rare",
+    "item_level": 56,
+    "required_level": null,
+    "slot": "Off Hand",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {"type": "SPELL_DAMAGE_DONE", "value": 21}
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/11904",
+    "checked": "2026-12-11"
+  },
+  "18316": {
+    "name": "Obsidian Bauble",
+    "quality": "Rare",
+    "item_level": 58,
+    "required_level": 53,
+    "slot": "Off Hand",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {"type": "INTELLECT", "value": 9},
+      {"type": "CRIT", "value": 0.5},
+      {"type": "SPELL_DAMAGE_DONE", "value": 15}
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/18316",
+    "checked": "2026-12-11"
+  },
+  "23197": {
+    "name": "Idol of the Moon",
+    "quality": "Rare",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Relic",
+    "armor_type": "Idol",
+    "armor": null,
+    "stats": [],
+    "effects": [
+      "Equip: Increases the damage of your Moonfire spell by up to 33."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/23197",
+    "checked": "2026-12-11"
+  },
+  "272430": {
+    "name": "Swarming Idol",
+    "quality": "Rare",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Relic",
+    "armor_type": "Idol",
+    "armor": null,
+    "stats": [],
+    "effects": [
+      "Equip: Increases the duration of your Insect Swarm ability by 2 sec."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/272430",
+    "checked": "2026-12-11"
+  }
+}

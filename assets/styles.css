@@ -692,6 +692,7 @@ details > summary::-webkit-details-marker { display: none; }
   color: var(--text);
   border-bottom-color: var(--accent);
 }
+#tab-balance[aria-selected="true"] { border-bottom-color: var(--sky); }
 #tab-raid[aria-selected="true"] { border-bottom-color: var(--leaf); }
 .tabs a:hover { color: var(--text); }
 

@@ -175,5 +175,89 @@ var PrebisScore = (function () {
     return { value: value, estimate: estimate };
   }
 
-  return { config: config, score: score, bonusValue: bonusValue };
+  // Caster DPS for the Balance list. Restoration score() and config() are unchanged.
+  // Spell power on a "damage and healing" line counts in full. Healing-only stats do not.
+  // A line this model cannot price makes the item unscored, same as the Restoration scorer.
+  function casterConfig(guide) {
+    var s = guide && guide.scoring;
+    if (!s || !s.weights || s.weights.spell_damage == null) return null;
+    var w = s.weights;
+    return {
+      spellDamage: num(w.spell_damage),
+      natureDamage: num(w.nature_damage),
+      arcaneDamage: num(w.arcane_damage),
+      spellHit: num(w.spell_hit_pct),
+      spellCrit: num(w.spell_crit_pct),
+      intellect: num(w.intellect)
+    };
+  }
+
+  function absorbCasterStat(t, type, value) {
+    var kind = String(type || "").toUpperCase();
+    if (!value) return;
+    if (kind === "INTELLECT") t.int += value;
+    else if (kind.indexOf("NATURE") !== -1 && kind.indexOf("DAMAGE") !== -1) t.nature += value;
+    else if (kind.indexOf("ARCANE") !== -1 && kind.indexOf("DAMAGE") !== -1) t.arcane += value;
+    else if (kind.indexOf("SPELL_DAMAGE") !== -1 || kind === "SPELL_POWER") t.spell += value;
+    else if (kind.indexOf("HIT") !== -1) t.hit += value;
+    else if (kind.indexOf("CRIT") !== -1) t.crit += value;
+  }
+
+  function absorbCasterEffect(t, text) {
+    var line = String(text || "");
+    var lower = line.toLowerCase();
+    var m;
+    if (!lower.trim()) return;
+    if (/^\s*use:/i.test(line)) return;
+    if ((m = /critical strike[^.%]*?by (\d+(?:\.\d+)?)%/i.exec(line))) {
+      t.crit += num(m[1]);
+      return;
+    }
+    if ((m = /chance to hit[^.%]*?by (\d+(?:\.\d+)?)%/i.exec(line))) {
+      t.hit += num(m[1]);
+      return;
+    }
+    if ((m = /nature spells and effects by up to (\d+)/i.exec(line))) {
+      t.nature += num(m[1]);
+      return;
+    }
+    if ((m = /arcane spells and effects by up to (\d+)/i.exec(line))) {
+      t.arcane += num(m[1]);
+      return;
+    }
+    if ((m = /healing done by up to (\d+) and damage done by up to (\d+)/i.exec(line))) {
+      t.spell += num(m[2]);
+      return;
+    }
+    if ((m = /damage and healing[^0-9]*by up to (\d+)/i.exec(line))) {
+      t.spell += num(m[1]);
+      return;
+    }
+    if (/moonfire|insect swarm|starfire|\bwrath\b|faerie fire|entangling/i.test(line)) {
+      t.unscored = true;
+      return;
+    }
+    if (/unable to be tracked|magical resistance|damage done to demons/i.test(line)) return;
+    t.unscored = true;
+  }
+
+  function scoreCaster(record, cfg) {
+    if (!record || !cfg) return null;
+    var t = { spell: 0, nature: 0, arcane: 0, hit: 0, crit: 0, int: 0, unscored: false };
+    (record.stats || []).forEach(function (stat) {
+      absorbCasterStat(t, stat && stat.type, num(stat && stat.value));
+    });
+    (record.effects || []).forEach(function (effect) {
+      String(effect || "")
+        .split(/\.\s+(?=(?:Equip|Use):)/)
+        .forEach(function (part) { absorbCasterEffect(t, part); });
+    });
+    if (t.unscored) return null;
+    var value = t.spell * cfg.spellDamage + t.nature * cfg.natureDamage + t.arcane * cfg.arcaneDamage +
+      t.hit * cfg.spellHit + t.crit * cfg.spellCrit + t.int * cfg.intellect;
+    if (!(value > 0)) return null;
+    return { value: value, estimate: false };
+  }
+
+  return { config: config, score: score, bonusValue: bonusValue, casterConfig: casterConfig, scoreCaster: scoreCaster };
 })();

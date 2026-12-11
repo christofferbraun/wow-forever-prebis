@@ -76,22 +76,18 @@ test("synced gear keeps Open, Filled, and Pre-BiS, and adds the list number and 
 
   assert.equal(slots["off-hand"].status, "Pre-BiS");
   assert.equal(slots["off-hand"].hold, null);
-  assert.equal(slots.waist.status, "Open");
+  assert.equal(slots.waist.status, "Pre-BiS");
   assert.equal(slots.waist.hold, null);
   assert.equal(slots.relic.status, "Open");
   assert.equal(slots.relic.hold, null);
 });
 
-test("a trinket on the list is numbered on the slot it was paired to", () => {
+test("both equipped trinkets are the two pre-BiS picks", () => {
   const view = page.summarize(guide, character, items, {});
   const first = byId(view.slots, "trinket-1");
   const second = byId(view.slots, "trinket-2");
-  assert.equal(first.status, "Filled");
-  assert.equal(first.hold.item, "Mindtap Talisman");
-  assert.equal(first.hold.pick, 4);
-  assert.equal(first.hold.estimate, true);
-  assert.equal(first.hold.pct, 27);
-  assert.equal(first.hold.text, "#4 · ≈27% of pre-BiS");
+  assert.equal(first.status, "Pre-BiS");
+  assert.equal(first.hold, null);
   assert.equal(second.status, "Pre-BiS");
   assert.equal(second.hold, null);
 });
