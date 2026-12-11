@@ -14,7 +14,11 @@ A **Raid BiS** tab, opened with `#raid`, is a separate Restoration list. It read
 
 ## Sync
 
-`.github/workflows/sync-character.yml` uses the repo secrets `BLIZZARD_CLIENT_ID` and `BLIZZARD_CLIENT_SECRET` and never prints them. If the secrets are missing, the script logs that and exits successfully. It runs at minute 17 of every hour and on demand, and commits `data/character.json` only when level, gear, enchants, or specs change. Each equipped item records `enchant` from the equipment payload's `enchantments` array (`id`, `name`, and the tooltip line), or `null` when that item has none. It does not fetch item stats. Blizzard updates equipped gear on logout.
+`.github/workflows/sync-character.yml` uses the repo secrets `BLIZZARD_CLIENT_ID` and `BLIZZARD_CLIENT_SECRET` and never prints them. If the secrets are missing, the script logs that and exits successfully. It checks about once an hour and commits `data/character.json` only when level, gear, enchants, or specs change. GitHub's scheduler starts this public repo a couple of times a day, so a finished check queues the next one with `workflow_dispatch` an hour later. The `17 * * * *` cron stays as the backup that starts that chain again. The commit is `Christoffer Braun <chrisbraun99@gmail.com>`.
+
+Trinkets are compared as a pair, with `assets/score.js` and the Dec 1 weights, because the two slots can swap. When the equipped pair scores lower than the pair already in `data/character.json`, or the site cannot show that it is as good (a ??% trinket), those slots stay as recorded. Every other slot, including enchants, follows the profile.
+
+Each equipped item records `enchant` from the equipment payload's `enchantments` array (`id`, `name`, and the tooltip line), or `null` when that item has none. It does not fetch item stats. Blizzard updates equipped gear on logout.
 
 Item stats are not synced by the hourly workflow. `node scripts/refresh.mjs` checks the guide's sources, fills missing Forever item stats, and re-scores the list. It does not run in GitHub Actions: a scheduled commit would be authored by the Actions bot, and commits in this repo stay `Christoffer Braun <chrisbraun99@gmail.com>`. Run it locally. See `scripts/README.md`. Rules for the item rows are in `data/README.md`.
 

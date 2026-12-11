@@ -8,6 +8,12 @@ The file is rewritten only when level, equipped gear, enchants, or specs
 differ from the copy already on disk. synced_at and last_login alone do not
 count.
 
+Trinkets are a pair. The two slots can swap, so they are scored together with
+assets/score.js, data/prebis.json, and data/items.json. When the equipped pair
+scores lower than the pair already recorded, or the site cannot show that the
+new pair is as good, the recorded trinkets stay. Every other slot, including
+enchants, follows the profile.
+
 Enchant data is the equipment payload's enchantments array: display_string,
 enchantment_id, and source_item.name. That is the field the guild tracker
 shows when an item tooltip says "Enchanted: …". Unenchanted items omit it.
@@ -16,12 +22,16 @@ shows when an item tooltip says "Enchanted: …". Unenchanted items omit it.
 from __future__ import annotations
 
 import base64
+import copy
 import json
 import os
+import shutil
+import subprocess
 import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -58,6 +68,60 @@ SLOT_ORDER = [
     "OFF_HAND",
     "RANGED",
 ]
+
+TRINKET_SLOTS = ("TRINKET_1", "TRINKET_2")
+
+# Asks assets/score.js, the same function the page uses. A null value is the
+# page's ??%: no items.json row, an effect the model cannot price, or a total
+# that is not positive. SCORE_ROOT is the repo root. Optional request.records
+# overrides items.json for tests and is keyed by item id.
+SCORE_PROGRAM = r"""
+import fs from "node:fs";
+import vm from "node:vm";
+
+const root = process.env.SCORE_ROOT;
+const context = vm.createContext({});
+vm.runInContext(fs.readFileSync(root + "/assets/score.js", "utf8"), context);
+const scoreApi = context.PrebisScore;
+const guide = JSON.parse(fs.readFileSync(root + "/data/prebis.json", "utf8"));
+const items = JSON.parse(fs.readFileSync(root + "/data/items.json", "utf8"));
+const cfg = scoreApi.config(guide);
+
+function norm(name) {
+  return String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+const byName = new Map();
+for (const record of Object.values(items)) {
+  if (record && record.name) byName.set(norm(record.name), record);
+}
+
+const request = JSON.parse(fs.readFileSync(0, "utf8"));
+const extra = request.records || {};
+const extraByName = new Map();
+for (const record of Object.values(extra)) {
+  if (record && record.name) extraByName.set(norm(record.name), record);
+}
+
+function lookup(entry) {
+  const id = entry.item_id == null ? null : String(entry.item_id);
+  if (id && Object.prototype.hasOwnProperty.call(extra, id)) return extra[id];
+  if (id && Object.prototype.hasOwnProperty.call(items, id)) return items[id];
+  const name = norm(entry.name);
+  if (name && extraByName.has(name)) return extraByName.get(name);
+  if (name && byName.has(name)) return byName.get(name);
+  return null;
+}
+
+const results = (request.entries || []).map((entry) => {
+  const scored = scoreApi.score(lookup(entry), cfg);
+  return {
+    value: scored ? scored.value : null,
+    estimate: scored ? !!scored.estimate : false,
+  };
+});
+process.stdout.write(JSON.stringify({ results }));
+"""
 
 
 def log(message: str) -> None:
@@ -244,6 +308,195 @@ def write_document(document: dict) -> None:
     )
 
 
+def trinket_entries(document: dict | None) -> list[dict]:
+    if not document:
+        return []
+    rows = []
+    for entry in document.get("equipped") or []:
+        if isinstance(entry, dict) and entry.get("slot") in TRINKET_SLOTS:
+            rows.append(entry)
+    return rows
+
+
+def trinket_key(entry: dict) -> tuple:
+    """Identity for pairing slots. The same item in either trinket slot is one item."""
+    item_id = entry.get("item_id")
+    if isinstance(item_id, int) and not isinstance(item_id, bool):
+        return ("id", item_id)
+    name = " ".join(str(entry.get("name") or "").split()).casefold()
+    return ("name", name)
+
+
+def _sort_equipped(rows: list[dict]) -> list[dict]:
+    order = {slot: index for index, slot in enumerate(SLOT_ORDER)}
+    rows.sort(key=lambda row: (order.get(row.get("slot"), len(order)), str(row.get("slot"))))
+    return rows
+
+
+def with_trinkets(document: dict, trinkets: list[dict]) -> dict:
+    """Copy of document whose trinket slots are exactly the recorded rows."""
+    equipped = [
+        entry
+        for entry in document.get("equipped") or []
+        if not (isinstance(entry, dict) and entry.get("slot") in TRINKET_SLOTS)
+    ]
+    equipped.extend(copy.deepcopy(trinkets))
+    updated = dict(document)
+    updated["equipped"] = _sort_equipped(equipped)
+    return updated
+
+
+def _same_trinkets(old: list[dict], new: list[dict]) -> bool:
+    return Counter(trinket_key(entry) for entry in old) == Counter(trinket_key(entry) for entry in new)
+
+
+def _pair_verdict(
+    old: list[dict],
+    new: list[dict],
+    scores: dict[tuple, tuple[float | None, bool]],
+) -> str:
+    """'replace', 'lower', or 'unscored'.
+
+    Shared items cancel, including a trinket the site cannot score. Empty
+    slots score 0. The equipped pair is recorded when every trinket that
+    would change has a number and the new sum is at least the old sum.
+    """
+    old_counts = Counter(trinket_key(entry) for entry in old)
+    new_counts = Counter(trinket_key(entry) for entry in new)
+    shared = old_counts & new_counts
+    old_left = list((old_counts - shared).elements())
+    new_left = list((new_counts - shared).elements())
+    slot_count = max(2, len(old), len(new))
+    slots_left = slot_count - sum(shared.values())
+    old_left.extend([None] * (slots_left - len(old_left)))
+    new_left.extend([None] * (slots_left - len(new_left)))
+
+    def value(key: tuple | None) -> float | None:
+        if key is None:
+            return 0.0
+        return scores[key][0]
+
+    old_vals = [value(key) for key in old_left]
+    new_vals = [value(key) for key in new_left]
+    if any(item is None for item in old_vals + new_vals):
+        return "unscored"
+    if sum(new_vals) >= sum(old_vals):
+        return "replace"
+    return "lower"
+
+
+def _format_value(scored: tuple[float | None, bool] | None) -> str:
+    if not scored or scored[0] is None:
+        return "??%"
+    text = f"{scored[0]:.1f}"
+    return f"≈{text}" if scored[1] else text
+
+
+def _format_pair(entries: list[dict], scores: dict[tuple, tuple[float | None, bool]]) -> str:
+    if not entries:
+        return "none"
+    parts = []
+    for entry in entries:
+        shown = _format_value(scores.get(trinket_key(entry)))
+        parts.append(f"{entry.get('slot')} {entry.get('name')} ({shown})")
+    return ", ".join(parts)
+
+
+def _decision_message(
+    verdict: str,
+    old: list[dict],
+    new: list[dict],
+    scores: dict[tuple, tuple[float | None, bool]],
+) -> str:
+    recorded = _format_pair(old, scores)
+    equipped = _format_pair(new, scores)
+    if verdict == "replace":
+        return f"Recording equipped trinkets. Recorded: {recorded}. Equipped: {equipped}."
+    if verdict == "unscored":
+        return (
+            "Keeping recorded trinkets because the equipped pair is not clearly as good. "
+            "A trinket the site shows as ??% stays recorded unless the new pair is clearly not worse. "
+            f"Recorded: {recorded}. Equipped: {equipped}."
+        )
+    return (
+        "Keeping recorded trinkets because the equipped pair scores lower. "
+        f"Recorded: {recorded}. Equipped: {equipped}."
+    )
+
+
+def score_with_node(
+    entries: list[dict],
+    records: dict | None = None,
+) -> dict[tuple, tuple[float | None, bool]]:
+    """Score rows with the site's score.js. Value None means the page shows ??%."""
+    if not entries:
+        return {}
+    node = shutil.which("node")
+    if not node:
+        raise RuntimeError("node is not installed; trinkets cannot be scored")
+    payload = {"entries": [{"item_id": entry.get("item_id"), "name": entry.get("name")} for entry in entries]}
+    if records:
+        payload["records"] = records
+    env = {"PATH": os.environ.get("PATH", ""), "SCORE_ROOT": str(ROOT)}
+    try:
+        completed = subprocess.run(
+            [node, "--input-type=module", "-e", SCORE_PROGRAM],
+            input=json.dumps(payload),
+            capture_output=True,
+            text=True,
+            timeout=60,
+            check=False,
+            env=env,
+            cwd=ROOT,
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise RuntimeError(f"trinket scorer did not finish: {exc}") from exc
+    if completed.returncode != 0:
+        detail = (completed.stderr or completed.stdout or "").strip()[:300]
+        raise RuntimeError(f"trinket scorer exited {completed.returncode}: {detail}")
+    try:
+        parsed = json.loads(completed.stdout)
+        results = parsed["results"]
+    except (json.JSONDecodeError, KeyError, TypeError) as exc:
+        raise RuntimeError("trinket scorer returned unexpected output") from exc
+    if not isinstance(results, list) or len(results) != len(entries):
+        raise RuntimeError("trinket scorer returned the wrong number of rows")
+    scored: dict[tuple, tuple[float | None, bool]] = {}
+    for entry, result in zip(entries, results):
+        if not isinstance(result, dict):
+            raise RuntimeError("trinket scorer returned a row that is not an object")
+        value = result.get("value")
+        if value is not None:
+            value = float(value)
+        scored[trinket_key(entry)] = (value, bool(result.get("estimate")))
+    return scored
+
+
+def resolve_document(existing: dict | None, document: dict, score_entries) -> tuple[dict, str]:
+    """Apply the trinket rule. score_entries(rows) -> key to (value, estimate).
+
+    value None is unscorable. A raised exception keeps the recorded trinkets.
+    """
+    old = trinket_entries(existing)
+    new = trinket_entries(document)
+    if not old:
+        return document, "No trinkets were recorded; recording the equipped pair."
+    if _same_trinkets(old, new):
+        return document, "Equipped trinkets match the recorded pair; recording the profile copy."
+    try:
+        scores = score_entries(old + new)
+        verdict = _pair_verdict(old, new, scores)
+    except Exception as exc:  # noqa: BLE001 — a scoring failure must not drop recorded trinkets
+        return with_trinkets(document, old), (
+            "Keeping recorded trinkets because they could not be scored against the equipped pair "
+            f"({exc})."
+        )
+    message = _decision_message(verdict, old, new, scores)
+    if verdict == "replace":
+        return document, message
+    return with_trinkets(document, old), message
+
+
 def main() -> int:
     checked = utc_now()
     client_id = os.environ.get("BLIZZARD_CLIENT_ID", "").strip()
@@ -268,6 +521,8 @@ def main() -> int:
 
     document = build_document(profile, equipment, specializations, checked)
     existing = load_existing()
+    document, trinket_note = resolve_document(existing, document, score_with_node)
+    log(trinket_note)
     if snapshot(existing) == snapshot(document):
         log(
             "No change in level, gear, enchants, or specs. "

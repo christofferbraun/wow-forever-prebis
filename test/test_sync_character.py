@@ -109,5 +109,288 @@ class EnchantFromTests(unittest.TestCase):
         self.assertEqual(sync.snapshot(with_enchant), sync.snapshot(later))
 
 
+def row(slot, item_id, name, enchant=None):
+    return {
+        "slot": slot,
+        "item_id": item_id,
+        "name": name,
+        "quality": "RARE",
+        "enchant": enchant,
+    }
+
+
+def document(rows):
+    return {"level": 60, "specs": [], "equipped": rows, "synced_at": "old", "last_login": 1}
+
+
+def scores_for(table):
+    def score_entries(_rows):
+        return table
+
+    return score_entries
+
+
+class TrinketRuleTests(unittest.TestCase):
+    def test_a_lower_pair_keeps_recorded_trinkets_and_still_updates_other_slots(self):
+        enchant = {"id": 1893, "name": "Enchant Chest - Major Intellect", "display": "Enchanted: Intellect +10"}
+        old = document(
+            [
+                row("CHEST", 13346, "Robes of the Exalted", enchant),
+                row("TRINKET_1", 1, "Healing One"),
+                row("TRINKET_2", 2, "Healing Two"),
+                row("MAIN_HAND", 18311, "Quel'dorai Channeling Rod"),
+            ]
+        )
+        new = document(
+            [
+                row("MAIN_HAND", 18491, "Lorespinner"),
+                row("OFF_HAND", 15805, "Penelope's Rose"),
+                row("TRINKET_1", 3, "The Desert Rose"),
+                row("TRINKET_2", 4, "Carrot on a Stick"),
+                row("CHEST", 13346, "Robes of the Exalted", enchant),
+                row("SHIRT", 9, "Shirt"),
+            ]
+        )
+        new["synced_at"] = "new"
+        table = {
+            ("id", 1): (30.0, False),
+            ("id", 2): (30.0, False),
+            ("id", 3): (1.0, False),
+            ("id", 4): (1.0, False),
+        }
+        resolved, note = sync.resolve_document(old, new, scores_for(table))
+        by_slot = {entry["slot"]: entry for entry in resolved["equipped"]}
+        self.assertEqual(by_slot["MAIN_HAND"]["name"], "Lorespinner")
+        self.assertEqual(by_slot["OFF_HAND"]["name"], "Penelope's Rose")
+        self.assertEqual(by_slot["TRINKET_1"]["name"], "Healing One")
+        self.assertEqual(by_slot["TRINKET_2"]["name"], "Healing Two")
+        self.assertEqual(by_slot["CHEST"]["enchant"], enchant)
+        self.assertEqual(by_slot["SHIRT"]["name"], "Shirt")
+        self.assertEqual([entry["slot"] for entry in resolved["equipped"]], ["CHEST", "TRINKET_1", "TRINKET_2", "MAIN_HAND", "OFF_HAND", "SHIRT"])
+        self.assertIn("scores lower", note)
+        self.assertEqual(sync.snapshot(resolved)["equipped"][1]["name"], "Healing One")
+
+    def test_a_higher_pair_sum_replaces_both_slots_even_when_one_slot_is_lower(self):
+        old = document([row("TRINKET_1", 1, "Thirty"), row("TRINKET_2", 2, "Thirty Two")])
+        new = document(
+            [
+                row("TRINKET_1", 3, "Fifty", {"id": 1, "name": "Oil", "display": "Enchanted: Minor Mana Oil"}),
+                row("TRINKET_2", 4, "Fifteen"),
+            ]
+        )
+        table = {
+            ("id", 1): (30.0, False),
+            ("id", 2): (30.0, False),
+            ("id", 3): (50.0, False),
+            ("id", 4): (15.0, False),
+        }
+        resolved, note = sync.resolve_document(old, new, scores_for(table))
+        by_slot = {entry["slot"]: entry for entry in resolved["equipped"]}
+        self.assertEqual(by_slot["TRINKET_1"]["name"], "Fifty")
+        self.assertEqual(by_slot["TRINKET_1"]["enchant"]["name"], "Oil")
+        self.assertEqual(by_slot["TRINKET_2"]["name"], "Fifteen")
+        self.assertIn("Recording equipped", note)
+
+    def test_an_equal_pair_sum_records_the_equipped_copy(self):
+        old = document([row("TRINKET_1", 1, "Ten"), row("TRINKET_2", 2, "Ten Two")])
+        new = document([row("TRINKET_1", 3, "Fifteen"), row("TRINKET_2", 4, "Five")])
+        table = {
+            ("id", 1): (10.0, False),
+            ("id", 2): (10.0, False),
+            ("id", 3): (15.0, False),
+            ("id", 4): (5.0, False),
+        }
+        resolved, _note = sync.resolve_document(old, new, scores_for(table))
+        by_slot = {entry["slot"]: entry for entry in resolved["equipped"]}
+        self.assertEqual(by_slot["TRINKET_1"]["name"], "Fifteen")
+        self.assertEqual(by_slot["TRINKET_2"]["name"], "Five")
+
+    def test_the_same_items_record_a_slot_swap_and_a_new_enchant_without_scoring(self):
+        enchant = {"id": 2624, "name": "Minor Mana Oil", "display": "Enchanted: Minor Mana Oil"}
+        old = document([row("TRINKET_1", 1, "Alpha"), row("TRINKET_2", 2, "Beta")])
+        new = document([row("TRINKET_1", 2, "Beta"), row("TRINKET_2", 1, "Alpha", enchant)])
+
+        def explode(_rows):
+            raise AssertionError("identical trinkets do not need a score")
+
+        resolved, note = sync.resolve_document(old, new, explode)
+        by_slot = {entry["slot"]: entry for entry in resolved["equipped"]}
+        self.assertEqual(by_slot["TRINKET_1"]["name"], "Beta")
+        self.assertEqual(by_slot["TRINKET_2"]["enchant"], enchant)
+        self.assertIn("match the recorded pair", note)
+
+    def test_an_unscored_new_trinket_keeps_the_recorded_pair_even_if_the_other_is_better(self):
+        old = document([row("TRINKET_1", 1, "Ten"), row("TRINKET_2", 2, "Ten Two")])
+        new = document([row("TRINKET_1", 3, "Hundred"), row("TRINKET_2", 4, "Unknown")])
+        table = {
+            ("id", 1): (10.0, False),
+            ("id", 2): (10.0, False),
+            ("id", 3): (100.0, False),
+            ("id", 4): (None, False),
+        }
+        resolved, note = sync.resolve_document(old, new, scores_for(table))
+        by_slot = {entry["slot"]: entry for entry in resolved["equipped"]}
+        self.assertEqual(by_slot["TRINKET_1"]["name"], "Ten")
+        self.assertEqual(by_slot["TRINKET_2"]["name"], "Ten Two")
+        self.assertIn("??%", note)
+        self.assertIn("Unknown (??%)", note)
+
+    def test_a_shared_unscored_trinket_does_not_block_a_better_second_slot(self):
+        old = document([row("TRINKET_1", 1, "Unknown"), row("TRINKET_2", 2, "Mindtap")])
+        new = document([row("TRINKET_2", 1, "Unknown"), row("TRINKET_1", 3, "Second Wind")])
+        table = {
+            ("id", 1): (None, False),
+            ("id", 2): (24.1, True),
+            ("id", 3): (26.4, True),
+        }
+        resolved, note = sync.resolve_document(old, new, scores_for(table))
+        by_slot = {entry["slot"]: entry for entry in resolved["equipped"]}
+        self.assertEqual(by_slot["TRINKET_1"]["name"], "Second Wind")
+        self.assertEqual(by_slot["TRINKET_2"]["name"], "Unknown")
+        self.assertIn("Recording equipped", note)
+
+    def test_replacing_an_unscored_recorded_trinket_is_not_clearly_as_good(self):
+        old = document([row("TRINKET_1", 1, "Unknown Old"), row("TRINKET_2", 2, "Mindtap")])
+        new = document([row("TRINKET_1", 3, "Unknown New"), row("TRINKET_2", 4, "Big")])
+        table = {
+            ("id", 1): (None, False),
+            ("id", 2): (24.1, True),
+            ("id", 3): (None, False),
+            ("id", 4): (80.0, False),
+        }
+        resolved, note = sync.resolve_document(old, new, scores_for(table))
+        by_slot = {entry["slot"]: entry for entry in resolved["equipped"]}
+        self.assertEqual(by_slot["TRINKET_1"]["name"], "Unknown Old")
+        self.assertEqual(by_slot["TRINKET_2"]["name"], "Mindtap")
+        self.assertIn("not clearly as good", note)
+
+    def test_dropping_a_scored_trinket_for_an_empty_slot_keeps_it(self):
+        old = document([row("TRINKET_1", 1, "Mindtap"), row("TRINKET_2", 2, "Second")])
+        new = document([row("TRINKET_1", 1, "Mindtap")])
+        table = {("id", 1): (24.1, True), ("id", 2): (26.4, True)}
+        resolved, note = sync.resolve_document(old, new, scores_for(table))
+        slots = [entry["slot"] for entry in resolved["equipped"]]
+        self.assertEqual(slots, ["TRINKET_1", "TRINKET_2"])
+        self.assertIn("scores lower", note)
+
+    def test_no_recorded_trinkets_accepts_an_unscored_pair_without_scoring(self):
+        old = document([row("MAIN_HAND", 1, "Staff")])
+        new = document([row("MAIN_HAND", 1, "Staff"), row("TRINKET_1", 9, "Carrot on a Stick")])
+
+        def explode(_rows):
+            raise AssertionError("an empty trinket pair is not protected")
+
+        resolved, note = sync.resolve_document(old, new, explode)
+        by_slot = {entry["slot"]: entry for entry in resolved["equipped"]}
+        self.assertEqual(by_slot["TRINKET_1"]["name"], "Carrot on a Stick")
+        self.assertIn("No trinkets were recorded", note)
+
+    def test_a_scoring_failure_keeps_recorded_trinkets_and_updates_other_slots(self):
+        old = document([row("TRINKET_1", 1, "Keep"), row("MAIN_HAND", 1, "Old")])
+        new = document([row("TRINKET_1", 2, "New"), row("MAIN_HAND", 3, "New Weapon")])
+
+        def explode(_rows):
+            raise RuntimeError("node missing")
+
+        resolved, note = sync.resolve_document(old, new, explode)
+        by_slot = {entry["slot"]: entry for entry in resolved["equipped"]}
+        self.assertEqual(by_slot["TRINKET_1"]["name"], "Keep")
+        self.assertEqual(by_slot["MAIN_HAND"]["name"], "New Weapon")
+        self.assertIn("node missing", note)
+
+    def test_names_match_when_the_profile_has_no_item_id(self):
+        old = document([row("TRINKET_1", None, "Mindtap Talisman"), row("TRINKET_2", None, "Second Wind")])
+        new = document([row("TRINKET_1", None, "second   wind"), row("TRINKET_2", None, "Mindtap Talisman")])
+        resolved, note = sync.resolve_document(old, new, lambda _rows: (_ for _ in ()).throw(AssertionError("same names")))
+        by_slot = {entry["slot"]: entry for entry in resolved["equipped"]}
+        self.assertEqual(by_slot["TRINKET_1"]["name"], "second   wind")
+        self.assertIn("match the recorded pair", note)
+
+
+class SiteTrinketScoreTests(unittest.TestCase):
+    def test_mindtap_and_the_travel_trinkets(self):
+        scored = sync.score_with_node(
+            [
+                {"item_id": 18371, "name": "Mindtap Talisman"},
+                {"item_id": 276744, "name": "Zarla's Snack Pouch"},
+                {"item_id": 274648, "name": "The Desert Rose"},
+                {"item_id": 11122, "name": "Carrot on a Stick"},
+            ]
+        )
+        value, estimate = scored[("id", 18371)]
+        self.assertTrue(estimate)
+        self.assertAlmostEqual(value, 24.128333333333334, places=6)
+        self.assertEqual(scored[("id", 276744)], (None, False))
+        self.assertEqual(scored[("id", 274648)], (None, False))
+        self.assertEqual(scored[("id", 11122)], (None, False))
+
+    def test_travel_tooltips_stay_unscored_and_todays_pair_is_kept(self):
+        records = {
+            "274648": {
+                "name": "The Desert Rose",
+                "stats": [],
+                "effects": ["Equip: Increases mount speed by 7% in Desert areas."],
+            },
+            "11122": {
+                "name": "Carrot on a Stick",
+                "stats": [],
+                "effects": ["Equip: Increases mount speed by 3%."],
+            },
+            "276744": {
+                "name": "Zarla's Snack Pouch",
+                "stats": [{"type": "NATURE_RESISTANCE", "value": 13}],
+                "effects": [
+                    "Equip: Increases damage and healing done by magical spells and effects by up to 11.",
+                    "Use: Calls forth a Black Dragon Whelp to protect you in battle for a short period of time. (15 Min Cooldown)",
+                ],
+            },
+            "900001": {
+                "name": "Zarla healing only",
+                "stats": [],
+                "effects": ["Equip: Increases damage and healing done by magical spells and effects by up to 11."],
+            },
+        }
+        scored = sync.score_with_node(
+            [
+                {"item_id": 274648, "name": "The Desert Rose"},
+                {"item_id": 11122, "name": "Carrot on a Stick"},
+                {"item_id": 276744, "name": "Zarla's Snack Pouch"},
+                {"item_id": 900001, "name": "Zarla healing only"},
+            ],
+            records,
+        )
+        self.assertEqual(scored[("id", 274648)][0], None)
+        self.assertEqual(scored[("id", 11122)][0], None)
+        self.assertEqual(scored[("id", 276744)][0], None)
+        self.assertAlmostEqual(scored[("id", 900001)][0], 11.0, places=6)
+
+        old = document(
+            [
+                row("TRINKET_1", 276744, "Zarla's Snack Pouch"),
+                row("TRINKET_2", 18371, "Mindtap Talisman"),
+                row("MAIN_HAND", 18311, "Quel'dorai Channeling Rod"),
+            ]
+        )
+        new = document(
+            [
+                row("TRINKET_1", 274648, "The Desert Rose"),
+                row("TRINKET_2", 11122, "Carrot on a Stick"),
+                row("MAIN_HAND", 18491, "Lorespinner"),
+                row("OFF_HAND", 15805, "Penelope's Rose"),
+            ]
+        )
+        resolved, note = sync.resolve_document(old, new, sync.score_with_node)
+        by_slot = {entry["slot"]: entry for entry in resolved["equipped"]}
+        self.assertEqual(by_slot["TRINKET_1"]["item_id"], 276744)
+        self.assertEqual(by_slot["TRINKET_2"]["item_id"], 18371)
+        self.assertEqual(by_slot["MAIN_HAND"]["name"], "Lorespinner")
+        self.assertEqual(by_slot["OFF_HAND"]["name"], "Penelope's Rose")
+        self.assertIn("Mindtap Talisman (≈24.1)", note)
+        self.assertIn("Zarla's Snack Pouch (??%)", note)
+        self.assertIn("The Desert Rose (??%)", note)
+        self.assertIn("Carrot on a Stick (??%)", note)
+        self.assertIn("Keeping recorded", note)
+
+
 if __name__ == "__main__":
     unittest.main()

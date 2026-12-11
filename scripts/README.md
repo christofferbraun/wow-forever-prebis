@@ -34,7 +34,7 @@ Known ??% items are listed every run. Exit 10 is only for a name that was not in
 
 ## GitHub Actions
 
-There is no workflow for this script. The hourly gear sync commits as `github-actions[bot]`. This refresh should be committed by `Christoffer Braun <chrisbraun99@gmail.com>`, with no bot author and no trailers. Run it locally:
+There is no workflow for this script. The hourly gear sync is `.github/workflows/sync-character.yml`. It commits as `Christoffer Braun <chrisbraun99@gmail.com>`, with no bot author and no trailers. This refresh should be committed the same way. Run it locally:
 
 ```bash
 node scripts/refresh.mjs --apply

@@ -1,16 +1,29 @@
 name: Sync character
 
+# GitHub's scheduler starts this public repo a couple of times a day, whatever
+# minute the cron asks for. Each run that does start queues the next check an
+# hour later. The cron remains so a dropped chain is picked up again.
 on:
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/sync-character.yml
+      - scripts/sync_character.py
+      - scripts/schedule_next_sync.py
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   sync:
     runs-on: ubuntu-latest
+    concurrency:
+      group: sync-character-fetch
+      cancel-in-progress: false
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -27,8 +40,22 @@ jobs:
             echo "No character.json change to commit."
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "Christoffer Braun"
+          git config user.email "chrisbraun99@gmail.com"
           git add data/character.json
           git commit -m "Sync Forever character gear and enchants"
           git push
+
+  schedule-next:
+    needs: sync
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Queue the next hourly check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/schedule_next_sync.py

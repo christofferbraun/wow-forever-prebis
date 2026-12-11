@@ -232,7 +232,7 @@ An item is "obtained" when its checkbox is stored in the browser or it matches `
 
 ## `character.json`
 
-Written by `scripts/sync_character.py`. The page fetches it and ignores a missing file. Do not hand-edit it during a sync window; the hourly job overwrites it when level, gear, enchants, or specs change.
+Written by `scripts/sync_character.py`. The page fetches it and ignores a missing file. Do not hand-edit it during a sync window. The hourly job overwrites it when level, gear, enchants, or specs change. Trinkets are the exception: when the equipped pair scores lower than the pair already in this file, or the site cannot show that the new pair is as good, those two slots stay as recorded. Other slots, including enchants, follow the profile.
 
 ```json
 {
