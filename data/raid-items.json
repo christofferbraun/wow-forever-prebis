@@ -2805,5 +2805,64 @@
     "set_name": "Grovekeeper Eclipse",
     "source": "https://nether.wowhead.com/forever/tooltip/item/281003",
     "checked": "2026-12-10"
+  },
+  "278454": {
+    "name": "Astralthorn Dagger",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Main Hand",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 6
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 94
+      }
+    ],
+    "effects": [
+      "Equip: Your spells pierce 5 Magical Resistance.",
+      "Equip: Increases damage done to Elementals by magical spells and effects by up to 14."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278454",
+    "checked": "2026-12-10"
+  },
+  "278389": {
+    "name": "Wildweave Pants",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Legs",
+    "armor_type": "Cloth",
+    "armor": 88,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 18
+      },
+      {
+        "type": "INTELLECT",
+        "value": 23
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 26
+      },
+      {
+        "type": "FIRE_RESISTANCE",
+        "value": 10
+      }
+    ],
+    "effects": [
+      "Equip: Improves your chance to hit by 1.0%."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278389",
+    "checked": "2026-12-10"
   }
 }

@@ -17,7 +17,7 @@
     {
       "id": "head",
       "name": "Head",
-      "blurb": "Headdress of Enduring Faith is the top priced score (150.6). Moonmist Mask's stats, with its 2% threat reduction valued at zero, score 151.9. The site shows Moonmist Mask as ??% because that effect cannot be priced, so it is not the pick. Grovekeeper Cover is the Raiment helm (token reported from Onyxia) and is not part of the best set setup. Starsong Circlet shows ??% because its spell pierce is not priced.",
+      "blurb": "Headdress of Enduring Faith is the top priced score (150.6). Moonmist Mask's stats, with its 2% threat reduction valued at zero, score 151.9. The site shows Moonmist Mask as ??% because that effect cannot be priced, so it is not the pick. Grovekeeper Cover is the Raiment helm (Corrupted Helm of the Warden token, Onyxia) and is not part of the best set setup. Starsong Circlet shows ??% because its spell pierce is not priced.",
       "pick": {
         "item": "Headdress of Enduring Faith",
         "item_id": 278318,
@@ -40,8 +40,8 @@
         {
           "item": "Grovekeeper Cover",
           "item_id": 280977,
-          "where": "Tier token: Onyxia (helm token, per Wowhead)",
-          "confirmed": false
+          "where": "Tier token: Onyxia, Onyxia's Lair (Corrupted Helm of the Warden)",
+          "confirmed": true
         },
         {
           "item": "Grovekeeper Cowl",
@@ -183,12 +183,12 @@
     {
       "id": "chest",
       "name": "Chest",
-      "blurb": "Raiment piece with Grovekeeper Pauldrons. Robe of Unseen Whispers loses the 2-piece bonus (+10 Spirit) and scores 82%. Vest of Unshackled Beasts shows ??% (spell pierce and extra damage to Humanoids).",
+      "blurb": "Raiment piece with Grovekeeper Pauldrons. Robe of Unseen Whispers loses the 2-piece bonus (+10 Spirit) and scores 82%. Vest of Unshackled Beasts shows ??% (spell pierce and extra damage to Humanoids). The token is Corrupted Chestguard of the Warden from The Wild King, Hyjal Summit.",
       "pick": {
         "item": "Grovekeeper Chestguard",
         "item_id": 280974,
-        "where": "Tier token (boss not yet known)",
-        "confirmed": false
+        "where": "Tier token: The Wild King, Hyjal Summit (Corrupted Chestguard of the Warden)",
+        "confirmed": true
       },
       "alternatives": [
         {
@@ -430,6 +430,12 @@
           "confirmed": false
         },
         {
+          "item": "Wildweave Pants",
+          "item_id": 278389,
+          "where": "Tracker Stillwind, Hyjal Summit",
+          "confirmed": true
+        },
+        {
           "item": "Moonwoven Leggings",
           "item_id": 278203,
           "where": "Bandalar, Hyjal Summit",
@@ -469,8 +475,8 @@
         {
           "item": "Grovekeeper Boots",
           "item_id": 280967,
-          "where": "Tier token: Tracker Stillwind, Hyjal Summit (boots token; Warden version not yet seen)",
-          "confirmed": false
+          "where": "Tier token: Tracker Stillwind, Hyjal Summit (Corrupted Boots of the Warden)",
+          "confirmed": true
         },
         {
           "item": "Summitrider Footpads",
@@ -668,6 +674,12 @@
           "item_id": 279513,
           "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
           "confirmed": false
+        },
+        {
+          "item": "Astralthorn Dagger",
+          "item_id": 278454,
+          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
+          "confirmed": false
         }
       ]
     },
@@ -784,6 +796,16 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Tier token sources and new alternatives",
+      "changes": [
+        "Grovekeeper Chestguard is confirmed: the Corrupted Chestguard of the Warden token drops from The Wild King in Hyjal Summit. It is the chest pick and one of the two Raiment pieces.",
+        "Grovekeeper Boots is confirmed: the Corrupted Boots of the Warden token drops from Tracker Stillwind in Hyjal Summit (33.3%). Grovekeeper Cover is confirmed: the Corrupted Helm of the Warden token drops from Onyxia (49.1%). Neither is part of the best set setup.",
+        "Added Astralthorn Dagger (main hand, +94 spell power) and Wildweave Pants (legs, confirmed from Tracker Stillwind) as alternatives. Both show ??% because their spell pierce and hit effects are not priced. Neither changes a pick.",
+        "No pick, score, or weight changed. Weights stay on the Dec 1, 2026 Swing Timer Restoration row."
+      ]
+    },
     {
       "date": "2026-12-10",
       "title": "Dec 1 Restoration weights restored",
