@@ -4,7 +4,7 @@
     "spec": "Restoration",
     "class": "Druid",
     "race": "Tauren",
-    "updated": "2026-12-10",
+    "updated": "2026-12-11",
     "raids": [
       "Hyjal Summit",
       "Barrow Deeps",
@@ -169,8 +169,8 @@
         {
           "item": "Astral Veil",
           "item_id": 278539,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Time-Lost Battalion, Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "Shroud of Bygone Thrones",
@@ -426,8 +426,8 @@
         {
           "item": "Cabochon-Stitched Leggings",
           "item_id": 278663,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Amethrax, Barrow Deeps",
+          "confirmed": true
         },
         {
           "item": "Wildweave Pants",
@@ -548,8 +548,8 @@
         {
           "item": "Nighthunt Signet",
           "item_id": 278547,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Sylvestris Dusksong, Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "Ring of Violet Diamonds",
@@ -597,8 +597,8 @@
         {
           "item": "Nighthunt Signet",
           "item_id": 278547,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Sylvestris Dusksong, Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "Ring of Violet Diamonds",
@@ -796,6 +796,16 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-11",
+      "title": "Three more drop sources confirmed",
+      "changes": [
+        "Astral Veil (back) is confirmed from the Time-Lost Battalion in Hyjal Summit. Its loot NPC, Vaelorian, dropped it in 1 of 13 kills on Wowhead (7.7%).",
+        "Nighthunt Signet (rings) is confirmed from Sylvestris Dusksong in Hyjal Summit (11.1% on Wowhead).",
+        "Cabochon-Stitched Leggings (legs) is confirmed from Amethrax in the Barrow Deeps (23.1% on Wowhead).",
+        "No new Restoration items, and no stat changes. Astral Veil and Nighthunt Signet still show ??% because Astral Veil's hit chance and Nighthunt Signet's spell pierce are not priced. Cabochon-Stitched Leggings keeps its score (82.8). No pick, score, or weight changed. Weights stay on the Dec 1, 2026 Swing Timer Restoration row."
+      ]
+    },
     {
       "date": "2026-12-10",
       "title": "Tier token sources and new alternatives",

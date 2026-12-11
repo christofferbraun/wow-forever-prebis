@@ -1559,8 +1559,8 @@
       "Equip: Improves your chance to hit by 1.1%."
     ],
     "set_name": null,
-    "source": "https://rothirr.com/forever/raidloot/jewelry-and-cloaks.png",
-    "checked": "2026-12-09"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278539",
+    "checked": "2026-12-11"
   },
   "278541": {
     "name": "Vest of Unshackled Beasts",
@@ -1688,8 +1688,8 @@
       "Equip: Your spells pierce 2 Magical Resistance."
     ],
     "set_name": null,
-    "source": "https://timesaver.gg/guides/wow-forever/raids",
-    "checked": "2026-12-09"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278547",
+    "checked": "2026-12-11"
   },
   "278548": {
     "name": "Sash of the Broodmother",
@@ -1901,8 +1901,8 @@
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://rothirr.com/forever/raidloot/leather.png",
-    "checked": "2026-12-09"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278663",
+    "checked": "2026-12-11"
   },
   "278664": {
     "name": "Gallowsbough",
