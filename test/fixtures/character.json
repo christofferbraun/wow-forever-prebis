@@ -1,0 +1,181 @@
+{
+  "synced_at": "2026-12-11T21:24:25Z",
+  "name": "Goballistic Prfrslifeafk",
+  "region": "US",
+  "ruleset": "Normal",
+  "level": 60,
+  "last_login": 1797024193000,
+  "armory": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/goballistic-prfrslifeafk",
+  "specs": [
+    {
+      "active": true,
+      "trees": [
+        {
+          "name": "Balance",
+          "points": 11
+        },
+        {
+          "name": "Restoration",
+          "points": 40
+        }
+      ]
+    },
+    {
+      "active": false,
+      "trees": [
+        {
+          "name": "Balance",
+          "points": 38
+        },
+        {
+          "name": "Restoration",
+          "points": 13
+        }
+      ]
+    }
+  ],
+  "equipped": [
+    {
+      "slot": "HEAD",
+      "item_id": 260212,
+      "name": "Bad Hat",
+      "quality": "RARE",
+      "enchant": null
+    },
+    {
+      "slot": "NECK",
+      "item_id": 279833,
+      "name": "Courier's Clasp",
+      "quality": "RARE",
+      "enchant": null
+    },
+    {
+      "slot": "SHOULDER",
+      "item_id": 15067,
+      "name": "Ironfeather Shoulders",
+      "quality": "RARE",
+      "enchant": null
+    },
+    {
+      "slot": "BACK",
+      "item_id": 18389,
+      "name": "Cloak of the Cosmos",
+      "quality": "RARE",
+      "enchant": null
+    },
+    {
+      "slot": "CHEST",
+      "item_id": 13346,
+      "name": "Robes of the Exalted",
+      "quality": "RARE",
+      "enchant": {
+        "id": 1893,
+        "name": "Enchant Chest - Major Intellect",
+        "display": "Enchanted: Intellect +10"
+      }
+    },
+    {
+      "slot": "WRIST",
+      "item_id": 226782,
+      "name": "Feralheart Bindings",
+      "quality": "RARE",
+      "enchant": {
+        "id": 1884,
+        "name": "Enchant Bracer - Superior Spirit",
+        "display": "Enchanted: Spirit +9"
+      }
+    },
+    {
+      "slot": "HANDS",
+      "item_id": 226784,
+      "name": "Feralheart Gauntlets",
+      "quality": "EPIC",
+      "enchant": {
+        "id": 8492,
+        "name": "Mystic Rugged Armor Kit",
+        "display": "Enchanted: Spell Power +6 and Armor +40"
+      }
+    },
+    {
+      "slot": "WAIST",
+      "item_id": 226780,
+      "name": "Feralheart Cord",
+      "quality": "RARE",
+      "enchant": null
+    },
+    {
+      "slot": "LEGS",
+      "item_id": 13206,
+      "name": "Wolfshear Leggings",
+      "quality": "RARE",
+      "enchant": null
+    },
+    {
+      "slot": "FEET",
+      "item_id": 22247,
+      "name": "Faith Healer's Boots",
+      "quality": "RARE",
+      "enchant": null
+    },
+    {
+      "slot": "FINGER_1",
+      "item_id": 18395,
+      "name": "Emerald Flame Ring",
+      "quality": "RARE",
+      "enchant": null
+    },
+    {
+      "slot": "FINGER_2",
+      "item_id": 275740,
+      "name": "Ring of Nature's Cycles",
+      "quality": "RARE",
+      "enchant": null
+    },
+    {
+      "slot": "TRINKET_1",
+      "item_id": 272439,
+      "name": "Serenity Field",
+      "quality": "RARE",
+      "enchant": null
+    },
+    {
+      "slot": "TRINKET_2",
+      "item_id": 19288,
+      "name": "Darkmoon Card: Blue Dragon",
+      "quality": "EPIC",
+      "enchant": null
+    },
+    {
+      "slot": "MAIN_HAND",
+      "item_id": 18491,
+      "name": "Lorespinner",
+      "quality": "RARE",
+      "enchant": null
+    },
+    {
+      "slot": "OFF_HAND",
+      "item_id": 15805,
+      "name": "Penelope's Rose",
+      "quality": "RARE",
+      "enchant": {
+        "id": 7661,
+        "name": "Enchant Off-Hand - Wisdom",
+        "display": "Enchanted: +6 Intellect and +5 Spirit"
+      }
+    },
+    {
+      "slot": "RANGED",
+      "item_id": 263411,
+      "name": "Idol of Shifting Tides",
+      "quality": "UNCOMMON",
+      "enchant": null
+    },
+    {
+      "slot": "SHIRT",
+      "item_id": 270334,
+      "name": "Sweat-Stained Shirt",
+      "quality": "COMMON",
+      "enchant": null
+    }
+  ]
+}

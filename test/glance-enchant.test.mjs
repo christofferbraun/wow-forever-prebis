@@ -8,7 +8,8 @@ import vm from "node:vm";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const guide = JSON.parse(readFileSync(resolve(ROOT, "data/prebis.json"), "utf8"));
 const items = JSON.parse(readFileSync(resolve(ROOT, "data/items.json"), "utf8"));
-const character = JSON.parse(readFileSync(resolve(ROOT, "data/character.json"), "utf8"));
+// Frozen at data/character.json from 38fa721^ so hourly gear syncs do not change these expectations.
+const character = JSON.parse(readFileSync(resolve(ROOT, "test/fixtures/character.json"), "utf8"));
 
 const ENCHANTABLE = ["head", "neck", "back", "chest", "wrists", "hands", "legs", "feet", "main-hand", "off-hand"];
 const PLAIN = ["shoulders", "waist", "ring-1", "ring-2", "trinket-1", "trinket-2", "relic"];
