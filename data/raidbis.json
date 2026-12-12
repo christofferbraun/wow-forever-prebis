@@ -4,7 +4,7 @@
     "spec": "Restoration",
     "class": "Druid",
     "race": "Tauren",
-    "updated": "2026-12-11",
+    "updated": "2026-12-12",
     "raids": [
       "Hyjal Summit",
       "Barrow Deeps",
@@ -28,8 +28,8 @@
         {
           "item": "Moonmist Mask",
           "item_id": 278929,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Well of Sorrow, Barrow Deeps",
+          "confirmed": true
         },
         {
           "item": "Hood of Twisted Renewal",
@@ -138,8 +138,8 @@
         {
           "item": "Spritewing Mantle",
           "item_id": 278263,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Time-Lost Battalion, Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "Dreamless Sky Epaulets",
@@ -158,7 +158,7 @@
     {
       "id": "back",
       "name": "Back",
-      "blurb": "Shroud of Vitality is not on the Rothirr image; it is in the game data per timesaver.gg.",
+      "blurb": "Shroud of Vitality is not on the Rothirr image; it is in the game data per timesaver.gg. Cloak of Wild Majesty shows ??% because its 1% attack and casting speed is not priced.",
       "pick": {
         "item": "Shroud of Vitality",
         "item_id": 278317,
@@ -166,6 +166,12 @@
         "confirmed": true
       },
       "alternatives": [
+        {
+          "item": "Cloak of Wild Majesty",
+          "item_id": 280205,
+          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
+          "confirmed": false
+        },
         {
           "item": "Astral Veil",
           "item_id": 278539,
@@ -200,8 +206,8 @@
         {
           "item": "Echoesworn Brigandine",
           "item_id": 278255,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Time-Lost Battalion, Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "Grovekeeper Vest",
@@ -248,8 +254,8 @@
       "pick": {
         "item": "Shackles of Lost Sisters",
         "item_id": 278505,
-        "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-        "confirmed": false
+        "where": "Kathris the Haunted, Hyjal Summit",
+        "confirmed": true
       },
       "alternatives": [
         {
@@ -316,14 +322,14 @@
         {
           "item": "Rothide Handguards",
           "item_id": 278430,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Gharalis the Abyssal, Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "Gloves of Flourishing Grace",
           "item_id": 278407,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Council of Thorns (Mave Whisperwind), Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "Grovekeeper Grips",
@@ -457,8 +463,8 @@
         {
           "item": "Blackthorne Boots",
           "item_id": 278501,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Elder Minderel, Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "Footwraps of Serenity",
@@ -481,8 +487,8 @@
         {
           "item": "Summitrider Footpads",
           "item_id": 278274,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Sylvestris Dusksong, Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "Footwraps of the Fallen Watch",
@@ -796,6 +802,19 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-12",
+      "title": "Eight drop sources confirmed and a new cloak",
+      "changes": [
+        "Shackles of Lost Sisters, the wrist pick, is confirmed from Kathris the Haunted in Hyjal Summit (3.3% on Wowhead). Its score (80.2) is unchanged.",
+        "Moonmist Mask (head) is confirmed from the Well of Sorrow in the Barrow Deeps (8.9% on Wowhead).",
+        "Spritewing Mantle (shoulders) and Echoesworn Brigandine (chest) are confirmed from the Time-Lost Battalion in Hyjal Summit. Its loot NPC, Vaelorian, dropped them at 1.8% and 5.5% on Wowhead.",
+        "Rothide Handguards (hands) is confirmed from Gharalis the Abyssal (10.3%), and Gloves of Flourishing Grace (hands) from Mave Whisperwind, one of the four Council of Thorns druids (3 of 5 kills on Wowhead). Both are in Hyjal Summit.",
+        "Blackthorne Boots (feet) is confirmed from Elder Minderel (11.1% on Wowhead) and Summitrider Footpads (feet) from Sylvestris Dusksong (16.7%). Both are in Hyjal Summit.",
+        "New back alternative: Cloak of Wild Majesty (+12 Stamina, +10 Spirit, 31 healing, 1% attack and casting speed). It shows ??% because the speed is not priced. Its other stats score 60.4, under Shroud of Vitality (92.2). Its boss is not yet confirmed.",
+        "No stat changes. No pick, score, or weight changed. Weights stay on the Dec 1, 2026 Swing Timer Restoration row."
+      ]
+    },
     {
       "date": "2026-12-11",
       "title": "Three more drop sources confirmed",
