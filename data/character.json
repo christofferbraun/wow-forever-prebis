@@ -1,10 +1,10 @@
 {
-  "synced_at": "2026-12-11T21:24:25Z",
+  "synced_at": "2026-12-12T08:24:36Z",
   "name": "Goballistic Prfrslifeafk",
   "region": "US",
   "ruleset": "Normal",
   "level": 60,
-  "last_login": 1797024193000,
+  "last_login": 1797060336000,
   "armory": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/goballistic-prfrslifeafk",
   "specs": [
     {
@@ -105,8 +105,8 @@
     },
     {
       "slot": "LEGS",
-      "item_id": 13206,
-      "name": "Wolfshear Leggings",
+      "item_id": 16694,
+      "name": "Devout Skirt",
       "quality": "RARE",
       "enchant": null
     },
@@ -165,9 +165,9 @@
     },
     {
       "slot": "RANGED",
-      "item_id": 263411,
-      "name": "Idol of Shifting Tides",
-      "quality": "UNCOMMON",
+      "item_id": 272429,
+      "name": "Idol of Synthesis",
+      "quality": "RARE",
       "enchant": null
     },
     {
