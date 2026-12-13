@@ -1196,7 +1196,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278457",
-    "checked": "2026-12-10"
+    "checked": "2026-12-13"
   },
   "278460": {
     "name": "Idol of the Wild Court",
@@ -2152,8 +2152,8 @@
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://timesaver.gg/guides/wow-forever/raids",
-    "checked": "2026-12-09"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/279487",
+    "checked": "2026-12-13"
   },
   "279491": {
     "name": "Stagspeaker Sash",
@@ -2830,7 +2830,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278454",
-    "checked": "2026-12-10"
+    "checked": "2026-12-13"
   },
   "278389": {
     "name": "Wildweave Pants",

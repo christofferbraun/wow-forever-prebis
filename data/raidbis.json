@@ -4,7 +4,7 @@
     "spec": "Restoration",
     "class": "Druid",
     "race": "Tauren",
-    "updated": "2026-12-12",
+    "updated": "2026-12-13",
     "raids": [
       "Hyjal Summit",
       "Barrow Deeps",
@@ -70,8 +70,8 @@
         {
           "item": "Starsong Circlet",
           "item_id": 278457,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Council of Thorns (Lady Starsong), Hyjal Summit",
+          "confirmed": true
         }
       ]
     },
@@ -120,8 +120,8 @@
         {
           "item": "Shoulders of the First Priestess",
           "item_id": 279487,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Anara Chillwind, Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "Sunken Spaulders",
@@ -684,8 +684,8 @@
         {
           "item": "Astralthorn Dagger",
           "item_id": 278454,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Council of Thorns (Lady Starsong), Hyjal Summit",
+          "confirmed": true
         }
       ]
     },
@@ -802,6 +802,15 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-13",
+      "title": "Anara Chillwind and Lady Starsong drops confirmed",
+      "changes": [
+        "Shoulders of the First Priestess (shoulders) is confirmed from Anara Chillwind in Hyjal Summit (9.4% on Wowhead). Its score is unchanged.",
+        "Starsong Circlet (head) and Astralthorn Dagger (main hand) are confirmed from Lady Starsong, one of the four Council of Thorns druids in Hyjal Summit (each 1 of 5 kills on Wowhead). Both still show ??% because their spell pierce is not priced.",
+        "No stat changes. No pick, score, or weight changed. Weights stay on the Dec 1, 2026 Swing Timer Restoration row."
+      ]
+    },
     {
       "date": "2026-12-12",
       "title": "Eight drop sources confirmed and a new cloak",
