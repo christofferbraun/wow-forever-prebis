@@ -3069,10 +3069,27 @@
       var pick = slot.pick || null;
       var pickScore = pick && ctx.cfg ? PrebisScore.score(lookupRecord(pick, raidDb), ctx.cfg) : null;
       var alternatives = (slot.alternatives || []).map(function (item) {
-        return {
-          item: item,
-          result: pick && ctx.cfg ? compare(item, pick, raidDb, ctx) : null
-        };
+        var result = pick && ctx.cfg ? compare(item, pick, raidDb, ctx) : null;
+        // A two-hand alternative replaces the main-hand pick and the off-hand pick.
+        if (result && slot.id === "main-hand") {
+          var itemRec = lookupRecord(item, raidDb);
+          var pickRec = lookupRecord(pick, raidDb);
+          var offSlot = (raidGuide.slots || []).filter(function (row) { return row.id === "off-hand"; })[0];
+          var offPick = offSlot && offSlot.pick;
+          var offScore = offPick ? PrebisScore.score(lookupRecord(offPick, raidDb), ctx.cfg) : null;
+          var base = pickRec ? PrebisScore.score(pickRec, ctx.cfg) : null;
+          var alt = itemRec ? PrebisScore.score(itemRec, ctx.cfg) : null;
+          if (itemRec && pickRec && itemRec.slot === "Two-Hand" && pickRec.slot !== "Two-Hand" && offScore && base && alt) {
+            var pair = base.value + offScore.value;
+            result = {
+              ratio: alt.value / pair,
+              estimate: result.estimate || offScore.estimate || base.estimate,
+              notes: result.notes,
+              title: "Score " + alt.value.toFixed(1) + " vs " + pair.toFixed(1) + " for " + pick.item + " plus " + offPick.item + (result.estimate || offScore.estimate ? ". Includes estimates." : ".")
+            };
+          }
+        }
+        return { item: item, result: result };
       });
       var equipped = wearing.get(slot.id) || null;
       var equippedItem = equipped && equipped.name ? { item: equipped.name, item_id: equipped.item_id } : null;
