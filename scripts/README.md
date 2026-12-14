@@ -26,7 +26,7 @@ Sources are fetched one host at a time, at least one second apart, after `robots
 
 Item stats are filled only when a listed item has an id and `items.json` has no usable row. Name-only rows, including the Restoration Feralheart pieces, keep their slug keys and are not given ids. Healing, spell power, mp5, and crit are parsed from equip lines. Classic Era, Season of Discovery, and `static-classic` URLs are refused.
 
-Every slot is scored with `assets/score.js`, including the set-bonus adjustment the page shows. Armor slots are also scored as full combinations, with each set bonus the piece count reaches and Unique-Equipped limits from the row text and the set decision. A higher total is flagged. Picks are not rewritten.
+Every slot is scored with `assets/score.js`, including the set-bonus adjustment the page shows. Armor slots are also scored as full combinations, with each set bonus the piece count reaches and Unique-Equipped limits from the row text and the set decision. A higher total is flagged. When two totals are within `scoring.set_tie_margin`, the setup that reaches the higher priced set-bonus count wins, so a complete set is kept over a near-tie. Picks are not rewritten.
 
 Rings and trinkets must be the top two distinct scores that can be worn together. Validation fails when an unpicked alternative outscores any pick. `node --test` runs the same check.
 

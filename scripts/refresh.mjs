@@ -703,7 +703,7 @@ function groupsFrom(text) {
   return out;
 }
 
-function scoreGuide(guide, db, PrebisScore) {
+export function scoreGuide(guide, db, PrebisScore) {
   const cfg = PrebisScore.config(guide);
   const index = indexItems(db);
   const setByPiece = new Map();
@@ -836,7 +836,32 @@ function scoreGuide(guide, db, PrebisScore) {
     if (product > MAX_COMBOS) {
       armor.skipped = "too many armor combinations (" + product + ")";
     } else {
+      // Within scoring.set_tie_margin, the setup that reaches the higher priced
+      // set-bonus count wins. A complete set stays ahead of a partial set that
+      // leads by less than the uncertainty in an estimated set bonus.
+      const margin = Number(guide.scoring && guide.scoring.set_tie_margin);
+      const tieMargin = Number.isFinite(margin) && margin > 0 ? margin : 0;
+      function pricedTier(pieceCounts) {
+        let tier = 0;
+        for (const [name, count] of Object.entries(pieceCounts)) {
+          const values = tables[name] || [];
+          let reached = 0;
+          for (let n = 1; n <= count; n += 1) {
+            if ((values[n] || 0) > (values[n - 1] || 0) + 1e-9) reached = n;
+          }
+          if (reached > tier) tier = reached;
+        }
+        return tier;
+      }
+      function beats(sum, tier, bestSum, bestTier) {
+        if (!(bestSum > -Infinity)) return true;
+        const diff = sum - bestSum;
+        if (Math.abs(diff) > tieMargin) return diff > 0;
+        if (tier !== bestTier) return tier > bestTier;
+        return diff > 0;
+      }
       let best = -Infinity;
+      let bestTier = 0;
       let bestNames = null;
       for (let k = 0; k < product; k += 1) {
         let x = k;
@@ -859,8 +884,10 @@ function scoreGuide(guide, db, PrebisScore) {
         }
         if (!ok) continue;
         for (const [name, count] of Object.entries(counts)) sum += (tables[name] || [])[count] || 0;
-        if (sum > best) {
+        const tier = pricedTier(counts);
+        if (beats(sum, tier, best, bestTier)) {
           best = sum;
+          bestTier = tier;
           bestNames = names;
         }
       }
@@ -873,6 +900,7 @@ function scoreGuide(guide, db, PrebisScore) {
         if (cand.set) counts[cand.set] = (counts[cand.set] || 0) + 1;
       }
       for (const [name, count] of Object.entries(counts)) current += (tables[name] || [])[count] || 0;
+      const currentTier = pricedTier(counts);
       armor = {
         skipped: null,
         current_total: round2(current),
@@ -881,7 +909,9 @@ function scoreGuide(guide, db, PrebisScore) {
         best: bestNames || [],
       };
       const same = currentNames.map(norm).join("|") === (bestNames || []).map(norm).join("|");
-      if (!same && best > current + 0.05) {
+      const diff = best - current;
+      const nearSet = Math.abs(diff) <= tieMargin && bestTier > currentTier;
+      if (!same && (diff > 0.05 || nearSet)) {
         flips.push({
           kind: "armor_set",
           current_total: armor.current_total,

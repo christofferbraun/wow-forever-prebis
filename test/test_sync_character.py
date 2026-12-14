@@ -319,7 +319,7 @@ class SiteTrinketScoreTests(unittest.TestCase):
         )
         value, estimate = scored[("id", 18371)]
         self.assertTrue(estimate)
-        self.assertAlmostEqual(value, 24.128333333333334, places=6)
+        self.assertAlmostEqual(value, 69.65, places=6)
         self.assertEqual(scored[("id", 276744)], (None, False))
         self.assertEqual(scored[("id", 274648)], (None, False))
         self.assertEqual(scored[("id", 11122)], (None, False))
@@ -385,7 +385,7 @@ class SiteTrinketScoreTests(unittest.TestCase):
         self.assertEqual(by_slot["TRINKET_2"]["item_id"], 18371)
         self.assertEqual(by_slot["MAIN_HAND"]["name"], "Lorespinner")
         self.assertEqual(by_slot["OFF_HAND"]["name"], "Penelope's Rose")
-        self.assertIn("Mindtap Talisman (≈24.1)", note)
+        self.assertIn("Mindtap Talisman (≈69.7)", note)
         self.assertIn("Zarla's Snack Pouch (??%)", note)
         self.assertIn("The Desert Rose (??%)", note)
         self.assertIn("Carrot on a Stick (??%)", note)

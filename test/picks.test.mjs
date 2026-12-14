@@ -4,7 +4,7 @@ import { dirname, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
-import { pickViolations, validate } from "../scripts/refresh.mjs";
+import { pickViolations, scoreGuide, validate } from "../scripts/refresh.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const guide = JSON.parse(readFileSync(resolve(ROOT, "data/prebis.json"), "utf8"));
@@ -28,28 +28,35 @@ test("every pick is the top score after set bonuses, including rings and trinket
   assert.deepEqual(errors.filter((error) => /outscores|next score that can be worn/.test(error)), []);
 });
 
-test("trinket 2 is Serenity Field, ahead of Second Wind and at or under 100% of Trinket 1", () => {
+test("ring and trinket picks are the top two scores", () => {
+  assert.equal(slot(guide, "ring-1").pick.item, "Band of Mending");
+  assert.equal(slot(guide, "ring-2").pick.item, "Ring of Nature's Cycles");
+  assert.equal(guide.at_a_glance.find((row) => row.slot_id === "ring-1").pick, "Band of Mending");
+  assert.equal(guide.at_a_glance.find((row) => row.slot_id === "ring-2").pick, "Ring of Nature's Cycles");
+
   const trinket1 = slot(guide, "trinket-1");
   const trinket2 = slot(guide, "trinket-2");
-  assert.equal(trinket1.pick.item, "Darkmoon Card: Blue Dragon");
-  assert.equal(trinket2.pick.item, "Serenity Field");
-  assert.equal(guide.at_a_glance.find((row) => row.slot_id === "trinket-2").pick, "Serenity Field");
+  assert.equal(trinket1.pick.item, "Mindtap Talisman");
+  assert.equal(trinket2.pick.item, "Darkmoon Card: Blue Dragon");
+  assert.equal(guide.at_a_glance.find((row) => row.slot_id === "trinket-1").pick, "Mindtap Talisman");
+  assert.equal(guide.at_a_glance.find((row) => row.slot_id === "trinket-2").pick, "Darkmoon Card: Blue Dragon");
 
   const cfg = score.config(guide);
   const byId = new Map(Object.entries(items));
   function value(id) {
     return score.score(byId.get(String(id)), cfg).value;
   }
+  const mind = value(18371);
   const blue = value(19288);
-  const serenity = value(272439);
   const second = value(11819);
-  assert.ok(serenity < blue);
-  assert.ok(second < serenity);
-  assert.equal(Math.round(serenity * 10) / 10, 31.6);
-  assert.equal(Math.round(second * 10) / 10, 26.4);
-  assert.ok(Math.round((serenity / blue) * 100) <= 100);
+  assert.ok(blue < mind);
+  assert.ok(second < blue);
+  assert.equal(Math.round(mind * 10) / 10, 69.7);
+  assert.equal(Math.round(blue * 10) / 10, 66.5);
+  assert.equal(Math.round(second * 10) / 10, 43.4);
+  assert.ok(Math.round((blue / mind) * 100) <= 100);
+  assert.ok(Math.round((second / mind) * 100) <= 100);
   assert.ok(Math.round((second / blue) * 100) <= 100);
-  assert.ok(Math.round((second / serenity) * 100) <= 100);
 });
 
 test("validation fails when trinket 2 is a lower score than an unpicked alternative", () => {
@@ -57,17 +64,36 @@ test("validation fails when trinket 2 is a lower score than an unpicked alternat
   const trinket1 = slot(broken, "trinket-1");
   const trinket2 = slot(broken, "trinket-2");
   const second = trinket1.alternatives.find((item) => item.item === "Second Wind");
-  const serenity = trinket2.pick;
+  const blue = trinket2.pick;
   trinket2.pick = structuredClone(second);
-  trinket2.alternatives = trinket2.alternatives.map((item) => (item.item === "Second Wind" ? serenity : item));
+  trinket2.alternatives = trinket2.alternatives.map((item) => (item.item === "Second Wind" ? blue : item));
   const found = pickViolations(broken, items, score);
   assert.equal(found.length, 1);
   assert.equal(found[0].slot_id, "trinket-2");
-  assert.equal(found[0].item, "Serenity Field");
+  assert.equal(found[0].item, "Darkmoon Card: Blue Dragon");
   assert.equal(found[0].pick, "Second Wind");
-  assert.match(found[0].message, /Serenity Field outscores Second Wind/);
+  assert.match(found[0].message, /Darkmoon Card: Blue Dragon outscores Second Wind/);
   const errors = validate(broken, items);
-  assert.ok(errors.some((error) => /Serenity Field outscores Second Wind/.test(error)));
+  assert.ok(errors.some((error) => /Darkmoon Card: Blue Dragon outscores Second Wind/.test(error)));
+});
+
+test("the set tie margin keeps six Feralheart pieces over a 1.2-point near-tie", () => {
+  assert.equal(guide.scoring.set_tie_margin, 2);
+  const report = scoreGuide(guide, items, score);
+  assert.equal(report.armor.current_total, 723.4);
+  assert.equal(report.armor.best_total, 723.4);
+  assert.equal(report.armor.current[1], "Feralheart Mantle");
+  assert.equal(report.armor.current[5], "Feralheart Cord");
+  assert.deepEqual(report.flips.filter((flip) => flip.kind === "armor_set"), []);
+
+  const open = structuredClone(guide);
+  open.scoring.set_tie_margin = 0;
+  const raw = scoreGuide(open, items, score);
+  assert.equal(raw.armor.current_total, 723.4);
+  assert.equal(raw.armor.best_total, 724.6);
+  assert.equal(raw.armor.best[1], "Grovekeeper Pauldrons");
+  assert.equal(raw.armor.best[5], "Sash of Mercy");
+  assert.equal(raw.flips.filter((flip) => flip.kind === "armor_set").length, 1);
 });
 
 test("a single-slot pick fails validation when an alternative scores higher", () => {
