@@ -1,10 +1,10 @@
 {
-  "synced_at": "2026-12-12T23:02:47Z",
+  "synced_at": "2026-12-14T07:33:30Z",
   "name": "Goballistic Prfrslifeafk",
   "region": "US",
   "ruleset": "Normal",
   "level": 60,
-  "last_login": 1797113156000,
+  "last_login": 1797230360000,
   "armory": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/goballistic-prfrslifeafk",
   "specs": [
     {
@@ -44,9 +44,9 @@
     },
     {
       "slot": "NECK",
-      "item_id": 279833,
-      "name": "Courier's Clasp",
-      "quality": "RARE",
+      "item_id": 1443,
+      "name": "Jeweled Amulet of Cainwyn",
+      "quality": "EPIC",
       "enchant": null
     },
     {
@@ -58,9 +58,9 @@
     },
     {
       "slot": "BACK",
-      "item_id": 18389,
-      "name": "Cloak of the Cosmos",
-      "quality": "RARE",
+      "item_id": 18510,
+      "name": "Hide of the Wild",
+      "quality": "EPIC",
       "enchant": null
     },
     {
@@ -147,8 +147,8 @@
     },
     {
       "slot": "MAIN_HAND",
-      "item_id": 18491,
-      "name": "Lorespinner",
+      "item_id": 13360,
+      "name": "Gift of the Elven Magi",
       "quality": "RARE",
       "enchant": null
     },
