@@ -4,6 +4,8 @@
   var STORAGE_KEY = "wow-forever-prebis:have";
   var RAID_STORAGE_KEY = "wow-forever-prebis:raid-have";
   var BALANCE_STORAGE_KEY = "wow-forever-prebis:balance-have";
+  var CONSUMABLE_HAVE_KEY = "wow-forever-prebis:consumables-have";
+  var CONSUMABLE_PLAN_KEY = "wow-forever-prebis:consumables-plan";
   var hasDocument = typeof document !== "undefined";
   var app = hasDocument ? document.getElementById("app") : null;
   var WIDE = hasDocument && typeof window.matchMedia === "function"
@@ -31,6 +33,7 @@
     ["sets", "Sets"],
     ["plan", "Plan"],
     ["enchants", "Enchants"],
+    ["consumables", "Consumables"],
     ["notes", "Notes"],
     ["sources", "Sources"],
     ["changelog", "Changes"]
@@ -1469,6 +1472,142 @@
     return map.month + " " + Number(map.day) + ", " + map.year + ", " + map.hour + ":" + map.minute + " " + map.dayPeriod + " ET";
   }
 
+  function consumableRaid(data, raidId) {
+    var raids = data && data.raids || [];
+    for (var i = 0; i < raids.length; i += 1) if (raids[i].id === raidId) return raids[i];
+    return raids[0] || { id: "", name: "", bosses: 0, players: 0 };
+  }
+
+  function consumableNeed(item, raid, hours) {
+    var count = item && item.count || {};
+    var length = Number(hours);
+    if (!Number.isFinite(length) || length < 0) length = 0;
+    if (count.basis === "duration") {
+      var minutes = Number(item.duration_min);
+      if (!minutes) return 0;
+      var charges = Math.ceil(length * 60 / minutes);
+      var perItem = Number(item.charges) > 1 ? Number(item.charges) : 1;
+      return Math.ceil(charges / perItem);
+    }
+    if (count.basis === "per_hour") return Math.ceil(length * Number(count.per_hour || 0));
+    if (count.basis === "bosses") {
+      if (Array.isArray(count.raids) && count.raids.indexOf(raid && raid.id) === -1) return 0;
+      var perBoss = count.raid_per_boss && raid && count.raid_per_boss[raid.id] != null
+        ? Number(count.raid_per_boss[raid.id])
+        : Number(count.per_boss || 0);
+      return perBoss * Number(raid && raid.bosses || 0);
+    }
+    return 0;
+  }
+
+  function consumableEstimate(item, raid, hours, need) {
+    var count = item.count || {};
+    if (count.basis === "duration") {
+      var charges = Math.ceil(Number(hours) * 60 / Number(item.duration_min));
+      if (Number(item.charges) > 1) {
+        return "Each one has " + item.charges + " charges, and a charge lasts " + item.duration + ". " +
+          hours + " hours needs " + charges + " charges, which is " + need + (need === 1 ? " item." : " items.") +
+          " A death that removes the weapon buff is not included.";
+      }
+      if (item.persists) {
+        return "It lasts " + item.duration + " and persists through death. " + hours + " hours needs " + need + ".";
+      }
+      return "It lasts " + item.duration + ". " + hours + " hours needs " + need + ". A death that removes the buff is not included.";
+    }
+    if (count.basis === "per_hour") return (count.why ? count.why + " " : "") + hours + " hours is " + need + ".";
+    if (count.basis === "bosses") {
+      if (!need) return (count.why ? count.why + " " : "") + "This raid does not use it.";
+      var bosses = Number(raid && raid.bosses || 0);
+      return (count.why ? count.why + " " : "") + (raid && raid.name ? raid.name : "This raid") + " has " + bosses +
+        (bosses === 1 ? " boss" : " bosses") + ", so this night is " + need + ".";
+    }
+    return "";
+  }
+
+  function consumableTotals(data, plan, have) {
+    var raid = consumableRaid(data, plan && plan.raid);
+    var hours = Number(plan && plan.hours);
+    var economy = plan && plan.economy || {};
+    var haveMap = have || {};
+    var tiers = {
+      core: { copper: 0, partial: false },
+      prog: { copper: 0, partial: false }
+    };
+    var buy = { copper: 0, partial: false };
+    var lines = [];
+    (data && data.items || []).forEach(function (item) {
+      var need = consumableNeed(item, raid, hours);
+      var selected = economy[item.id] && item.economy ? item.economy : item;
+      var unit = selected.unit_copper == null ? null : Number(selected.unit_copper);
+      var lineCopper = !need ? 0 : (unit == null ? null : need * unit);
+      var owned = Math.max(0, Math.floor(Number(haveMap[selected.id]) || 0));
+      var short = Math.max(0, need - owned);
+      var shortCopper = !short ? 0 : (unit == null ? null : short * unit);
+      var tier = item.tier === "prog" ? "prog" : "core";
+      if (need > 0) {
+        if (lineCopper == null) tiers[tier].partial = true;
+        else tiers[tier].copper += lineCopper;
+        if (shortCopper == null) buy.partial = true;
+        else buy.copper += shortCopper;
+      }
+      lines.push({
+        id: item.id,
+        tier: tier,
+        need: need,
+        selectedId: selected.id,
+        unit: unit,
+        lineCopper: lineCopper,
+        short: short,
+        shortCopper: shortCopper
+      });
+    });
+    return { raid: raid, hours: hours, core: tiers.core, prog: tiers.prog, buy: buy, lines: lines };
+  }
+
+  function consumableMoney(copper, partial) {
+    return formatCopper(copper) + (partial ? "+" : "");
+  }
+
+  function loadConsumableHave() {
+    var out = {};
+    if (!hasDocument) return out;
+    try {
+      var parsed = JSON.parse(localStorage.getItem(CONSUMABLE_HAVE_KEY) || "{}");
+      Object.keys(parsed || {}).forEach(function (key) {
+        var n = Math.floor(Number(parsed[key]));
+        if (Number.isFinite(n) && n > 0) out[key] = n;
+      });
+    } catch (error) { /* keep the empty map */ }
+    return out;
+  }
+
+  function loadConsumablePlan(data) {
+    var plan = {
+      raid: data && data.default_raid,
+      hours: Number(data && data.default_hours),
+      economy: {}
+    };
+    if (!hasDocument) return plan;
+    try {
+      var raw = JSON.parse(localStorage.getItem(CONSUMABLE_PLAN_KEY) || "null");
+      if (raw && (data.raids || []).some(function (raid) { return raid.id === raw.raid; })) plan.raid = raw.raid;
+      if (raw && (data.hours || []).indexOf(Number(raw.hours)) !== -1) plan.hours = Number(raw.hours);
+      if (raw && raw.economy && typeof raw.economy === "object") {
+        Object.keys(raw.economy).forEach(function (id) { if (raw.economy[id]) plan.economy[id] = true; });
+      }
+    } catch (error) { /* keep the defaults */ }
+    return plan;
+  }
+
+  function saveConsumablePlan(plan) {
+    if (!hasDocument) return;
+    localStorage.setItem(CONSUMABLE_PLAN_KEY, JSON.stringify({
+      raid: plan.raid,
+      hours: plan.hours,
+      economy: plan.economy || {}
+    }));
+  }
+
   function materialIndex(enchants) {
     var map = new Map();
     (enchants.materials || []).forEach(function (mat) {
@@ -2531,6 +2670,193 @@
     applyPane(opts || { scroll: false });
   }
 
+  function paintConsumableBuy() {
+    var copper = 0;
+    var partial = false;
+    app.querySelectorAll("[data-cons-line]").forEach(function (card) {
+      var need = Number(card.getAttribute("data-need")) || 0;
+      var price = card.getAttribute("data-price");
+      var input = card.querySelector("[data-have]");
+      var owned = Math.max(0, Math.floor(Number(input && input.value) || 0));
+      var short = Math.max(0, need - owned);
+      var node = card.querySelector("[data-short]");
+      if (price === "" || price == null) {
+        if (short > 0) partial = true;
+        if (node) node.textContent = short ? "Buy " + short + " · not priced" : "Have enough";
+      } else {
+        copper += short * Number(price);
+        if (node) node.textContent = short ? "Buy " + short + " · " + formatCopper(short * Number(price)) : "Have enough";
+      }
+    });
+    var total = app.querySelector("[data-cons-buy]");
+    if (total) total.textContent = consumableMoney(copper, partial);
+  }
+
+  function saveConsumableHaveFromDom() {
+    var have = {};
+    app.querySelectorAll("[data-have]").forEach(function (input) {
+      var n = Math.max(0, Math.floor(Number(input.value) || 0));
+      if (n > 0) have[input.getAttribute("data-have")] = n;
+    });
+    localStorage.setItem(CONSUMABLE_HAVE_KEY, JSON.stringify(have));
+    paintConsumableBuy();
+  }
+
+  function bindConsumables(rerender) {
+    if (!app || !page.consumables) return;
+    app.querySelectorAll("[data-cons-raid]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var plan = loadConsumablePlan(page.consumables);
+        plan.raid = button.getAttribute("data-cons-raid");
+        saveConsumablePlan(plan);
+        rerender();
+      });
+    });
+    app.querySelectorAll("[data-cons-hours]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var plan = loadConsumablePlan(page.consumables);
+        plan.hours = Number(button.getAttribute("data-cons-hours"));
+        saveConsumablePlan(plan);
+        rerender();
+      });
+    });
+    app.querySelectorAll("[data-cons-economy]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var plan = loadConsumablePlan(page.consumables);
+        var id = button.getAttribute("data-cons-economy");
+        if (plan.economy[id]) delete plan.economy[id];
+        else plan.economy[id] = true;
+        saveConsumablePlan(plan);
+        rerender();
+      });
+    });
+    app.querySelectorAll("[data-have]").forEach(function (input) {
+      input.addEventListener("input", saveConsumableHaveFromDom);
+      input.addEventListener("change", saveConsumableHaveFromDom);
+    });
+    app.querySelectorAll(".cons-have [data-step]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var input = button.parentNode && button.parentNode.querySelector("[data-have]");
+        if (!input) return;
+        input.value = String(Math.max(0, Math.floor(Number(input.value) || 0) + Number(button.getAttribute("data-step"))));
+        saveConsumableHaveFromDom();
+      });
+    });
+  }
+
+  function renderConsumables(data) {
+    if (!data) {
+      return '<section id="consumables"' + paneAttrs("consumables") + '><h2>Consumables</h2><p class="note">The consumables list could not be loaded.</p></section>';
+    }
+    var plan = loadConsumablePlan(data);
+    var have = loadConsumableHave();
+    var totals = consumableTotals(data, plan, have);
+    var byLine = {};
+    totals.lines.forEach(function (line) { byLine[line.id] = line; });
+    var raid = totals.raid;
+    var hours = totals.hours;
+
+    function chip(pressed, attrs, label) {
+      return '<button type="button" class="loc-chip" role="radio" aria-checked="' + (pressed ? "true" : "false") + '" aria-pressed="' + (pressed ? "true" : "false") + '" ' + attrs + ">" + esc(label) + "</button>";
+    }
+
+    var raidChips = (data.raids || []).map(function (row) {
+      return chip(row.id === plan.raid, 'data-cons-raid="' + esc(row.id) + '"', row.name);
+    }).join("");
+    var hourChips = (data.hours || []).map(function (value) {
+      return chip(Number(value) === Number(plan.hours), 'data-cons-hours="' + esc(value) + '"', value + " hours");
+    }).join("");
+
+    function moneyLine(label, bucket) {
+      return '<div class="cons-total"><span>' + esc(label) + '</span><strong>' + esc(consumableMoney(bucket.copper, bucket.partial)) + "</strong></div>";
+    }
+
+    var skipped = (data.items || []).filter(function (item) {
+      var line = byLine[item.id];
+      return line && !line.need && item.count && Array.isArray(item.count.raids);
+    }).map(function (item) {
+      return esc(item.name) + " is listed for " + item.count.raids.map(function (id) {
+        var named = consumableRaid(data, id);
+        return named && named.name ? named.name : id;
+      }).join(" and ") + " only.";
+    });
+
+    function card(item) {
+      var line = byLine[item.id];
+      var selected = plan.economy[item.id] && item.economy ? item.economy : item;
+      var unitText = selected.unit_copper == null ? "Not listed" : formatCopper(selected.unit_copper);
+      var lineText = line.lineCopper == null ? "Not priced" : formatCopper(line.lineCopper);
+      var shortText = !line.short ? "Have enough" : ("Buy " + line.short + " · " + (line.shortCopper == null ? "not priced" : formatCopper(line.shortCopper)));
+      var owned = have[selected.id] || 0;
+      var estimate = consumableEstimate(item, raid, hours, line.need);
+      var durationNote = selected.duration_note || "";
+      var alt = "";
+      if (item.economy) {
+        var other = selected === item.economy ? item : item.economy;
+        var otherPrice = other.unit_copper == null ? "not listed" : formatCopper(other.unit_copper);
+        alt = '<div class="cons-alt"><p><span class="tag">' + (selected === item.economy ? "Instead" : "Cheaper") + "</span> " +
+          itemLink(other) + " · " + esc(otherPrice) + "</p><p>" + esc(other.effect || "") + "</p><p class=\"note\">" + esc(other.when || "") + "</p>" +
+          '<button type="button" class="linkish" data-cons-economy="' + esc(item.id) + '" aria-pressed="' + (selected === item.economy ? "true" : "false") + '">' +
+          (selected === item.economy ? "Count " + esc(item.name) + " instead" : "Count " + esc(other.name) + " instead") + "</button></div>";
+      }
+      var vendor = "";
+      if (item.vendor_drink) {
+        vendor = '<p class="note"><span class="tag">Vendor drink</span> ' + itemLink(item.vendor_drink) + " · " +
+          esc(formatCopper(item.vendor_drink.unit_copper)) + ". " + esc(item.vendor_drink.effect || "") + " " + esc(item.vendor_drink.note || "") + "</p>";
+      }
+      return '<article class="cons-card" data-cons-line="' + esc(selected.id) + '" data-need="' + line.need + '" data-price="' +
+        (selected.unit_copper == null ? "" : String(selected.unit_copper)) + '">' +
+        '<header class="cons-top"><h3>' + itemLink(selected === item ? item : selected) + "</h3>" +
+        '<div class="cons-have"><button type="button" data-step="-1" aria-label="One less ' + esc(selected.name) + '">−</button>' +
+        '<input type="number" min="0" inputmode="numeric" value="' + owned + '" data-have="' + esc(selected.id) + '" aria-label="' + esc(selected.name) + ' on hand">' +
+        '<button type="button" data-step="1" aria-label="One more ' + esc(selected.name) + '">+</button>' +
+        "<span>of <strong>" + line.need + "</strong></span></div></header>" +
+        "<p>" + esc(selected.effect || "") + "</p>" +
+        '<p class="note">' + esc(selected.when || "") + "</p>" +
+        '<p class="note">' + esc(estimate) + "</p>" +
+        (durationNote ? '<p class="note">' + esc(durationNote) + "</p>" : "") +
+        '<p class="cons-price"><span>Each <strong>' + esc(unitText) + '</strong></span><span>This night <strong>' + esc(lineText) +
+        '</strong></span><span data-short>' + esc(shortText) + "</span></p>" +
+        vendor + alt + "</article>";
+    }
+
+    var groups = [
+      { id: "core", title: "Core" },
+      { id: "prog", title: "Prog / optional" }
+    ].map(function (group) {
+      var cards = (data.items || []).filter(function (item) {
+        return (item.tier === "prog" ? "prog" : "core") === group.id && byLine[item.id] && byLine[item.id].need > 0;
+      }).map(card).join("");
+      if (!cards) return "";
+      return '<h3 class="cons-tier">' + esc(group.title) + '</h3><div class="cons-list">' + cards + "</div>";
+    }).join("");
+
+    var intro = (data.intro || []).map(function (paragraph) { return "<p>" + esc(paragraph) + "</p>"; }).join("");
+    var sources = (data.sources || []).map(function (line) { return "<li>" + esc(line) + "</li>"; }).join("");
+    var priceWhen = data.prices && data.prices.as_of ? formatPriceWhen(data.prices.as_of) : "";
+
+    return '<section id="consumables"' + paneAttrs("consumables") + ">" +
+      "<h2>Consumables</h2>" +
+      '<div class="cons-intro">' + intro + "</div>" +
+      '<div class="cons-tools">' +
+      '<div class="chip-row" role="radiogroup" aria-label="Raid">' + raidChips + "</div>" +
+      '<div class="chip-row" role="radiogroup" aria-label="Night length">' + hourChips + "</div>" +
+      '<p class="note">' + esc(raid.name) + " · " + raid.players + " players · " + raid.bosses +
+      (raid.bosses === 1 ? " boss" : " bosses") + " · " + hours + " hours</p></div>" +
+      '<div class="cons-sum">' +
+      moneyLine("Core", totals.core) +
+      moneyLine("Prog / optional", totals.prog) +
+      '<div class="cons-total"><span>Still to buy</span><strong data-cons-buy>' + esc(consumableMoney(totals.buy.copper, totals.buy.partial)) + "</strong></div>" +
+      "</div>" +
+      '<p class="note">Night totals are the full count. Still to buy subtracts what this browser has saved. A + means a counted line has no price.' +
+      (priceWhen ? " Auction prices: " + esc(data.prices.source || "US Normal Horde") + ", " + esc(priceWhen) + "." : "") +
+      (data.prices && data.prices.note ? " " + esc(data.prices.note) : "") + "</p>" +
+      groups +
+      (skipped.length ? '<p class="note">' + skipped.join(" ") + "</p>" : "") +
+      (sources ? '<ul class="plain cons-sources">' + sources + "</ul>" : "") +
+      "</section>";
+  }
+
   function render(guide, character, itemDb, owned) {
     var index = equippedIndex(character);
     var wearing = wearingBySlot(character);
@@ -2587,10 +2913,11 @@
       fold("plan", "Farming plan", '<p class="note">' + esc(guide.farming_plan.intro) + "</p><ol>" + plan + "</ol>") +
       renderSets(guide, owned, index, catalog) +
       renderEnchants(guide, wearing, db) +
+      renderConsumables(page.consumables) +
       fold("notes", "Horde notes", '<ul class="plain">' + notes + "</ul>") +
       fold("sources", "Sources", '<p class="note">' + esc(guide.sources_intro) + '</p><ul class="plain">' + sources + "</ul>") +
       fold("changelog", "Changes", changes, "changelog") +
-      '<p class="foot">Checkmarks stay in this browser. Enchants come from the character sync. Item stats come from data/items.json.</p></div></div>';
+      '<p class="foot">Checkmarks and consumable counts stay in this browser. Enchants come from the character sync. Item stats come from data/items.json.</p></div></div>';
 
     openIds.forEach(function (id) {
       var node = document.getElementById(id);
@@ -2647,6 +2974,7 @@
         render(guide, character, itemDb, owned);
       });
     });
+    bindConsumables(function () { render(guide, character, itemDb, owned); });
     applyWide();
     if (scrollY) window.scrollTo(0, scrollY);
     else if (firstPaint) {
@@ -3368,6 +3696,10 @@
       statusRank: statusRank,
       enchantViews: enchantViews,
       enchantProgress: enchantProgress,
+      consumableNeed: consumableNeed,
+      consumableTotals: consumableTotals,
+      consumableHaveKey: CONSUMABLE_HAVE_KEY,
+      navIds: PREBIS_NAV.map(function (item) { return item[0]; }),
       scoringSetNames: scoringSetNames,
       enchantableSlotIds: enchantableSlotIds,
       glanceEnchantHtml: glanceEnchantHtml
@@ -3397,11 +3729,15 @@
     }).catch(function () { return null; }),
     fetchJson("data/items.json").then(function (response) {
       return response.ok ? response.json() : {};
-    }).catch(function () { return {}; })
+    }).catch(function () { return {}; }),
+    fetchJson("data/consumables.json").then(function (response) {
+      return response.ok ? response.json() : null;
+    }).catch(function () { return null; })
   ]).then(function (results) {
     page.guide = results[0];
     page.character = results[1];
     page.items = results[2];
+    page.consumables = results[3];
     page.owned = loadOwned();
     routeHash();
   }).catch(function (err) {

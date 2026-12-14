@@ -1,0 +1,262 @@
+{
+  "id": "consumables",
+  "title": "Consumables",
+  "updated": "2026-12-14",
+  "prices": {
+    "source": "thott.bot, US Normal Horde",
+    "as_of": "2026-12-14T12:29:00-08:00",
+    "note": "A blank price means that item was not listed on that house in this snapshot. Morning Glory Dew is the Wowhead Forever vendor price, because it was not listed."
+  },
+  "raids": [
+    { "id": "barrow-deeps", "name": "Barrow Deeps", "players": 10, "bosses": 8 },
+    { "id": "hyjal-summit", "name": "Hyjal Summit", "players": 20, "bosses": 13 },
+    { "id": "onyxias-lair", "name": "Onyxia's Lair", "players": 40, "bosses": 1 }
+  ],
+  "hours": [2, 3, 4],
+  "default_raid": "barrow-deeps",
+  "default_hours": 3,
+  "intro": [
+    "Raid-night list for a Horde Restoration Druid. The counts follow the raid and the length selected below. They cover the clock and the planned uses. They do not add extras for a wipe.",
+    "A flask stacks with elixirs. Only one flask can be up, and only one elixir per stat counts. Only one well-fed food buff can be up. Potions share a 2-minute cooldown. Dark Rune and Demonic Rune share a separate 2-minute cooldown, so a rune and a mana potion can be used in the same fight.",
+    "December 1, 2026: mana from drinks increased by 25%, and health from food, bandages, and healing potions increased by 25%. December 11, 2026: every stat elixir that lasted 30 minutes now lasts 1 hour. Elixirs that already lasted 1 hour, and short utility potions, were not changed. Wowhead Forever's tooltips for Greater Mageblood Elixir, Greater Cleric's Elixir, Elixir of Sages, and Elixir of the Whale still said 30 minutes on December 14, 2026. The counts use the hotfix's 1 hour.",
+    "The Natural flasks (Natural Accuracy, Natural Aggression, Natural Precision, and Natural Swiftness) add 30 Stamina, plus a 2% bonus only in Mount Hyjal, Hyjal Summit, and the Barrow Deeps. None of them adds healing or mana. Natural Aggression's bonus is 2% crit. Flask of Distilled Wisdom is the mana flask, and only one flask can be up, so a Natural flask replaces it.",
+    "Nightfin Soup is in Forever. Eating it restores health, and the well-fed buff is +22 spell damage for 15 minutes, not mana regeneration. It is not on this list. Sage's Tea is the healing food."
+  ],
+  "sources": [
+    "Wowhead Forever item tooltips, read December 14, 2026.",
+    "Blizzard, WoW: Forever hotfixes for December 1 and December 11, 2026.",
+    "thott.bot US Normal Horde auction snapshot, December 14, 2026, 12:29 PM PT.",
+    "Wowhead Forever, Consumables for Raiding Overview, updated December 9, 2026, for what stacks with what."
+  ],
+  "items": [
+    {
+      "id": "flask-of-distilled-wisdom",
+      "tier": "core",
+      "name": "Flask of Distilled Wisdom",
+      "item_id": 13511,
+      "quality": "common",
+      "slug": "flask-of-distilled-wisdom",
+      "kind": "ah",
+      "effect": "Increases maximum mana by 2000 for 2 hours. Persists through death. Only one flask can be active.",
+      "when": "Drink before the raid. It stacks with elixirs.",
+      "duration": "2 hours",
+      "duration_min": 120,
+      "persists": true,
+      "count": { "basis": "duration" },
+      "unit_copper": 334800
+    },
+    {
+      "id": "greater-mageblood-elixir",
+      "tier": "core",
+      "name": "Greater Mageblood Elixir",
+      "item_id": 250341,
+      "quality": "common",
+      "slug": "greater-mageblood-elixir",
+      "kind": "ah",
+      "effect": "Regenerates 20 mana every 5 seconds.",
+      "when": "Drink before the raid, then again when it falls off. A second mana-regeneration elixir does not add to it.",
+      "duration": "1 hour",
+      "duration_min": 60,
+      "duration_note": "Wowhead Forever's tooltip still says 30 minutes (read December 14, 2026). The December 11, 2026 hotfix raised every stat elixir that lasted 30 minutes to 1 hour. This count uses 1 hour.",
+      "count": { "basis": "duration" },
+      "unit_copper": 14500,
+      "economy": {
+        "id": "lesser-mageblood-elixir",
+        "name": "Lesser Mageblood Elixir",
+        "item_id": 250340,
+        "quality": "common",
+        "slug": "lesser-mageblood-elixir",
+        "kind": "ah",
+        "effect": "Regenerates 6 mana every 5 seconds for 1 hour.",
+        "when": "The priced step down. Mageblood Elixir regenerates 12 mana every 5 seconds for 1 hour, and it was not listed on the US Normal Horde auction house in this snapshot.",
+        "unit_copper": 1359
+      }
+    },
+    {
+      "id": "greater-clerics-elixir",
+      "tier": "core",
+      "name": "Greater Cleric's Elixir",
+      "item_id": 250333,
+      "quality": "common",
+      "slug": "greater-clerics-elixir",
+      "kind": "ah",
+      "effect": "Increases healing done by spells and effects by up to 40.",
+      "when": "Drink before the raid, then again when it falls off. It is the elixir that adds healing directly.",
+      "duration": "1 hour",
+      "duration_min": 60,
+      "duration_note": "Wowhead Forever's tooltip still says 30 minutes (read December 14, 2026). The December 11, 2026 hotfix raised every stat elixir that lasted 30 minutes to 1 hour. This count uses 1 hour.",
+      "count": { "basis": "duration" },
+      "unit_copper": 9998
+    },
+    {
+      "id": "sages-tea",
+      "tier": "core",
+      "name": "Sage's Tea",
+      "item_id": 249870,
+      "quality": "common",
+      "slug": "sages-tea",
+      "kind": "ah",
+      "effect": "Restores 3525 mana over 30 seconds while seated. Eating for at least 10 seconds also grants 44 healing power for 15 minutes.",
+      "when": "The mana drink and the healing food. One sit about every 6 minutes covers both the mana and the 15-minute buff. Only one well-fed buff can be up.",
+      "duration": "15 minutes well fed, and 30 seconds seated",
+      "count": {
+        "basis": "per_hour",
+        "per_hour": 10,
+        "why": "Ten an hour is one seated drink about every 6 minutes, which also refreshes the 15-minute well-fed buff."
+      },
+      "unit_copper": 2544,
+      "economy": {
+        "id": "wicked-smoothie",
+        "name": "Wicked Smoothie",
+        "item_id": 249876,
+        "quality": "common",
+        "slug": "wicked-smoothie",
+        "kind": "ah",
+        "effect": "Restores 3525 mana over 30 seconds while seated. Eating for at least 10 seconds also grants 20 Spirit for 15 minutes.",
+        "when": "The cheaper drink. It replaces Sage's Tea, so the well-fed buff is Spirit instead of healing.",
+        "unit_copper": 1450
+      },
+      "vendor_drink": {
+        "name": "Morning Glory Dew",
+        "item_id": 8766,
+        "quality": "common",
+        "kind": "vendor",
+        "effect": "Restores 3525 mana over 30 seconds while seated. No well-fed buff.",
+        "note": "Vendor price on Wowhead Forever. It was not listed on the US Normal Horde auction house in this snapshot, and it is not added to the night total.",
+        "unit_copper": 4000
+      }
+    },
+    {
+      "id": "brilliant-mana-oil",
+      "tier": "core",
+      "name": "Brilliant Mana Oil",
+      "item_id": 20748,
+      "quality": "common",
+      "slug": "brilliant-mana-oil",
+      "kind": "ah",
+      "effect": "While applied to a weapon, restores 15 mana every 5 seconds and increases healing spells by up to 30. Lasts 30 minutes. 5 charges.",
+      "when": "Apply to the main-hand weapon before the raid. It stacks with a permanent weapon enchant. Reapply when the 30 minutes ends.",
+      "duration": "30 minutes",
+      "duration_min": 30,
+      "charges": 5,
+      "count": { "basis": "duration" },
+      "unit_copper": null,
+      "economy": {
+        "id": "lesser-mana-oil",
+        "name": "Lesser Mana Oil",
+        "item_id": 20747,
+        "quality": "common",
+        "slug": "lesser-mana-oil",
+        "kind": "ah",
+        "effect": "While applied to a weapon, restores 10 mana every 5 seconds and increases healing by up to 20. Lasts 30 minutes. 5 charges.",
+        "when": "The cheaper oil. It replaces Brilliant Mana Oil.",
+        "unit_copper": 1366
+      }
+    },
+    {
+      "id": "major-mana-potion",
+      "tier": "core",
+      "name": "Major Mana Potion",
+      "item_id": 13444,
+      "quality": "common",
+      "slug": "major-mana-potion",
+      "kind": "ah",
+      "effect": "Restores 1350 to 2250 mana. The 2-minute cooldown is shared with other potions.",
+      "when": "Two uses per boss on that cooldown. On Barrow Deeps one of those uses is Greater Frost Protection Potion, so this count is one per boss there.",
+      "duration": "instant, then a 2-minute cooldown",
+      "count": {
+        "basis": "bosses",
+        "per_boss": 2,
+        "raid_per_boss": { "barrow-deeps": 1 },
+        "why": "Two uses per boss on the shared 2-minute potion cooldown. On Barrow Deeps one of those uses is Greater Frost Protection Potion, so this is one per boss there."
+      },
+      "unit_copper": 17500,
+      "economy": {
+        "id": "greater-mana-potion",
+        "name": "Greater Mana Potion",
+        "item_id": 6149,
+        "quality": "common",
+        "slug": "greater-mana-potion",
+        "kind": "ah",
+        "effect": "Restores 700 to 900 mana. The 2-minute cooldown is shared with other potions.",
+        "when": "The cheaper potion. Superior Mana Potion restores 900 to 1500 mana, and it was not listed on the US Normal Horde auction house in this snapshot.",
+        "unit_copper": 531
+      }
+    },
+    {
+      "id": "dark-rune",
+      "tier": "core",
+      "name": "Dark Rune",
+      "item_id": 20520,
+      "quality": "common",
+      "slug": "dark-rune",
+      "kind": "ah",
+      "effect": "Restores 900 to 1500 mana and costs 600 to 1000 health. 2-minute cooldown.",
+      "when": "Two per boss. This cooldown is separate from the potion cooldown, so a rune and a mana potion can be used in the same fight.",
+      "duration": "instant, then a 2-minute cooldown",
+      "count": {
+        "basis": "bosses",
+        "per_boss": 2,
+        "why": "Two per boss. The rune cooldown is separate from the potion cooldown."
+      },
+      "unit_copper": 13800,
+      "economy": {
+        "id": "demonic-rune",
+        "name": "Demonic Rune",
+        "item_id": 12662,
+        "quality": "common",
+        "kind": "bop",
+        "effect": "Restores 900 to 1500 mana and costs 600 to 1000 health. 2-minute cooldown. Same effect as Dark Rune.",
+        "when": "Farm it. It binds when picked up, so there is no auction price. It replaces Dark Rune and uses the same count.",
+        "unit_copper": null
+      }
+    },
+    {
+      "id": "greater-frost-protection-potion",
+      "tier": "core",
+      "name": "Greater Frost Protection Potion",
+      "item_id": 13456,
+      "quality": "common",
+      "slug": "greater-frost-protection-potion",
+      "kind": "ah",
+      "effect": "Absorbs 1950 to 3250 frost damage. Lasts 2 minutes. The 2-minute cooldown is shared with other potions.",
+      "when": "One per Barrow Deeps boss. Frost damage there is high, and this is the other potion-cooldown use on that boss. It is not listed for Hyjal Summit or Onyxia's Lair.",
+      "duration": "2 minutes",
+      "count": {
+        "basis": "bosses",
+        "per_boss": 1,
+        "raids": ["barrow-deeps"],
+        "why": "One per Barrow Deeps boss. It shares the potion cooldown, so the mana potion count on that raid is one per boss instead of two."
+      },
+      "unit_copper": 9694
+    },
+    {
+      "id": "elixir-of-sages",
+      "tier": "prog",
+      "name": "Elixir of Sages",
+      "item_id": 250338,
+      "quality": "common",
+      "slug": "elixir-of-sages",
+      "kind": "ah",
+      "effect": "Increases Spirit by 25 and critical strike chance by 2%.",
+      "when": "Optional. The Spirit does not stack with Divine Spirit. Only one elixir's critical strike bonus counts.",
+      "duration": "1 hour",
+      "duration_min": 60,
+      "duration_note": "Wowhead Forever's tooltip still says 30 minutes (read December 14, 2026). The December 11, 2026 hotfix raised every stat elixir that lasted 30 minutes to 1 hour. This count uses 1 hour.",
+      "count": { "basis": "duration" },
+      "unit_copper": 23500,
+      "economy": {
+        "id": "elixir-of-the-whale",
+        "name": "Elixir of the Whale",
+        "item_id": 250348,
+        "quality": "common",
+        "slug": "elixir-of-the-whale",
+        "kind": "ah",
+        "effect": "Increases Spirit by 25 and critical strike chance by 2%.",
+        "when": "The same effect as Elixir of Sages, at a lower price. It replaces it.",
+        "duration_note": "Wowhead Forever's tooltip still says 30 minutes (read December 14, 2026). The December 11, 2026 hotfix raised every stat elixir that lasted 30 minutes to 1 hour. This count uses 1 hour.",
+        "unit_copper": 22600
+      }
+    }
+  ]
+}

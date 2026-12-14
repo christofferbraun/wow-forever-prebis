@@ -12,6 +12,10 @@
  * from its recipe. The reported total uses each slot's highest-scoring option.
  * On the weapon row, one-hand and two-hand enchants rank separately, and the
  * total uses the one-hand group (the listed weapon plus off-hand).
+ * The same auction read also refreshes kind "ah" rows in data/consumables.json,
+ * including a row's economy alternative. A missing listing clears that row's
+ * price and does not stop the enchant refresh. Vendor and bind-on-pickup rows
+ * are left alone.
  * Does not run in GitHub Actions: commits in this
  * repo stay Christoffer Braun <chrisbraun99@gmail.com>.
  *
@@ -26,6 +30,7 @@ import vm from "node:vm";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PREBIS_PATH = resolve(ROOT, "data/prebis.json");
+const CONSUMABLES_PATH = resolve(ROOT, "data/consumables.json");
 const ITEM_URL = "https://thott.bot/auction-house/item/";
 const UA = "wow-forever-prebis-enchant-prices/1.0 (+https://github.com/christofferbraun/wow-forever-prebis)";
 const GAP_MS = 400;
@@ -120,12 +125,39 @@ export function parseAuctionMeta(description) {
   return { noSale: false, priceCopper, asOf: stamp };
 }
 
+export function consumablePriceRows(data) {
+  const rows = [];
+  for (const item of (data && data.items) || []) {
+    if (item && item.kind === "ah" && item.slug) rows.push(item);
+    const alt = item && item.economy;
+    if (alt && alt.kind === "ah" && alt.slug) rows.push(alt);
+  }
+  return rows;
+}
+
+export function assignConsumablePrice(row, parsed) {
+  if (!row || !parsed || parsed.error) return false;
+  if (parsed.noSale) {
+    const changed = row.unit_copper != null;
+    row.unit_copper = null;
+    return changed;
+  }
+  if (parsed.priceCopper == null) return false;
+  const changed = row.unit_copper !== parsed.priceCopper;
+  row.unit_copper = parsed.priceCopper;
+  return changed;
+}
+
 export function descriptionFromHtml(html) {
-  const match = /<meta\s+[^>]*name=["']description["'][^>]*>/i.exec(html) ||
-    /<meta\s+[^>]*content=["'][^"']*["'][^>]*name=["']description["'][^>]*>/i.exec(html);
-  if (!match) return null;
-  const content = /content=["']([^"']*)["']/i.exec(match[0]);
-  return content ? decodeEntities(content[1]) : null;
+  const tags = String(html || "").match(/<meta\b[^>]*>/gi) || [];
+  for (const tag of tags) {
+    const attrs = {};
+    const re = /([\w:-]+)\s*=\s*("([^"]*)"|'([^']*)')/g;
+    let match;
+    while ((match = re.exec(tag))) attrs[match[1].toLowerCase()] = match[3] != null ? match[3] : match[4];
+    if (String(attrs.name || "").toLowerCase() === "description" && attrs.content) return decodeEntities(attrs.content);
+  }
+  return null;
 }
 
 export function recipeCopper(material, byName) {
@@ -260,6 +292,50 @@ function latestStamp(stamps) {
   return parsed[parsed.length - 1].stamp;
 }
 
+async function refreshConsumablePrices(robots) {
+  let raw;
+  try {
+    raw = readFileSync(CONSUMABLES_PATH, "utf8");
+  } catch (error) {
+    return { missing: true, changes: [], data: null };
+  }
+  const data = JSON.parse(raw);
+  const changes = [];
+  const stamps = [];
+  for (const row of consumablePriceRows(data)) {
+    await sleep(GAP_MS);
+    const path = "/auction-house/item/" + row.slug;
+    if (!robotsAllows(robots, path)) {
+      console.error("robots.txt disallows " + path);
+      process.exit(1);
+    }
+    let html;
+    try {
+      html = await fetchText(ITEM_URL + row.slug);
+    } catch (error) {
+      console.error((row.name || row.slug) + ": " + (error && error.message ? error.message : error) + ". The stored price was left unchanged.");
+      continue;
+    }
+    const parsed = parseAuctionMeta(descriptionFromHtml(html) || "");
+    if (parsed.error) {
+      console.error((row.name || row.slug) + ": " + parsed.error + ". The stored price was left unchanged.");
+      continue;
+    }
+    if (parsed.asOf) stamps.push(parsed.asOf);
+    const previous = row.unit_copper;
+    if (assignConsumablePrice(row, parsed)) {
+      changes.push({ name: row.name || row.slug, from: previous, to: row.unit_copper });
+    }
+  }
+  const asOf = latestStamp(stamps);
+  if (!data.prices) data.prices = {};
+  if (asOf && asOf !== data.prices.as_of) {
+    changes.push({ name: "consumables prices.as_of", from: data.prices.as_of, to: asOf });
+    data.prices.as_of = asOf;
+  }
+  return { missing: false, changes, data };
+}
+
 async function main() {
   const apply = process.argv.includes("--apply");
   if (process.argv.slice(2).some((arg) => arg !== "--apply")) {
@@ -355,6 +431,8 @@ async function main() {
     const priced = best ? { mats: best.mats } : row;
     return sum + (rowCopper(priced, byName) || 0);
   }, 0);
+  const consumables = await refreshConsumablePrices(robots);
+
   if (!changes.length) console.log("No price changes. All enchants " + formatCopper(total) + ".");
   else {
     for (const change of changes) {
@@ -363,13 +441,26 @@ async function main() {
     }
     console.log("All enchants " + formatCopper(total) + ".");
   }
+  if (consumables.missing) console.log("No data/consumables.json. Consumable prices were not refreshed.");
+  else if (!consumables.changes.length) console.log("No consumable price changes.");
+  else {
+    for (const change of consumables.changes) {
+      if (change.name === "consumables prices.as_of") console.log("consumables prices.as_of: " + change.from + " -> " + change.to);
+      else console.log(change.name + ": " + formatCopper(change.from) + " -> " + formatCopper(change.to));
+    }
+  }
   if (!apply) {
-    console.log("Report only. Re-run with --apply to write data/prebis.json.");
+    console.log("Report only. Re-run with --apply to write data/prebis.json and data/consumables.json.");
     return;
   }
-  if (!changes.length) return;
-  writeFileSync(PREBIS_PATH, JSON.stringify(guide, null, 2) + "\n");
-  console.log("Wrote data/prebis.json.");
+  if (changes.length) {
+    writeFileSync(PREBIS_PATH, JSON.stringify(guide, null, 2) + "\n");
+    console.log("Wrote data/prebis.json.");
+  }
+  if (!consumables.missing && consumables.changes.length) {
+    writeFileSync(CONSUMABLES_PATH, JSON.stringify(consumables.data, null, 2) + "\n");
+    console.log("Wrote data/consumables.json.");
+  }
 }
 
 const ranDirect = process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1]);

@@ -766,6 +766,53 @@ summary::-webkit-details-marker { display: none; }
   .farm-slots { grid-column: 2; width: auto; }
 }
 
+.cons-intro { display: grid; gap: 8px; }
+.cons-intro p, .cons-tools, .cons-sum { margin: 0; }
+.cons-tools { display: grid; gap: 8px; margin: 14px 0; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.cons-sum {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+.cons-total {
+  display: grid;
+  gap: 2px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+.cons-total span { color: var(--faint); font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; }
+.cons-total strong { font-family: var(--serif); font-size: 1.7rem; color: var(--gold); }
+.cons-tier { margin: 18px 0 8px; }
+.cons-list { display: grid; gap: 12px; }
+.cons-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+.cons-card h3 { margin: 0; font-size: 1.35rem; }
+.cons-card p { margin: 8px 0 0; }
+.cons-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.cons-have { display: flex; align-items: center; gap: 6px; }
+.cons-have button, .cons-have input {
+  min-height: 36px;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  color: var(--text);
+  border-radius: 8px;
+}
+.cons-have button { min-width: 36px; font-size: 1.1rem; }
+.cons-have input { width: 4.5rem; padding: 0 8px; font: inherit; }
+.cons-price { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.cons-alt { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.cons-sources { margin-top: 16px; }
+@media (min-width: 700px) {
+  .cons-sum { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (min-width: 1500px) {
   .board {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -806,6 +853,7 @@ summary::-webkit-details-marker { display: none; }
     align-items: start;
   }
   .weights-main h3, .weights-side h3 { margin-top: 0; }
+  .cons-list { grid-template-columns: 1fr 1fr; align-items: start; }
 }
 
 @media (min-width: 1800px) {

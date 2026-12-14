@@ -2996,6 +2996,13 @@
   "changelog": [
     {
       "date": "2026-12-14",
+      "title": "Raid-night consumables",
+      "changes": [
+        "A Consumables section lists flasks, elixirs, food, potions, oils, and runes for a Restoration Druid raid night. Counts follow the selected raid and a 2, 3, or 4 hour night. Auction prices are the US Normal Horde snapshot, and a still-to-buy total subtracts what this browser already has."
+      ]
+    },
+    {
+      "date": "2026-12-14",
       "title": "Weapon enchants split by hand",
       "changes": [
         "Weapon enchants are now ranked separately for one-hand and two-hand weapons. Mighty Spirit is the best one-hand enchant. Enchant 2H Weapon - Mighty Healing Power stays the best enchant for a staff or other two-hander."

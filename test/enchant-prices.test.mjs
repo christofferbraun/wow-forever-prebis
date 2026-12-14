@@ -43,6 +43,9 @@ test("auction prices parse from a thott.bot meta description", () => {
 
   const html = '<meta name="description" content="Dream Dust costs 32s 97c on US Normal Horde as of 5:53 PM PT on December 9, 2026."/>';
   assert.equal(parseAuctionMeta(descriptionFromHtml(html)).priceCopper, 3297);
+
+  const apostrophe = '<meta name="description" content="Greater Cleric\'s Elixir costs 1g 45s on US Normal Horde as of 12:29 PM PT on December 14, 2026."/>';
+  assert.equal(parseAuctionMeta(descriptionFromHtml(apostrophe)).priceCopper, 14500);
 });
 
 test("enchant materials resolve and the craft price matches its recipe", () => {
