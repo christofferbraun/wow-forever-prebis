@@ -17,11 +17,14 @@
   var viewToken = 0;
   var menuOpen = false;
   var headerSyncBound = false;
+  var linkDb = null;
+  var linkDb2 = null;
   var NAV_WIDE = hasDocument && typeof window.matchMedia === "function"
     ? window.matchMedia("(min-width: 1100px)")
     : { matches: false, addEventListener: function () {} };
   var PREBIS_NAV = [
     ["glance", "At a glance"],
+    ["weights", "Weights"],
     ["character", "Character"],
     ["about", "How to read"],
     ["slots", "Slots"],
@@ -34,11 +37,13 @@
   ];
   var RAID_NAV = [
     ["raid-slots", "Slots"],
+    ["raid-weights", "Weights"],
     ["raid-sets", "Sets"],
     ["raid-changes", "Changes"]
   ];
   var BALANCE_NAV = [
     ["balance-slots", "Slots"],
+    ["balance-weights", "Weights"],
     ["balance-enchants", "Enchants"],
     ["balance-notes", "Notes"]
   ];
@@ -178,10 +183,34 @@
     return "https://www.wowhead.com/forever/search?q=" + encodeURIComponent(item.item || item.name || "");
   }
 
+  function qualityKey(source) {
+    var q = String(source && source.quality || "").toLowerCase();
+    if (q === "poor" || q === "common" || q === "uncommon" || q === "rare" || q === "epic" || q === "legendary") return q;
+    return "";
+  }
+
+  function qualityClass(source) {
+    var key = qualityKey(source);
+    return key ? "q-" + key : "";
+  }
+
+  function itemQualitySource(item) {
+    if (!item) return null;
+    var rec = (linkDb && lookupRecord(item, linkDb)) || (linkDb2 && lookupRecord(item, linkDb2)) || null;
+    if (rec && rec.quality) return rec;
+    if (item.quality) return item;
+    return rec;
+  }
+
   function itemLink(item) {
     var name = item.item || item.name;
     var id = item.item_id;
+    var src = itemQualitySource({ item: name, item_id: id, quality: item && item.quality });
+    var q = qualityClass(src);
+    var key = qualityKey(src);
     var attrs = ' href="' + esc(itemUrl({ item: name, item_id: id })) + '" target="_blank" rel="noopener noreferrer"';
+    if (q) attrs += ' class="' + q + '"';
+    if (key) attrs += ' data-quality="' + key + '"';
     return "<a" + attrs + ">" + esc(name) + "</a>";
   }
 
@@ -558,7 +587,8 @@
       : "";
     return (
       '<p class="note">% of BiS: score per point, healing 1, Spirit ' + esc(w.spirit) + ", Intellect " + esc(w.intellect) +
-      ", mp5 " + esc(w.mp5) + ", 1% crit " + esc(w.crit_pct) + src + ". " + esc(s.note || "") + "</p>"
+      ", mp5 " + esc(w.mp5) + ", 1% crit " + esc(w.crit_pct) + src + ". " + esc(s.note || "") +
+      ' <a href="#weights">Weights</a> shows the full calculation.</p>'
     );
   }
 
@@ -601,7 +631,9 @@
       "</div>" +
       '<div class="stats">' +
       statsHtml(item, db, isPick ? null : pickParts) +
-      "</div></div>"
+      "</div>" +
+      (item.notes ? '<p class="item-note">' + esc(item.notes) + "</p>" : "") +
+      "</div>"
     );
   }
 
@@ -640,7 +672,6 @@
         return '<li class="' + (spec.active ? "spec-active" : "spec-inactive") + '">' + esc(specLabel(spec)) + "</li>";
       })
       .join("");
-    var active = (character.specs || []).filter(function (spec) { return spec.active; })[0];
     var bits = [];
     if (character.level != null) bits.push("<li>Level " + esc(character.level) + "</li>");
     if (character.region) bits.push("<li>" + esc(character.region) + "</li>");
@@ -649,28 +680,16 @@
     var armory = character.armory
       ? '<a href="' + esc(character.armory) + '" target="_blank" rel="noopener noreferrer">Armory</a>'
       : "";
-    var compactBits = [];
-    if (character.level != null) compactBits.push("Level " + esc(character.level));
-    if (active) compactBits.push(esc(specLabel(active).replace(" (active)", "")));
     return (
-      '<section class="block" id="character"' + paneAttrs("character") + ">" +
-      '<div class="char-compact"><p class="char-line"><span class="char-name">' +
-      esc(character.name) +
-      "</span> <span class=\"muted\">" +
-      compactBits.join(" · ") +
-      "</span> " +
-      armory +
-      "</p></div>" +
-      '<div class="char-full"><h2>' +
-      esc(character.name) +
-      "</h2><ul class=\"meta\">" +
+      '<section class="block sheet" id="character"' + paneAttrs("character") + ">" +
+      "<h2>" + esc(character.name) + "</h2><ul class=\"meta\">" +
       bits.join("") +
       "</ul>" +
       (specs ? '<ul class="specs">' + specs + "</ul>" : "") +
       '<p class="note">' +
       armory +
       (armory ? " · " : "") +
-      "Blizzard updates equipped gear on logout, so a sync can lag the current session.</p></div></section>"
+      "Blizzard updates equipped gear on logout, so a sync can lag the current session.</p></section>"
     );
   }
 
@@ -689,6 +708,388 @@
       .filter(function (item) { return !groupPicks.has(norm(item.item)); })
       .map(function (item) { return { item: item, result: scoring.cfg ? compare(item, ref, db) : null }; })
       .sort(function (a, b) { return (b.result ? b.result.ratio : -1) - (a.result ? a.result.ratio : -1); });
+  }
+
+  function looseName(value) {
+    return norm(value).replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+
+  function enchantsAreTracked(wearing) {
+    var tracked = false;
+    if (!wearing) return false;
+    wearing.forEach(function (entry) {
+      if (entry && Object.prototype.hasOwnProperty.call(entry, "enchant")) tracked = true;
+    });
+    return tracked;
+  }
+
+  function bestEnchant(guide, slotId) {
+    var found = null;
+    ((guide.enchants && guide.enchants.rows) || []).forEach(function (row) {
+      if (row.slot_id === slotId) found = row;
+    });
+    if (!found || !scoring.cfg) return null;
+    var ranked = rankEnchantOptions(found, scoring.cfg);
+    return ranked.length ? ranked[0] : null;
+  }
+
+  function wornHasBestEnchant(worn, best) {
+    if (!worn || !best) return false;
+    var have = looseName(enchantName(worn.enchant));
+    var want = looseName(best.enchant);
+    if (!have || !want) return false;
+    return have === want || want.indexOf(have) === 0 || have.indexOf(want) === 0;
+  }
+
+  function wornIsPick(worn, pick) {
+    if (!worn || !pick || !worn.name) return false;
+    if (worn.item_id != null && pick.item_id != null && Number(worn.item_id) === Number(pick.item_id)) return true;
+    return norm(worn.name) === norm(pick.item);
+  }
+
+  function meterHtml(now, max, label) {
+    var pct = max ? Math.max(0, Math.min(100, Math.round((now / max) * 100))) : 0;
+    return '<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="' + max + '" aria-valuenow="' + now +
+      '" aria-label="' + esc(label) + '"><span style="width:' + pct + '%"></span></div>';
+  }
+
+  function metricHtml(area, kicker, numberHtml, sub, bar) {
+    return '<article class="metric' + (area === "m4" ? " metric-score" : "") + '" style="grid-area:' + area + '">' +
+      '<p class="metric-k">' + esc(kicker) + "</p>" +
+      '<p class="metric-n">' + numberHtml + "</p>" +
+      (bar || "") +
+      '<p class="metric-sub">' + sub + "</p></article>";
+  }
+
+  function countHtml(now, max) {
+    if (max == null) return esc(String(now));
+    return esc(String(now)) + '<span class="metric-of">/' + esc(String(max)) + "</span>";
+  }
+
+  function buildProgress(guide, character, db, owned) {
+    var wearing = wearingBySlot(character);
+    var assignment = assignmentFor(guide, owned || {}, equippedIndex(character));
+    var tracked = enchantsAreTracked(wearing);
+    var held = mainHandHeld(wearing, db);
+    var slots = guide.slots || [];
+    var prebis = 0;
+    var covered = 0;
+    var enchantDenom = 0;
+    var enchanted = 0;
+    var full = 0;
+    var pctSum = 0;
+    var pctCount = 0;
+    var unpriced = 0;
+    var upgrades = [];
+    var farmMap = {};
+
+    slots.forEach(function (slot) {
+      var status = fillStatus(slot, assignment);
+      if (status.rank === "prebis") prebis += 1;
+      if (status.rank !== "open") covered += 1;
+      var twoHandOff = slot.id === "off-hand" && held && held.twoHand;
+      var best = tracked && !twoHandOff ? bestEnchant(guide, slot.id) : null;
+      var worn = wearing.get(slot.id);
+      var hasEnchant = !!(best && wornHasBestEnchant(worn, best));
+      if (best) {
+        enchantDenom += 1;
+        if (hasEnchant) enchanted += 1;
+        if (status.rank === "prebis" && wornIsPick(worn, slot.pick) && hasEnchant) full += 1;
+      }
+      var standing = equippedStanding(slot, guide, wearing, db);
+      if (standing.state === "covered") {
+        // The weapon percent already stands for both hands.
+      } else if (standing.state === "score" && standing.pct != null) {
+        pctSum += standing.pct;
+        pctCount += 1;
+      } else if (standing.state === "empty") {
+        pctSum += 0;
+        pctCount += 1;
+      } else if (standing.state === "unpriced") {
+        unpriced += 1;
+      }
+      if (status.rank === "prebis" || twoHandOff || !slot.pick) return;
+      var loc = itemLocation(slot.pick.where, slot.pick.odds);
+      if (!farmMap[loc]) farmMap[loc] = [];
+      farmMap[loc].push({ section: slot.section || slot.id, slot: slot.name });
+      var gap = null;
+      var gapText = "";
+      if (standing.state === "score" && standing.pct != null) {
+        gap = Math.max(0, 100 - standing.pct);
+        gapText = gap + "% short";
+      } else if (standing.state === "empty") {
+        gap = 100;
+        gapText = "empty";
+      } else if (standing.state === "unpriced") {
+        gap = 40;
+        gapText = "not priced";
+      }
+      if (gap == null || (standing.state === "score" && gap <= 0)) return;
+      upgrades.push({
+        section: slot.section || slot.id,
+        slot: slot.name,
+        pick: slot.pick,
+        location: loc,
+        gap: gap,
+        gapText: gapText,
+        difficulty: slot.pick.difficulty || ""
+      });
+    });
+
+    upgrades.sort(function (a, b) { return b.gap - a.gap || a.slot.localeCompare(b.slot); });
+    var farms = Object.keys(farmMap).map(function (name) {
+      return { name: name || "Other", items: farmMap[name] };
+    });
+    farms.sort(function (a, b) { return b.items.length - a.items.length || a.name.localeCompare(b.name); });
+    return {
+      total: slots.length,
+      prebis: prebis,
+      covered: covered,
+      enchantTracked: tracked,
+      enchantDenom: enchantDenom,
+      enchanted: enchanted,
+      full: full,
+      avg: pctCount ? Math.round(pctSum / pctCount) : null,
+      pctCount: pctCount,
+      unpriced: unpriced,
+      upgrades: upgrades.slice(0, 4),
+      farms: farms
+    };
+  }
+
+  function statBit(html) {
+    return '<span class="stat-bit">' + html + "</span>";
+  }
+
+  function headerStats(progress) {
+    if (!progress) return "";
+    var bits = [statBit("<b>" + progress.prebis + "/" + progress.total + "</b> pre-BiS item")];
+    bits.push(statBit(progress.enchantTracked
+      ? "<b>" + progress.enchanted + "/" + progress.enchantDenom + "</b> BiS enchant"
+      : "enchants not in the sync"));
+    if (progress.enchantTracked) bits.push(statBit("<b>" + progress.full + "/" + progress.enchantDenom + "</b> complete"));
+    return bits.join("");
+  }
+
+  function renderBoard(progress) {
+    if (!progress) return "";
+    var enchNum = progress.enchantTracked ? countHtml(progress.enchanted, progress.enchantDenom) : "—";
+    var enchSub = progress.enchantTracked
+      ? "Wearing the highest-scoring enchant for that slot."
+      : "This character file does not record enchants.";
+    var fullNum = progress.enchantTracked ? countHtml(progress.full, progress.enchantDenom) : "—";
+    var fullSub = "The pre-BiS piece is worn, and it has that enchant.";
+    var avg = progress.avg == null ? "—" : progress.avg + "%";
+    var avgSub = progress.avg == null
+      ? "No priced slot to average."
+      : "Average of " + progress.pctCount + " slot percent" + (progress.pctCount === 1 ? "" : "s") +
+        ". Empty counts as 0." + (progress.unpriced ? " " + progress.unpriced + " not priced." : "");
+    var ring = progress.avg == null ? "" : '<div class="ring" style="--p:' + progress.avg +
+      '" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + progress.avg +
+      '" aria-label="Average percent of pre-BiS"><b>' + progress.avg + "%</b></div>";
+    var upgrades = progress.upgrades.length
+      ? "<ol class=\"next-list\">" + progress.upgrades.map(function (row) {
+        return "<li><a class=\"next-slot\" href=\"#slot-" + esc(row.section) + "\">" + esc(row.slot) + "</a>" +
+          '<span class="next-item">' + itemLink(row.pick) + "</span>" +
+          '<span class="next-gap">' + esc(row.gapText) + "</span>" +
+          '<span class="next-loc">' + esc(row.location) + "</span>" +
+          diffMarkup(row.difficulty) + "</li>";
+      }).join("") + "</ol>"
+      : '<p class="note">Every open slot is already at the pre-BiS score.</p>';
+    var farms = progress.farms.length
+      ? '<ul class="farm-list">' + progress.farms.map(function (group) {
+        var links = group.items.map(function (item) {
+          return '<a href="#slot-' + esc(item.section) + '">' + esc(item.slot) + "</a>";
+        }).join("");
+        return '<li><span class="farm-count">' + group.items.length + '</span><span class="farm-name">' + esc(group.name) +
+          '</span><span class="farm-slots">' + links + "</span></li>";
+      }).join("") + "</ul>"
+      : '<p class="note">Every slot is the pre-BiS pick.</p>';
+    return '<div class="board" aria-label="Pre-BiS progress">' +
+      metricHtml("m1", "Pre-BiS item", countHtml(progress.prebis, progress.total), "Slots whose pick is worn or checked.", meterHtml(progress.prebis, progress.total, "Slots with the pre-BiS item")) +
+      metricHtml("m2", "BiS enchant", enchNum, enchSub, progress.enchantTracked ? meterHtml(progress.enchanted, progress.enchantDenom, "Slots with the BiS enchant") : "") +
+      metricHtml("m3", "Item and enchant", fullNum, fullSub, progress.enchantTracked ? meterHtml(progress.full, progress.enchantDenom, "Slots with the pre-BiS item and the BiS enchant") : "") +
+      metricHtml("m4", "Score vs pre-BiS", avg, avgSub, (progress.avg == null ? "" : meterHtml(progress.avg, 100, "Average percent of pre-BiS")) + ring) +
+      '<section class="next-up" style="grid-area:next"><h2>Next upgrades</h2>' + upgrades + "</section>" +
+      '<section class="farm" style="grid-area:farm"><h2>Still to farm</h2>' + farms + "</section>" +
+      '<p class="board-foot">Listed piece worn or checked: ' + progress.covered + "/" + progress.total +
+      ". Pre-BiS means that slot's pick, not an alternative. Rings and trinkets need two different items.</p></div>";
+  }
+
+  function raidGroupName(where) {
+    var text = String(where || "");
+    var hits = [];
+    if (/hyjal/i.test(text)) hits.push("Hyjal Summit");
+    if (/barrow/i.test(text)) hits.push("Barrow Deeps");
+    if (/onyxia/i.test(text)) hits.push("Onyxia's Lair");
+    if (hits.length > 1) return "Several raids";
+    if (hits.length === 1) return hits[0];
+    return "Source not pinned";
+  }
+
+  function buildRaidProgress(model) {
+    var groups = {};
+    var warns = [];
+    var pctSum = 0;
+    var pctN = 0;
+    model.slots.forEach(function (slot) {
+      if (slot.standing && (slot.standing.kind === "score" || slot.standing.kind === "hi") && slot.standing.pct != null) {
+        pctSum += slot.standing.pct;
+        pctN += 1;
+      }
+      var notes = (slot.summaryNotes || []).concat(slot.itemNotes || []);
+      if (notes.length) warns.push({ id: slot.id, name: slot.name, notes: notes });
+      if (!slot.pick || (slot.status && slot.status.rank === "raid")) return;
+      var raid = raidGroupName(slot.pick.where);
+      if (!groups[raid]) groups[raid] = [];
+      groups[raid].push({ id: slot.id, name: slot.name, item: slot.pick.item });
+    });
+    var list = Object.keys(groups).map(function (name) { return { name: name, items: groups[name] }; });
+    list.sort(function (a, b) { return b.items.length - a.items.length || a.name.localeCompare(b.name); });
+    return {
+      obtained: model.obtained,
+      total: model.total,
+      avg: pctN ? Math.round(pctSum / pctN) : null,
+      warns: warns,
+      groups: list
+    };
+  }
+
+  function raidHeaderStats(info) {
+    if (!info) return "";
+    var bits = [statBit("<b>" + info.obtained + "/" + info.total + "</b> raid picks")];
+    if (info.avg != null) bits.push(statBit("<b>" + info.avg + "%</b> avg of raid pick"));
+    if (info.warns && info.warns.length) bits.push(statBit("<b>" + info.warns.length + "</b> scored under a pre-raid or worn piece"));
+    return bits.join("");
+  }
+
+  function renderRaidBoard(info) {
+    if (!info) return "";
+    var left = Math.max(0, info.total - info.obtained);
+    var groups = info.groups.length
+      ? '<ul class="farm-list">' + info.groups.map(function (group) {
+        var links = group.items.map(function (item) {
+          return '<a href="#raid-slot-' + esc(item.id) + '">' + esc(item.name) + "</a>";
+        }).join("");
+        return '<li><span class="farm-count">' + group.items.length + '</span><span class="farm-name">' + esc(group.name) +
+          '</span><span class="farm-slots">' + links + "</span></li>";
+      }).join("") + "</ul>"
+      : '<p class="note">Every listed raid pick is obtained.</p>';
+    var warns = info.warns.length
+      ? "<ul class=\"warn-list\">" + info.warns.map(function (row) {
+        return '<li><a href="#raid-slot-' + esc(row.id) + '">' + esc(row.name) + "</a> " + esc(row.notes.join(" ")) + "</li>";
+      }).join("") + "</ul>"
+      : '<p class="note">No raid pick scores under the pre-raid pick or the equipped item.</p>';
+    var avg = info.avg == null ? "—" : info.avg + "%";
+    var ring = info.avg == null ? "" : '<div class="ring" style="--p:' + info.avg +
+      '" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + info.avg +
+      '" aria-label="Average percent of the raid pick"><b>' + info.avg + "%</b></div>";
+    return '<div class="board" aria-label="Raid BiS progress">' +
+      metricHtml("m1", "Raid pick", countHtml(info.obtained, info.total), "Slots whose raid pick is worn or checked.", meterHtml(info.obtained, info.total, "Raid picks obtained")) +
+      metricHtml("m2", "Still open", countHtml(left, info.total), "Listed raid slots that are not the pick yet.", meterHtml(left, info.total, "Raid slots still open")) +
+      metricHtml("m3", "Score warnings", countHtml(info.warns.length, info.total), "The pre-raid pick or the equipped item scores higher.", meterHtml(info.warns.length, info.total || 1, "Slots scored under another piece")) +
+      metricHtml("m4", "Vs raid pick", avg, "Average equipped percent where both sides are priced.", (info.avg == null ? "" : meterHtml(info.avg, 100, "Average percent of the raid pick")) + ring) +
+      '<section class="farm" style="grid-area:next"><h2>Still to get</h2>' + groups + "</section>" +
+      '<section class="next-up" style="grid-area:farm"><h2>Score warnings</h2>' + warns + "</section>" +
+      "</div>";
+  }
+
+  function goldAmount(cost) {
+    var match = /about\s+(\d+(?:\.\d+)?)g(?:\s+(\d+)s)?/i.exec(String(cost || ""));
+    if (!match) return null;
+    return Number(match[1]) + (match[2] ? Number(match[2]) / 100 : 0);
+  }
+
+  function goldText(value) {
+    if (value == null || !isFinite(value)) return "—";
+    var rounded = Math.round(value * 10) / 10;
+    return (rounded % 1 === 0 ? String(rounded) : rounded.toFixed(1)) + "g";
+  }
+
+  function balanceBucket(cost) {
+    var text = String(cost || "");
+    if (goldAmount(text) != null) return "Auction";
+    if (/quest/i.test(text)) return "Quest";
+    if (/dungeon/i.test(text)) return "Dungeon";
+    if (/holiday/i.test(text)) return "Holiday";
+    if (/real/i.test(text)) return "Reals";
+    if (/already owned/i.test(text)) return "Noted owned";
+    return "Other";
+  }
+
+  function buildBalanceProgress(guide, model, owned, index) {
+    var got = 0;
+    var goldLeft = 0;
+    var goldAll = 0;
+    var scoreHave = 0;
+    var scoreMax = 0;
+    var groups = {};
+    model.slots.forEach(function (slot) {
+      var have = isObtained(slot.pick.item, owned, index);
+      if (have) got += 1;
+      if (slot.pick.score != null) {
+        scoreMax += slot.pick.score;
+        if (have) scoreHave += slot.pick.score;
+      }
+      var gold = goldAmount(slot.pick.item.cost);
+      if (gold != null) goldAll += gold;
+      if (have) return;
+      if (gold != null) goldLeft += gold;
+      var bucket = balanceBucket(slot.pick.item.cost);
+      if (!groups[bucket]) groups[bucket] = [];
+      groups[bucket].push({ id: slot.id, name: slot.name, cost: slot.pick.item.cost || "" });
+    });
+    var list = Object.keys(groups).map(function (name) { return { name: name, items: groups[name] }; });
+    list.sort(function (a, b) { return b.items.length - a.items.length || a.name.localeCompare(b.name); });
+    return {
+      got: got,
+      total: model.slots.length,
+      goldLeft: goldLeft,
+      goldAll: goldAll,
+      scoreHave: scoreHave,
+      scoreMax: scoreMax,
+      scorePct: scoreMax > 0 ? Math.round((scoreHave / scoreMax) * 100) : null,
+      groups: list,
+      totalGold: guide.meta && guide.meta.total_gold
+    };
+  }
+
+  function balanceHeaderStats(info) {
+    if (!info) return "";
+    var bits = [statBit("<b>" + info.got + "/" + info.total + "</b> owned")];
+    bits.push(statBit(info.goldLeft > 0
+      ? "<b>" + goldText(info.goldLeft) + "</b> auction left"
+      : "auction pieces bought"));
+    if (info.scorePct != null) bits.push(statBit("<b>" + info.scorePct + "%</b> of pick score"));
+    return bits.join("");
+  }
+
+  function renderBalanceBoard(info) {
+    if (!info) return "";
+    var left = Math.max(0, info.total - info.got);
+    var score = info.scorePct == null ? "—" : info.scorePct + "%";
+    var ring = info.scorePct == null ? "" : '<div class="ring" style="--p:' + info.scorePct +
+      '" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + info.scorePct +
+      '" aria-label="Share of the Balance pick score owned"><b>' + info.scorePct + "%</b></div>";
+    var groups = info.groups.length
+      ? '<ul class="farm-list">' + info.groups.map(function (group) {
+        var links = group.items.map(function (item) {
+          return '<a href="#balance-slot-' + esc(item.id) + '">' + esc(item.name) + "</a>";
+        }).join("");
+        return '<li><span class="farm-count">' + group.items.length + '</span><span class="farm-name">' + esc(group.name) +
+          '</span><span class="farm-slots">' + links + "</span></li>";
+      }).join("") + "</ul>"
+      : '<p class="note">Every Balance pick is obtained.</p>';
+    var goldSub = "About " + goldText(info.goldLeft) + " of " + goldText(info.goldAll) +
+      " in auction buys still to get. The note under the list has the checked prices.";
+    return '<div class="board" aria-label="Balance progress">' +
+      metricHtml("m1", "Owned", countHtml(info.got, info.total), "Balance picks worn or checked.", meterHtml(info.got, info.total, "Balance picks obtained")) +
+      metricHtml("m2", "Still to get", countHtml(left, info.total), "Picks that are not worn or checked.", meterHtml(left, info.total, "Balance picks still to get")) +
+      metricHtml("m3", "Auction left", goldText(info.goldLeft), goldSub, info.goldAll ? meterHtml(Math.max(0, info.goldAll - info.goldLeft), info.goldAll, "Auction gold already covered") : "") +
+      metricHtml("m4", "Pick score", score, "Sum of caster scores for owned picks, against every priced pick.", (info.scorePct == null ? "" : meterHtml(info.scorePct, 100, "Share of the Balance pick score owned")) + ring) +
+      '<section class="farm" style="grid-area:next"><h2>Where the rest comes from</h2>' + groups + "</section>" +
+      '<section class="next-up" style="grid-area:farm"><h2>What the gold covers</h2><p class="note">The published total is about ' +
+      esc(goldText(info.totalGold)) + ". Prices are Normal Horde US auction minimums. Quest and dungeon picks are not in that gold.</p></section></div>";
   }
 
   function glanceLocation(row, slot) {
@@ -775,9 +1176,15 @@
         if (entry && Object.prototype.hasOwnProperty.call(entry, "enchant")) enchantTracked = true;
       });
     }
-    var options = '<option value="">All</option>' + locations.map(function (loc) {
-      return '<option value="' + esc(loc) + '"' + (loc === glanceView.location ? " selected" : "") + ">" + esc(loc) + "</option>";
-    }).join("");
+    var doll = glanceView.sort === "slot" && glanceView.dir === "asc" && !glanceView.location;
+    var sortBtn = function (key, label) {
+      return '<button type="button" class="gsort" data-sort="' + key + '" aria-sort="' + sortAria(key) + '">' + label + "</button>";
+    };
+    var chips = '<button type="button" class="loc-chip" data-loc="" aria-pressed="' + (glanceView.location ? "false" : "true") + '">All</button>' +
+      locations.map(function (loc) {
+        var on = loc === glanceView.location;
+        return '<button type="button" class="loc-chip" data-loc="' + esc(loc) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(loc) + "</button>";
+      }).join("");
     var rows = shown.map(function (model) {
       var row = model.row;
       var source = row.where + " · " + row.odds;
@@ -785,7 +1192,7 @@
       var worn = wearing && wearing.get(row.slot_id);
       var enchHtml = glanceEnchantHtml(guide, row.slot_id, row.slot, worn, enchantTracked);
       return (
-        '<div class="grow" data-slot="' + esc(row.slot) + '" data-location="' + esc(model.location) + '" data-status="' + esc(model.status.word) + '" data-difficulty="' + esc(row.difficulty) + '">' +
+        '<article class="grow" data-area="' + esc(row.slot_id) + '" data-slot="' + esc(row.slot) + '" data-location="' + esc(model.location) + '" data-status="' + esc(model.status.word) + '" data-difficulty="' + esc(row.difficulty) + '">' +
         '<span class="gstate"><span class="state' + stateClass + '">' + esc(model.status.word) + "</span>" +
         holdMarkup(model.hold) + "</span>" +
         enchHtml +
@@ -794,21 +1201,18 @@
         '<span class="gloc"><span class="gloc-label">Location </span>' + esc(model.location) + "</span>" +
         '<span class="gwhere" title="' + esc(source) + '">' + esc(row.where) + ' <span class="muted">· ' + esc(row.odds) + "</span></span>" +
         '<span class="gdiff">' + diffMarkup(row.difficulty) + "</span>" +
-        '<span class="galt">' + model.altHtml + "</span></div>"
+        '<span class="galt">' + model.altHtml + "</span></article>"
       );
     }).join("");
     var empty = shown.length ? "" : '<p class="note glance-empty">No pieces in this location.</p>';
     return (
-      '<section class="block" id="glance"' + paneAttrs("glance") + ">" + (lead || "") + '<div class="glance-bar"><h2>At a glance</h2>' +
-      '<label class="loc-filter" for="glance-location">Location <select id="glance-location">' + options + "</select></label></div>" +
-      '<div class="glance"><div class="grow ghead">' +
-      '<button type="button" class="gsort ga-state" data-sort="status" aria-sort="' + sortAria("status") + '">Status</button>' +
-      '<button type="button" class="gsort ga-slot" data-sort="slot" aria-sort="' + sortAria("slot") + '">Slot</button>' +
-      '<span class="gstatic ga-pick">Pick</span>' +
-      '<button type="button" class="gsort ga-loc" data-sort="location" aria-sort="' + sortAria("location") + '">Location</button>' +
-      '<span class="gstatic ga-where">Source</span>' +
-      '<button type="button" class="gsort ga-diff" data-sort="difficulty" aria-sort="' + sortAria("difficulty") + '">Difficulty</button>' +
-      '<span class="gstatic ga-alt">Best alternative</span></div>' +
+      '<section class="block" id="glance"' + paneAttrs("glance") + ">" + (lead || "") +
+      '<div class="glance-tools ghead">' +
+      '<div class="tool-sort"><span class="tool-label">Sort</span>' +
+      sortBtn("slot", "Slot") + sortBtn("status", "Status") + sortBtn("location", "Location") + sortBtn("difficulty", "Difficulty") +
+      "</div>" +
+      '<div class="tool-loc"><span class="tool-label">Location</span>' + chips + "</div></div>" +
+      '<div class="glance' + (doll ? " layout-doll" : " layout-flow") + '">' +
       rows +
       "</div>" + empty + "</section>"
     );
@@ -865,27 +1269,31 @@
       diffMarkup(item.difficulty) +
       '</p><p class="stats">' +
       statsHtml(item, db, pickParts) +
-      "</p></div>"
+      "</p>" +
+      (item.notes ? '<p class="item-note">' + esc(item.notes) + "</p>" : "") +
+      "</div>"
     );
   }
 
-  function slotCard(slot, owned, index, wearing, db, ref) {
+  function slotCard(slot, owned, index, wearing, db, ref, assignment) {
     var items = slotItems(slot);
     var pick = items[0];
     var pickParts = PrebisStats.parts(lookupRecord(pick, db));
     var worn = wearing.get(slot.id);
     var wornHtml = worn && worn.name && !itemsMatch(pick, worn)
-      ? '<p class="worn">Worn: ' + itemLink({ item: worn.name, item_id: worn.item_id }) + "</p>"
+      ? '<p class="worn">Worn: ' + itemLink({ item: worn.name, item_id: worn.item_id, quality: worn.quality }) + "</p>"
       : "";
     var alts = items.slice(1).map(function (item) {
       return stackHtml(item, owned, index, db, pickParts, ref);
     }).join("");
     var pickEquipped = isEquipped(pick, index);
+    var status = assignment ? fillStatus(slot, assignment) : null;
     return (
       '<article class="card">' +
       '<div class="card-head"><h3>' +
       esc(slot.name) +
       '</h3><div class="card-status">' +
+      (status ? statusMarkup(status) : "") +
       (pickEquipped ? '<span class="tag">Equipped</span>' : "") +
       checkbox(pick, owned) +
       "</div></div>" +
@@ -903,6 +1311,7 @@
       '</p><p class="stats">' +
       statsHtml(pick, db, null) +
       "</p>" +
+      (pick.notes ? '<p class="item-note">' + esc(pick.notes) + "</p>" : "") +
       wornHtml +
       (alts
         ? '<details class="alts"><summary>' +
@@ -933,19 +1342,21 @@
         var status = sectionStatus(section, assignment);
         var bisHtml = sectionBisHtml(section, guide, wearing, db);
         var cards = section.slots.map(function (entrySlot) {
-          return slotCard(entrySlot, owned, index, wearing, db, items[0]);
+          return slotCard(entrySlot, owned, index, wearing, db, items[0], assignment);
         }).join("");
-        var picks = section.slots.map(function (entrySlot) { return esc(entrySlot.pick.item); }).join(" + ");
+        var picks = section.slots.map(function (entrySlot) { return itemLink(entrySlot.pick); }).join(' <span class="sep">+</span> ');
+        var tone = qualityClass(lookupRecord(items[0], db));
         return (
-          '<details class="slot-group" id="slot-' +
+          '<details class="slot-group' + (tone ? " " + tone : "") + '" id="slot-' +
           esc(section.id) +
-          '"><summary class="slot-sum"><span class="ss-name">' +
+          '"><summary class="slot-sum"><span class="ss-top"><span class="ss-name">' +
           esc(section.title) +
+          "</span>" +
+          statusMarkup(status) +
           '</span><span class="ss-pick">' +
           picks +
           '</span><span class="ss-meta">' +
           bisHtml +
-          statusMarkup(status) +
           "</span></summary>" +
           '<section class="slot desk">' +
           (section.blurb ? '<p class="note">' + esc(section.blurb) + "</p>" : "") +
@@ -1023,7 +1434,7 @@
         );
       })
       .join("");
-    return fold(paneId || "sets", "Set bonuses", (guide.sets_intro ? '<p class="note">' + esc(guide.sets_intro) + "</p>" : "") + body);
+    return fold(paneId || "sets", "Set bonuses", (guide.sets_intro ? '<p class="note">' + esc(guide.sets_intro) + "</p>" : "") + '<div class="set-grid">' + body + "</div>");
   }
 
   function formatCopper(copper) {
@@ -1496,8 +1907,9 @@
   }
 
   function enchantPctHtml(entry) {
-    var text = (entry.estimate ? "≈" : "") + entry.pct + "% of BiS enchant";
+    var text = (entry.estimate ? "≈" : "") + entry.pct + "%";
     var title = "Score " + entry.score.toFixed(1) + " vs " + entry.best.toFixed(1) + " for " + entry.bestName +
+      " (" + entry.pct + "% of the best enchant)" +
       (entry.estimate ? ". Includes estimates." : ".");
     var cls = "pct" + (entry.pct >= 100 ? " hi" : "");
     return '<span class="' + cls + '" title="' + esc(title) + '">' + esc(text) + "</span>";
@@ -1573,31 +1985,60 @@
           '<span class="ss-meta">' + worthHtml + "</span></div>"
         );
       }
-      var costTitle = chosenCost.title ? ' title="' + esc(chosenCost.title) + '"' : "";
-      var options = shown.map(function (entry) {
+      var shownRows = shown.map(function (entry) {
         var cost = enchantCost(entry.mats, mats);
-        var costAttr = cost.title ? ' title="' + esc(cost.title) + '"' : "";
-        var matsHtml = matLine(entry.mats, mats);
+        var perGold = null;
+        if (entry.score > 0 && cost.copper != null && cost.copper > 0) perGold = entry.score / (cost.copper / 10000);
+        return { entry: entry, cost: cost, perGold: perGold };
+      });
+      var bestValue = null;
+      var pricedCount = 0;
+      shownRows.forEach(function (row) {
+        if (row.perGold == null) return;
+        pricedCount += 1;
+        if (bestValue == null || row.perGold > bestValue) bestValue = row.perGold;
+      });
+      var options = shownRows.map(function (row, index) {
+        var entry = row.entry;
+        var cost = row.cost;
+        var valueTitle = cost.title || "Rough auction price.";
+        if (row.perGold != null && cost.missing.length) valueTitle += " Score per gold uses the priced materials only.";
+        var costAttr = ' title="' + esc(valueTitle) + '"';
+        var isValue = pricedCount > 1 && row.perGold != null && bestValue != null && Math.abs(row.perGold - bestValue) < 1e-9;
+        var perText = row.perGold == null ? "" : (row.perGold >= 10 ? row.perGold.toFixed(1) : row.perGold.toFixed(2));
+        var valueHtml = row.perGold == null
+          ? '<p class="ench-value muted"' + costAttr + '><span class="k">Value </span>No gold price</p>'
+          : '<p class="ench-value' + (isValue ? " is-best" : "") + '"' + costAttr + '><span class="k">Value </span>' +
+            esc(perText) + ' per gold' +
+            (isValue ? ' <span class="tag value-tag">Best value</span>' : "") + "</p>";
         return (
-          '<div class="ench-opt">' +
-          '<div class="ench-opt-top"><p class="ench-opt-name">' + esc(entry.enchant) + " " + enchantPctHtml(entry) + "</p>" +
-          '<p class="ench-opt-cost"' + costAttr + ">" + esc(cost.text) + "</p></div>" +
+          '<div class="ench-opt' + (index === 0 ? " top" : "") + '">' +
+          '<span class="ench-rank">' + (index + 1) + "</span>" +
+          '<p class="ench-opt-name">' + esc(entry.enchant) + "</p>" +
           (entry.stats ? '<p class="ench-meta">' + esc(entry.stats) + "</p>" : "") +
-          (matsHtml ? '<p class="ench-mats">' + matsHtml + "</p>" : "") +
+          '<p class="ench-score"><span class="k">Score </span>' + esc(entry.score.toFixed(1)) + "</p>" +
+          '<p class="ench-pct"><span class="k">Of best </span>' + enchantPctHtml(entry) + "</p>" +
+          '<p class="ench-opt-cost"' + costAttr + '><span class="k">Cost </span>' + esc(cost.text) + "</p>" +
+          valueHtml +
           "</div>"
         );
       }).join("");
+      var detail = shownRows.map(function (row) {
+        var matsHtml = matLine(row.entry.mats, mats);
+        if (!matsHtml) return "";
+        return '<div class="ench-opt-detail"><p class="ench-opt-name">' + esc(row.entry.enchant) + "</p><p class=\"ench-mats\">" + matsHtml + "</p></div>";
+      }).join("");
       return (
-        '<details class="ench-group" id="enchant-' + esc(row.slot_id) + '">' +
-        '<summary class="slot-sum"><span class="ss-name">' + esc(row.slot) + "</span>" +
-        '<span class="ss-pick">' + esc(shown[0].enchant) + "</span>" +
-        '<span class="ss-meta"><span class="ench-head-cost"' + costTitle + ">" + esc(chosenCost.text) + "</span>" +
-        worthHtml + "</span></summary>" +
-        '<div class="ench-body">' +
+        '<section class="ench-card" id="enchant-' + esc(row.slot_id) + '">' +
+        '<header class="ench-card-head"><h3>' + esc(row.slot) + "</h3>" + worthHtml + "</header>" +
         wornEnchantLine(standing) +
         (row.note ? '<p class="note">' + esc(row.note) + "</p>" : "") +
+        '<div class="ench-options" role="table" aria-label="' + esc(row.slot) + ' enchants, highest score first">' +
+        '<div class="ench-headline" aria-hidden="true"><span></span><span>Enchant</span><span>Score</span><span>% of best</span><span>Cost</span><span>Per gold</span></div>' +
         options +
-        "</div></details>"
+        "</div>" +
+        (detail ? '<details class="ench-more"><summary>Materials</summary><div class="ench-body">' + detail + "</div></details>" : "") +
+        "</section>"
       );
     }).join("");
 
@@ -1615,6 +2056,7 @@
     optionalSlots.forEach(function (name) {
       note += " The " + name.toLowerCase() + " enchant is optional and is not included in the all-enchants total.";
     });
+    note += " Options stay in score order. Per gold is the score divided by the rough gold cost. Best value marks the highest score per gold among the options shown, and it does not change that order.";
     var which = worthNames.length
       ? joinList(worthNames)
       : "No equipped piece is at " + cutoff + "% or higher.";
@@ -1633,6 +2075,182 @@
       '<p class="note">' + esc(note) + "</p></div>" +
       '<div class="enchant-list">' + rows + "</div>"
     );
+  }
+
+  function trimNum(n) {
+    var x = Math.round(Number(n) * 10) / 10;
+    if (!Number.isFinite(x)) return "0";
+    return Math.abs(x - Math.round(x)) < 1e-6 ? String(Math.round(x)) : x.toFixed(1);
+  }
+
+  function renderWeights(guide, itemDb, paneId, otherGuide) {
+    var block = guide && guide.scoring;
+    var weights = block && block.weights;
+    if (!weights) {
+      return '<section class="block weights" id="' + esc(paneId) + '"' + paneAttrs(paneId) + '><h2>Stat weights</h2><p class="note">No weights in this guide.</p></section>';
+    }
+    var cfg = typeof PrebisScore === "undefined" ? null : PrebisScore.config(guide);
+    var db = indexItems(itemDb);
+    var ctx = { cfg: cfg, sets: setIndex(guide) };
+    var order = [
+      ["healing", "healing"],
+      ["spirit", "spirit"],
+      ["intellect", "intellect"],
+      ["mp5", "mp5"],
+      ["crit_pct", "1% crit"]
+    ];
+    var formula = order.filter(function (pair) { return weights[pair[0]] != null; }).map(function (pair) {
+      return '<span class="term"><span class="term-stat">' + pair[1] + '</span><span class="term-x">×</span><span class="term-n">' + esc(weights[pair[0]]) + "</span></span>";
+    }).join('<span class="term-plus" aria-hidden="true">+</span>');
+    var src = block.source || {};
+    var srcWhen = src.date ? formatDate(src.date) : "";
+    var facts = [];
+    if (block.fight_seconds != null) facts.push("Use effects are one use per " + esc(block.fight_seconds) + " seconds.");
+    if (block.casts_per_second != null) facts.push("Spirit procs assume " + esc(block.casts_per_second) + " casts per second.");
+    if (block.proc_chance != null) facts.push("A mana proc with no printed chance uses " + esc(block.proc_chance) + ".");
+
+    var exampleHtml = "";
+    var named = null;
+    var fallback = null;
+    (guide.slots || []).forEach(function (slot) {
+      slotItems(slot).forEach(function (item) {
+        if (!named && norm(item.item) === norm("Grovekeeper Pauldrons")) named = { slot: slot, item: item };
+        if (fallback || !cfg || typeof PrebisStats === "undefined") return;
+        var record = lookupRecord(item, db);
+        var profile = record ? PrebisStats.profile(record) : null;
+        var scored = record ? PrebisScore.score(record, cfg) : null;
+        if (scored && profile && profile.heal && profile.int && profile.spi && (profile.sta || profile.dmg)) {
+          fallback = { slot: slot, item: item };
+        }
+      });
+    });
+    var example = named || fallback;
+    if (example && cfg && typeof PrebisStats !== "undefined") {
+      var record = lookupRecord(example.item, db);
+      var profile = PrebisStats.profile(record);
+      var scored = PrebisScore.score(record, cfg);
+      var lines = [];
+      function addLine(name, qty, weight, counted, effect) {
+        var pts = effect ? qty : (counted && qty != null ? qty * weight : 0);
+        lines.push({ name: name, qty: qty, weight: weight, pts: pts, counted: counted, effect: !!effect });
+      }
+      if (profile.heal) addLine("Healing", profile.heal, cfg.healing, true);
+      if (profile.spi) addLine("Spirit", profile.spi, cfg.spirit, true);
+      if (profile.int) addLine("Intellect", profile.int, cfg.intellect, true);
+      if (profile.mp5) addLine("Mp5", profile.mp5, cfg.mp5, true);
+      if (profile.crit) addLine("Crit", profile.crit, cfg.crit, true);
+      if (profile.sta) addLine("Stamina", profile.sta, 0, false);
+      var damageOnly = 0;
+      (record.stats || []).forEach(function (stat) {
+        var kind = String(stat && stat.type || "").toUpperCase();
+        if (kind.indexOf("SPELL_DAMAGE") !== -1) damageOnly += Number(stat.value) || 0;
+      });
+      if (damageOnly) addLine("Spell damage", damageOnly, 0, false);
+      (profile.extra || []).forEach(function (extra) {
+        var label = String(extra.key || "Other").replace(/\b\w/g, function (ch) { return ch.toUpperCase(); });
+        addLine(label, extra.value, 0, false);
+      });
+      var statSum = 0;
+      lines.forEach(function (row) { if (row.counted && !row.effect) statSum += row.qty * row.weight; });
+      if (scored && Math.abs(scored.value - statSum) > 0.05) addLine("Priced effects", scored.value - statSum, null, true, true);
+      var body = lines.map(function (row) {
+        var qty = row.effect || row.qty == null ? "—" : trimNum(row.qty);
+        var weight = row.effect ? "—" : (row.counted ? "× " + trimNum(row.weight) : "not scored");
+        var pts = row.counted ? trimNum(row.pts) : "0";
+        return "<tr" + (row.counted ? "" : ' class="unscored"') + "><th scope=\"row\">" + esc(row.name) + "</th><td>" + esc(qty) + "</td><td>" + esc(weight) + "</td><td>" + esc(pts) + "</td></tr>";
+      }).join("");
+      var total = scored ? trimNum(scored.value) + (scored.estimate ? " ≈" : "") : "??";
+      var ref = referencePick(example.slot, guide);
+      var result = ref ? compare(example.item, ref, db, ctx) : null;
+      var same = ref && norm(ref.item) === norm(example.item.item);
+      var pctBlock = "";
+      if (same) {
+        pctBlock = '<p class="note">This piece is the ' + esc(example.slot.name) + " pick, so the other pieces in the slot are scored against it.</p>";
+      } else if (ref) {
+        var refScore = PrebisScore.score(lookupRecord(ref, db), cfg);
+        pctBlock = '<p class="note">The ' + esc(example.slot.name) + " pick is " + itemLink(ref) +
+          (refScore ? ", score " + esc(trimNum(refScore.value)) : "") +
+          ". After set bonuses, " + itemLink(example.item) + " is " + (result ? pctHtml(result) : "??%") + " of that pick.</p>";
+      }
+      var critNote = profile.crit ? "" : '<p class="note">This item has no crit. One percent of crit would multiply by ' + esc(weights.crit_pct) + ".</p>";
+      exampleHtml =
+        "<h3>One item, line by line</h3>" +
+        '<p class="example-name">' + itemLink(example.item) + ' <span class="muted">' + esc(example.slot.name) + "</span></p>" +
+        '<table class="weight-table"><thead><tr><th scope="col">Stat</th><th scope="col">Amount</th><th scope="col">Weight</th><th scope="col">Points</th></tr></thead><tbody>' +
+        body + '</tbody><tfoot><tr><th scope="row" colspan="3">Item score</th><td>' + esc(total) + "</td></tr></tfoot></table>" +
+        critNote + pctBlock;
+    }
+
+    var set = (guide.sets || []).filter(function (entry) { return /feralheart/i.test(entry.name || ""); })[0];
+    if (!set) set = (guide.sets || []).filter(function (entry) { return (entry.picks || []).length; })[0];
+    var setHtml = "";
+    if (set && cfg) {
+      var bonuses = (set.bonuses || []).map(function (bonus) {
+        var priced = PrebisScore.bonusValue(bonus.text, cfg);
+        var value = priced ? trimNum(priced.value) + (priced.estimate ? " ≈" : "") : "not scored";
+        return '<li><span class="set-count">' + esc(bonus.count) + "-pc</span> " + esc(bonus.text) + ' <span class="bonus-val">' + esc(value) + "</span></li>";
+      }).join("");
+      var margin = block.set_tie_margin;
+      var tie = margin == null ? "" : '<p class="rule">Within ' + esc(margin) + " points, the armor setup with the higher priced set-bonus count wins. A complete set beats a higher raw score when the gap is inside that margin. The page shows the picks this rule already chose.</p>";
+      var tieNote = block.set_tie_note ? '<p class="note">' + esc(block.set_tie_note) + "</p>" : "";
+      var decision = set.decision ? '<details class="decision" open><summary>' + esc(set.name) + ' numbers</summary><p>' + esc(set.decision) + "</p></details>" : "";
+      setHtml = "<h3>Set bonuses</h3><p class=\"note\">" + esc(set.name) + " is the set the list wears. Each bonus is priced with the same weights, or left unscored when the model has no value for it.</p><ul class=\"bonus-list\">" + bonuses + "</ul>" + tie + tieNote + decision;
+    }
+
+    var trinket = (guide.slots || []).filter(function (slot) { return slot.id === "trinket-1"; })[0];
+    var trinketTwo = (guide.slots || []).filter(function (slot) { return slot.id === "trinket-2"; })[0];
+    var trinketHtml = "";
+    if (trinket && cfg) {
+      var pool = slotItems(trinket).concat(trinketTwo ? slotItems(trinketTwo) : []);
+      var unpriced = null;
+      var estimated = null;
+      pool.forEach(function (item) {
+        var itemScore = PrebisScore.score(lookupRecord(item, db), cfg);
+        if (!itemScore && !unpriced) unpriced = item;
+        else if (itemScore && itemScore.estimate && !estimated) estimated = item;
+      });
+      trinketHtml = "<h3>Trinkets, rings, and ??%</h3><p class=\"note\">Both trinket slots are scored against the Trinket 1 pick" +
+        (trinket.pick ? ", " + itemLink(trinket.pick) : "") +
+        ". Both rings use the Ring 1 pick. An item the model cannot price shows ??%." +
+        (unpriced ? " " + itemLink(unpriced) + " is one of those." : "") +
+        " A priced effect that depends on an assumed cast rate shows ≈." +
+        (estimated ? " " + itemLink(estimated) + " is marked that way." : "") +
+        " Stamina and spell damage are not in the formula, so they add nothing. Spell power that raises healing is counted as healing.</p>";
+    }
+
+    var currentBits = order.filter(function (pair) { return weights[pair[0]] != null; }).map(function (pair) {
+      return pair[1] + " " + weights[pair[0]];
+    }).join(", ");
+    var marginClause = block.set_tie_margin == null ? "" : " This row also sets the set tie margin at " + esc(block.set_tie_margin) + " points.";
+    var history =
+      "<h3>How the weights changed</h3><ol class=\"timeline\">" +
+      '<li><time datetime="2026-12-01">Dec 1, 2026</time><h4>Swing Timer Restoration row</h4><p>Spirit 2.94, intellect 2.29, mp5 1.09, 1% crit 12.8. Level 60 Restoration, one target, 120 seconds, mana-limited. Source: Swing Timer.</p></li>' +
+      '<li><time datetime="2026-12-03">Dec 3, 2026</time><h4>Same row, recomputed</h4><p>Swing Timer recomputed the row. The Restoration values did not change.</p></li>' +
+      '<li><time datetime="2026-12-10">Dec 10, 2026</time><h4>A new Swing Timer row was read and not kept</h4><p>That row was spirit 6.09, intellect 2.76, mp5 1.78, 1% crit 12.9. The site applied it, then the same day restored the Dec 1 values on purpose.</p></li>' +
+      '<li class="current"><time datetime="' + esc(src.date || "2026-12-14") + '">' + esc(srcWhen || "Dec 14, 2026") + "</time><h4>Independent model. This is the current row.</h4><p>The row in use now is " + esc(currentBits) + ". Source: " + esc(src.name || "the guide") + "." + marginClause + "</p>" +
+      "<p>Swing Timer's model, one target and mana-limited, was the outlier against other sources. Those sources clustered near crit 9, mp5 1.6–2.8, intellect 1.1–1.6, and spirit 1.1–2. The independent model's raid medians were spirit 2.19, intellect 0.97, mp5 2.74, and crit 5.56. Crit 7 blends that median with outside sims at 8.5–10. Mana stats matter less in a short burst fight. Mp5 matters more on dungeon trash when the fight includes drinking.</p></li></ol>";
+
+    var caster = "";
+    var casterWeights = otherGuide && otherGuide.scoring && otherGuide.scoring.weights;
+    if (casterWeights && casterWeights.spell_damage != null) {
+      var bits = [];
+      [["spell_damage", "spell damage"], ["nature_damage", "nature damage"], ["arcane_damage", "arcane damage"], ["spell_hit_pct", "spell hit %"], ["spell_crit_pct", "spell crit %"], ["intellect", "intellect"]].forEach(function (pair) {
+        if (casterWeights[pair[0]] != null) bits.push(pair[1] + " × " + casterWeights[pair[0]]);
+      });
+      caster = '<aside class="caster-aside"><h3>Balance uses a different formula</h3><p>The Restoration weights above do not score this caster set. Its weights, read from the Balance guide: ' + esc(bits.join(", ")) + ".</p>" +
+        (otherGuide.scoring.note ? '<p class="note">' + esc(otherGuide.scoring.note) + "</p>" : "") + "</aside>";
+    } else if (paneId !== "balance-weights") {
+      caster = '<p class="note">Balance gear uses its own caster weights. <a href="#balance-weights">Open them on the Balance tab</a>.</p>';
+    }
+
+    return '<section class="block weights" id="' + esc(paneId) + '"' + paneAttrs(paneId) + ">" +
+      "<h2>Stat weights</h2>" +
+      '<p class="weights-kicker">Current Restoration calculation</p>' +
+      '<p class="formula" aria-label="Score equals the weighted sum of healing, spirit, intellect, mp5, and crit"><span class="eq-name">score</span><span class="term-plus" aria-hidden="true">=</span>' + formula + "</p>" +
+      '<p class="source-line">Source: ' + esc(src.name || "the guide") + (srcWhen ? " · " + esc(srcWhen) : "") + ".</p>" +
+      (facts.length ? '<p class="note">' + facts.join(" ") + "</p>" : "") +
+      caster +
+      '<div class="weights-grid"><div class="weights-main">' + exampleHtml + setHtml + "</div><div class=\"weights-side\">" + trinketHtml + history + "</div></div></section>";
   }
 
   function applyWide() {
@@ -1664,11 +2282,13 @@
     if (isBalanceHash()) {
       if (id === "balance-enchants") return "balance-enchants";
       if (id === "balance-notes") return "balance-notes";
+      if (id === "balance-weights") return "balance-weights";
       return "balance-slots";
     }
     if (isRaidHash()) {
       if (id === "raid-sets") return "raid-sets";
       if (id === "raid-changes") return "raid-changes";
+      if (id === "raid-weights") return "raid-weights";
       return "raid-slots";
     }
     if (!id || id === "prebis") return "glance";
@@ -1698,19 +2318,26 @@
     return '<nav class="sidenav" id="sidenav" aria-label="Sections"><p class="sidenav-label">Sections</p>' + links + "</nav>";
   }
 
-  function headerHtml(tab, title, countHtml, max, now, label) {
-    var pct = max ? Math.round((now / max) * 100) : 0;
-    return '<header class="top"><div class="top-row">' +
-      '<button type="button" class="menu-btn" id="menu-btn" aria-expanded="' + (menuOpen ? "true" : "false") +
-      '" aria-controls="sidenav"><span class="menu-bars" aria-hidden="true"></span><span class="menu-word">Menu</span></button>' +
-      tabBar(tab) +
-      '</div><div class="top-line"><h1>' + title + '</h1><span class="count">' + countHtml + "</span></div>" +
-      '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + max + '" aria-valuenow="' + now +
-      '" aria-label="' + esc(label) + '"><span style="width:' + pct + '%"></span></div></header>';
+  function brandHtml(title, character) {
+    if (!character || !character.name) return '<div class="brand"><h1>' + title + "</h1></div>";
+    var active = (character.specs || []).filter(function (spec) { return spec.active; })[0];
+    var extra = [];
+    if (character.region || character.ruleset) extra.push(esc([character.region, character.ruleset].filter(Boolean).join(" ")));
+    if (active) extra.push(esc(specLabel(active).replace(" (active)", "")));
+    var level = character.level != null ? "Level " + esc(character.level) : "";
+    return '<div class="brand"><p class="brand-kicker">' + title + '</p><div class="brand-line"><h1>' +
+      esc(character.name) + '</h1><p class="brand-meta">' + level +
+      (extra.length ? '<span class="desk-meta"> <span class="dot">·</span> ' + extra.join(' <span class="dot">·</span> ') + "</span>" : "") +
+      "</p></div></div>";
+  }
+
+  function headerHtml(tab, title, statsHtml, character) {
+    return '<header class="top">' + brandHtml(title, character) + tabBar(tab) +
+      (statsHtml ? '<p class="top-stats">' + statsHtml + "</p>" : "") + "</header>";
   }
 
   function shellOpen(tab, items) {
-    return '<div class="shell">' + sideNav(items) + '<div class="backdrop" id="nav-backdrop"></div><div class="wrap" id="panel-' + tab + '">';
+    return '<div class="shell">' + sideNav(items) + '<div class="wrap" id="panel-' + tab + '">';
   }
 
   function setMenu(open) {
@@ -1794,8 +2421,9 @@
     var db = indexItems(itemDb);
     scoring = { cfg: typeof PrebisScore === "undefined" ? null : PrebisScore.config(guide), sets: setIndex(guide) };
     var assignment = assignmentFor(guide, owned, index);
-    var filled = assignment.size;
-    var total = guide.slots.length;
+    linkDb = db;
+    linkDb2 = null;
+    var progress = buildProgress(guide, character, db, owned);
     document.title = guide.meta.title;
     var sameView = app.dataset.view === "prebis";
     var scrollY = rememberScroll(viewKey());
@@ -1821,22 +2449,23 @@
       app.querySelectorAll("details[id]").forEach(function (node) { if (node.open) openIds.push(node.id); });
     }
     var firstPaint = !sameView;
-    var metaHtml = '<ul class="meta intro-meta"><li>Updated ' +
+    var metaHtml = '<p class="updated-line"><span>Updated ' +
       esc(formatDate(guide.meta.updated)) +
-      "</li><li>Raids open " +
+      "</span><span>Raids open " +
       esc(formatDate(guide.meta.raid_open)) +
-      "</li></ul>";
+      "</span></p>" + renderBoard(progress);
 
     app.className = "";
     app.innerHTML =
-      headerHtml("prebis", esc(guide.meta.title), filled + "/" + total, total, filled, "Slots covered") +
+      headerHtml("prebis", esc(guide.meta.title), headerStats(progress), character) +
       shellOpen("prebis", PREBIS_NAV) +
       renderGlance(guide, assignment, catalog, db, metaHtml, wearing) +
       renderCharacter(character) +
       renderAbout(guide) +
+      renderWeights(guide, itemDb, "weights") +
       '<div id="slots"' + paneAttrs("slots") + ">" +
       '<div class="slot-tools"><h2>Slots</h2><span class="tools"><button type="button" class="linkish" id="toggle-slots">Open all</button><button type="button" class="linkish" id="clear-checks">Clear checkmarks</button></span></div>' +
-      renderSlots(guide, owned, index, wearing, db, assignment) +
+      '<div class="slot-board">' + renderSlots(guide, owned, index, wearing, db, assignment) + "</div>" +
       "</div>" +
       fold("plan", "Farming plan", '<p class="note">' + esc(guide.farming_plan.intro) + "</p><ol>" + plan + "</ol>") +
       renderSets(guide, owned, index, catalog) +
@@ -1882,14 +2511,13 @@
         render(guide, character, itemDb, owned);
       });
     }
-    var locSelect = document.getElementById("glance-location");
-    if (locSelect) {
-      locSelect.addEventListener("change", function () {
-        glanceView.location = locSelect.value;
+    app.querySelectorAll(".loc-chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        glanceView.location = chip.getAttribute("data-loc") || "";
         glanceFocus = "filter";
         render(guide, character, itemDb, owned);
       });
-    }
+    });
     app.querySelectorAll(".ghead button[data-sort]").forEach(function (button) {
       button.addEventListener("click", function () {
         var key = button.getAttribute("data-sort");
@@ -1912,7 +2540,7 @@
       var sortBtn = app.querySelector('.ghead button[data-sort="' + glanceFocus.slice(5) + '"]');
       if (sortBtn) sortBtn.focus();
     } else if (glanceFocus === "filter") {
-      var filterEl = document.getElementById("glance-location");
+      var filterEl = app.querySelector('.loc-chip[aria-pressed="true"]');
       if (filterEl) filterEl.focus();
     }
     glanceFocus = "";
@@ -2111,6 +2739,9 @@
   function renderRaid(raidGuide, prebisGuide, raidItemDb, prebisItemDb, character, owned) {
     var model = raidModel(raidGuide, prebisGuide, raidItemDb, prebisItemDb, character, owned);
     var raidDb = indexItems(raidItemDb);
+    linkDb = raidDb;
+    linkDb2 = indexItems(prebisItemDb);
+    var raidProgress = buildRaidProgress(model);
     var index = equippedIndex(character);
     var sameView = app.dataset.view === "raid";
     var scrollY = rememberScroll(viewKey());
@@ -2133,9 +2764,10 @@
       var pick = slot.pick;
       var pickParts = pick ? PrebisStats.parts(lookupRecord(pick, raidDb)) : [];
       var summaryPick = "No raid item known yet";
-      if (pick) summaryPick = pick.item;
-      else if (slot.id === "off-hand") summaryPick = "Covered by the staff";
-      else if (slot.id === "relic") summaryPick = "No Restoration pick";
+      var summaryHtml = esc(summaryPick);
+      if (pick) summaryHtml = itemLink(pick);
+      else if (slot.id === "off-hand") summaryHtml = esc("Covered by the staff");
+      else if (slot.id === "relic") summaryHtml = esc("No Restoration pick");
       var statusHtml = "";
       if (slot.status && slot.status.rank === "raid") {
         statusHtml = '<span class="ss-status"><span class="state raidbis">' + esc(slot.status.word) + "</span></span>";
@@ -2172,6 +2804,7 @@
             : "");
       var pickCard = pick
         ? '<article class="card"><div class="card-head"><h3>' + esc(slot.name) + '</h3><div class="card-status">' +
+          statusHtml +
           (slot.equipped && norm(slot.equipped.item) === norm(pick.item) ? '<span class="tag">Equipped</span>' : "") +
           checkbox(pick, owned) + "</div></div>" +
           '<p class="pick-name">' + itemLink(pick) + setTag(pick, raidDb) + "</p>" +
@@ -2186,9 +2819,9 @@
           (slot.blurb ? '<p class="note">' + esc(slot.blurb) + "</p>" : "") +
           worn + itemNoteHtml + altCards + "</article>";
       return (
-        '<details class="slot-group" id="raid-slot-' + esc(slot.id) + '"><summary class="slot-sum"><span class="ss-name">' +
-        esc(slot.name) + '</span><span class="ss-pick">' + esc(summaryPick) + '</span><span class="ss-meta">' +
-        bisHtml + statusHtml + "</span>" +
+        '<details class="slot-group" id="raid-slot-' + esc(slot.id) + '"><summary class="slot-sum"><span class="ss-top"><span class="ss-name">' +
+        esc(slot.name) + "</span>" + statusHtml + '</span><span class="ss-pick">' + summaryHtml + '</span><span class="ss-meta">' +
+        bisHtml + "</span>" +
         (summaryNote ? '<span class="ss-note">' + esc(summaryNote) + "</span>" : "") +
         "</summary>" +
         '<section class="slot desk">' + deskBody + "</section>" +
@@ -2210,16 +2843,18 @@
 
     app.className = "";
     app.innerHTML =
-      headerHtml("raid", esc(raidGuide.meta.title), model.obtained + "/" + model.total, model.total, model.obtained, "Raid picks obtained") +
+      headerHtml("raid", esc(raidGuide.meta.title), raidHeaderStats(raidProgress), character) +
       shellOpen("raid", RAID_NAV) +
       '<div id="raid-slots"' + paneAttrs("raid-slots") + ">" +
       '<p class="note raid-updated">Last updated ' + esc(updated) + ".</p>" +
+      renderRaidBoard(raidProgress) +
       '<p class="note">' + esc(raidGuide.meta.summary || "") + "</p>" +
       who +
       '<div class="slot-tools"><h2>Slots</h2><span class="tools">' +
       '<button type="button" class="linkish" id="toggle-slots">Open all</button>' +
       '<button type="button" class="linkish" id="clear-checks">Clear checkmarks</button></span></div>' +
-      rows + "</div>" +
+      '<div class="slot-board">' + rows + "</div></div>" +
+      renderWeights(prebisGuide, prebisItemDb, "raid-weights") +
       renderSets(raidGuide, owned, index, catalog, "raid-sets") +
       '<section class="block" id="raid-changes"' + paneAttrs("raid-changes") + '><h2>Changes</h2><div class="changelog">' +
       (changeBody || '<p class="note">No changes yet.</p>') + "</div></section>" +
@@ -2310,7 +2945,8 @@
       (equipped ? '<span class="tag">equipped</span>' : "") +
       setTag(item, recordDb) + " " + balanceScoreText(scored) + "</div>" +
       '<div class="where">' + esc(item.where) + '<span class="tag">' + esc(item.cost || "") + "</span></div>" +
-      '<div class="stats">' + statsHtml(item, balanceLookup(item, balanceDb, sharedDb) === lookupRecord(item, balanceDb) && lookupRecord(item, balanceDb) ? balanceDb : sharedDb, null) + "</div></div>"
+      '<div class="stats">' + statsHtml(item, balanceLookup(item, balanceDb, sharedDb) === lookupRecord(item, balanceDb) && lookupRecord(item, balanceDb) ? balanceDb : sharedDb, null) + "</div>" +
+      (item.note ? '<p class="item-note">' + esc(item.note) + "</p>" : "") + "</div>"
     );
   }
 
@@ -2336,7 +2972,10 @@
     var model = balanceModel(guide, balanceItemDb, sharedItemDb);
     var balanceDb = indexItems(balanceItemDb);
     var sharedDb = indexItems(sharedItemDb);
+    linkDb = balanceDb;
+    linkDb2 = sharedDb;
     var index = equippedIndex(character);
+    var balanceProgress = buildBalanceProgress(guide, model, owned, index);
     var sameView = app.dataset.view === "balance";
     var scrollY = rememberScroll(viewKey());
     app.dataset.view = "balance";
@@ -2364,8 +3003,8 @@
         '<p class="stats">' + statsHtml(pick, lookupRecord(pick, balanceDb) ? balanceDb : sharedDb, null) + "</p>" +
         (altCards ? '<details class="alts"><summary>' + altCountLabel(slot.alternatives.length) + '</summary><div class="alt-body">' + altCards + "</div></details>" : "") +
         "</article>";
-      return '<details class="slot-group" id="balance-slot-' + esc(slot.id) + '"><summary class="slot-sum"><span class="ss-name">' +
-        esc(slot.name) + '</span><span class="ss-pick">' + esc(pick.item) + " · " + esc(pick.cost || "") + "</span></summary>" +
+      return '<details class="slot-group" id="balance-slot-' + esc(slot.id) + '"><summary class="slot-sum"><span class="ss-top"><span class="ss-name">' +
+        esc(slot.name) + '</span></span><span class="ss-pick">' + itemLink(pick) + ' <span class="tag">' + esc(pick.cost || "") + "</span></span></summary>" +
         '<section class="slot desk">' + desk + "</section>" +
         '<div class="cards">' + card + "</div></details>";
     }).join("");
@@ -2394,16 +3033,18 @@
     var firstPaint = !sameView;
     app.className = "";
     app.innerHTML =
-      headerHtml("balance", esc(guide.meta.title), got + "/" + model.slots.length, model.slots.length, got, "Balance picks obtained") +
+      headerHtml("balance", esc(guide.meta.title), balanceHeaderStats(balanceProgress), character) +
       shellOpen("balance", BALANCE_NAV) +
       '<div id="balance-slots"' + paneAttrs("balance-slots") + ">" +
+      renderBalanceBoard(balanceProgress) +
       '<p class="note">' + esc(guide.meta.summary || "") + "</p>" +
       '<p class="note">' + esc(guide.meta.total_note || "") + "</p>" +
       (setLine ? '<p class="note">' + setLine + "</p>" : "") +
       '<div class="slot-tools"><h2>Slots</h2><span class="tools">' +
       '<button type="button" class="linkish" id="toggle-slots">Open all</button>' +
       '<button type="button" class="linkish" id="clear-checks">Clear checkmarks</button></span></div>' +
-      rows + "</div>" +
+      '<div class="slot-board">' + rows + "</div></div>" +
+      renderWeights(page.guide, page.items, "balance-weights", guide) +
       '<section class="block" id="balance-enchants"' + paneAttrs("balance-enchants") + "><h2>Enchants</h2><ul>" +
       enchantRows + "</ul></section>" +
       '<section class="block" id="balance-notes"' + paneAttrs("balance-notes") + "><h2>Notes</h2>" +
@@ -2463,7 +3104,7 @@
     app.className = "";
     document.title = "Balance Druid — affordable set";
     app.innerHTML =
-      headerHtml("balance", "Balance Druid — affordable set", "", 0, 0, "Balance picks obtained") +
+      headerHtml("balance", "Balance Druid — affordable set", "", page.character) +
       shellOpen("balance", BALANCE_NAV) +
       '<p class="loading">' + esc(message) + "</p></div></div>";
     bindShell({ scroll: false });
@@ -2511,7 +3152,7 @@
     app.className = "";
     document.title = "Restoration Druid Raid BiS — WoW Forever";
     app.innerHTML =
-      headerHtml("raid", "Restoration Druid Raid BiS — WoW Forever", "", 0, 0, "Raid picks obtained") +
+      headerHtml("raid", "Restoration Druid Raid BiS — WoW Forever", "", page.character) +
       shellOpen("raid", RAID_NAV) +
       '<p class="loading">' + esc(message) + "</p></div></div>";
     bindShell({ scroll: false });
