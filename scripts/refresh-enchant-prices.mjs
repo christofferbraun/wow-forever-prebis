@@ -10,6 +10,8 @@
  * Only kind "ah" materials are fetched. Quest items, NPC fees, bind-on-pickup
  * drops, and crafted materials are left alone. A crafted material is priced
  * from its recipe. The reported total uses each slot's highest-scoring option.
+ * On the weapon row, one-hand and two-hand enchants rank separately, and the
+ * total uses the one-hand group (the listed weapon plus off-hand).
  * Does not run in GitHub Actions: commits in this
  * repo stay Christoffer Braun <chrisbraun99@gmail.com>.
  *
@@ -157,16 +159,41 @@ function loadScore() {
   return context.PrebisScore;
 }
 
-// The listed cost of a slot is its highest-scoring option. A note row with no
-// options keeps row.mats (the back's optional resistance enchant).
+// "Enchant 2H Weapon" is the staff group. "Enchant Weapon" is the one-hand group.
+// hand "one" or "two" on the option wins over the name, so a refresh that keeps
+// the field keeps the split even if a label changes.
+export function enchantHand(option) {
+  if (!option) return "";
+  if (option.hand === "one" || option.hand === "two") return option.hand;
+  const name = String(option.enchant || "");
+  if (/^Enchant 2H Weapon\b/i.test(name)) return "two";
+  if (/^Enchant Weapon\b/i.test(name)) return "one";
+  return "";
+}
+
+// Both hands on one row: the listed setup is one-hand, so that group is the total.
+export function primaryEnchantHand(row) {
+  const options = Array.isArray(row && row.options) ? row.options : [];
+  const seen = {};
+  for (const option of options) {
+    const hand = enchantHand(option);
+    if (hand) seen[hand] = true;
+  }
+  return seen.one && seen.two ? "one" : "";
+}
+
+// The listed cost of a slot is its highest-scoring option in the primary group.
+// A note row with no options keeps row.mats (the back's optional resistance enchant).
 export function bestEnchant(row, guide) {
   const options = Array.isArray(row && row.options) ? row.options : [];
   if (!options.length) return null;
+  const hand = primaryEnchantHand(row);
+  const pool = hand ? options.filter((option) => enchantHand(option) === hand) : options;
   const scoreApi = loadScore();
   const cfg = scoreApi.config(guide);
   let best = null;
   let bestValue = -Infinity;
-  for (const option of options) {
+  for (const option of pool) {
     const scored = scoreApi.score({ stats: option.score_stats || [], effects: option.effects || [] }, cfg);
     if (!scored || !(scored.value > bestValue)) continue;
     bestValue = scored.value;

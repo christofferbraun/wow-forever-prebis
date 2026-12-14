@@ -723,13 +723,13 @@
     return tracked;
   }
 
-  function bestEnchant(guide, slotId) {
+  function bestEnchant(guide, slotId, hand) {
     var found = null;
     ((guide.enchants && guide.enchants.rows) || []).forEach(function (row) {
       if (row.slot_id === slotId) found = row;
     });
     if (!found || !scoring.cfg) return null;
-    var ranked = rankEnchantOptions(found, scoring.cfg);
+    var ranked = rankEnchantOptions(found, scoring.cfg, hand || primaryEnchantHand(found));
     return ranked.length ? ranked[0] : null;
   }
 
@@ -788,7 +788,8 @@
       if (status.rank === "prebis") prebis += 1;
       if (status.rank !== "open") covered += 1;
       var twoHandOff = slot.id === "off-hand" && held && held.twoHand;
-      var best = tracked && !twoHandOff ? bestEnchant(guide, slot.id) : null;
+      var hand = slot.id === "main-hand" ? equippedWeaponHand(held) : "";
+      var best = tracked && !twoHandOff ? bestEnchant(guide, slot.id, hand) : null;
       var worn = wearing.get(slot.id);
       var hasEnchant = !!(best && wornHasBestEnchant(worn, best));
       if (best) {
@@ -1836,9 +1837,62 @@
     return { copper: copper, missing: missing, text: text, title: title };
   }
 
-  // Highest score first. The percent is this enchant divided by the slot's best score.
-  function rankEnchantOptions(row, cfg) {
-    var ranked = (row.options || []).map(function (option) {
+  // "Enchant 2H Weapon" is the staff group. "Enchant Weapon" is the one-hand group.
+  // An explicit hand of "one" or "two" wins, so a renamed row can still be grouped.
+  function enchantHand(option) {
+    if (!option) return "";
+    if (option.hand === "one" || option.hand === "two") return option.hand;
+    var name = String(option.enchant || "");
+    if (/^Enchant 2H Weapon\b/i.test(name)) return "two";
+    if (/^Enchant Weapon\b/i.test(name)) return "one";
+    return "";
+  }
+
+  // Both hands on one row means two rankings. One-hand is primary: it matches the listed setup.
+  function enchantGroupDefs(row) {
+    var seen = {};
+    ((row && row.options) || []).forEach(function (option) {
+      var hand = enchantHand(option);
+      if (hand) seen[hand] = true;
+    });
+    if (!seen.one || !seen.two) return null;
+    var written = {};
+    ((row && row.groups) || []).forEach(function (group) {
+      if (group && (group.id === "one" || group.id === "two")) written[group.id] = group;
+    });
+    return ["one", "two"].map(function (id) {
+      var group = written[id] || {};
+      return {
+        id: id,
+        label: group.label || (id === "one" ? "One-hand" : "Two-hand / staff"),
+        primary: id === "one",
+        note: group.note || ""
+      };
+    });
+  }
+
+  function primaryEnchantHand(row) {
+    var defs = enchantGroupDefs(row);
+    if (!defs) return "";
+    var primary = null;
+    defs.forEach(function (def) { if (def.primary) primary = def.id; });
+    return primary || "one";
+  }
+
+  // A record whose slot is Two-Hand uses the two-hand enchant group.
+  // Main Hand and One-Hand use the one-hand group. A fishing pole is not a two-hander.
+  function equippedWeaponHand(held) {
+    if (held && held.record && held.record.slot === "Two-Hand") return "two";
+    return "one";
+  }
+
+  // Highest score first. The percent is this enchant divided by the best score in the same group.
+  function rankEnchantOptions(row, cfg, hand) {
+    var options = row.options || [];
+    if (hand === "one" || hand === "two") {
+      options = options.filter(function (option) { return enchantHand(option) === hand; });
+    }
+    var ranked = options.map(function (option) {
       var scored = cfg && typeof PrebisScore !== "undefined"
         ? PrebisScore.score({ stats: option.score_stats || [], effects: option.effects || [] }, cfg)
         : null;
@@ -1862,12 +1916,47 @@
     });
   }
 
+  function pricedEnchant(entry, mats) {
+    var cost = enchantCost(entry.mats, mats);
+    return {
+      enchant: entry.enchant,
+      stats: entry.stats,
+      score: entry.score,
+      estimate: entry.estimate,
+      pct: entry.pct,
+      best: entry.best,
+      bestName: entry.bestName,
+      mats: entry.mats,
+      copper: cost.copper,
+      missing: cost.missing,
+      costText: cost.text,
+      costTitle: cost.title
+    };
+  }
+
   function enchantViews(guide) {
     var enchants = guide.enchants || { rows: [] };
     var cfg = typeof PrebisScore === "undefined" ? null : PrebisScore.config(guide);
     var mats = materialIndex(enchants);
     return (enchants.rows || []).map(function (row) {
-      var ranked = rankEnchantOptions(row, cfg);
+      var defs = enchantGroupDefs(row);
+      var groups = null;
+      var ranked = rankEnchantOptions(row, cfg, defs ? primaryEnchantHand(row) : "");
+      if (defs) {
+        groups = defs.map(function (def) {
+          var groupRanked = rankEnchantOptions(row, cfg, def.id);
+          return {
+            id: def.id,
+            label: def.label,
+            primary: def.primary,
+            note: def.note,
+            top: groupRanked.map(function (entry) { return pricedEnchant(entry, mats); }),
+            all: groupRanked.map(function (entry) {
+              return { enchant: entry.enchant, score: entry.score, pct: entry.pct };
+            })
+          };
+        });
+      }
       return {
         slot: row.slot,
         slot_id: row.slot_id,
@@ -1875,19 +1964,8 @@
         optional: !!row.optional,
         in_total: row.in_total !== false,
         mats: row.mats || [],
-        top: ranked.slice(0, 3).map(function (entry) {
-          var cost = enchantCost(entry.mats, mats);
-          return {
-            enchant: entry.enchant,
-            stats: entry.stats,
-            score: entry.score,
-            estimate: entry.estimate,
-            pct: entry.pct,
-            copper: cost.copper,
-            missing: cost.missing,
-            costText: cost.text
-          };
-        }),
+        groups: groups,
+        top: ranked.slice(0, 3).map(function (entry) { return pricedEnchant(entry, mats); }),
         all: ranked.map(function (entry) {
           return { enchant: entry.enchant, score: entry.score, pct: entry.pct };
         })
@@ -1939,6 +2017,54 @@
     return "<p class=\"note\">Wearing " + itemLink(standing.item) + " " + pct + "</p>";
   }
 
+  // Score per gold is computed on the rows passed in, which is one group when the weapon card is split.
+  function enchantBoard(entries, matIndex) {
+    var shownRows = entries.map(function (entry) {
+      var cost = enchantCost(entry.mats, matIndex);
+      var perGold = null;
+      if (entry.score > 0 && cost.copper != null && cost.copper > 0) perGold = entry.score / (cost.copper / 10000);
+      return { entry: entry, cost: cost, perGold: perGold };
+    });
+    var bestValue = null;
+    var pricedCount = 0;
+    shownRows.forEach(function (row) {
+      if (row.perGold == null) return;
+      pricedCount += 1;
+      if (bestValue == null || row.perGold > bestValue) bestValue = row.perGold;
+    });
+    var options = shownRows.map(function (row, index) {
+      var entry = row.entry;
+      var cost = row.cost;
+      var valueTitle = cost.title || "Rough auction price.";
+      if (row.perGold != null && cost.missing.length) valueTitle += " Score per gold uses the priced materials only.";
+      var costAttr = ' title="' + esc(valueTitle) + '"';
+      var isValue = pricedCount > 1 && row.perGold != null && bestValue != null && Math.abs(row.perGold - bestValue) < 1e-9;
+      var perText = row.perGold == null ? "" : (row.perGold >= 10 ? row.perGold.toFixed(1) : row.perGold.toFixed(2));
+      var valueHtml = row.perGold == null
+        ? '<p class="ench-value muted"' + costAttr + '><span class="k">Value </span>No gold price</p>'
+        : '<p class="ench-value' + (isValue ? " is-best" : "") + '"' + costAttr + '><span class="k">Value </span>' +
+          esc(perText) + ' per gold' +
+          (isValue ? ' <span class="tag value-tag">Best value</span>' : "") + "</p>";
+      return (
+        '<div class="ench-opt' + (index === 0 ? " top" : "") + '">' +
+        '<span class="ench-rank">' + (index + 1) + "</span>" +
+        '<p class="ench-opt-name">' + esc(entry.enchant) + "</p>" +
+        (entry.stats ? '<p class="ench-meta">' + esc(entry.stats) + "</p>" : "") +
+        '<p class="ench-score"><span class="k">Score </span>' + esc(entry.score.toFixed(1)) + "</p>" +
+        '<p class="ench-pct"><span class="k">Of best </span>' + enchantPctHtml(entry) + "</p>" +
+        '<p class="ench-opt-cost"' + costAttr + '><span class="k">Cost </span>' + esc(cost.text) + "</p>" +
+        valueHtml +
+        "</div>"
+      );
+    }).join("");
+    var detail = shownRows.map(function (row) {
+      var matsHtml = matLine(row.entry.mats, matIndex);
+      if (!matsHtml) return "";
+      return '<div class="ench-opt-detail"><p class="ench-opt-name">' + esc(row.entry.enchant) + "</p><p class=\"ench-mats\">" + matsHtml + "</p></div>";
+    }).join("");
+    return { options: options, detail: detail };
+  }
+
   function renderEnchants(guide, wearing, db) {
     var enchants = guide.enchants || { rows: [] };
     var mats = materialIndex(enchants);
@@ -1953,20 +2079,27 @@
     var unknownNames = [];
     var tuberCount = 0;
     var optionalSlots = [];
+    var held = mainHandHeld(wearing, db);
     var rows = (enchants.rows || []).map(function (row) {
-      var ranked = rankEnchantOptions(row, cfg);
-      var shown = ranked.slice(0, 3);
-      var chosenMats = shown.length ? shown[0].mats : (row.mats || []);
+      var defs = enchantGroupDefs(row);
+      var listedHand = defs ? primaryEnchantHand(row) : "";
+      var activeHand = defs && row.slot_id === "main-hand" ? equippedWeaponHand(held) : listedHand;
+      var ranked = rankEnchantOptions(row, cfg, listedHand);
+      var shown = defs ? ranked : ranked.slice(0, 3);
+      var worthRanked = defs ? rankEnchantOptions(row, cfg, activeHand) : shown;
+      var chosenMats = ranked.length ? ranked[0].mats : (row.mats || []);
+      var worthMats = worthRanked.length ? worthRanked[0].mats : chosenMats;
       var chosenCost = enchantCost(chosenMats, mats);
+      var worthCost = enchantCost(worthMats, mats);
       var standing = enchantStanding(row, guide, wearing, db);
       if (row.in_total !== false && chosenCost.copper) {
         all += chosenCost.copper;
         if (chosenCost.missing.length) allPartial = true;
       }
-      if (standing.state === "yes" && chosenCost.copper) {
-        worth += chosenCost.copper;
+      if (standing.state === "yes" && worthCost.copper) {
+        worth += worthCost.copper;
         worthNames.push(row.slot);
-        if (chosenCost.missing.length) worthPartial = true;
+        if (worthCost.missing.length) worthPartial = true;
       }
       if (standing.state === "unknown") unknownNames.push(row.slot);
       if (row.optional && row.in_total === false) optionalSlots.push(row.slot);
@@ -1985,58 +2118,42 @@
           '<span class="ss-meta">' + worthHtml + "</span></div>"
         );
       }
-      var shownRows = shown.map(function (entry) {
-        var cost = enchantCost(entry.mats, mats);
-        var perGold = null;
-        if (entry.score > 0 && cost.copper != null && cost.copper > 0) perGold = entry.score / (cost.copper / 10000);
-        return { entry: entry, cost: cost, perGold: perGold };
-      });
-      var bestValue = null;
-      var pricedCount = 0;
-      shownRows.forEach(function (row) {
-        if (row.perGold == null) return;
-        pricedCount += 1;
-        if (bestValue == null || row.perGold > bestValue) bestValue = row.perGold;
-      });
-      var options = shownRows.map(function (row, index) {
-        var entry = row.entry;
-        var cost = row.cost;
-        var valueTitle = cost.title || "Rough auction price.";
-        if (row.perGold != null && cost.missing.length) valueTitle += " Score per gold uses the priced materials only.";
-        var costAttr = ' title="' + esc(valueTitle) + '"';
-        var isValue = pricedCount > 1 && row.perGold != null && bestValue != null && Math.abs(row.perGold - bestValue) < 1e-9;
-        var perText = row.perGold == null ? "" : (row.perGold >= 10 ? row.perGold.toFixed(1) : row.perGold.toFixed(2));
-        var valueHtml = row.perGold == null
-          ? '<p class="ench-value muted"' + costAttr + '><span class="k">Value </span>No gold price</p>'
-          : '<p class="ench-value' + (isValue ? " is-best" : "") + '"' + costAttr + '><span class="k">Value </span>' +
-            esc(perText) + ' per gold' +
-            (isValue ? ' <span class="tag value-tag">Best value</span>' : "") + "</p>";
+      var boards = [];
+      if (defs) {
+        defs.forEach(function (def) {
+          var groupRanked = rankEnchantOptions(row, cfg, def.id);
+          boards.push({ def: def, board: enchantBoard(groupRanked, mats), active: def.id === activeHand });
+        });
+      } else {
+        boards.push({ def: null, board: enchantBoard(shown, mats), active: false });
+      }
+      var optionsHtml = boards.map(function (part) {
+        var board = part.board;
+        var headline = '<div class="ench-headline" aria-hidden="true"><span></span><span>Enchant</span><span>Score</span><span>% of best</span><span>Cost</span><span>Per gold</span></div>';
+        var table = '<div class="ench-options" role="table" aria-label="' + esc(part.def ? row.slot + " " + part.def.label : row.slot) + ' enchants, highest score first">' +
+          headline + board.options + "</div>";
+        if (!part.def) return table;
+        var tags = "";
+        if (part.def.primary) tags += '<span class="tag value-tag">Listed setup</span>';
+        if (part.active && held && held.record && (held.record.slot === "Two-Hand" || held.record.slot === "Main Hand" || held.record.slot === "One-Hand")) {
+          tags += '<span class="tag equipped-tag">Equipped</span>';
+        }
         return (
-          '<div class="ench-opt' + (index === 0 ? " top" : "") + '">' +
-          '<span class="ench-rank">' + (index + 1) + "</span>" +
-          '<p class="ench-opt-name">' + esc(entry.enchant) + "</p>" +
-          (entry.stats ? '<p class="ench-meta">' + esc(entry.stats) + "</p>" : "") +
-          '<p class="ench-score"><span class="k">Score </span>' + esc(entry.score.toFixed(1)) + "</p>" +
-          '<p class="ench-pct"><span class="k">Of best </span>' + enchantPctHtml(entry) + "</p>" +
-          '<p class="ench-opt-cost"' + costAttr + '><span class="k">Cost </span>' + esc(cost.text) + "</p>" +
-          valueHtml +
+          '<div class="ench-group' + (part.def.primary ? " is-primary" : "") + (part.active ? " is-active" : "") + '">' +
+          '<div class="ench-group-head"><h4>' + esc(part.def.label) + "</h4>" + tags + "</div>" +
+          (part.def.note ? '<p class="note">' + esc(part.def.note) + "</p>" : "") +
+          table +
           "</div>"
         );
       }).join("");
-      var detail = shownRows.map(function (row) {
-        var matsHtml = matLine(row.entry.mats, mats);
-        if (!matsHtml) return "";
-        return '<div class="ench-opt-detail"><p class="ench-opt-name">' + esc(row.entry.enchant) + "</p><p class=\"ench-mats\">" + matsHtml + "</p></div>";
-      }).join("");
+      var detail = boards.map(function (part) { return part.board.detail; }).join("");
+      var split = !!defs;
       return (
-        '<section class="ench-card" id="enchant-' + esc(row.slot_id) + '">' +
+        '<section class="ench-card' + (split ? " ench-split" : "") + '" id="enchant-' + esc(row.slot_id) + '">' +
         '<header class="ench-card-head"><h3>' + esc(row.slot) + "</h3>" + worthHtml + "</header>" +
         wornEnchantLine(standing) +
         (row.note ? '<p class="note">' + esc(row.note) + "</p>" : "") +
-        '<div class="ench-options" role="table" aria-label="' + esc(row.slot) + ' enchants, highest score first">' +
-        '<div class="ench-headline" aria-hidden="true"><span></span><span>Enchant</span><span>Score</span><span>% of best</span><span>Cost</span><span>Per gold</span></div>' +
-        options +
-        "</div>" +
+        (split ? '<div class="ench-groups">' + optionsHtml + "</div>" : optionsHtml) +
         (detail ? '<details class="ench-more"><summary>Materials</summary><div class="ench-body">' + detail + "</div></details>" : "") +
         "</section>"
       );
@@ -2056,7 +2173,7 @@
     optionalSlots.forEach(function (name) {
       note += " The " + name.toLowerCase() + " enchant is optional and is not included in the all-enchants total.";
     });
-    note += " Options stay in score order. Per gold is the score divided by the rough gold cost. Best value marks the highest score per gold among the options shown, and it does not change that order.";
+    note += " Options stay in score order. Per gold is the score divided by the rough gold cost. Best value marks the highest score per gold among the options in that list, and it does not change the order. The weapon card ranks one-hand and two-hand enchants separately. The all-enchants total uses the one-hand enchant, which matches the listed weapon plus off-hand. Worth enchanting uses the group that matches the weapon that is equipped.";
     var which = worthNames.length
       ? joinList(worthNames)
       : "No equipped piece is at " + cutoff + "% or higher.";
@@ -3222,6 +3339,21 @@
     else applyPane({ scroll: true });
   }
 
+  function enchantProgress(guide, character, itemDb) {
+    var db = indexItems(itemDb);
+    scoring = { cfg: typeof PrebisScore === "undefined" ? null : PrebisScore.config(guide), sets: setIndex(guide) };
+    var wearing = wearingBySlot(character);
+    var held = mainHandHeld(wearing, db);
+    var progress = buildProgress(guide, character, db, {});
+    var best = bestEnchant(guide, "main-hand", equippedWeaponHand(held));
+    return {
+      hand: equippedWeaponHand(held),
+      enchant: best ? best.enchant : "",
+      enchanted: progress.enchanted,
+      denom: progress.enchantDenom
+    };
+  }
+
   function scoringSetNames() {
     var names = [];
     scoring.sets.forEach(function (set) {
@@ -3235,6 +3367,7 @@
       summarize: summarizeCharacter,
       statusRank: statusRank,
       enchantViews: enchantViews,
+      enchantProgress: enchantProgress,
       scoringSetNames: scoringSetNames,
       enchantableSlotIds: enchantableSlotIds,
       glanceEnchantHtml: glanceEnchantHtml

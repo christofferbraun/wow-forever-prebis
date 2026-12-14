@@ -456,6 +456,13 @@ summary::-webkit-details-marker { display: none; }
 .ench-note { display: grid; gap: 4px; }
 .ench-card-head h3 { margin: 0; font-size: 1.45rem; }
 .ench-headline { display: none; }
+.ench-groups { display: grid; gap: 4px; }
+.ench-group { min-width: 0; }
+.ench-group + .ench-group { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+.ench-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; }
+.ench-group-head h4 { margin: 0; font-size: 1.15rem; }
+.ench-group.is-active { box-shadow: inset 3px 0 0 var(--leaf); padding-left: 10px; }
+.tag.equipped-tag { background: #102218; color: var(--leaf); }
 .ench-opt {
   display: grid;
   grid-template-columns: 1.75rem minmax(0, 1fr) minmax(0, 1fr);
@@ -779,7 +786,19 @@ summary::-webkit-details-marker { display: none; }
       "main-hand off-hand off-hand";
   }
   .enchant-list { grid-template-columns: 1fr 1fr; }
-  .ench-note { grid-column: 1 / -1; }
+  .ench-note, .ench-card.ench-split { grid-column: 1 / -1; }
+  .ench-card.ench-split .ench-groups {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 8px 28px;
+  }
+  .ench-card.ench-split .ench-group + .ench-group {
+    margin-top: 0;
+    padding-top: 4px;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    padding-left: 22px;
+  }
   .weights-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);

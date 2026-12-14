@@ -24,7 +24,7 @@ Each equipped item records `enchant` from the equipment payload's `enchantments`
 
 Item stats are not synced by the hourly workflow. `node scripts/refresh.mjs` checks the guide's sources, fills missing Forever item stats, and re-scores the list. It does not run in GitHub Actions: a scheduled commit would be authored by the Actions bot, and commits in this repo stay `Christoffer Braun <chrisbraun99@gmail.com>`. Run it locally. See `scripts/README.md`. Rules for the item rows are in `data/README.md`.
 
-Enchant prices are separate. `node scripts/refresh-enchant-prices.mjs` reads thott.bot and rewrites the material prices in `data/prebis.json`. Run it about once a week. It also has no workflow. Each enchant slot lists up to three enchants, ranked by the same score as the gear, with the percent of that slot's best enchant and the material cost. The page decides whether a slot is worth enchanting from the synced gear and the % of BiS scorer: 85% of that slot's pick or higher. A two-hand weapon is compared with the main-hand and off-hand picks together, and the off-hand row is not a separate enchant while it is worn. The weapon list includes two-hand enchants that can be applied to a staff.
+Enchant prices are separate. `node scripts/refresh-enchant-prices.mjs` reads thott.bot and rewrites the material prices in `data/prebis.json`. Run it about once a week. It also has no workflow. Each enchant slot lists up to three enchants, ranked by the same score as the gear, with the percent of that slot's best enchant and the material cost. The weapon card is the exception: one-hand enchants (`Enchant Weapon -`) and two-hand enchants (`Enchant 2H Weapon -`) are ranked separately, and the best in each group is 100%. One-hand is the listed setup (Gift of the Elven Magi plus Penelope's Rose), so Mighty Spirit is that group's best. The all-enchants total uses that one-hand enchant. The page decides whether a slot is worth enchanting from the synced gear and the % of BiS scorer: 85% of that slot's pick or higher. A two-hand weapon is compared with the main-hand and off-hand picks together, and the off-hand row is not a separate enchant while it is worn. While a two-hander is equipped, worth enchanting and the at-a-glance enchant count use the two-hand group.
 
 ## Layout
 
@@ -34,7 +34,7 @@ At a glance opens with the progress board: slots on the pre-BiS item, slots on t
 
 Weights reads the current Restoration formula from `data/prebis.json` and walks one real item, the set bonuses, and the set tie-break. The history under that is the Dec 1 Swing Timer row, the Dec 10 row that was read and not kept, and the Dec 14 model. Balance weights stay a separate caster formula.
 
-Enchants keeps the top three options per slot in score order, on the page rather than inside a closed row. Each line shows the score, the percent of that slot's best enchant, the rough gold cost, and score per gold. Best value marks the highest score per gold and does not change the order. Materials stay under Materials on that same slot.
+Enchants keeps the top three options per slot in score order, on the page rather than inside a closed row. The weapon card shows both groups instead, one-hand first. Each line shows the score, the percent of that list's best enchant, the rough gold cost, and score per gold. Best value marks the highest score per gold inside that list and does not change the order. Materials stay under Materials on that same slot.
 
 ## % of BiS
 

@@ -1651,7 +1651,7 @@
     }
   ],
   "enchants": {
-    "intro": "The top three enchants in each slot, ranked by the same score as the gear list. The best enchant in a slot is 100% of BiS enchant. Mats and a rough cost are listed under each one. A slot is worth enchanting when the equipped piece is 85% of that slot's pre-BiS pick or higher. A two-hand weapon is scored against the main-hand and off-hand picks together. The weapon list includes two-hand enchants that can be applied to a staff.",
+    "intro": "The top three enchants in each slot, ranked by the same score as the gear list. The best enchant in a slot is 100% of BiS enchant. The weapon card ranks one-hand and two-hand enchants separately, and the best in each group is 100% of that group. One-hand matches the listed weapon plus off-hand. Mats and a rough cost are listed under each one. A slot is worth enchanting when the equipped piece is 85% of that slot's pre-BiS pick or higher. A two-hand weapon is scored against the main-hand and off-hand picks together, and its enchant rank is the two-hand group.",
     "worth_cutoff": 85,
     "prices": {
       "as_of": "2026-12-14T07:29:00-08:00",
@@ -2593,9 +2593,21 @@
         "slot": "Main hand",
         "slot_id": "main-hand",
         "in_total": true,
-        "note": "Includes two-hand enchants that can be applied to a staff.",
+        "groups": [
+          {
+            "id": "one",
+            "label": "One-hand",
+            "note": "For the listed one-hand weapon plus off-hand. Percent, cost, score, and score per gold stay inside this group."
+          },
+          {
+            "id": "two",
+            "label": "Two-hand / staff",
+            "note": "Only for a staff or other two-hander. See the staff note. Percent, cost, score, and score per gold stay inside this group."
+          }
+        ],
         "options": [
           {
+            "hand": "two",
             "enchant": "Enchant 2H Weapon - Mighty Healing Power",
             "stats": "+100 healing, +34 spell damage",
             "score_stats": [
@@ -2632,6 +2644,7 @@
             ]
           },
           {
+            "hand": "two",
             "enchant": "Enchant 2H Weapon - Mighty Spell Power",
             "stats": "+55 damage and healing",
             "score_stats": [
@@ -2668,6 +2681,7 @@
             ]
           },
           {
+            "hand": "one",
             "enchant": "Enchant Weapon - Mighty Spirit",
             "stats": "+22 Spirit",
             "score_stats": [
@@ -2692,6 +2706,7 @@
             ]
           },
           {
+            "hand": "one",
             "enchant": "Enchant Weapon - Mighty Intellect",
             "stats": "+22 Intellect",
             "score_stats": [
@@ -2716,6 +2731,7 @@
             ]
           },
           {
+            "hand": "two",
             "enchant": "Enchant 2H Weapon - Major Spirit",
             "stats": "+9 Spirit",
             "score_stats": [
@@ -2736,6 +2752,7 @@
             ]
           },
           {
+            "hand": "two",
             "enchant": "Enchant 2H Weapon - Major Intellect",
             "stats": "+9 Intellect",
             "score_stats": [
@@ -2977,6 +2994,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-14",
+      "title": "Weapon enchants split by hand",
+      "changes": [
+        "Weapon enchants are now ranked separately for one-hand and two-hand weapons. Mighty Spirit is the best one-hand enchant. Enchant 2H Weapon - Mighty Healing Power stays the best enchant for a staff or other two-hander."
+      ]
+    },
     {
       "date": "2026-12-14",
       "title": "Restoration weights from an independent model",

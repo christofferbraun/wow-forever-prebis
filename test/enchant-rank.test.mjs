@@ -90,23 +90,86 @@ test("wrists rank Healing Power first and leave Superior Intellect just outside 
   assert.equal(wrists.all[3].pct, 38);
 });
 
-test("the weapon slot ranks staff-applicable two-hand enchants by score", () => {
+test("the weapon slot ranks one-hand and two-hand enchants in separate groups", () => {
   const weapon = views["main-hand"];
-  assert.deepEqual(names(weapon), [
+  assert.ok(weapon.groups);
+  assert.deepEqual(Array.from(weapon.groups, (group) => group.id), ["one", "two"]);
+  assert.equal(weapon.groups[0].primary, true);
+  assert.equal(weapon.groups[1].primary, false);
+  assert.match(weapon.groups[1].note, /staff or other two-hander/i);
+
+  const one = weapon.groups[0];
+  const two = weapon.groups[1];
+  assert.deepEqual(one.all.map((entry) => entry.enchant), [
+    "Enchant Weapon - Mighty Spirit",
+    "Enchant Weapon - Mighty Intellect",
+  ]);
+  assert.deepEqual(two.all.map((entry) => entry.enchant), [
     "Enchant 2H Weapon - Mighty Healing Power",
     "Enchant 2H Weapon - Mighty Spell Power",
+    "Enchant 2H Weapon - Major Spirit",
+    "Enchant 2H Weapon - Major Intellect",
+  ]);
+
+  assert.equal(one.top[0].pct, 100);
+  assert.equal(one.top[1].pct, 45);
+  assert.ok(Math.abs(one.top[0].score - 48.4) < 0.001);
+  assert.ok(Math.abs(one.top[1].score - 22) < 0.001);
+  assert.equal(one.top[0].missing.length, 0);
+  assert.ok(one.top[0].copper > 0);
+  assert.ok(one.top[1].copper > one.top[0].copper);
+
+  assert.equal(two.top[0].pct, 100);
+  assert.equal(two.top[1].pct, 55);
+  assert.equal(two.top[2].pct, 20);
+  assert.equal(two.top[3].pct, 9);
+  assert.ok(Math.abs(two.top[0].score - 100) < 0.001);
+  assert.ok(Math.abs(two.top[1].score - 55) < 0.02);
+  assert.ok(Math.abs(two.top[2].score - 19.8) < 0.001);
+  assert.equal(two.top[0].copper, 4 * 160000 + 6 * 31900 + 4 * 3224 + 4 * 455 + 4 * 489900 + 4 * 17800);
+  assert.equal(two.top[0].missing.length, 0);
+
+  // The card's primary list is the one-hand group, not the two-hand score.
+  assert.deepEqual(names(weapon), [
     "Enchant Weapon - Mighty Spirit",
+    "Enchant Weapon - Mighty Intellect",
   ]);
   assert.equal(weapon.top[0].pct, 100);
-  assert.equal(weapon.top[1].pct, 55);
-  assert.equal(weapon.top[2].pct, 48);
-  assert.ok(Math.abs(weapon.top[0].score - 100) < 0.001);
-  assert.ok(Math.abs(weapon.top[1].score - 55) < 0.02);
-  assert.equal(weapon.all[3].enchant, "Enchant Weapon - Mighty Intellect");
-  assert.equal(weapon.all[4].enchant, "Enchant 2H Weapon - Major Spirit");
-  assert.ok(weapon.all[4].pct < weapon.top[2].pct);
-  assert.equal(weapon.top[0].copper, 4 * 160000 + 6 * 31900 + 4 * 3224 + 4 * 455 + 4 * 489900 + 4 * 17800);
-  assert.equal(weapon.top[0].missing.length, 0);
+  assert.notEqual(weapon.top[0].enchant, two.top[0].enchant);
+});
+
+test("the equipped weapon picks which enchant group counts as BiS", () => {
+  const items = JSON.parse(readFileSync(resolve(ROOT, "data/items.json"), "utf8"));
+  const character = JSON.parse(readFileSync(resolve(ROOT, "test/fixtures/character.json"), "utf8"));
+  const oneHand = page.enchantProgress(guide, character, items);
+  assert.equal(oneHand.hand, "one");
+  assert.equal(oneHand.enchant, "Enchant Weapon - Mighty Spirit");
+
+  const withSpirit = structuredClone(character);
+  const main = withSpirit.equipped.find((row) => row.slot === "MAIN_HAND");
+  main.enchant = { id: 1, name: "Enchant Weapon - Mighty Spirit", display: "Enchanted: +22 Spirit" };
+  const spirit = page.enchantProgress(guide, withSpirit, items);
+  const healingOnOneHand = structuredClone(withSpirit);
+  healingOnOneHand.equipped.find((row) => row.slot === "MAIN_HAND").enchant = {
+    id: 2,
+    name: "Enchant 2H Weapon - Mighty Healing Power",
+    display: "Enchanted: +100 Healing",
+  };
+  const wrong = page.enchantProgress(guide, healingOnOneHand, items);
+  assert.equal(spirit.denom, wrong.denom);
+  assert.equal(spirit.enchanted, wrong.enchanted + 1);
+
+  const staff = structuredClone(character);
+  staff.equipped = staff.equipped.filter((row) => row.slot !== "OFF_HAND");
+  const held = staff.equipped.find((row) => row.slot === "MAIN_HAND");
+  held.item_id = 18311;
+  held.name = "Quel'dorai Channeling Rod";
+  held.enchant = { id: 3, name: "Enchant 2H Weapon - Mighty Healing Power", display: "Enchanted: +100 Healing" };
+  const twoHand = page.enchantProgress(guide, staff, items);
+  assert.equal(twoHand.hand, "two");
+  assert.equal(twoHand.enchant, "Enchant 2H Weapon - Mighty Healing Power");
+  assert.equal(twoHand.enchanted, spirit.enchanted - 1);
+  assert.equal(twoHand.denom, spirit.denom - 1);
 });
 
 test("short slots show fewer than three, and shoulders and back stay unscored", () => {
