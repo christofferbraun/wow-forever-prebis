@@ -1,10 +1,10 @@
 {
-  "synced_at": "2026-12-14T07:33:30Z",
+  "synced_at": "2026-12-14T21:50:39Z",
   "name": "Goballistic Prfrslifeafk",
   "region": "US",
   "ruleset": "Normal",
   "level": 60,
-  "last_login": 1797230360000,
+  "last_login": 1797283481000,
   "armory": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/goballistic-prfrslifeafk",
   "specs": [
     {
@@ -133,8 +133,8 @@
     },
     {
       "slot": "TRINKET_1",
-      "item_id": 272439,
-      "name": "Serenity Field",
+      "item_id": 18371,
+      "name": "Mindtap Talisman",
       "quality": "RARE",
       "enchant": null
     },
@@ -150,7 +150,11 @@
       "item_id": 13360,
       "name": "Gift of the Elven Magi",
       "quality": "RARE",
-      "enchant": null
+      "enchant": {
+        "id": 8216,
+        "name": "Enchant Weapon - Insight",
+        "display": "Enchanted: Insight"
+      }
     },
     {
       "slot": "OFF_HAND",
