@@ -54,7 +54,7 @@ test("chest BiS is Greater Stats, ahead of Major Intellect and Stats", () => {
   assert.equal(chest.top[2].pct, 75);
   assert.ok(Math.abs(chest.top[0].score - 12.8) < 0.001);
   assert.ok(Math.abs(chest.top[1].score - 10) < 0.001);
-  assert.equal(chest.top[0].copper, 4 * 31300 + 15 * 1759 + 10 * 43100);
+  assert.equal(chest.top[0].copper, 4 * 19200 + 15 * 1408 + 10 * 31900);
   assert.equal(chest.top[0].missing.length, 0);
   assert.equal(chest.all.find((entry) => entry.enchant === "Enchant Chest - Superior Intellect").pct < 80, true);
 });
@@ -105,7 +105,7 @@ test("the weapon slot ranks staff-applicable two-hand enchants by score", () => 
   assert.equal(weapon.all[3].enchant, "Enchant Weapon - Mighty Intellect");
   assert.equal(weapon.all[4].enchant, "Enchant 2H Weapon - Major Spirit");
   assert.ok(weapon.all[4].pct < weapon.top[2].pct);
-  assert.equal(weapon.top[0].copper, 4 * 199900 + 6 * 43100 + 4 * 4990 + 4 * 565 + 4 * 555000 + 4 * 24500);
+  assert.equal(weapon.top[0].copper, 4 * 160000 + 6 * 31900 + 4 * 3224 + 4 * 455 + 4 * 489900 + 4 * 17800);
   assert.equal(weapon.top[0].missing.length, 0);
 });
 

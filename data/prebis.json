@@ -1654,22 +1654,21 @@
     "intro": "The top three enchants in each slot, ranked by the same score as the gear list. The best enchant in a slot is 100% of BiS enchant. Mats and a rough cost are listed under each one. A slot is worth enchanting when the equipped piece is 85% of that slot's pre-BiS pick or higher. A two-hand weapon is scored against the main-hand and off-hand picks together. The weapon list includes two-hand enchants that can be applied to a staff.",
     "worth_cutoff": 85,
     "prices": {
-      "as_of": "2026-12-09T17:53:00-08:00",
-      "source": "thott.bot, US Normal Horde",
-      "added_as_of": "2026-12-09T20:53:00-08:00"
+      "as_of": "2026-12-14T07:29:00-08:00",
+      "source": "thott.bot, US Normal Horde"
     },
     "materials": [
       {
         "name": "Libram of Voracity",
         "slug": "libram-of-voracity",
         "kind": "ah",
-        "unit_copper": 326400
+        "unit_copper": 200000
       },
       {
         "name": "Black Diamond",
         "slug": "black-diamond",
         "kind": "ah",
-        "unit_copper": 20
+        "unit_copper": 1
       },
       {
         "name": "Whipper Root Tuber",
@@ -1682,7 +1681,7 @@
         "name": "Crystal Force",
         "slug": "crystal-force",
         "kind": "craft",
-        "unit_copper": 1972,
+        "unit_copper": 1733,
         "craft": {
           "yield": 6,
           "inputs": [
@@ -1702,14 +1701,14 @@
         "name": "Green Power Crystal",
         "slug": "green-power-crystal",
         "kind": "ah",
-        "unit_copper": 590,
+        "unit_copper": 464,
         "component": true
       },
       {
         "name": "Blue Power Crystal",
         "slug": "blue-power-crystal",
         "kind": "ah",
-        "unit_copper": 593,
+        "unit_copper": 576,
         "component": true
       },
       {
@@ -1722,169 +1721,169 @@
         "name": "Greater Nether Essence",
         "slug": "greater-nether-essence",
         "kind": "ah",
-        "unit_copper": 30700
+        "unit_copper": 16900
       },
       {
         "name": "Large Radiant Shard",
         "slug": "large-radiant-shard",
         "kind": "ah",
-        "unit_copper": 19300
+        "unit_copper": 11800
       },
       {
         "name": "Dream Dust",
         "slug": "dream-dust",
         "kind": "ah",
-        "unit_copper": 3297
+        "unit_copper": 2090
       },
       {
         "name": "Pyrite",
         "slug": "pyrite",
         "kind": "ah",
-        "unit_copper": 1004
+        "unit_copper": 580
       },
       {
         "name": "Rosecap",
         "slug": "rosecap",
         "kind": "ah",
-        "unit_copper": 1556
+        "unit_copper": 477
       },
       {
         "name": "Lesser Eternal Essence",
         "slug": "lesser-eternal-essence",
         "kind": "ah",
-        "unit_copper": 16800
+        "unit_copper": 11400
       },
       {
         "name": "Heart of Fire",
         "slug": "heart-of-fire",
         "kind": "ah",
-        "unit_copper": 7200
+        "unit_copper": 8582
       },
       {
         "name": "Core of Earth",
         "slug": "core-of-earth",
         "kind": "ah",
-        "unit_copper": 535
+        "unit_copper": 415
       },
       {
         "name": "Globe of Water",
         "slug": "globe-of-water",
         "kind": "ah",
-        "unit_copper": 3400
+        "unit_copper": 411
       },
       {
         "name": "Breath of Wind",
         "slug": "breath-of-wind",
         "kind": "ah",
-        "unit_copper": 8280
+        "unit_copper": 720
       },
       {
         "name": "Ichor of Undeath",
         "slug": "ichor-of-undeath",
         "kind": "ah",
-        "unit_copper": 399
+        "unit_copper": 400
       },
       {
         "name": "Large Brilliant Shard",
         "slug": "large-brilliant-shard",
         "kind": "ah",
-        "unit_copper": 31300
+        "unit_copper": 19200
       },
       {
         "name": "Illusion Dust",
         "slug": "illusion-dust",
         "kind": "ah",
-        "unit_copper": 1759
+        "unit_copper": 1408
       },
       {
         "name": "Greater Eternal Essence",
         "slug": "greater-eternal-essence",
         "kind": "ah",
-        "unit_copper": 43100
+        "unit_copper": 31900
       },
       {
         "name": "Rugged Armor Kit",
         "slug": "rugged-armor-kit",
         "kind": "ah",
-        "unit_copper": 9199
+        "unit_copper": 7094
       },
       {
         "name": "Major Mana Potion",
         "slug": "major-mana-potion",
         "kind": "ah",
-        "unit_copper": 29500
+        "unit_copper": 18200
       },
       {
         "name": "Pristine Scale",
         "slug": "pristine-scale",
         "kind": "ah",
-        "unit_copper": 9170
+        "unit_copper": 12000
       },
       {
         "name": "Fel Hide",
         "slug": "fel-hide",
         "kind": "ah",
-        "unit_copper": 94900
+        "unit_copper": 20000
       },
       {
         "name": "Essence of Air",
         "slug": "essence-of-air",
         "kind": "ah",
-        "unit_copper": 20000
+        "unit_copper": 11000
       },
       {
         "name": "Essence of Water",
         "slug": "essence-of-water",
         "kind": "ah",
-        "unit_copper": 50500
+        "unit_copper": 42000
       },
       {
         "name": "Small Brilliant Shard",
         "slug": "small-brilliant-shard",
         "kind": "ah",
-        "unit_copper": 10000,
+        "unit_copper": 8844,
         "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
       },
       {
         "name": "Living Essence",
         "slug": "living-essence",
         "kind": "ah",
-        "unit_copper": 47500,
+        "unit_copper": 50000,
         "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
       },
       {
         "name": "Lesser Mystic Essence",
         "slug": "lesser-mystic-essence",
         "kind": "ah",
-        "unit_copper": 1040,
+        "unit_copper": 925,
         "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
       },
       {
         "name": "Lesser Nether Essence",
         "slug": "lesser-nether-essence",
         "kind": "ah",
-        "unit_copper": 8600,
+        "unit_copper": 5490,
         "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
       },
       {
         "name": "Vision Dust",
         "slug": "vision-dust",
         "kind": "ah",
-        "unit_copper": 981,
+        "unit_copper": 780,
         "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
       },
       {
         "name": "Libram of Focus",
         "slug": "libram-of-focus",
         "kind": "ah",
-        "unit_copper": 93900,
+        "unit_copper": 59500,
         "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
       },
       {
         "name": "Pristine Black Diamond",
         "slug": "pristine-black-diamond",
         "kind": "ah",
-        "unit_copper": 157400,
+        "unit_copper": 66900,
         "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
       },
       {
@@ -1898,63 +1897,63 @@
         "name": "Fel Crystal",
         "slug": "fel-crystal",
         "kind": "ah",
-        "unit_copper": 199900,
+        "unit_copper": 160000,
         "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
       },
       {
         "name": "Azerothium Bar",
         "slug": "azerothium-bar",
         "kind": "ah",
-        "unit_copper": 4990,
+        "unit_copper": 3224,
         "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
       },
       {
         "name": "Stranglevine",
         "slug": "stranglevine",
         "kind": "ah",
-        "unit_copper": 565,
+        "unit_copper": 455,
         "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
       },
       {
         "name": "Nexus Crystal",
         "slug": "nexus-crystal",
         "kind": "ah",
-        "unit_copper": 555000,
+        "unit_copper": 489900,
         "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
       },
       {
         "name": "Torbernite",
         "slug": "torbernite",
         "kind": "ah",
-        "unit_copper": 24500,
+        "unit_copper": 17800,
         "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
       },
       {
         "name": "Essence of Earth",
         "slug": "essence-of-earth",
         "kind": "ah",
-        "unit_copper": 18000,
+        "unit_copper": 19200,
         "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
       },
       {
         "name": "Essence of Undeath",
         "slug": "essence-of-undeath",
         "kind": "ah",
-        "unit_copper": 8055,
+        "unit_copper": 4998,
         "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
       },
       {
         "name": "Cerulean Dye",
         "slug": "cerulean-dye",
         "kind": "ah",
-        "unit_copper": 10000,
+        "unit_copper": 7998,
         "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
       },
       {
         "name": "Magenta Dye",
         "slug": "magenta-dye",
         "kind": "ah",
-        "unit_copper": 3245,
+        "unit_copper": 1225,
         "note": "US Normal Horde listing at 8:53 PM PT on December 9, 2026."
       }
     ],
