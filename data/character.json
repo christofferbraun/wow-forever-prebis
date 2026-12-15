@@ -1,10 +1,10 @@
 {
-  "synced_at": "2026-12-14T21:50:39Z",
+  "synced_at": "2026-12-15T18:02:37Z",
   "name": "Goballistic Prfrslifeafk",
   "region": "US",
   "ruleset": "Normal",
   "level": 60,
-  "last_login": 1797283481000,
+  "last_login": 1797357587000,
   "armory": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/goballistic-prfrslifeafk",
   "specs": [
     {
@@ -51,8 +51,8 @@
     },
     {
       "slot": "SHOULDER",
-      "item_id": 16718,
-      "name": "Wildheart Spaulders",
+      "item_id": 226785,
+      "name": "Feralheart Mantle",
       "quality": "RARE",
       "enchant": null
     },
@@ -105,16 +105,16 @@
     },
     {
       "slot": "LEGS",
-      "item_id": 16694,
-      "name": "Devout Skirt",
+      "item_id": 226787,
+      "name": "Feralheart Pants",
       "quality": "RARE",
       "enchant": null
     },
     {
       "slot": "FEET",
-      "item_id": 22247,
-      "name": "Faith Healer's Boots",
-      "quality": "RARE",
+      "item_id": 226781,
+      "name": "Feralheart Sandals",
+      "quality": "EPIC",
       "enchant": null
     },
     {
