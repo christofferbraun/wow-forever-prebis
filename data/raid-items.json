@@ -3,7 +3,7 @@
     "name": "Dragonslayer's Signet",
     "quality": "Epic",
     "item_level": 65,
-    "required_level": 60,
+    "required_level": null,
     "slot": "Finger",
     "armor_type": null,
     "armor": null,
@@ -31,13 +31,13 @@
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://timesaver.gg/guides/wow-forever/raids",
-    "checked": "2026-12-09"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/18403",
+    "checked": "2026-12-15"
   },
   "228166": {
     "name": "Key to the Kingdom",
     "quality": "Epic",
-    "item_level": 70,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Two-Hand",
     "armor_type": null,
@@ -45,23 +45,23 @@
     "stats": [
       {
         "type": "STAMINA",
-        "value": 22
+        "value": 21
       },
       {
         "type": "INTELLECT",
-        "value": 23
+        "value": 22
       },
       {
         "type": "SPIRIT",
-        "value": 18
+        "value": 17
       },
       {
         "type": "SPELL_POWER",
-        "value": 98
+        "value": 94
       },
       {
         "type": "CRIT",
-        "value": 1
+        "value": 0.9
       }
     ],
     "effects": [
@@ -69,8 +69,8 @@
       "Use: Open a difficult lock. (2 Days Cooldown)"
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/item=228166/key-to-the-kingdom",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/228166",
+    "checked": "2026-12-15"
   },
   "278203": {
     "name": "Moonwoven Leggings",
@@ -161,12 +161,12 @@
       }
     ],
     "effects": [
-      "Equip: Increases damage done to Demons by magical spells and effects by up to 26.",
-      "Equip: Improves your chance to hit by 1.1%."
+      "Equip: Improves your chance to hit by 1.1%.",
+      "Equip: Increases damage done to Demons by magical spells and effects by up to 26."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278209",
+    "checked": "2026-12-15"
   },
   "278210": {
     "name": "Moonwake Bands",
@@ -200,7 +200,7 @@
   "278223": {
     "name": "Fang of the Forlorn",
     "quality": "Epic",
-    "item_level": 70,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Main Hand",
     "armor_type": null,
@@ -208,32 +208,32 @@
     "stats": [
       {
         "type": "STAMINA",
-        "value": 14
-      },
-      {
-        "type": "SPIRIT",
         "value": 13
       },
       {
+        "type": "SPIRIT",
+        "value": 12
+      },
+      {
         "type": "SPELL_HEALING_DONE",
-        "value": 184
+        "value": 176
       },
       {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 61
+        "value": 58
       }
     ],
     "effects": [
       "Equip: Increases healing done by up to 18 and damage done by up to 6 for all magical spells and effects while in Snowy areas."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278223",
+    "checked": "2026-12-15"
   },
   "278229": {
     "name": "Soulrip Staff",
     "quality": "Epic",
-    "item_level": 70,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Two-Hand",
     "armor_type": null,
@@ -241,27 +241,27 @@
     "stats": [
       {
         "type": "STAMINA",
-        "value": 28
+        "value": 27
       },
       {
         "type": "INTELLECT",
-        "value": 19
+        "value": 18
       },
       {
         "type": "SPELL_POWER",
-        "value": 98
+        "value": 94
       },
       {
         "type": "CRIT",
-        "value": 2
+        "value": 1.9
       }
     ],
     "effects": [
-      "Equip: Chance on harmful spell cast to deal 82 to 114 Shadow damage to the target and drain 98 Mana. Deals 3 times as much damage to Undead."
+      "Equip: Chance on harmful spell cast to deal 82 to 114 Shadow damage to the target and drain 98 Mana. Deals 3 times as much damage to Undead. (1s cooldown)"
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278229",
+    "checked": "2026-12-15"
   },
   "278236": {
     "name": "Robe of Withered Boughs",
@@ -286,12 +286,12 @@
       }
     ],
     "effects": [
-      "Equip: Reduces the hit chance of Root and Snare effects against you by 15%.",
-      "Equip: Improves your chance to hit by 2.0%."
+      "Equip: Improves your chance to hit by 2.0%.",
+      "Equip: Reduces the hit chance of Root and Snare effects against you by 15%."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278236",
+    "checked": "2026-12-15"
   },
   "278247": {
     "name": "Hood of Twisted Renewal",
@@ -342,6 +342,10 @@
         "value": 10
       },
       {
+        "type": "INTELLECT",
+        "value": 7
+      },
+      {
         "type": "SPELL_HEALING_DONE",
         "value": 26
       },
@@ -350,16 +354,16 @@
         "value": 9
       },
       {
-        "type": "INTELLECT",
-        "value": 7
+        "type": "NATURE_RESISTANCE",
+        "value": 10
       }
     ],
     "effects": [
       "Equip: Restores 30 Health per 5 sec in Swamp areas."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278250",
+    "checked": "2026-12-15"
   },
   "278254": {
     "name": "Footwraps of the Fallen Watch",
@@ -397,11 +401,11 @@
   "278255": {
     "name": "Echoesworn Brigandine",
     "quality": "Epic",
-    "item_level": 68,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Chest",
     "armor_type": "Leather",
-    "armor": 205,
+    "armor": 197,
     "stats": [
       {
         "type": "STAMINA",
@@ -409,7 +413,7 @@
       },
       {
         "type": "INTELLECT",
-        "value": 27
+        "value": 26
       },
       {
         "type": "SPIRIT",
@@ -417,7 +421,7 @@
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 37
+        "value": 36
       },
       {
         "type": "SPELL_DAMAGE_DONE",
@@ -426,17 +430,17 @@
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278255",
+    "checked": "2026-12-15"
   },
   "278263": {
     "name": "Spritewing Mantle",
     "quality": "Epic",
-    "item_level": 68,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Shoulder",
     "armor_type": "Cloth",
-    "armor": 78,
+    "armor": 75,
     "stats": [
       {
         "type": "STAMINA",
@@ -444,11 +448,11 @@
       },
       {
         "type": "INTELLECT",
-        "value": 26
+        "value": 25
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 31
+        "value": 30
       },
       {
         "type": "SPELL_DAMAGE_DONE",
@@ -461,8 +465,8 @@
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278263",
+    "checked": "2026-12-15"
   },
   "278271": {
     "name": "Seed of Unreason",
@@ -492,101 +496,101 @@
   "278272": {
     "name": "Belt of Restorative Gales",
     "quality": "Epic",
-    "item_level": 70,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Waist",
     "armor_type": "Cloth",
-    "armor": 60,
+    "armor": 56,
     "stats": [
       {
         "type": "INTELLECT",
-        "value": 15
+        "value": 14
       },
       {
         "type": "SPIRIT",
-        "value": 15
+        "value": 14
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 59
+        "value": 57
       },
       {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 20
+        "value": 19
       }
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278272",
+    "checked": "2026-12-15"
   },
   "278274": {
     "name": "Summitrider Footpads",
     "quality": "Epic",
-    "item_level": 70,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Feet",
     "armor_type": "Leather",
-    "armor": 144,
+    "armor": 136,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 18
+        "value": 17
       },
       {
         "type": "INTELLECT",
-        "value": 15
+        "value": 14
       },
       {
         "type": "SPIRIT",
-        "value": 11
+        "value": 10
       },
       {
         "type": "SPELL_POWER",
-        "value": 14
+        "value": 13
       }
     ],
     "effects": [
-      "Equip: Improves your chance to hit by 1.9%."
+      "Equip: Improves your chance to hit by 1.8%."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278274",
+    "checked": "2026-12-15"
   },
   "278280": {
     "name": "Tempestwing Circlet",
     "quality": "Epic",
-    "item_level": 70,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Head",
     "armor_type": "Cloth",
-    "armor": 87,
+    "armor": 81,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 15
+        "value": 14
       },
       {
         "type": "INTELLECT",
-        "value": 28
-      },
-      {
-        "type": "SPELL_POWER",
-        "value": 20
-      },
-      {
-        "type": "CRIT",
-        "value": 1.5
+        "value": 27
       },
       {
         "type": "SPIRIT",
         "value": 9
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 19
+      },
+      {
+        "type": "CRIT",
+        "value": 1.4
       }
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278280",
+    "checked": "2026-12-15"
   },
   "278299": {
     "name": "Robe of Veiled Stars",
@@ -690,11 +694,11 @@
   "278313": {
     "name": "Cowl of Winter's Grace",
     "quality": "Epic",
-    "item_level": 68,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Head",
     "armor_type": "Leather",
-    "armor": 167,
+    "armor": 160,
     "stats": [
       {
         "type": "STAMINA",
@@ -706,7 +710,7 @@
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 35
+        "value": 34
       },
       {
         "type": "SPELL_DAMAGE_DONE",
@@ -718,22 +722,22 @@
       },
       {
         "type": "FROST_RESISTANCE",
-        "value": 10
+        "value": 15
       }
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278313",
+    "checked": "2026-12-15"
   },
   "278317": {
     "name": "Shroud of Vitality",
     "quality": "Epic",
-    "item_level": 68,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Back",
     "armor_type": null,
-    "armor": 52,
+    "armor": 50,
     "stats": [
       {
         "type": "STAMINA",
@@ -745,11 +749,11 @@
       },
       {
         "type": "SPIRIT",
-        "value": 15
+        "value": 14
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 37
+        "value": 35
       },
       {
         "type": "SPELL_DAMAGE_DONE",
@@ -758,17 +762,17 @@
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278317",
+    "checked": "2026-12-15"
   },
   "278318": {
     "name": "Headdress of Enduring Faith",
     "quality": "Epic",
-    "item_level": 68,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Head",
     "armor_type": "Cloth",
-    "armor": 85,
+    "armor": 81,
     "stats": [
       {
         "type": "STAMINA",
@@ -780,11 +784,11 @@
       },
       {
         "type": "SPIRIT",
-        "value": 30
+        "value": 29
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 31
+        "value": 30
       },
       {
         "type": "SPELL_DAMAGE_DONE",
@@ -793,29 +797,29 @@
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278318",
+    "checked": "2026-12-15"
   },
   "278389": {
     "name": "Wildweave Pants",
     "quality": "Epic",
-    "item_level": 70,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Legs",
     "armor_type": "Cloth",
-    "armor": 94,
+    "armor": 88,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 19
+        "value": 18
       },
       {
         "type": "INTELLECT",
-        "value": 21
+        "value": 20
       },
       {
         "type": "SPELL_POWER",
-        "value": 27
+        "value": 26
       },
       {
         "type": "FIRE_RESISTANCE",
@@ -823,11 +827,11 @@
       }
     ],
     "effects": [
-      "Equip: Improves your chance to hit by 1.6%."
+      "Equip: Improves your chance to hit by 1.5%."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278389",
+    "checked": "2026-12-15"
   },
   "278395": {
     "name": "Band of the Bound Wyrm",
@@ -849,16 +853,16 @@
     ],
     "effects": [
       "Equip: Improves your chance to hit by 1.3%.",
-      "Equip: Increases damage done to Demons by magical spells and effects by up to 12."
+      "Equip: Increases damage done to Demons by magical spells and effects by up to 28."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278395",
+    "checked": "2026-12-15"
   },
   "278405": {
     "name": "Despair's End",
     "quality": "Epic",
-    "item_level": 70,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Off Hand",
     "armor_type": null,
@@ -866,7 +870,7 @@
     "stats": [
       {
         "type": "STAMINA",
-        "value": 15
+        "value": 14
       },
       {
         "type": "INTELLECT",
@@ -883,76 +887,74 @@
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278405",
+    "checked": "2026-12-15"
   },
   "278407": {
     "name": "Gloves of Flourishing Grace",
     "quality": "Epic",
-    "item_level": 70,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Hands",
     "armor_type": "Cloth",
-    "armor": 67,
+    "armor": 63,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 24
+        "value": 23
       },
       {
         "type": "INTELLECT",
-        "value": 14
+        "value": 13
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 26
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 9
       },
       {
         "type": "CRIT",
         "value": 1
-      },
-      {
-        "type": "SPELL_HEALING_DONE",
-        "value": 31
-      },
-      {
-        "type": "SPELL_DAMAGE_DONE",
-        "value": 10
-      }
-    ],
-    "effects": [
-      "Equip: Increases healing done by up to 31 and damage done by up to 10 for all magical spells and effects."
-    ],
-    "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
-  },
-  "278408": {
-    "name": "Chaps of Faded Reverie",
-    "quality": "Epic",
-    "item_level": 72,
-    "required_level": 60,
-    "slot": "Legs",
-    "armor_type": "Leather",
-    "armor": 188,
-    "stats": [
-      {
-        "type": "INTELLECT",
-        "value": 27
-      },
-      {
-        "type": "MANA_REGEN",
-        "value": 8
-      },
-      {
-        "type": "SPELL_HEALING_DONE",
-        "value": 66
-      },
-      {
-        "type": "SPELL_DAMAGE_DONE",
-        "value": 22
       }
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278407",
+    "checked": "2026-12-15"
+  },
+  "278408": {
+    "name": "Chaps of Faded Reverie",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Legs",
+    "armor_type": "Leather",
+    "armor": 173,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 19
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 62
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 21
+      },
+      {
+        "type": "MANA_REGEN",
+        "value": 10
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278408",
+    "checked": "2026-12-15"
   },
   "278414": {
     "name": "Miststalker Leggings",
@@ -1019,15 +1021,15 @@
   "278430": {
     "name": "Rothide Handguards",
     "quality": "Epic",
-    "item_level": 68,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Hands",
     "armor_type": "Leather",
-    "armor": 128,
+    "armor": 123,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 19
+        "value": 18
       },
       {
         "type": "INTELLECT",
@@ -1035,29 +1037,62 @@
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 37
+        "value": 36
       },
       {
         "type": "SPELL_DAMAGE_DONE",
         "value": 12
+      },
+      {
+        "type": "SHADOW_RESISTANCE",
+        "value": 10
       }
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278430",
+    "checked": "2026-12-15"
+  },
+  "278433": {
+    "name": "Loop of Lingering Echoes",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Finger",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 9
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [
+      "Equip: +38 Attack Power. In Haunted areas, gain an additional 12 Attack Power."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278433",
+    "checked": "2026-12-15"
   },
   "278434": {
     "name": "Specterskin Bracers",
     "quality": "Epic",
-    "item_level": 68,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Wrist",
     "armor_type": "Cloth",
-    "armor": 46,
+    "armor": 44,
     "stats": [
       {
         "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "INTELLECT",
         "value": 10
       },
       {
@@ -1066,67 +1101,71 @@
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 26
+        "value": 25
       },
       {
         "type": "SPELL_DAMAGE_DONE",
         "value": 9
       },
       {
-        "type": "INTELLECT",
+        "type": "SHADOW_RESISTANCE",
         "value": 10
       }
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278434",
+    "checked": "2026-12-15"
   },
   "278441": {
     "name": "Dreamless Sky Epaulets",
     "quality": "Epic",
-    "item_level": 72,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Shoulder",
     "armor_type": "Cloth",
-    "armor": 83,
+    "armor": 75,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 11
+        "value": 13
       },
       {
         "type": "INTELLECT",
-        "value": 19
+        "value": 18
       },
       {
         "type": "SPELL_POWER",
-        "value": 21
+        "value": 20
       }
     ],
     "effects": [
-      "Equip: Improves your chance to hit by 1.4%."
+      "Equip: Improves your chance to hit by 1.0%."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278441",
+    "checked": "2026-12-15"
   },
   "278442": {
     "name": "Sunken Spaulders",
     "quality": "Epic",
-    "item_level": 68,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Shoulder",
     "armor_type": "Leather",
-    "armor": 154,
+    "armor": 148,
     "stats": [
       {
         "type": "STAMINA",
         "value": 15
       },
       {
+        "type": "INTELLECT",
+        "value": 21
+      },
+      {
         "type": "SPELL_HEALING_DONE",
-        "value": 24
+        "value": 23
       },
       {
         "type": "SPELL_DAMAGE_DONE",
@@ -1135,56 +1174,52 @@
       {
         "type": "CRIT",
         "value": 1
-      },
-      {
-        "type": "INTELLECT",
-        "value": 22
       }
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278442",
+    "checked": "2026-12-15"
   },
   "278448": {
     "name": "Lucid Slumber Leggings",
     "quality": "Epic",
-    "item_level": 72,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Legs",
     "armor_type": "Cloth",
-    "armor": 97,
+    "armor": 88,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 17
-      },
-      {
-        "type": "INTELLECT",
-        "value": 18
-      },
-      {
-        "type": "SPIRIT",
         "value": 19
       },
       {
+        "type": "INTELLECT",
+        "value": 17
+      },
+      {
+        "type": "SPIRIT",
+        "value": 27
+      },
+      {
         "type": "SPELL_HEALING_DONE",
-        "value": 64
+        "value": 35
       },
       {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 21
+        "value": 12
       }
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278448",
+    "checked": "2026-12-15"
   },
   "278453": {
     "name": "Whisperchain Amulet",
     "quality": "Epic",
-    "item_level": 70,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Neck",
     "armor_type": null,
@@ -1196,7 +1231,7 @@
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 24
+        "value": 23
       },
       {
         "type": "SPELL_DAMAGE_DONE",
@@ -1208,13 +1243,13 @@
       },
       {
         "type": "SHADOW_RESISTANCE",
-        "value": 10
+        "value": 13
       }
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278453",
+    "checked": "2026-12-15"
   },
   "278454": {
     "name": "Astralthorn Dagger",
@@ -1235,119 +1270,110 @@
       }
     ],
     "effects": [
-      "Equip: Your spells pierce 5 Magical Resistance.",
-      "Equip: Increases damage done to Elementals by magical spells and effects by up to 14."
+      "Equip: Your spells pierce 3 Magical Resistance.",
+      "Equip: Increases damage done to Elementals by magical spells and effects by up to 28."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278454",
+    "checked": "2026-12-15"
   },
   "278455": {
     "name": "Footwraps of Serenity",
     "quality": "Epic",
-    "item_level": 70,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Feet",
     "armor_type": "Cloth",
-    "armor": 74,
-    "stats": [
-      {
-        "type": "STAMINA",
-        "value": 18
-      },
-      {
-        "type": "SPIRIT",
-        "value": 18
-      },
-      {
-        "type": "SPELL_HEALING_DONE",
-        "value": 29
-      },
-      {
-        "type": "SPELL_DAMAGE_DONE",
-        "value": 10
-      },
-      {
-        "type": "CRIT",
-        "value": 1
-      },
-      {
-        "type": "INTELLECT",
-        "value": 11
-      }
-    ],
-    "effects": [],
-    "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
-  },
-  "278456": {
-    "name": "Rootbinder's Boots",
-    "quality": "Epic",
-    "item_level": 70,
-    "required_level": 60,
-    "slot": "Feet",
-    "armor_type": "Leather",
-    "armor": 144,
+    "armor": 69,
     "stats": [
       {
         "type": "STAMINA",
         "value": 21
       },
       {
-        "type": "INTELLECT",
-        "value": 11
+        "type": "SPIRIT",
+        "value": 17
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 24
+        "value": 20
       },
       {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 8
+        "value": 7
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278455",
+    "checked": "2026-12-15"
+  },
+  "278456": {
+    "name": "Rootbinder's Boots",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Feet",
+    "armor_type": "Leather",
+    "armor": 136,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 20
+      },
+      {
+        "type": "INTELLECT",
+        "value": 10
+      },
+      {
+        "type": "SPIRIT",
+        "value": 10
       }
     ],
     "effects": [
       "Use: Call upon nature's protection for 10 sec. The first enemy to strike you with a melee attack becomes Rooted for 10 sec. (6 Min Cooldown)"
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278456",
+    "checked": "2026-12-15"
   },
   "278457": {
     "name": "Starsong Circlet",
     "quality": "Epic",
-    "item_level": 70,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Head",
     "armor_type": "Leather",
-    "armor": 171,
+    "armor": 160,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 21
+        "value": 25
       },
       {
         "type": "INTELLECT",
-        "value": 13
+        "value": 16
       },
       {
         "type": "SPELL_POWER",
-        "value": 29
+        "value": 28
       }
     ],
     "effects": [
-      "Equip: Your spells pierce 5 Magical Resistance.",
-      "Equip: Improves your chance to hit by 1.8%."
+      "Equip: Your spells pierce 5 Magical Resistance."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278457",
+    "checked": "2026-12-15"
   },
   "278460": {
     "name": "Idol of the Wild Court",
     "quality": "Epic",
-    "item_level": 70,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Relic",
     "armor_type": "Miscellaneous",
@@ -1357,35 +1383,35 @@
       "Equip: Wrath critical strikes extend the duration of your Insect Swarm on the target by 1 sec. Against Beasts, this duration is extended by an additional 2 sec."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278460",
+    "checked": "2026-12-15"
   },
   "278463": {
     "name": "Shriekstep Slippers",
     "quality": "Epic",
-    "item_level": 70,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Feet",
     "armor_type": "Cloth",
-    "armor": 74,
+    "armor": 69,
     "stats": [
       {
         "type": "INTELLECT",
-        "value": 19
+        "value": 18
       }
     ],
     "effects": [
-      "Equip: Improves your chance to hit by 1.3%.",
+      "Equip: Improves your chance to hit by 1.2%.",
       "Equip: Increases damage done by Shadow spells and effects by up to 34."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278463",
+    "checked": "2026-12-15"
   },
   "278495": {
     "name": "King's Covenant",
     "quality": "Epic",
-    "item_level": 72,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Neck",
     "armor_type": null,
@@ -1393,19 +1419,19 @@
     "stats": [
       {
         "type": "INTELLECT",
-        "value": 6
+        "value": 10
       },
       {
         "type": "SPELL_POWER",
-        "value": 27
+        "value": 25
       }
     ],
     "effects": [
-      "Equip: Improves your chance to hit by 1.1%."
+      "Equip: Improves your chance to hit by 0.6%."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278495",
+    "checked": "2026-12-15"
   },
   "278498": {
     "name": "Astraea's Promise",
@@ -1422,7 +1448,7 @@
       },
       {
         "type": "SPIRIT",
-        "value": 14
+        "value": 19
       },
       {
         "type": "SPELL_HEALING_DONE",
@@ -1431,18 +1457,12 @@
       {
         "type": "SPELL_DAMAGE_DONE",
         "value": 13
-      },
-      {
-        "type": "INTELLECT",
-        "value": 11
       }
     ],
-    "effects": [
-      "Equip: Increases healing done by up to 40 and damage done by up to 13 for all magical spells and effects."
-    ],
+    "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278498",
+    "checked": "2026-12-15"
   },
   "278501": {
     "name": "Blackthorne Boots",
@@ -1618,11 +1638,11 @@
   "278520": {
     "name": "Moonscribe Trousers",
     "quality": "Epic",
-    "item_level": 68,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Legs",
     "armor_type": "Cloth",
-    "armor": 92,
+    "armor": 88,
     "stats": [
       {
         "type": "STAMINA",
@@ -1630,65 +1650,63 @@
       },
       {
         "type": "INTELLECT",
-        "value": 32
+        "value": 31
       },
       {
         "type": "SPELL_POWER",
-        "value": 26
+        "value": 25
       }
     ],
     "effects": [
       "Equip: Improves your chance to hit by 1.0%."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278520",
+    "checked": "2026-12-15"
   },
   "278522": {
     "name": "Footpads of the Sisterhood",
     "quality": "Epic",
-    "item_level": 70,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Feet",
     "armor_type": "Leather",
-    "armor": 144,
+    "armor": 136,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 16
+        "value": 15
       },
       {
         "type": "INTELLECT",
-        "value": 12
+        "value": 11
       },
       {
         "type": "SPIRIT",
-        "value": 16
+        "value": 21
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 48
+        "value": 33
       },
       {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 16
+        "value": 11
       }
     ],
-    "effects": [
-      "Equip: Increases healing done by up to 48 and damage done by up to 16 for all magical spells and effects."
-    ],
+    "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278522",
+    "checked": "2026-12-15"
   },
   "278539": {
     "name": "Astral Veil",
     "quality": "Epic",
-    "item_level": 68,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Back",
     "armor_type": null,
-    "armor": 52,
+    "armor": 50,
     "stats": [
       {
         "type": "STAMINA",
@@ -1700,15 +1718,15 @@
       },
       {
         "type": "SPELL_POWER",
-        "value": 19
+        "value": 18
       }
     ],
     "effects": [
       "Equip: Improves your chance to hit by 1.1%."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278539",
+    "checked": "2026-12-15"
   },
   "278541": {
     "name": "Vest of Unshackled Beasts",
@@ -1734,20 +1752,20 @@
     ],
     "effects": [
       "Equip: Your spells pierce 5 Magical Resistance.",
-      "Equip: Increases damage done to Humanoids by magical spells and effects by up to 11."
+      "Equip: Increases damage done to Humanoids by magical spells and effects by up to 21."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278541",
+    "checked": "2026-12-15"
   },
   "278542": {
     "name": "Dreamsap Wristguards",
     "quality": "Epic",
-    "item_level": 68,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Wrist",
     "armor_type": "Leather",
-    "armor": 90,
+    "armor": 86,
     "stats": [
       {
         "type": "STAMINA",
@@ -1770,13 +1788,13 @@
       "Equip: Improves your chance to hit by 1.0%."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278542",
+    "checked": "2026-12-15"
   },
   "278546": {
     "name": "Shockseed Amulet",
     "quality": "Epic",
-    "item_level": 70,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Neck",
     "armor_type": null,
@@ -1787,25 +1805,25 @@
         "value": 13
       },
       {
-        "type": "CRIT",
-        "value": 1
+        "type": "INTELLECT",
+        "value": 10
       },
       {
-        "type": "SPELL_POWER",
-        "value": 15
+        "type": "CRIT",
+        "value": 1
       }
     ],
     "effects": [
       "Equip: Your spells pierce 3 Magical Resistance."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278546",
+    "checked": "2026-12-15"
   },
   "278547": {
     "name": "Nighthunt Signet",
     "quality": "Epic",
-    "item_level": 70,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Finger",
     "armor_type": null,
@@ -1817,11 +1835,7 @@
       },
       {
         "type": "INTELLECT",
-        "value": 8
-      },
-      {
-        "type": "SPELL_POWER",
-        "value": 14
+        "value": 12
       },
       {
         "type": "STRENGTH",
@@ -1830,27 +1844,35 @@
       {
         "type": "AGILITY",
         "value": 9
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 6
       }
     ],
     "effects": [
       "Equip: Your spells pierce 2 Magical Resistance."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278547",
+    "checked": "2026-12-15"
   },
   "278548": {
     "name": "Sash of the Broodmother",
     "quality": "Epic",
-    "item_level": 68,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Waist",
     "armor_type": "Cloth",
-    "armor": 59,
+    "armor": 56,
     "stats": [
       {
         "type": "STAMINA",
         "value": 16
+      },
+      {
+        "type": "INTELLECT",
+        "value": 10
       },
       {
         "type": "SPIRIT",
@@ -1858,26 +1880,26 @@
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 44
+        "value": 43
       },
       {
         "type": "SPELL_DAMAGE_DONE",
         "value": 15
       },
       {
-        "type": "INTELLECT",
+        "type": "FIRE_RESISTANCE",
         "value": 10
       }
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278548",
+    "checked": "2026-12-15"
   },
   "278551": {
     "name": "Matron's Call",
     "quality": "Epic",
-    "item_level": 70,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Main Hand",
     "armor_type": null,
@@ -1888,28 +1910,28 @@
         "value": 9
       },
       {
+        "type": "INTELLECT",
+        "value": 5
+      },
+      {
         "type": "SPIRIT",
-        "value": 11
+        "value": 10
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 184
+        "value": 176
       },
       {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 61
-      },
-      {
-        "type": "INTELLECT",
-        "value": 5
+        "value": 58
       }
     ],
     "effects": [
       "Equip: Healing spells have a chance to call forth an Onyxia Whelpling to protect you in battle for 15 sec. (45s cooldown)"
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278551",
+    "checked": "2026-12-15"
   },
   "278607": {
     "name": "Auroral Epaulets",
@@ -1959,12 +1981,12 @@
       }
     ],
     "effects": [
-      "Equip: Your spells pierce 3 Magical Resistance.",
-      "Equip: Improves your chance to hit by 1.0%."
+      "Equip: Improves your chance to hit by 1.0%.",
+      "Equip: Your spells pierce 3 Magical Resistance."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278615",
+    "checked": "2026-12-15"
   },
   "278659": {
     "name": "Webwoven Sash",
@@ -1989,11 +2011,12 @@
       }
     ],
     "effects": [
-      "Equip: Improves your chance to hit by 1.0%."
+      "Equip: Improves your chance to hit by 1.0%.",
+      "Equip: Increases damage done to Beasts by magical spells and effects by up to 28."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278659",
+    "checked": "2026-12-15"
   },
   "278662": {
     "name": "Garb of Endless Gleam",
@@ -2009,6 +2032,10 @@
         "value": 26
       },
       {
+        "type": "INTELLECT",
+        "value": 12
+      },
+      {
         "type": "SPELL_HEALING_DONE",
         "value": 29
       },
@@ -2021,18 +2048,14 @@
         "value": 1
       },
       {
-        "type": "INTELLECT",
-        "value": 12
-      },
-      {
         "type": "ARCANE_RESISTANCE",
-        "value": 18
+        "value": 12
       }
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278662",
+    "checked": "2026-12-15"
   },
   "278663": {
     "name": "Cabochon-Stitched Leggings",
@@ -2058,17 +2081,21 @@
       {
         "type": "CRIT",
         "value": 1
+      },
+      {
+        "type": "ARCANE_RESISTANCE",
+        "value": 10
       }
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278663",
+    "checked": "2026-12-15"
   },
   "278664": {
     "name": "Gallowsbough",
     "quality": "Epic",
-    "item_level": 70,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Two-Hand",
     "armor_type": null,
@@ -2076,29 +2103,29 @@
     "stats": [
       {
         "type": "STAMINA",
-        "value": 24
+        "value": 23
       },
       {
         "type": "INTELLECT",
-        "value": 32
+        "value": 31
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 184
+        "value": 176
       },
       {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 61
+        "value": 58
       },
       {
         "type": "CRIT",
-        "value": 1.5
+        "value": 1.4
       }
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278664",
+    "checked": "2026-12-15"
   },
   "278668": {
     "name": "The Tangleclaw",
@@ -2124,11 +2151,11 @@
     ],
     "effects": [
       "Equip: Your spells pierce 3 Magical Resistance.",
-      "Equip: Increases damage done to Beasts by magical spells and effects by up to 14."
+      "Equip: Increases damage done to Beasts by magical spells and effects by up to 19."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278668",
+    "checked": "2026-12-15"
   },
   "278921": {
     "name": "Ring of Violet Diamonds",
@@ -2159,14 +2186,69 @@
     "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
     "checked": "2026-12-14"
   },
+  "278927": {
+    "name": "Purified Loop",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Finger",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 13
+      },
+      {
+        "type": "INTELLECT",
+        "value": 8
+      }
+    ],
+    "effects": [
+      "Equip: Increased Defense +6.",
+      "Equip: Increases damage done by Holy spells and effects by up to 22."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278927",
+    "checked": "2026-12-15"
+  },
+  "278928": {
+    "name": "Manaflow Bracers",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Wrist",
+    "armor_type": "Cloth",
+    "armor": 44,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 8
+      },
+      {
+        "type": "INTELLECT",
+        "value": 9
+      },
+      {
+        "type": "MANA_REGEN",
+        "value": 4
+      }
+    ],
+    "effects": [
+      "Equip: Increases damage done by Frost spells and effects by up to 20."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278928",
+    "checked": "2026-12-15"
+  },
   "278929": {
     "name": "Moonmist Mask",
     "quality": "Epic",
-    "item_level": 68,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Head",
     "armor_type": "Leather",
-    "armor": 167,
+    "armor": 160,
     "stats": [
       {
         "type": "STAMINA",
@@ -2174,7 +2256,7 @@
       },
       {
         "type": "INTELLECT",
-        "value": 28
+        "value": 27
       },
       {
         "type": "SPIRIT",
@@ -2182,7 +2264,7 @@
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 29
+        "value": 28
       },
       {
         "type": "SPELL_DAMAGE_DONE",
@@ -2193,21 +2275,25 @@
       "Equip: Decreases all threat generated by 2%."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278929",
+    "checked": "2026-12-15"
   },
   "278934": {
     "name": "Dreadspun Legwraps",
     "quality": "Epic",
-    "item_level": 68,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Legs",
     "armor_type": "Cloth",
-    "armor": 92,
+    "armor": 88,
     "stats": [
       {
         "type": "STAMINA",
         "value": 20
+      },
+      {
+        "type": "INTELLECT",
+        "value": 10
       },
       {
         "type": "SPELL_POWER",
@@ -2218,16 +2304,16 @@
         "value": 1
       },
       {
-        "type": "INTELLECT",
-        "value": 10
+        "type": "SHADOW_RESISTANCE",
+        "value": 12
       }
     ],
     "effects": [
       "Equip: Improves your chance to hit by 1.5%."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278934",
+    "checked": "2026-12-15"
   },
   "278947": {
     "name": "Hands of the Ancestors",
@@ -2329,11 +2415,11 @@
   "279491": {
     "name": "Stagspeaker Sash",
     "quality": "Epic",
-    "item_level": 68,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Waist",
     "armor_type": "Cloth",
-    "armor": 59,
+    "armor": 56,
     "stats": [
       {
         "type": "STAMINA",
@@ -2345,11 +2431,11 @@
       },
       {
         "type": "SPIRIT",
-        "value": 22
+        "value": 21
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 29
+        "value": 28
       },
       {
         "type": "SPELL_DAMAGE_DONE",
@@ -2358,8 +2444,33 @@
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/279491",
+    "checked": "2026-12-15"
+  },
+  "279495": {
+    "name": "Leggings of Overwhelming Power",
+    "quality": "Epic",
+    "item_level": 75,
+    "required_level": 60,
+    "slot": "Legs",
+    "armor_type": "Cloth",
+    "armor": 100,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 15
+      },
+      {
+        "type": "INTELLECT",
+        "value": 18
+      }
+    ],
+    "effects": [
+      "Equip: Increases damage done by Shadow spells and effects by up to 54."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/279495",
+    "checked": "2026-12-15"
   },
   "279511": {
     "name": "Rootsilk Cuffs",
@@ -2494,15 +2605,19 @@
   "280205": {
     "name": "Cloak of Wild Majesty",
     "quality": "Epic",
-    "item_level": 72,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Back",
     "armor_type": null,
-    "armor": 55,
+    "armor": 50,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 11
+        "value": 10
+      },
+      {
+        "type": "INTELLECT",
+        "value": 10
       },
       {
         "type": "SPIRIT",
@@ -2510,28 +2625,24 @@
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 33
+        "value": 31
       },
       {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 11
-      },
-      {
-        "type": "INTELLECT",
-        "value": 11
+        "value": 10
       }
     ],
     "effects": [
-      "Equip: Increases your attack speed and casting speed by 1.0%."
+      "Equip: Increases your attack speed and casting speed by 0.9%."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/280205",
+    "checked": "2026-12-15"
   },
   "280213": {
     "name": "Darkened Apotheosis Signet",
     "quality": "Epic",
-    "item_level": 72,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Finger",
     "armor_type": null,
@@ -2539,41 +2650,40 @@
     "stats": [
       {
         "type": "STAMINA",
-        "value": 10
-      },
-      {
-        "type": "INTELLECT",
         "value": 9
       },
       {
+        "type": "INTELLECT",
+        "value": 8
+      },
+      {
         "type": "SPELL_HEALING_DONE",
-        "value": 40
+        "value": 37
       },
       {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 13
+        "value": 12
       }
     ],
     "effects": [
-      "Equip: Increases healing done by up to 40 and damage done by up to 13 for all magical spells and effects.",
       "Equip: Reduces the hit chance of Fear effects against you by 5%."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/280213",
+    "checked": "2026-12-15"
   },
   "280965": {
     "name": "Grovekeeper Handguards",
     "quality": "Epic",
-    "item_level": 70,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Hands",
     "armor_type": "Leather",
-    "armor": 131,
+    "armor": 123,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 17
+        "value": 16
       },
       {
         "type": "INTELLECT",
@@ -2585,7 +2695,7 @@
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 20
+        "value": 19
       },
       {
         "type": "SPELL_DAMAGE_DONE",
@@ -2593,26 +2703,26 @@
       },
       {
         "type": "CRIT",
-        "value": 1
+        "value": 0.9
       },
       {
         "type": "NATURE_RESISTANCE",
-        "value": 8
+        "value": 7
       }
     ],
     "effects": [],
     "set_name": "Grovekeeper Raiment",
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/280965",
+    "checked": "2026-12-15"
   },
   "280967": {
     "name": "Grovekeeper Boots",
     "quality": "Epic",
-    "item_level": 70,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Feet",
     "armor_type": "Leather",
-    "armor": 144,
+    "armor": 136,
     "stats": [
       {
         "type": "STAMINA",
@@ -2620,89 +2730,50 @@
       },
       {
         "type": "INTELLECT",
-        "value": 24
+        "value": 23
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 29
+        "value": 27
       },
       {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 10
+        "value": 9
       },
       {
         "type": "NATURE_RESISTANCE",
-        "value": 8
+        "value": 7
       }
     ],
     "effects": [],
     "set_name": "Grovekeeper Raiment",
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/280967",
+    "checked": "2026-12-15"
   },
   "280971": {
     "name": "Grovekeeper Legguards",
     "quality": "Epic",
-    "item_level": 72,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Legs",
     "armor_type": "Leather",
-    "armor": 188,
+    "armor": 173,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 23
+        "value": 21
       },
       {
         "type": "INTELLECT",
-        "value": 22
+        "value": 20
       },
       {
         "type": "SPIRIT",
-        "value": 19
+        "value": 17
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 37
-      },
-      {
-        "type": "SPELL_DAMAGE_DONE",
-        "value": 13
-      },
-      {
-        "type": "NATURE_RESISTANCE",
-        "value": 10
-      }
-    ],
-    "effects": [],
-    "set_name": "Grovekeeper Raiment",
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
-  },
-  "280974": {
-    "name": "Grovekeeper Chestguard",
-    "quality": "Epic",
-    "item_level": 72,
-    "required_level": 60,
-    "slot": "Chest",
-    "armor_type": "Leather",
-    "armor": 215,
-    "stats": [
-      {
-        "type": "STAMINA",
-        "value": 23
-      },
-      {
-        "type": "INTELLECT",
-        "value": 22
-      },
-      {
-        "type": "SPIRIT",
-        "value": 19
-      },
-      {
-        "type": "SPELL_HEALING_DONE",
-        "value": 37
+        "value": 35
       },
       {
         "type": "SPELL_DAMAGE_DONE",
@@ -2715,60 +2786,17 @@
     ],
     "effects": [],
     "set_name": "Grovekeeper Raiment",
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/280971",
+    "checked": "2026-12-15"
   },
-  "280976": {
-    "name": "Grovekeeper Pauldrons",
+  "280974": {
+    "name": "Grovekeeper Chestguard",
     "quality": "Epic",
-    "item_level": 70,
+    "item_level": 65,
     "required_level": 60,
-    "slot": "Shoulder",
+    "slot": "Chest",
     "armor_type": "Leather",
-    "armor": 157,
-    "stats": [
-      {
-        "type": "STAMINA",
-        "value": 16
-      },
-      {
-        "type": "INTELLECT",
-        "value": 14
-      },
-      {
-        "type": "SPIRIT",
-        "value": 13
-      },
-      {
-        "type": "MANA_REGEN",
-        "value": 4
-      },
-      {
-        "type": "SPELL_HEALING_DONE",
-        "value": 29
-      },
-      {
-        "type": "SPELL_DAMAGE_DONE",
-        "value": 10
-      },
-      {
-        "type": "NATURE_RESISTANCE",
-        "value": 8
-      }
-    ],
-    "effects": [],
-    "set_name": "Grovekeeper Raiment",
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
-  },
-  "280977": {
-    "name": "Grovekeeper Cover",
-    "quality": "Epic",
-    "item_level": 68,
-    "required_level": 60,
-    "slot": "Head",
-    "armor_type": "Leather",
-    "armor": 167,
+    "armor": 197,
     "stats": [
       {
         "type": "STAMINA",
@@ -2776,19 +2804,15 @@
       },
       {
         "type": "INTELLECT",
-        "value": 18
+        "value": 20
       },
       {
         "type": "SPIRIT",
-        "value": 16
-      },
-      {
-        "type": "MANA_REGEN",
-        "value": 5
+        "value": 17
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 33
+        "value": 35
       },
       {
         "type": "SPELL_DAMAGE_DONE",
@@ -2801,17 +2825,103 @@
     ],
     "effects": [],
     "set_name": "Grovekeeper Raiment",
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/280974",
+    "checked": "2026-12-15"
+  },
+  "280976": {
+    "name": "Grovekeeper Pauldrons",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Shoulder",
+    "armor_type": "Leather",
+    "armor": 148,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 16
+      },
+      {
+        "type": "INTELLECT",
+        "value": 13
+      },
+      {
+        "type": "SPIRIT",
+        "value": 12
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 27
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 9
+      },
+      {
+        "type": "MANA_REGEN",
+        "value": 4
+      },
+      {
+        "type": "NATURE_RESISTANCE",
+        "value": 7
+      }
+    ],
+    "effects": [],
+    "set_name": "Grovekeeper Raiment",
+    "source": "https://nether.wowhead.com/forever/tooltip/item/280976",
+    "checked": "2026-12-15"
+  },
+  "280977": {
+    "name": "Grovekeeper Cover",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Head",
+    "armor_type": "Leather",
+    "armor": 160,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 20
+      },
+      {
+        "type": "INTELLECT",
+        "value": 17
+      },
+      {
+        "type": "SPIRIT",
+        "value": 16
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 32
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 11
+      },
+      {
+        "type": "MANA_REGEN",
+        "value": 5
+      },
+      {
+        "type": "NATURE_RESISTANCE",
+        "value": 10
+      }
+    ],
+    "effects": [],
+    "set_name": "Grovekeeper Raiment",
+    "source": "https://nether.wowhead.com/forever/tooltip/item/280977",
+    "checked": "2026-12-15"
   },
   "280998": {
     "name": "Grovekeeper Cowl",
     "quality": "Epic",
-    "item_level": 68,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Head",
     "armor_type": "Leather",
-    "armor": 167,
+    "armor": 160,
     "stats": [
       {
         "type": "STAMINA",
@@ -2819,7 +2929,7 @@
       },
       {
         "type": "INTELLECT",
-        "value": 21
+        "value": 20
       },
       {
         "type": "SPIRIT",
@@ -2838,17 +2948,17 @@
       "Equip: Improves your chance to hit by 1.0%."
     ],
     "set_name": "Grovekeeper Eclipse",
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/280998",
+    "checked": "2026-12-15"
   },
   "280999": {
     "name": "Grovekeeper Shoulderpads",
     "quality": "Epic",
-    "item_level": 70,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Shoulder",
     "armor_type": "Leather",
-    "armor": 157,
+    "armor": 148,
     "stats": [
       {
         "type": "STAMINA",
@@ -2856,48 +2966,48 @@
       },
       {
         "type": "INTELLECT",
-        "value": 18
+        "value": 17
       },
       {
         "type": "SPELL_POWER",
-        "value": 16
+        "value": 15
       },
       {
         "type": "NATURE_RESISTANCE",
-        "value": 8
+        "value": 7
       }
     ],
     "effects": [
       "Equip: Your spells pierce 5 Magical Resistance."
     ],
     "set_name": "Grovekeeper Eclipse",
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/280999",
+    "checked": "2026-12-15"
   },
   "281000": {
     "name": "Grovekeeper Vest",
     "quality": "Epic",
-    "item_level": 72,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Chest",
     "armor_type": "Leather",
-    "armor": 215,
+    "armor": 197,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 22
+        "value": 20
       },
       {
         "type": "INTELLECT",
-        "value": 19
-      },
-      {
-        "type": "SPIRIT",
         "value": 17
       },
       {
+        "type": "SPIRIT",
+        "value": 16
+      },
+      {
         "type": "SPELL_POWER",
-        "value": 19
+        "value": 18
       },
       {
         "type": "NATURE_RESISTANCE",
@@ -2905,36 +3015,36 @@
       }
     ],
     "effects": [
-      "Equip: Improves your chance to hit by 1.3%."
+      "Equip: Improves your chance to hit by 1.2%."
     ],
     "set_name": "Grovekeeper Eclipse",
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/281000",
+    "checked": "2026-12-15"
   },
   "281001": {
     "name": "Grovekeeper Trousers",
     "quality": "Epic",
-    "item_level": 72,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Legs",
     "armor_type": "Leather",
-    "armor": 188,
+    "armor": 173,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 23
+        "value": 21
       },
       {
         "type": "INTELLECT",
-        "value": 22
+        "value": 20
       },
       {
         "type": "SPIRIT",
-        "value": 15
+        "value": 14
       },
       {
         "type": "SPELL_POWER",
-        "value": 23
+        "value": 22
       },
       {
         "type": "NATURE_RESISTANCE",
@@ -2943,17 +3053,17 @@
     ],
     "effects": [],
     "set_name": "Grovekeeper Eclipse",
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/281001",
+    "checked": "2026-12-15"
   },
   "281002": {
     "name": "Grovekeeper Stompers",
     "quality": "Epic",
-    "item_level": 70,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Feet",
     "armor_type": "Leather",
-    "armor": 144,
+    "armor": 136,
     "stats": [
       {
         "type": "STAMINA",
@@ -2961,40 +3071,40 @@
       },
       {
         "type": "INTELLECT",
-        "value": 14
-      },
-      {
-        "type": "SPIRIT",
         "value": 13
       },
       {
+        "type": "SPIRIT",
+        "value": 12
+      },
+      {
         "type": "SPELL_POWER",
-        "value": 15
+        "value": 14
       },
       {
         "type": "NATURE_RESISTANCE",
-        "value": 8
+        "value": 7
       }
     ],
     "effects": [
       "Equip: Improves your chance to hit by 1.0%."
     ],
     "set_name": "Grovekeeper Eclipse",
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/281002",
+    "checked": "2026-12-15"
   },
   "281003": {
     "name": "Grovekeeper Grips",
     "quality": "Epic",
-    "item_level": 70,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Hands",
     "armor_type": "Leather",
-    "armor": 131,
+    "armor": 123,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 17
+        "value": 16
       },
       {
         "type": "INTELLECT",
@@ -3002,16 +3112,37 @@
       },
       {
         "type": "SPELL_POWER",
-        "value": 23
+        "value": 22
       },
       {
         "type": "NATURE_RESISTANCE",
-        "value": 8
+        "value": 7
       }
     ],
     "effects": [],
     "set_name": "Grovekeeper Eclipse",
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/281003",
+    "checked": "2026-12-15"
+  },
+  "291869": {
+    "name": "Wild God's Blessing",
+    "quality": "Epic",
+    "item_level": 72,
+    "required_level": 60,
+    "slot": "Trinket",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "NATURE_RESISTANCE",
+        "value": 20
+      }
+    ],
+    "effects": [
+      "Equip: Increases damage done to Beasts by magical spells and effects by up to 53."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/291869",
+    "checked": "2026-12-15"
   }
 }
