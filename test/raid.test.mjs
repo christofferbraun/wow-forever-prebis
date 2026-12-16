@@ -94,22 +94,22 @@ test("Grovekeeper Raiment 2-piece is priced and unpriced effects stay unpriced",
   assert.equal(alt("head", "Moonmist Mask").result, null);
 
   const brigandine = alt("chest", "Echoesworn Brigandine");
-  assert.equal(Math.round(brigandine.result.ratio * 100), 96);
+  assert.equal(Math.round(brigandine.result.ratio * 100), 97);
   assert.equal(brigandine.result.notes.length, 0);
   const chestguard = alt("chest", "Grovekeeper Chestguard");
-  assert.equal(Math.round(chestguard.result.ratio * 100), 83);
+  assert.equal(Math.round(chestguard.result.ratio * 100), 91);
   assert.equal(chestguard.result.notes.length, 0);
   const boots = alt("feet", "Grovekeeper Boots");
-  assert.equal(Math.round(boots.result.ratio * 100), 55);
+  assert.equal(Math.round(boots.result.ratio * 100), 56);
   assert.equal(boots.result.notes.length, 0);
   const wraps = alt("feet", "Footwraps of Serenity");
-  assert.equal(Math.round(wraps.result.ratio * 100), 71);
+  assert.equal(Math.round(wraps.result.ratio * 100), 91);
   assert.equal(wraps.result.notes.length, 0);
   const hood = alt("head", "Hood of Twisted Renewal");
-  assert.equal(Math.round(hood.result.ratio * 100), 87);
+  assert.equal(Math.round(hood.result.ratio * 100), 84);
   assert.equal(hood.result.notes.length, 0);
   const staff = alt("main-hand", "Gallowsbough");
-  assert.equal(Math.round(staff.result.ratio * 100), 87);
+  assert.equal(Math.round(staff.result.ratio * 100), 88);
   assert.equal(staff.result.notes.length, 0);
 });
 
@@ -126,19 +126,19 @@ test("priced raid alternatives stay at or under the raid pick", () => {
 
 test("equipped percent of the raid pick and downgrade notes", () => {
   const expectPct = {
-    head: "79% of raid pick",
-    neck: "111% of raid pick",
+    head: "77% of raid pick",
+    neck: "108% of raid pick",
     shoulders: "54% of raid pick",
-    back: "47% of raid pick",
+    back: "44% of raid pick",
     chest: "93% of raid pick",
     wrists: "73% of raid pick",
     hands: "72% of raid pick",
-    waist: "64% of raid pick",
-    legs: "73% of raid pick",
-    feet: "69% of raid pick",
+    waist: "61% of raid pick",
+    legs: "65% of raid pick",
+    feet: "66% of raid pick",
     "ring-1": "55% of raid pick",
     "ring-2": "76% of raid pick",
-    "main-hand": "≈74% of raid pick",
+    "main-hand": "≈70% of raid pick",
     "off-hand": "120% of raid pick"
   };
   for (const [id, text] of Object.entries(expectPct)) {

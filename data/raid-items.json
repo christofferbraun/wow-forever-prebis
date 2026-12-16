@@ -32,12 +32,12 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/18403",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "228166": {
     "name": "Key to the Kingdom",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Two-Hand",
     "armor_type": null,
@@ -45,23 +45,23 @@
     "stats": [
       {
         "type": "STAMINA",
-        "value": 21
-      },
-      {
-        "type": "INTELLECT",
         "value": 22
       },
       {
+        "type": "INTELLECT",
+        "value": 23
+      },
+      {
         "type": "SPIRIT",
-        "value": 17
+        "value": 18
       },
       {
         "type": "SPELL_POWER",
-        "value": 94
+        "value": 98
       },
       {
         "type": "CRIT",
-        "value": 0.9
+        "value": 1
       }
     ],
     "effects": [
@@ -70,7 +70,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/228166",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278203": {
     "name": "Moonwoven Leggings",
@@ -106,8 +106,8 @@
       "Equip: Increases healing done by up to 22 and damage done by up to 7 for all magical spells and effects. This effect is doubled at Night."
     ],
     "set_name": null,
-    "source": "https://rothirr.com/forever/raidloot/cloth.png",
-    "checked": "2026-12-09"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278203",
+    "checked": "2026-12-16"
   },
   "278204": {
     "name": "Wildkeeper's Cord",
@@ -139,8 +139,8 @@
       "Equip: Improves your chance to hit by 1.5%."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278204",
+    "checked": "2026-12-16"
   },
   "278209": {
     "name": "Bandalar's Grasp",
@@ -166,7 +166,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278209",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278210": {
     "name": "Moonwake Bands",
@@ -194,13 +194,13 @@
       "Equip: Improves your chance to hit by 1.0%."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278210",
+    "checked": "2026-12-16"
   },
   "278223": {
     "name": "Fang of the Forlorn",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Main Hand",
     "armor_type": null,
@@ -208,19 +208,19 @@
     "stats": [
       {
         "type": "STAMINA",
-        "value": 13
+        "value": 14
       },
       {
         "type": "SPIRIT",
-        "value": 12
+        "value": 13
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 176
+        "value": 184
       },
       {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 58
+        "value": 61
       }
     ],
     "effects": [
@@ -228,12 +228,12 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278223",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278229": {
     "name": "Soulrip Staff",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Two-Hand",
     "armor_type": null,
@@ -241,19 +241,19 @@
     "stats": [
       {
         "type": "STAMINA",
-        "value": 27
+        "value": 28
       },
       {
         "type": "INTELLECT",
-        "value": 18
+        "value": 19
       },
       {
         "type": "SPELL_POWER",
-        "value": 94
+        "value": 98
       },
       {
         "type": "CRIT",
-        "value": 1.9
+        "value": 2
       }
     ],
     "effects": [
@@ -261,7 +261,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278229",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278236": {
     "name": "Robe of Withered Boughs",
@@ -291,7 +291,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278236",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278247": {
     "name": "Hood of Twisted Renewal",
@@ -325,8 +325,8 @@
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278247",
+    "checked": "2026-12-16"
   },
   "278250": {
     "name": "Sporebloom Bracers",
@@ -363,7 +363,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278250",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278254": {
     "name": "Footwraps of the Fallen Watch",
@@ -395,17 +395,17 @@
       "Equip: Increases damage done to Undead by magical spells and effects by up to 19."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278254",
+    "checked": "2026-12-16"
   },
   "278255": {
     "name": "Echoesworn Brigandine",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 68,
     "required_level": 60,
     "slot": "Chest",
     "armor_type": "Leather",
-    "armor": 197,
+    "armor": 205,
     "stats": [
       {
         "type": "STAMINA",
@@ -413,7 +413,7 @@
       },
       {
         "type": "INTELLECT",
-        "value": 26
+        "value": 27
       },
       {
         "type": "SPIRIT",
@@ -421,7 +421,7 @@
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 36
+        "value": 37
       },
       {
         "type": "SPELL_DAMAGE_DONE",
@@ -431,16 +431,16 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278255",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278263": {
     "name": "Spritewing Mantle",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 68,
     "required_level": 60,
     "slot": "Shoulder",
     "armor_type": "Cloth",
-    "armor": 75,
+    "armor": 78,
     "stats": [
       {
         "type": "STAMINA",
@@ -448,11 +448,11 @@
       },
       {
         "type": "INTELLECT",
-        "value": 25
+        "value": 26
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 30
+        "value": 31
       },
       {
         "type": "SPELL_DAMAGE_DONE",
@@ -466,7 +466,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278263",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278271": {
     "name": "Seed of Unreason",
@@ -490,89 +490,89 @@
       "Equip: +36 Attack Power."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278271",
+    "checked": "2026-12-16"
   },
   "278272": {
     "name": "Belt of Restorative Gales",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Waist",
     "armor_type": "Cloth",
-    "armor": 56,
+    "armor": 60,
     "stats": [
       {
         "type": "INTELLECT",
-        "value": 14
+        "value": 15
       },
       {
         "type": "SPIRIT",
-        "value": 14
+        "value": 15
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 57
+        "value": 59
       },
       {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 19
+        "value": 20
       }
     ],
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278272",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278274": {
     "name": "Summitrider Footpads",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Feet",
     "armor_type": "Leather",
-    "armor": 136,
+    "armor": 144,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 17
+        "value": 18
       },
       {
         "type": "INTELLECT",
-        "value": 14
+        "value": 15
       },
       {
         "type": "SPIRIT",
-        "value": 10
+        "value": 11
       },
       {
         "type": "SPELL_POWER",
-        "value": 13
+        "value": 14
       }
     ],
     "effects": [
-      "Equip: Improves your chance to hit by 1.8%."
+      "Equip: Improves your chance to hit by 1.9%."
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278274",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278280": {
     "name": "Tempestwing Circlet",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Head",
     "armor_type": "Cloth",
-    "armor": 81,
+    "armor": 87,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 14
+        "value": 15
       },
       {
         "type": "INTELLECT",
-        "value": 27
+        "value": 28
       },
       {
         "type": "SPIRIT",
@@ -580,17 +580,17 @@
       },
       {
         "type": "SPELL_POWER",
-        "value": 19
+        "value": 20
       },
       {
         "type": "CRIT",
-        "value": 1.4
+        "value": 1.5
       }
     ],
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278280",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278299": {
     "name": "Robe of Veiled Stars",
@@ -622,8 +622,8 @@
       "Equip: Decreases all threat generated by 4%."
     ],
     "set_name": null,
-    "source": "https://rothirr.com/forever/raidloot/cloth.png",
-    "checked": "2026-12-09"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278299",
+    "checked": "2026-12-16"
   },
   "278306": {
     "name": "Moonstep Slippers",
@@ -657,8 +657,8 @@
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278306",
+    "checked": "2026-12-16"
   },
   "278307": {
     "name": "Starshaper Vestments",
@@ -688,17 +688,17 @@
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278307",
+    "checked": "2026-12-16"
   },
   "278313": {
     "name": "Cowl of Winter's Grace",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 68,
     "required_level": 60,
     "slot": "Head",
     "armor_type": "Leather",
-    "armor": 160,
+    "armor": 167,
     "stats": [
       {
         "type": "STAMINA",
@@ -710,7 +710,7 @@
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 34
+        "value": 35
       },
       {
         "type": "SPELL_DAMAGE_DONE",
@@ -722,22 +722,22 @@
       },
       {
         "type": "FROST_RESISTANCE",
-        "value": 15
+        "value": 10
       }
     ],
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278313",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278317": {
     "name": "Shroud of Vitality",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 68,
     "required_level": 60,
     "slot": "Back",
     "armor_type": null,
-    "armor": 50,
+    "armor": 52,
     "stats": [
       {
         "type": "STAMINA",
@@ -749,11 +749,11 @@
       },
       {
         "type": "SPIRIT",
-        "value": 14
+        "value": 15
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 35
+        "value": 37
       },
       {
         "type": "SPELL_DAMAGE_DONE",
@@ -763,16 +763,16 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278317",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278318": {
     "name": "Headdress of Enduring Faith",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 68,
     "required_level": 60,
     "slot": "Head",
     "armor_type": "Cloth",
-    "armor": 81,
+    "armor": 85,
     "stats": [
       {
         "type": "STAMINA",
@@ -784,11 +784,11 @@
       },
       {
         "type": "SPIRIT",
-        "value": 29
+        "value": 30
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 30
+        "value": 31
       },
       {
         "type": "SPELL_DAMAGE_DONE",
@@ -798,28 +798,28 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278318",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278389": {
     "name": "Wildweave Pants",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Legs",
     "armor_type": "Cloth",
-    "armor": 88,
+    "armor": 94,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 18
+        "value": 19
       },
       {
         "type": "INTELLECT",
-        "value": 20
+        "value": 21
       },
       {
         "type": "SPELL_POWER",
-        "value": 26
+        "value": 27
       },
       {
         "type": "FIRE_RESISTANCE",
@@ -827,11 +827,11 @@
       }
     ],
     "effects": [
-      "Equip: Improves your chance to hit by 1.5%."
+      "Equip: Improves your chance to hit by 1.6%."
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278389",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278395": {
     "name": "Band of the Bound Wyrm",
@@ -857,12 +857,12 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278395",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278405": {
     "name": "Despair's End",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Off Hand",
     "armor_type": null,
@@ -870,7 +870,7 @@
     "stats": [
       {
         "type": "STAMINA",
-        "value": 14
+        "value": 15
       },
       {
         "type": "INTELLECT",
@@ -888,32 +888,32 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278405",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278407": {
     "name": "Gloves of Flourishing Grace",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Hands",
     "armor_type": "Cloth",
-    "armor": 63,
+    "armor": 67,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 23
+        "value": 24
       },
       {
         "type": "INTELLECT",
-        "value": 13
+        "value": 14
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 26
+        "value": 31
       },
       {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 9
+        "value": 10
       },
       {
         "type": "CRIT",
@@ -923,38 +923,38 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278407",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278408": {
     "name": "Chaps of Faded Reverie",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 72,
     "required_level": 60,
     "slot": "Legs",
     "armor_type": "Leather",
-    "armor": 173,
+    "armor": 188,
     "stats": [
       {
         "type": "INTELLECT",
-        "value": 19
+        "value": 27
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 62
+        "value": 66
       },
       {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 21
+        "value": 22
       },
       {
         "type": "MANA_REGEN",
-        "value": 10
+        "value": 8
       }
     ],
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278408",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278414": {
     "name": "Miststalker Leggings",
@@ -980,8 +980,8 @@
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278414",
+    "checked": "2026-12-16"
   },
   "278420": {
     "name": "Robe of Unseen Whispers",
@@ -1015,21 +1015,21 @@
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278420",
+    "checked": "2026-12-16"
   },
   "278430": {
     "name": "Rothide Handguards",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 68,
     "required_level": 60,
     "slot": "Hands",
     "armor_type": "Leather",
-    "armor": 123,
+    "armor": 128,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 18
+        "value": 19
       },
       {
         "type": "INTELLECT",
@@ -1037,7 +1037,7 @@
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 36
+        "value": 37
       },
       {
         "type": "SPELL_DAMAGE_DONE",
@@ -1051,12 +1051,12 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278430",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278433": {
     "name": "Loop of Lingering Echoes",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 68,
     "required_level": 60,
     "slot": "Finger",
     "armor_type": null,
@@ -1076,16 +1076,16 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278433",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278434": {
     "name": "Specterskin Bracers",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 68,
     "required_level": 60,
     "slot": "Wrist",
     "armor_type": "Cloth",
-    "armor": 44,
+    "armor": 46,
     "stats": [
       {
         "type": "STAMINA",
@@ -1101,7 +1101,7 @@
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 25
+        "value": 26
       },
       {
         "type": "SPELL_DAMAGE_DONE",
@@ -1115,45 +1115,45 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278434",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278441": {
     "name": "Dreamless Sky Epaulets",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 72,
     "required_level": 60,
     "slot": "Shoulder",
     "armor_type": "Cloth",
-    "armor": 75,
+    "armor": 83,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 13
+        "value": 11
       },
       {
         "type": "INTELLECT",
-        "value": 18
+        "value": 19
       },
       {
         "type": "SPELL_POWER",
-        "value": 20
+        "value": 21
       }
     ],
     "effects": [
-      "Equip: Improves your chance to hit by 1.0%."
+      "Equip: Improves your chance to hit by 1.4%."
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278441",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278442": {
     "name": "Sunken Spaulders",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 68,
     "required_level": 60,
     "slot": "Shoulder",
     "armor_type": "Leather",
-    "armor": 148,
+    "armor": 154,
     "stats": [
       {
         "type": "STAMINA",
@@ -1161,11 +1161,11 @@
       },
       {
         "type": "INTELLECT",
-        "value": 21
+        "value": 22
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 23
+        "value": 24
       },
       {
         "type": "SPELL_DAMAGE_DONE",
@@ -1179,47 +1179,47 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278442",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278448": {
     "name": "Lucid Slumber Leggings",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 72,
     "required_level": 60,
     "slot": "Legs",
     "armor_type": "Cloth",
-    "armor": 88,
+    "armor": 97,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 19
-      },
-      {
-        "type": "INTELLECT",
         "value": 17
       },
       {
+        "type": "INTELLECT",
+        "value": 18
+      },
+      {
         "type": "SPIRIT",
-        "value": 27
+        "value": 19
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 35
+        "value": 64
       },
       {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 12
+        "value": 21
       }
     ],
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278448",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278453": {
     "name": "Whisperchain Amulet",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Neck",
     "armor_type": null,
@@ -1231,7 +1231,7 @@
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 23
+        "value": 24
       },
       {
         "type": "SPELL_DAMAGE_DONE",
@@ -1243,13 +1243,13 @@
       },
       {
         "type": "SHADOW_RESISTANCE",
-        "value": 13
+        "value": 10
       }
     ],
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278453",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278454": {
     "name": "Astralthorn Dagger",
@@ -1275,32 +1275,36 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278454",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278455": {
     "name": "Footwraps of Serenity",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Feet",
     "armor_type": "Cloth",
-    "armor": 69,
+    "armor": 74,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 21
+        "value": 18
+      },
+      {
+        "type": "INTELLECT",
+        "value": 11
       },
       {
         "type": "SPIRIT",
-        "value": 17
+        "value": 18
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 20
+        "value": 29
       },
       {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 7
+        "value": 10
       },
       {
         "type": "CRIT",
@@ -1310,28 +1314,32 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278455",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278456": {
     "name": "Rootbinder's Boots",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Feet",
     "armor_type": "Leather",
-    "armor": 136,
+    "armor": 144,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 20
+        "value": 21
       },
       {
         "type": "INTELLECT",
-        "value": 10
+        "value": 11
       },
       {
-        "type": "SPIRIT",
-        "value": 10
+        "type": "SPELL_HEALING_DONE",
+        "value": 24
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 8
       }
     ],
     "effects": [
@@ -1339,44 +1347,45 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278456",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278457": {
     "name": "Starsong Circlet",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Head",
     "armor_type": "Leather",
-    "armor": 160,
+    "armor": 171,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 25
+        "value": 21
       },
       {
         "type": "INTELLECT",
-        "value": 16
+        "value": 13
       },
       {
         "type": "SPELL_POWER",
-        "value": 28
+        "value": 29
       }
     ],
     "effects": [
+      "Equip: Improves your chance to hit by 1.8%.",
       "Equip: Your spells pierce 5 Magical Resistance."
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278457",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278460": {
     "name": "Idol of the Wild Court",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Relic",
-    "armor_type": "Miscellaneous",
+    "armor_type": "Idol",
     "armor": null,
     "stats": [],
     "effects": [
@@ -1384,34 +1393,34 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278460",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278463": {
     "name": "Shriekstep Slippers",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Feet",
     "armor_type": "Cloth",
-    "armor": 69,
+    "armor": 74,
     "stats": [
       {
         "type": "INTELLECT",
-        "value": 18
+        "value": 19
       }
     ],
     "effects": [
-      "Equip: Improves your chance to hit by 1.2%.",
-      "Equip: Increases damage done by Shadow spells and effects by up to 34."
+      "Equip: Improves your chance to hit by 1.3%.",
+      "Equip: Increases damage done by Shadow spells and effects by up to 36."
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278463",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278495": {
     "name": "King's Covenant",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 72,
     "required_level": 60,
     "slot": "Neck",
     "armor_type": null,
@@ -1419,19 +1428,19 @@
     "stats": [
       {
         "type": "INTELLECT",
-        "value": 10
+        "value": 6
       },
       {
         "type": "SPELL_POWER",
-        "value": 25
+        "value": 27
       }
     ],
     "effects": [
-      "Equip: Improves your chance to hit by 0.6%."
+      "Equip: Improves your chance to hit by 1.1%."
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278495",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278498": {
     "name": "Astraea's Promise",
@@ -1447,8 +1456,12 @@
         "value": 10
       },
       {
+        "type": "INTELLECT",
+        "value": 11
+      },
+      {
         "type": "SPIRIT",
-        "value": 19
+        "value": 14
       },
       {
         "type": "SPELL_HEALING_DONE",
@@ -1462,7 +1475,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278498",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278501": {
     "name": "Blackthorne Boots",
@@ -1499,7 +1512,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278501",
-    "checked": "2026-12-12"
+    "checked": "2026-12-16"
   },
   "278505": {
     "name": "Shackles of Lost Sisters",
@@ -1527,12 +1540,10 @@
         "value": 14
       }
     ],
-    "effects": [
-      "Equip: Increases healing done by up to 42 and damage done by up to 14 for all magical spells and effects."
-    ],
+    "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278505",
-    "checked": "2026-12-12"
+    "checked": "2026-12-16"
   },
   "278508": {
     "name": "Last Seer's Handwraps",
@@ -1566,8 +1577,8 @@
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://rothirr.com/forever/raidloot/cloth.png",
-    "checked": "2026-12-09"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278508",
+    "checked": "2026-12-16"
   },
   "278514": {
     "name": "Shroud of Bygone Thrones",
@@ -1597,8 +1608,8 @@
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://rothirr.com/forever/raidloot/jewelry-and-cloaks.png",
-    "checked": "2026-12-09"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278514",
+    "checked": "2026-12-16"
   },
   "278519": {
     "name": "Votive Ring",
@@ -1632,17 +1643,17 @@
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://rothirr.com/forever/raidloot/jewelry-and-cloaks.png",
-    "checked": "2026-12-09"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278519",
+    "checked": "2026-12-16"
   },
   "278520": {
     "name": "Moonscribe Trousers",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 68,
     "required_level": 60,
     "slot": "Legs",
     "armor_type": "Cloth",
-    "armor": 88,
+    "armor": 92,
     "stats": [
       {
         "type": "STAMINA",
@@ -1650,11 +1661,11 @@
       },
       {
         "type": "INTELLECT",
-        "value": 31
+        "value": 32
       },
       {
         "type": "SPELL_POWER",
-        "value": 25
+        "value": 26
       }
     ],
     "effects": [
@@ -1662,51 +1673,51 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278520",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278522": {
     "name": "Footpads of the Sisterhood",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Feet",
     "armor_type": "Leather",
-    "armor": 136,
+    "armor": 144,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 15
+        "value": 16
       },
       {
         "type": "INTELLECT",
-        "value": 11
+        "value": 12
       },
       {
         "type": "SPIRIT",
-        "value": 21
+        "value": 16
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 33
+        "value": 48
       },
       {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 11
+        "value": 16
       }
     ],
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278522",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278539": {
     "name": "Astral Veil",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 68,
     "required_level": 60,
     "slot": "Back",
     "armor_type": null,
-    "armor": 50,
+    "armor": 52,
     "stats": [
       {
         "type": "STAMINA",
@@ -1718,7 +1729,7 @@
       },
       {
         "type": "SPELL_POWER",
-        "value": 18
+        "value": 19
       }
     ],
     "effects": [
@@ -1726,7 +1737,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278539",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278541": {
     "name": "Vest of Unshackled Beasts",
@@ -1756,16 +1767,16 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278541",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278542": {
     "name": "Dreamsap Wristguards",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 68,
     "required_level": 60,
     "slot": "Wrist",
     "armor_type": "Leather",
-    "armor": 86,
+    "armor": 90,
     "stats": [
       {
         "type": "STAMINA",
@@ -1789,12 +1800,12 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278542",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278546": {
     "name": "Shockseed Amulet",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Neck",
     "armor_type": null,
@@ -1805,8 +1816,8 @@
         "value": 13
       },
       {
-        "type": "INTELLECT",
-        "value": 10
+        "type": "SPELL_POWER",
+        "value": 15
       },
       {
         "type": "CRIT",
@@ -1818,12 +1829,12 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278546",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278547": {
     "name": "Nighthunt Signet",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Finger",
     "armor_type": null,
@@ -1835,7 +1846,7 @@
       },
       {
         "type": "INTELLECT",
-        "value": 12
+        "value": 8
       },
       {
         "type": "STRENGTH",
@@ -1847,24 +1858,22 @@
       },
       {
         "type": "SPELL_POWER",
-        "value": 6
+        "value": 14
       }
     ],
-    "effects": [
-      "Equip: Your spells pierce 2 Magical Resistance."
-    ],
+    "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278547",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278548": {
     "name": "Sash of the Broodmother",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 68,
     "required_level": 60,
     "slot": "Waist",
     "armor_type": "Cloth",
-    "armor": 56,
+    "armor": 59,
     "stats": [
       {
         "type": "STAMINA",
@@ -1880,7 +1889,7 @@
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 43
+        "value": 44
       },
       {
         "type": "SPELL_DAMAGE_DONE",
@@ -1894,12 +1903,12 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278548",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278551": {
     "name": "Matron's Call",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Main Hand",
     "armor_type": null,
@@ -1915,15 +1924,15 @@
       },
       {
         "type": "SPIRIT",
-        "value": 10
+        "value": 11
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 176
+        "value": 184
       },
       {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 58
+        "value": 61
       }
     ],
     "effects": [
@@ -1931,7 +1940,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278551",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278607": {
     "name": "Auroral Epaulets",
@@ -1955,8 +1964,8 @@
       "Equip: Improves your chance to hit by 2.1%."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278607",
+    "checked": "2026-12-16"
   },
   "278615": {
     "name": "Crown of the Hollow Queen",
@@ -1986,7 +1995,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278615",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278659": {
     "name": "Webwoven Sash",
@@ -2016,7 +2025,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278659",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278662": {
     "name": "Garb of Endless Gleam",
@@ -2049,13 +2058,13 @@
       },
       {
         "type": "ARCANE_RESISTANCE",
-        "value": 12
+        "value": 18
       }
     ],
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278662",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278663": {
     "name": "Cabochon-Stitched Leggings",
@@ -2090,12 +2099,12 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278663",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278664": {
     "name": "Gallowsbough",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Two-Hand",
     "armor_type": null,
@@ -2103,29 +2112,29 @@
     "stats": [
       {
         "type": "STAMINA",
-        "value": 23
+        "value": 24
       },
       {
         "type": "INTELLECT",
-        "value": 31
+        "value": 32
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 176
+        "value": 184
       },
       {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 58
+        "value": 61
       },
       {
         "type": "CRIT",
-        "value": 1.4
+        "value": 1.5
       }
     ],
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278664",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278668": {
     "name": "The Tangleclaw",
@@ -2155,7 +2164,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278668",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278921": {
     "name": "Ring of Violet Diamonds",
@@ -2183,13 +2192,13 @@
       "Equip: Reduces chance to be Dodged or Parried by 1.0%."
     ],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278921",
+    "checked": "2026-12-16"
   },
   "278927": {
     "name": "Purified Loop",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 68,
     "required_level": 60,
     "slot": "Finger",
     "armor_type": null,
@@ -2206,20 +2215,20 @@
     ],
     "effects": [
       "Equip: Increased Defense +6.",
-      "Equip: Increases damage done by Holy spells and effects by up to 22."
+      "Equip: Increases damage done by Holy spells and effects by up to 23."
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278927",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278928": {
     "name": "Manaflow Bracers",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 68,
     "required_level": 60,
     "slot": "Wrist",
     "armor_type": "Cloth",
-    "armor": 44,
+    "armor": 46,
     "stats": [
       {
         "type": "STAMINA",
@@ -2235,20 +2244,20 @@
       }
     ],
     "effects": [
-      "Equip: Increases damage done by Frost spells and effects by up to 20."
+      "Equip: Increases damage done by Frost spells and effects by up to 21."
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278928",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278929": {
     "name": "Moonmist Mask",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 68,
     "required_level": 60,
     "slot": "Head",
     "armor_type": "Leather",
-    "armor": 160,
+    "armor": 167,
     "stats": [
       {
         "type": "STAMINA",
@@ -2256,7 +2265,7 @@
       },
       {
         "type": "INTELLECT",
-        "value": 27
+        "value": 28
       },
       {
         "type": "SPIRIT",
@@ -2264,7 +2273,7 @@
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 28
+        "value": 29
       },
       {
         "type": "SPELL_DAMAGE_DONE",
@@ -2276,16 +2285,16 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278929",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278934": {
     "name": "Dreadspun Legwraps",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 68,
     "required_level": 60,
     "slot": "Legs",
     "armor_type": "Cloth",
-    "armor": 88,
+    "armor": 92,
     "stats": [
       {
         "type": "STAMINA",
@@ -2313,7 +2322,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278934",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "278947": {
     "name": "Hands of the Ancestors",
@@ -2343,8 +2352,34 @@
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://rothirr.com/forever/raidloot/leather.png",
-    "checked": "2026-12-09"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278947",
+    "checked": "2026-12-16"
+  },
+  "278964": {
+    "name": "Darlissa's Embrace",
+    "quality": "Epic",
+    "item_level": 70,
+    "required_level": 60,
+    "slot": "Chest",
+    "armor_type": "Cloth",
+    "armor": 107,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 19
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 30
+      }
+    ],
+    "effects": [
+      "Equip: Your spells pierce 6 Magical Resistance.",
+      "Equip: Increases damage done to Demons by magical spells and effects by up to 35."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278964",
+    "checked": "2026-12-16"
   },
   "279485": {
     "name": "Gloves of Unbound Thought",
@@ -2374,8 +2409,8 @@
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/279485",
+    "checked": "2026-12-16"
   },
   "279487": {
     "name": "Shoulders of the First Priestess",
@@ -2409,17 +2444,17 @@
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://www.wowhead.com/forever/news/over-350-items-buffed-from-onyxia-barrow-deeps-hyjal-summit-in-wow-forever-384226",
-    "checked": "2026-12-14"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/279487",
+    "checked": "2026-12-16"
   },
   "279491": {
     "name": "Stagspeaker Sash",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 68,
     "required_level": 60,
     "slot": "Waist",
     "armor_type": "Cloth",
-    "armor": 56,
+    "armor": 59,
     "stats": [
       {
         "type": "STAMINA",
@@ -2431,11 +2466,11 @@
       },
       {
         "type": "SPIRIT",
-        "value": 21
+        "value": 22
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 28
+        "value": 29
       },
       {
         "type": "SPELL_DAMAGE_DONE",
@@ -2445,7 +2480,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/279491",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "279495": {
     "name": "Leggings of Overwhelming Power",
@@ -2458,7 +2493,7 @@
     "stats": [
       {
         "type": "STAMINA",
-        "value": 15
+        "value": 10
       },
       {
         "type": "INTELLECT",
@@ -2466,11 +2501,12 @@
       }
     ],
     "effects": [
+      "Equip: Improves your chance to hit by 1.0%.",
       "Equip: Increases damage done by Shadow spells and effects by up to 54."
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/279495",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "279511": {
     "name": "Rootsilk Cuffs",
@@ -2504,8 +2540,8 @@
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://rothirr.com/forever/raidloot/cloth.png",
-    "checked": "2026-12-09"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/279511",
+    "checked": "2026-12-16"
   },
   "279512": {
     "name": "Ring of Feral Hunger",
@@ -2535,8 +2571,8 @@
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://rothirr.com/forever/raidloot/jewelry-and-cloaks.png",
-    "checked": "2026-12-09"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/279512",
+    "checked": "2026-12-16"
   },
   "279513": {
     "name": "Dream's Divide",
@@ -2564,8 +2600,8 @@
       "Equip: Improves your chance to hit by 1.0%."
     ],
     "set_name": null,
-    "source": "https://rothirr.com/forever/raidloot/weapons.png",
-    "checked": "2026-12-09"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/279513",
+    "checked": "2026-12-16"
   },
   "279514": {
     "name": "Springtide Sash",
@@ -2599,25 +2635,25 @@
     ],
     "effects": [],
     "set_name": null,
-    "source": "https://rothirr.com/forever/raidloot/leather.png",
-    "checked": "2026-12-09"
+    "source": "https://nether.wowhead.com/forever/tooltip/item/279514",
+    "checked": "2026-12-16"
   },
   "280205": {
     "name": "Cloak of Wild Majesty",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 72,
     "required_level": 60,
     "slot": "Back",
     "armor_type": null,
-    "armor": 50,
+    "armor": 55,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 10
+        "value": 11
       },
       {
         "type": "INTELLECT",
-        "value": 10
+        "value": 11
       },
       {
         "type": "SPIRIT",
@@ -2625,24 +2661,53 @@
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 31
+        "value": 33
       },
       {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 10
+        "value": 11
       }
     ],
     "effects": [
-      "Equip: Increases your attack speed and casting speed by 0.9%."
+      "Equip: Increases your attack speed and casting speed by 1.0%."
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/280205",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
+  },
+  "280208": {
+    "name": "Bracers of the Unmade King",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Wrist",
+    "armor_type": "Cloth",
+    "armor": 44,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 14
+      },
+      {
+        "type": "INTELLECT",
+        "value": 11
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 13
+      }
+    ],
+    "effects": [
+      "Equip: Your spells pierce 3 Magical Resistance."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/280208",
+    "checked": "2026-12-16"
   },
   "280213": {
     "name": "Darkened Apotheosis Signet",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 72,
     "required_level": 60,
     "slot": "Finger",
     "armor_type": null,
@@ -2650,19 +2715,19 @@
     "stats": [
       {
         "type": "STAMINA",
-        "value": 9
+        "value": 10
       },
       {
         "type": "INTELLECT",
-        "value": 8
+        "value": 9
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 37
+        "value": 40
       },
       {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 12
+        "value": 13
       }
     ],
     "effects": [
@@ -2670,20 +2735,20 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/280213",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "280965": {
     "name": "Grovekeeper Handguards",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Hands",
     "armor_type": "Leather",
-    "armor": 123,
+    "armor": 131,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 16
+        "value": 17
       },
       {
         "type": "INTELLECT",
@@ -2695,7 +2760,7 @@
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 19
+        "value": 20
       },
       {
         "type": "SPELL_DAMAGE_DONE",
@@ -2703,26 +2768,26 @@
       },
       {
         "type": "CRIT",
-        "value": 0.9
+        "value": 1
       },
       {
         "type": "NATURE_RESISTANCE",
-        "value": 7
+        "value": 8
       }
     ],
     "effects": [],
     "set_name": "Grovekeeper Raiment",
     "source": "https://nether.wowhead.com/forever/tooltip/item/280965",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "280967": {
     "name": "Grovekeeper Boots",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Feet",
     "armor_type": "Leather",
-    "armor": 136,
+    "armor": 144,
     "stats": [
       {
         "type": "STAMINA",
@@ -2730,54 +2795,54 @@
       },
       {
         "type": "INTELLECT",
-        "value": 23
+        "value": 24
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 27
+        "value": 29
       },
       {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 9
+        "value": 10
       },
       {
         "type": "NATURE_RESISTANCE",
-        "value": 7
+        "value": 8
       }
     ],
     "effects": [],
     "set_name": "Grovekeeper Raiment",
     "source": "https://nether.wowhead.com/forever/tooltip/item/280967",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "280971": {
     "name": "Grovekeeper Legguards",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 72,
     "required_level": 60,
     "slot": "Legs",
     "armor_type": "Leather",
-    "armor": 173,
+    "armor": 188,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 21
+        "value": 23
       },
       {
         "type": "INTELLECT",
-        "value": 20
+        "value": 22
       },
       {
         "type": "SPIRIT",
-        "value": 17
+        "value": 19
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 35
+        "value": 37
       },
       {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 12
+        "value": 13
       },
       {
         "type": "NATURE_RESISTANCE",
@@ -2787,36 +2852,36 @@
     "effects": [],
     "set_name": "Grovekeeper Raiment",
     "source": "https://nether.wowhead.com/forever/tooltip/item/280971",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "280974": {
     "name": "Grovekeeper Chestguard",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 72,
     "required_level": 60,
     "slot": "Chest",
     "armor_type": "Leather",
-    "armor": 197,
+    "armor": 215,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 21
+        "value": 23
       },
       {
         "type": "INTELLECT",
-        "value": 20
+        "value": 22
       },
       {
         "type": "SPIRIT",
-        "value": 17
+        "value": 19
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 35
+        "value": 37
       },
       {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 11
+        "value": 12
       },
       {
         "type": "NATURE_RESISTANCE",
@@ -2826,16 +2891,16 @@
     "effects": [],
     "set_name": "Grovekeeper Raiment",
     "source": "https://nether.wowhead.com/forever/tooltip/item/280974",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "280976": {
     "name": "Grovekeeper Pauldrons",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Shoulder",
     "armor_type": "Leather",
-    "armor": 148,
+    "armor": 157,
     "stats": [
       {
         "type": "STAMINA",
@@ -2843,19 +2908,19 @@
       },
       {
         "type": "INTELLECT",
-        "value": 13
+        "value": 14
       },
       {
         "type": "SPIRIT",
-        "value": 12
+        "value": 13
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 27
+        "value": 29
       },
       {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 9
+        "value": 10
       },
       {
         "type": "MANA_REGEN",
@@ -2863,38 +2928,38 @@
       },
       {
         "type": "NATURE_RESISTANCE",
-        "value": 7
+        "value": 8
       }
     ],
     "effects": [],
     "set_name": "Grovekeeper Raiment",
     "source": "https://nether.wowhead.com/forever/tooltip/item/280976",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "280977": {
     "name": "Grovekeeper Cover",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Head",
     "armor_type": "Leather",
-    "armor": 160,
+    "armor": 171,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 20
+        "value": 21
       },
       {
         "type": "INTELLECT",
-        "value": 17
+        "value": 18
       },
       {
         "type": "SPIRIT",
-        "value": 16
+        "value": 17
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 32
+        "value": 34
       },
       {
         "type": "SPELL_DAMAGE_DONE",
@@ -2912,32 +2977,32 @@
     "effects": [],
     "set_name": "Grovekeeper Raiment",
     "source": "https://nether.wowhead.com/forever/tooltip/item/280977",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "280998": {
     "name": "Grovekeeper Cowl",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Head",
     "armor_type": "Leather",
-    "armor": 160,
+    "armor": 171,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 23
+        "value": 24
       },
       {
         "type": "INTELLECT",
-        "value": 20
+        "value": 21
       },
       {
         "type": "SPIRIT",
-        "value": 13
+        "value": 14
       },
       {
         "type": "SPELL_POWER",
-        "value": 18
+        "value": 19
       },
       {
         "type": "NATURE_RESISTANCE",
@@ -2949,16 +3014,16 @@
     ],
     "set_name": "Grovekeeper Eclipse",
     "source": "https://nether.wowhead.com/forever/tooltip/item/280998",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "280999": {
     "name": "Grovekeeper Shoulderpads",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Shoulder",
     "armor_type": "Leather",
-    "armor": 148,
+    "armor": 157,
     "stats": [
       {
         "type": "STAMINA",
@@ -2966,15 +3031,15 @@
       },
       {
         "type": "INTELLECT",
-        "value": 17
+        "value": 18
       },
       {
         "type": "SPELL_POWER",
-        "value": 15
+        "value": 16
       },
       {
         "type": "NATURE_RESISTANCE",
-        "value": 7
+        "value": 8
       }
     ],
     "effects": [
@@ -2982,32 +3047,32 @@
     ],
     "set_name": "Grovekeeper Eclipse",
     "source": "https://nether.wowhead.com/forever/tooltip/item/280999",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "281000": {
     "name": "Grovekeeper Vest",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 72,
     "required_level": 60,
     "slot": "Chest",
     "armor_type": "Leather",
-    "armor": 197,
+    "armor": 215,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 20
+        "value": 22
       },
       {
         "type": "INTELLECT",
-        "value": 17
+        "value": 19
       },
       {
         "type": "SPIRIT",
-        "value": 16
+        "value": 17
       },
       {
         "type": "SPELL_POWER",
-        "value": 18
+        "value": 19
       },
       {
         "type": "NATURE_RESISTANCE",
@@ -3015,36 +3080,36 @@
       }
     ],
     "effects": [
-      "Equip: Improves your chance to hit by 1.2%."
+      "Equip: Improves your chance to hit by 1.3%."
     ],
     "set_name": "Grovekeeper Eclipse",
     "source": "https://nether.wowhead.com/forever/tooltip/item/281000",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "281001": {
     "name": "Grovekeeper Trousers",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 72,
     "required_level": 60,
     "slot": "Legs",
     "armor_type": "Leather",
-    "armor": 173,
+    "armor": 188,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 21
+        "value": 23
       },
       {
         "type": "INTELLECT",
-        "value": 20
+        "value": 22
       },
       {
         "type": "SPIRIT",
-        "value": 14
+        "value": 15
       },
       {
         "type": "SPELL_POWER",
-        "value": 22
+        "value": 23
       },
       {
         "type": "NATURE_RESISTANCE",
@@ -3054,16 +3119,16 @@
     "effects": [],
     "set_name": "Grovekeeper Eclipse",
     "source": "https://nether.wowhead.com/forever/tooltip/item/281001",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "281002": {
     "name": "Grovekeeper Stompers",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Feet",
     "armor_type": "Leather",
-    "armor": 136,
+    "armor": 144,
     "stats": [
       {
         "type": "STAMINA",
@@ -3071,19 +3136,19 @@
       },
       {
         "type": "INTELLECT",
-        "value": 13
-      },
-      {
-        "type": "SPIRIT",
-        "value": 12
-      },
-      {
-        "type": "SPELL_POWER",
         "value": 14
       },
       {
+        "type": "SPIRIT",
+        "value": 13
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 15
+      },
+      {
         "type": "NATURE_RESISTANCE",
-        "value": 7
+        "value": 8
       }
     ],
     "effects": [
@@ -3091,20 +3156,20 @@
     ],
     "set_name": "Grovekeeper Eclipse",
     "source": "https://nether.wowhead.com/forever/tooltip/item/281002",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "281003": {
     "name": "Grovekeeper Grips",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 70,
     "required_level": 60,
     "slot": "Hands",
     "armor_type": "Leather",
-    "armor": 123,
+    "armor": 131,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 16
+        "value": 17
       },
       {
         "type": "INTELLECT",
@@ -3112,17 +3177,17 @@
       },
       {
         "type": "SPELL_POWER",
-        "value": 22
+        "value": 23
       },
       {
         "type": "NATURE_RESISTANCE",
-        "value": 7
+        "value": 8
       }
     ],
     "effects": [],
     "set_name": "Grovekeeper Eclipse",
     "source": "https://nether.wowhead.com/forever/tooltip/item/281003",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   },
   "291869": {
     "name": "Wild God's Blessing",
@@ -3143,6 +3208,6 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/291869",
-    "checked": "2026-12-15"
+    "checked": "2026-12-16"
   }
 }

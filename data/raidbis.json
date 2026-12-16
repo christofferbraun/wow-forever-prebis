@@ -4,20 +4,20 @@
     "spec": "Restoration",
     "class": "Druid",
     "race": "Tauren",
-    "updated": "2026-12-15",
+    "updated": "2026-12-16",
     "raids": [
       "Hyjal Summit",
       "Barrow Deeps",
       "Onyxia's Lair"
     ],
-    "summary": "Raid-only list. Picks are the highest score under the pre-raid list's weights after set bonuses; items whose effects cannot be priced show ??%. Pre-raid items are not included. Dec 15, 2026: Forever tooltips rechecked. No pick changed. No Raiment pieces total 630.2 across the six tier slots. Main hand stays Fang of the Forlorn plus Despair's End at 248.4 (Gallowsbough is 216.8)."
+    "summary": "Raid-only list. Picks are the highest score under the pre-raid list's weights after set bonuses; items whose effects cannot be priced show ??%. Pre-raid items are not included. Dec 16, 2026: Forever tooltips rechecked. No pick changed. No Raiment pieces total 650.8 across the six tier slots. Main hand stays Fang of the Forlorn plus Despair's End at 258.6 (Gallowsbough is 226.5)."
   },
   "scoring_from": "data/prebis.json#scoring",
   "slots": [
     {
       "id": "head",
       "name": "Head",
-      "blurb": "Headdress of Enduring Faith is the top priced score (115.8). Moonmist Mask's other stats, with its 2% threat reduction valued at zero, score 96.8. The site shows Moonmist Mask as ??% because that effect cannot be priced, so it is not the pick. Grovekeeper Cover is the Raiment helm (Corrupted Helm of the Warden token, Onyxia) and is not part of the best set setup. Starsong Circlet shows ??% because its spell pierce is not priced.",
+      "blurb": "Headdress of Enduring Faith is the top priced score (119.0). Moonmist Mask's other stats, with its 2% threat reduction valued at zero, score 98.8. The site shows Moonmist Mask as ??% because that effect cannot be priced, so it is not the pick. Grovekeeper Cover scores 102.9 and ranks above Hood of Twisted Renewal (100.2). Cover is the Raiment helm (Corrupted Helm of the Warden token, Onyxia) and is not part of the best set setup. Starsong Circlet shows ??% because its spell pierce is not priced.",
       "pick": {
         "item": "Headdress of Enduring Faith",
         "item_id": 278318,
@@ -26,15 +26,15 @@
       },
       "alternatives": [
         {
-          "item": "Hood of Twisted Renewal",
-          "item_id": 278247,
-          "where": "Ancient of Decay, Hyjal Summit",
-          "confirmed": true
-        },
-        {
           "item": "Grovekeeper Cover",
           "item_id": 280977,
           "where": "Tier token: Onyxia, Onyxia's Lair (Corrupted Helm of the Warden)",
+          "confirmed": true
+        },
+        {
+          "item": "Hood of Twisted Renewal",
+          "item_id": 278247,
+          "where": "Ancient of Decay, Hyjal Summit",
           "confirmed": true
         },
         {
@@ -78,7 +78,7 @@
     {
       "id": "neck",
       "name": "Neck",
-      "blurb": "Whisperchain Amulet is the top priced score (30.0). King's Covenant would score 35.0 if its 0.6% hit is valued at zero; that hit is not priced, so the row shows ??%. Seed of Unreason and Shockseed Amulet are also unpriced. The pre-raid pick Jeweled Amulet of Cainwyn scores 58.0.",
+      "blurb": "Whisperchain Amulet is the top priced score (31.0). King's Covenant would score 33.0 if its 1.1% hit is valued at zero; that hit is not priced, so the row shows ??%. Seed of Unreason and Shockseed Amulet are also unpriced. The pre-raid pick Jeweled Amulet of Cainwyn scores 58.0.",
       "pick": {
         "item": "Whisperchain Amulet",
         "item_id": 278453,
@@ -89,8 +89,8 @@
         {
           "item": "King's Covenant",
           "item_id": 278495,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Valdrus Blackthorne",
+          "confirmed": true
         },
         {
           "item": "Shockseed Amulet",
@@ -109,7 +109,7 @@
     {
       "id": "shoulders",
       "name": "Shoulders",
-      "blurb": "Shoulders of the First Priestess is the top priced score (97.8), from Anara Chillwind. Grovekeeper Pauldrons scores 77.2. Pauldrons plus Grovekeeper Chestguard, with the 2-piece bonus, total 613.2 across the six tier slots, against 630.2 for no set pieces.",
+      "blurb": "Shoulders of the First Priestess is the top priced score (97.8), from Anara Chillwind. Grovekeeper Pauldrons scores 82.4. Pauldrons plus Grovekeeper Chestguard, with the 2-piece bonus, total 647.4 across the six tier slots, against 650.8 for no set pieces.",
       "pick": {
         "item": "Shoulders of the First Priestess",
         "item_id": 279487,
@@ -158,7 +158,7 @@
     {
       "id": "back",
       "name": "Back",
-      "blurb": "Shroud of Vitality scores 72.8. It is not on the Rothirr image; it is in the game data per timesaver.gg. Cloak of Wild Majesty shows ??% because its 0.9% attack and casting speed is not priced. Its other stats score 54.2.",
+      "blurb": "Shroud of Vitality scores 77.0. It is not on the Rothirr image; it is in the game data per timesaver.gg. Cloak of Wild Majesty shows ??% because its 1.0% attack and casting speed is not priced. Its other stats score 57.2.",
       "pick": {
         "item": "Shroud of Vitality",
         "item_id": 278317,
@@ -169,8 +169,8 @@
         {
           "item": "Cloak of Wild Majesty",
           "item_id": 280205,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Valdrus Blackthorne",
+          "confirmed": true
         },
         {
           "item": "Astral Veil",
@@ -189,7 +189,7 @@
     {
       "id": "chest",
       "name": "Chest",
-      "blurb": "Robe of Unseen Whispers is the top priced score (110.8). Grovekeeper Chestguard scores 92.4 and is not worn. The token for that chest is Corrupted Chestguard of the Warden from The Wild King, Hyjal Summit. Vest of Unshackled Beasts shows ??% (spell pierce and extra damage to Humanoids).",
+      "blurb": "Robe of Unseen Whispers is the top priced score (110.8). Grovekeeper Chestguard scores 100.8 and is not worn. The token for that chest is Corrupted Chestguard of the Warden from The Wild King, Hyjal Summit. Vest of Unshackled Beasts shows ??% (spell pierce and extra damage to Humanoids). Darlissa's Embrace shows ??% (spell pierce and extra damage to Demons); its other stats score 30.0.",
       "pick": {
         "item": "Robe of Unseen Whispers",
         "item_id": 278420,
@@ -244,13 +244,19 @@
           "item_id": 278236,
           "where": "Ancient of Decay, Hyjal Summit",
           "confirmed": true
+        },
+        {
+          "item": "Darlissa's Embrace",
+          "item_id": 278964,
+          "where": "Ravus and Darlissa (Darlissa), Barrow Deeps",
+          "confirmed": true
         }
       ]
     },
     {
       "id": "wrists",
       "name": "Wrists",
-      "blurb": "Shackles of Lost Sisters (item level 75) scores 70.6. Moonwake Bands shows ??% because its 1% hit is not priced. Its other stats score 41.4. Manaflow Bracers from the Well of Sorrow shows ??% because its frost spell damage is not priced. Its other stats score 19.8. No Raiment wrist piece exists.",
+      "blurb": "Shackles of Lost Sisters (item level 75) scores 70.6. Moonwake Bands shows ??% because its 1% hit is not priced. Its other stats score 41.4. Manaflow Bracers from the Well of Sorrow shows ??% because its frost spell damage is not priced. Its other stats score 19.8. Bracers of the Unmade King shows ??% because its spell pierce is not priced. Its other stats score 24.0. No Raiment wrist piece exists.",
       "pick": {
         "item": "Shackles of Lost Sisters",
         "item_id": 278505,
@@ -289,6 +295,12 @@
           "confirmed": true
         },
         {
+          "item": "Bracers of the Unmade King",
+          "item_id": 280208,
+          "where": "Valdrus Blackthorne",
+          "confirmed": true
+        },
+        {
           "item": "Manaflow Bracers",
           "item_id": 278928,
           "where": "Well of Sorrow, Barrow Deeps",
@@ -299,7 +311,7 @@
     {
       "id": "hands",
       "name": "Hands",
-      "blurb": "Hands of the Ancestors scores 104.2. Grovekeeper Handguards scores 58.9. Rothide Handguards (50.0) ranks above Gloves of Flourishing Grace (46.0).",
+      "blurb": "Hands of the Ancestors scores 104.2. Grovekeeper Handguards scores 60.6. Gloves of Flourishing Grace (52.0) ranks above Rothide Handguards (51.0).",
       "pick": {
         "item": "Hands of the Ancestors",
         "item_id": 278947,
@@ -320,15 +332,15 @@
           "confirmed": false
         },
         {
-          "item": "Rothide Handguards",
-          "item_id": 278430,
-          "where": "Gharalis the Abyssal, Hyjal Summit",
-          "confirmed": true
-        },
-        {
           "item": "Gloves of Flourishing Grace",
           "item_id": 278407,
           "where": "Council of Thorns (Mave Whisperwind), Hyjal Summit",
+          "confirmed": true
+        },
+        {
+          "item": "Rothide Handguards",
+          "item_id": 278430,
+          "where": "Gharalis the Abyssal, Hyjal Summit",
           "confirmed": true
         },
         {
@@ -348,7 +360,7 @@
     {
       "id": "waist",
       "name": "Waist",
-      "blurb": "Belt of Restorative Gales scores 101.8. It is not on the Rothirr image; it is in the game data per timesaver.gg. Stagspeaker Sash is the next score (86.2).",
+      "blurb": "Belt of Restorative Gales scores 107.0. It is not on the Rothirr image; it is in the game data per timesaver.gg. Stagspeaker Sash is the next score (89.4).",
       "pick": {
         "item": "Belt of Restorative Gales",
         "item_id": 278272,
@@ -391,7 +403,7 @@
     {
       "id": "legs",
       "name": "Legs",
-      "blurb": "Lucid Slumber Leggings scores 111.4. It is not on the Rothirr image; it is in the game data per timesaver.gg. Grovekeeper Legguards scores 92.4. Leggings of Overwhelming Power from the Well of Sorrow shows ??% because its shadow spell damage is not priced. Its other stats score 18.0.",
+      "blurb": "Lucid Slumber Leggings scores 123.8. It is not on the Rothirr image; it is in the game data per timesaver.gg. Grovekeeper Legguards scores 100.8. Leggings of Overwhelming Power from the Well of Sorrow shows ??% because its shadow spell damage is not priced. Its other stats score 18.0.",
       "pick": {
         "item": "Lucid Slumber Leggings",
         "item_id": 278448,
@@ -464,25 +476,25 @@
     {
       "id": "feet",
       "name": "Feet",
-      "blurb": "Footpads of the Sisterhood scores 90.2. Blackthorne Boots shows ??% because its below-25%-health crit effect is not priced. Its other stats score 73.2, above Footwraps of Serenity, and it is not the pick. Footwraps of Serenity is the next priced score at 64.4 (71%). Grovekeeper Boots is 50.0 (55%). The list wears no Raiment pieces.",
+      "blurb": "Footpads of the Sisterhood scores 95.2. Footwraps of Serenity is the next priced score at 86.6 (91%). Blackthorne Boots shows ??% because its below-25%-health crit effect is not priced. Its other stats score 73.2, below Footwraps of Serenity, so Footwraps of Serenity is listed ahead of it. Blackthorne Boots is not the pick. Grovekeeper Boots is 53.0 (56%). Summitrider Footpads shows ??% and its other stats score 53.2, so it is listed ahead of Grovekeeper Boots. The list wears no Raiment pieces.",
       "pick": {
         "item": "Footpads of the Sisterhood",
         "item_id": 278522,
-        "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-        "confirmed": false
+        "where": "Council of Thorns (Mave Whisperwind), Hyjal Summit",
+        "confirmed": true
       },
       "alternatives": [
+        {
+          "item": "Footwraps of Serenity",
+          "item_id": 278455,
+          "where": "Council of Thorns (Lady Starsong), Hyjal Summit",
+          "confirmed": true
+        },
         {
           "item": "Blackthorne Boots",
           "item_id": 278501,
           "where": "Elder Minderel, Hyjal Summit",
           "confirmed": true
-        },
-        {
-          "item": "Footwraps of Serenity",
-          "item_id": 278455,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
         },
         {
           "item": "Moonstep Slippers",
@@ -503,15 +515,15 @@
           "confirmed": false
         },
         {
-          "item": "Grovekeeper Boots",
-          "item_id": 280967,
-          "where": "Tier token: Tracker Stillwind, Hyjal Summit (Corrupted Boots of the Warden)",
-          "confirmed": true
-        },
-        {
           "item": "Summitrider Footpads",
           "item_id": 278274,
           "where": "Sylvestris Dusksong, Hyjal Summit",
+          "confirmed": true
+        },
+        {
+          "item": "Grovekeeper Boots",
+          "item_id": 280967,
+          "where": "Tier token: Tracker Stillwind, Hyjal Summit (Corrupted Boots of the Warden)",
           "confirmed": true
         },
         {
@@ -523,20 +535,20 @@
         {
           "item": "Shriekstep Slippers",
           "item_id": 278463,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Kathris the Haunted, Hyjal Summit",
+          "confirmed": true
         }
       ]
     },
     {
       "id": "ring-1",
       "name": "Ring 1",
-      "blurb": "Astraea's Promise is Unique-Equipped, item level 75, and scores 81.8. The Dec 15 tooltip trades its 11 Intellect for 5 Spirit, and that score does not change. Votive Ring is the second ring. Loop of Lingering Echoes scores 16.0, an estimate, because its attack power is not priced. Purified Loop shows ??% because its defense and holy spell damage are not priced. Darkened Apotheosis Signet (The Wild King) shows ??% because of its 5% fear resistance.",
+      "blurb": "Astraea's Promise is Unique-Equipped, item level 75, and scores 81.8. The tooltip lists 11 Intellect and 14 Spirit, and that score does not change. Votive Ring is the second ring. Nighthunt Signet scores 22.0; the spell pierce line is no longer on the tooltip. Loop of Lingering Echoes scores 16.0, an estimate, because its attack power is not priced. Purified Loop shows ??% because its defense and holy spell damage are not priced. Darkened Apotheosis Signet (The Wild King) shows ??% because of its 5% fear resistance.",
       "pick": {
         "item": "Astraea's Promise",
         "item_id": 278498,
-        "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-        "confirmed": false
+        "where": "Time-Lost Battalion, Hyjal Summit",
+        "confirmed": true
       },
       "alternatives": [
         {
@@ -687,12 +699,12 @@
     {
       "id": "main-hand",
       "name": "Main hand",
-      "blurb": "Fang of the Forlorn plus Despair's End scores 248.4. Gallowsbough, the two-hand staff, scores 216.8 (87% of that pair). Fang plus the pre-raid Penelope's Rose scores 257.4. Matron's Call shows ??% (Onyxia Whelpling proc); its other stats score 203.0. Key to the Kingdom shows ??% because its spell pierce and lock-opening use are not priced; its other stats score 159.7. Soulrip Staff shows ??% (shadow-damage mana drain); its other stats score 125.3.",
+      "blurb": "Fang of the Forlorn plus Despair's End scores 258.6. Gallowsbough, the two-hand staff, scores 226.5 (88% of that pair). Fang plus the pre-raid Penelope's Rose scores 267.6. Matron's Call shows ??% (Onyxia Whelpling proc); its other stats score 213.2. Key to the Kingdom shows ??% because its spell pierce and lock-opening use are not priced; its other stats score 167.6. Soulrip Staff shows ??% (shadow-damage mana drain); its other stats score 131.0.",
       "pick": {
         "item": "Fang of the Forlorn",
         "item_id": 278223,
-        "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-        "confirmed": false
+        "where": "Elder Minderel, Hyjal Summit",
+        "confirmed": true
       },
       "alternatives": [
         {
@@ -766,8 +778,8 @@
         {
           "item": "Idol of the Wild Court",
           "item_id": 278460,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Council of Thorns (Lady Starsong), Hyjal Summit",
+          "confirmed": true
         }
       ]
     }
@@ -803,7 +815,7 @@
           "text": "Swiftmend cooldown reduced by 3 sec."
         }
       ],
-      "decision": "No pieces total 630.2 across the six tier slots against 613.2 for two (Pauldrons and Chestguard), 611.8 for one (Chestguard), 602.1 for four (Cover, Pauldrons, Chestguard, and Legguards) and 595.1 for three (Cover, Pauldrons, and Chestguard)."
+      "decision": "No pieces total 650.8 across the six tier slots against 647.4 for two (Pauldrons and Chestguard), 646.7 for Cover and Chestguard, 640.8 for one (Chestguard), 634.3 for four (Cover, Pauldrons, Chestguard, and Legguards) and 631.3 for three (Cover, Pauldrons, and Chestguard)."
     }
   ],
   "sources": [
@@ -853,6 +865,33 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-16",
+      "title": "Forever tooltip rescore",
+      "changes": [
+        "Dec 16, 2026: every listed raid item was re-read from its Wowhead Forever tooltip. Stats, item levels, and effect lines that differed were updated. Weights are unchanged: healing 1, Spirit 2.2, Intellect 1.0, mana per 5 sec 2.7, and 1% crit 7.",
+        "No pick changed. The list still wears no Grovekeeper Raiment. No set pieces total 650.8 across the six tier slots, against 647.4 for Pauldrons and Chestguard, 646.7 for Cover and Chestguard, 640.8 for Chestguard alone, 634.3 for four pieces, and 631.3 for three.",
+        "Head: Headdress of Enduring Faith 115.8 → 119.0. Grovekeeper Cover 97.7 → 102.9. Moonmist Mask other stats 96.8 → 98.8 (??%). Tempestwing Circlet 75.6 → 78.3. Grovekeeper Cowl other stats 66.6 → 70.8 (??%). Cowl of Winter's Grace 62.0 → 63.0. Starsong Circlet other stats 44.0 → 42.0 (??%). Grovekeeper Cover (102.9) now ranks above Hood of Twisted Renewal (100.2).",
+        "Neck: Whisperchain Amulet 30.0 → 31.0. King's Covenant other stats 35.0 → 33.0 (??%). Its hit chance on the tooltip is 1.1%. Shockseed Amulet other stats 17.0 → 22.0 (??%).",
+        "Shoulders: Grovekeeper Pauldrons 77.2 → 82.4. Spritewing Mantle 62.0 → 64.0. Sunken Spaulders 51.0 → 53.0. Dreamless Sky Epaulets other stats 38.0 → 40.0 (??%). Grovekeeper Shoulderpads other stats 32.0 → 34.0 (??%). Shoulders of the First Priestess stays 97.8.",
+        "Back: Shroud of Vitality 72.8 → 77.0. Cloak of Wild Majesty other stats 54.2 → 57.2 (??%). Its attack and casting speed on the tooltip is 1.0%. Astral Veil other stats 28.0 → 29.0 (??%).",
+        "Chest: Echoesworn Brigandine 106.0 → 108.0. Grovekeeper Chestguard 92.4 → 100.8. Grovekeeper Vest other stats 70.2 → 75.4 (??%). Robe of Unseen Whispers stays 110.8.",
+        "Wrists: Specterskin Bracers 48.2 → 49.2. Shackles of Lost Sisters stays 70.6.",
+        "Hands: Grovekeeper Handguards 58.9 → 60.6. Gloves of Flourishing Grace 46.0 → 52.0. Rothide Handguards 50.0 → 51.0. Grovekeeper Grips 38.0 → 39.0. Gloves of Flourishing Grace (52.0) now ranks above Rothide Handguards (51.0). Hands of the Ancestors stays 104.2.",
+        "Waist: Belt of Restorative Gales 101.8 → 107.0. Stagspeaker Sash 86.2 → 89.4. Sash of the Broodmother 75.0 → 76.0.",
+        "Legs: Lucid Slumber Leggings 111.4 → 123.8. Chaps of Faded Reverie 108.0 → 114.6. Grovekeeper Legguards 92.4 → 100.8. Grovekeeper Trousers 72.8 → 78.0. Moonscribe Trousers other stats 56.0 → 58.0 (??%). Wildweave Pants other stats 46.0 → 48.0 (??%).",
+        "Feet: Footpads of the Sisterhood 90.2 → 95.2. Footwraps of Serenity 64.4 → 86.6. Grovekeeper Stompers other stats 53.4 → 57.6 (??%). Summitrider Footpads other stats 49.0 → 53.2 (??%). Grovekeeper Boots 50.0 → 53.0. Rootbinder's Boots other stats 32.0 → 35.0 (??%). Shriekstep Slippers other stats 18.0 → 19.0 (??%). Blackthorne Boots stays ??%. Its other stats stay 73.2. Footwraps of Serenity (86.6) is listed ahead of Blackthorne Boots. Summitrider Footpads is listed ahead of Grovekeeper Boots.",
+        "Ring 1: Astraea's Promise stays 81.8. The tooltip lists 11 Intellect and 14 Spirit. Darkened Apotheosis Signet other stats 45.0 → 49.0 (??%). Nighthunt Signet is priced at 22.0. The spell pierce line is no longer on the tooltip.",
+        "Ring 2: Votive Ring stays 67.2. Darkened Apotheosis Signet other stats 45.0 → 49.0 (??%). Nighthunt Signet is priced at 22.0.",
+        "Main hand: Fang of the Forlorn 202.4 → 212.6. Gallowsbough 216.8 → 226.5. Matron's Call other stats 203.0 → 213.2 (??%). Key to the Kingdom other stats 159.7 → 167.6 (??%). Soulrip Staff other stats 125.3 → 131.0 (??%).",
+        "Off hand: Despair's End stays 46.0. Item level is 70 and Stamina is 15.",
+        "Main hand pair: Fang of the Forlorn plus Despair's End 248.4 → 258.6. Gallowsbough is 226.5 (88% of that pair). The one-hand plus off-hand pair stays the pick.",
+        "Drop sources named on the tooltip: Fang of the Forlorn from Elder Minderel, Hyjal Summit. Footpads of the Sisterhood from Mave Whisperwind, Council of Thorns, Hyjal Summit. King's Covenant and Cloak of Wild Majesty from Valdrus Blackthorne. Idol of the Wild Court and Footwraps of Serenity from Lady Starsong, Council of Thorns, Hyjal Summit. Shriekstep Slippers from Kathris the Haunted, Hyjal Summit. Astraea's Promise from the Time-Lost Battalion, Hyjal Summit (loot NPC Vaelorian).",
+        "Added where a Restoration Druid can use the item and the tooltip names a drop. Darlissa's Embrace (chest, cloth) shows ??% because of spell pierce and extra damage to Demons; its other stats score 30.0. It drops from Darlissa in the Ravus and Darlissa encounter, Barrow Deeps. Bracers of the Unmade King (wrists, cloth) shows ??% because of spell pierce; its other stats score 24.0. It drops from Valdrus Blackthorne. It was left out on Dec 15 because the tooltip listed no drop.",
+        "Not added, because the tooltip lists no drop: Circlet of Preserved Moments, Deepburn Mantle, Footpads of Secret Trysts, Idol of Primal Attraction, Gloves of Distant Self, Inverted Stopwatch, and Footpads of Final Judgment.",
+        "The pre-raid list was not changed."
+      ]
+    },
     {
       "date": "2026-12-15",
       "title": "Forever tooltip rescore",
@@ -979,5 +1018,5 @@
       "title": "List created"
     }
   ],
-  "sets_intro": "The list wears no Grovekeeper Raiment pieces. No set pieces total 630.2 across the six tier slots, against 613.2 for two (Pauldrons and Chestguard). The 2-piece bonus is +10 Spirit and the 4-piece bonus is +26 healing. The 3-piece and 5-piece bonuses are not priced."
+  "sets_intro": "The list wears no Grovekeeper Raiment pieces. No set pieces total 650.8 across the six tier slots, against 647.4 for two (Pauldrons and Chestguard). The 2-piece bonus is +10 Spirit and the 4-piece bonus is +26 healing. The 3-piece and 5-piece bonuses are not priced."
 }
