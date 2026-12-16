@@ -5,7 +5,7 @@
     "class": "Druid",
     "spec": "Restoration",
     "race": "Tauren",
-    "updated": "2026-12-14",
+    "updated": "2026-12-16",
     "raid_open": "2026-12-09",
     "summary": "Compiled from Forever guides dated Nov 9 – Dec 10, 2026. Each slot's pick is its highest score under the % of BiS weights after set bonuses; the guides' own picks are noted in the slot text. Eight slots come from the Tier 0.5 chain or Pix Xizzix."
   },
@@ -52,7 +52,7 @@
       "name": "Independent Forever Restoration model and a survey of third-party weights",
       "date": "2026-12-14"
     },
-    "note": "Weights are from an independent Forever Restoration model plus a survey of third-party weights (Dec 14, 2026). Picks are the top score in each slot after set bonuses; rings and trinkets compare with the Ring 1 and Trinket 1 pick. When two armor setups are within 2 score, the setup that reaches the higher priced set-bonus count is preferred, which keeps the full Feralheart set. Set bonuses are in the %: −6-pc means the swap loses the Feralheart 6-piece bonus (+23 healing). The Feralheart 4-piece mana proc is valued at the Classic 2% chance per cast, about 10 mp5 (about 27 healing-equivalent), as an estimate. A Spirit proc uses the printed chance and duration and no internal cooldown, at half a cast per second, with a new proc restarting the buff; that average Spirit uses the same Spirit weight. ≈ marks estimates, including that proc and use effects averaged over one use in a 5-minute fight. ??% means the item has no stats on file or an effect the model cannot price.",
+    "note": "Weights are from an independent Forever Restoration model plus a survey of third-party weights (Dec 14, 2026). Picks are the top score in each slot after set bonuses; rings and trinkets compare with the Ring 1 and Trinket 1 pick. When two armor setups are within 2 score, the setup that reaches the higher priced set-bonus count is preferred. Set bonuses are in the %: −4-pc means the swap loses the Feralheart 4-piece mana proc. The Feralheart 4-piece mana proc is valued at the Classic 2% chance per cast, about 10 mp5 (about 27 healing-equivalent), as an estimate. A Spirit proc uses the printed chance and duration and no internal cooldown, at half a cast per second, with a new proc restarting the buff; that average Spirit uses the same Spirit weight. ≈ marks estimates, including that proc and use effects averaged over one use in a 5-minute fight. ??% means the item has no stats on file or an effect the model cannot price.",
     "set_tie_margin": 2,
     "set_tie_note": "When two armor setups differ by at most this many points, the one that reaches the higher priced set-bonus count is preferred. The margin covers the unpublished Feralheart 4-piece proc. At these weights that estimate is 27 healing-equivalent, and a 0.1 percentage-point error in the 2% rate is about 1.4 points."
   },
@@ -116,16 +116,16 @@
     {
       "slot": "Waist",
       "slot_id": "waist",
-      "pick": "Feralheart Cord",
-      "where": "Tier 0.5 chain, Restoration version (Mokvar, Orgrimmar)",
-      "odds": "Quest",
-      "difficulty": "Hard"
+      "pick": "Sash of Mercy",
+      "where": "World drop, BoE (Auction House)",
+      "odds": "Buy",
+      "difficulty": "Medium"
     },
     {
       "slot": "Legs",
       "slot_id": "legs",
-      "pick": "Feralheart Pants",
-      "where": "Tier 0.5 chain, Restoration version (Mokvar, Orgrimmar)",
+      "pick": "Leggings of Arcana",
+      "where": "Quest \"Leggings of Arcana\" (5067), Malyfous's Catalogue, Winterspring",
       "odds": "Quest",
       "difficulty": "Hard"
     },
@@ -200,7 +200,7 @@
       "name": "Head",
       "section": "head",
       "section_title": "Head",
-      "blurb": "Living Crown is the top score and the pick on five of six lists. It is bind on equip and can be purchased from a leatherworker. Feralheart Headdress scores 76%: a seventh Feralheart piece adds no bonus. Devout Crown and Insightful Hood (the second head on timesaver.gg) are drop alternatives.",
+      "blurb": "Living Crown is the top score and the pick on five of six lists. It is bind on equip and can be purchased from a leatherworker. Feralheart Headdress scores 76%. A fifth Feralheart piece turns on the 5-piece movement bonus, which is not priced. Devout Crown and Insightful Hood (the second head on timesaver.gg) are drop alternatives.",
       "table": true,
       "group": null,
       "pick": {
@@ -326,7 +326,7 @@
       "name": "Shoulders",
       "section": "shoulders",
       "section_title": "Shoulders",
-      "blurb": "Feralheart Mantle is one of the six Feralheart picks. Every alternative here also loses the 6-piece bonus (+23 healing). On stats alone Grovekeeper Pauldrons scores slightly higher, and Mooncloth Shoulders has 15 more healing. Devout Mantle and Ironfeather Shoulders are close on stats; Ironfeather Shoulders only adds its 2-piece bonus with Ironfeather Breastplate (see Set bonuses).",
+      "blurb": "Feralheart Mantle is one of the four Feralheart picks. Every alternative here also loses the 4-piece mana proc (about 27 healing-equivalent, an estimate). On stats alone Grovekeeper Pauldrons scores slightly higher, and Mooncloth Shoulders has 15 more healing. Devout Mantle and Ironfeather Shoulders are close on stats; Ironfeather Shoulders only adds its 2-piece bonus with Ironfeather Breastplate (see Set bonuses).",
       "table": true,
       "group": null,
       "pick": {
@@ -476,7 +476,7 @@
       "name": "Chest",
       "section": "chest",
       "section_title": "Chest",
-      "blurb": "Embrace of the Wind Serpent is the top score, ahead of Robes of the Exalted on Spirit. It drops from Shade of Hakkar at about 2% (ConquestCapped) and 1.87% (Wowhead Forever), so Robes of the Exalted from Baron Rivendare is the realistic chest until it drops. Feralheart Embrace would be a seventh Feralheart piece and adds no bonus. Ironfeather Breastplate scores just below Robes of the Exalted; its 2-piece bonus needs Ironfeather Shoulders, which displaces Feralheart Mantle.",
+      "blurb": "Embrace of the Wind Serpent is the top score, ahead of Robes of the Exalted on Spirit. It drops from Shade of Hakkar at about 2% (ConquestCapped) and 1.87% (Wowhead Forever), so Robes of the Exalted from Baron Rivendare is the realistic chest until it drops. Feralheart Embrace would be a fifth Feralheart piece. The 5-piece movement bonus is not priced. Ironfeather Breastplate scores just below Robes of the Exalted; its 2-piece bonus needs Ironfeather Shoulders, which displaces Feralheart Mantle.",
       "table": true,
       "group": null,
       "pick": {
@@ -535,7 +535,7 @@
       "name": "Wrists",
       "section": "wrists",
       "section_title": "Wrists",
-      "blurb": "Feralheart Bindings is one of the six Feralheart picks. On stats alone Bleak Howler Armguards scores higher (3 less healing, 3 more Spirit), but swapping it in drops the 6-piece bonus. Three lists pick Bleak Howler Armguards, while ConquestCapped's set build uses Feralheart Bindings. Dryad's Wrist Bindings, the SixtySim pick, scores 45.4 and requires Exalted with Warsong Outriders.",
+      "blurb": "Feralheart Bindings is one of the four Feralheart picks. On stats alone Bleak Howler Armguards scores higher (3 less healing, 3 more Spirit), but swapping it in drops the 4-piece mana proc. Three lists pick Bleak Howler Armguards, while ConquestCapped's set build uses Feralheart Bindings. Dryad's Wrist Bindings, the SixtySim pick, scores 45.4 and requires Exalted with Warsong Outriders.",
       "table": true,
       "group": null,
       "pick": {
@@ -594,7 +594,7 @@
       "name": "Hands",
       "section": "hands",
       "section_title": "Hands",
-      "blurb": "Feralheart Gauntlets is one of the six Feralheart picks and the top score here even on stats alone. Hands of the Exalted Herald has 7 more healing, 2 more Intellect, and 6 less Spirit.",
+      "blurb": "Feralheart Gauntlets is one of the four Feralheart picks and the top score here even on stats alone. Hands of the Exalted Herald has 7 more healing, 2 more Intellect, and 6 less Spirit.",
       "table": true,
       "group": null,
       "pick": {
@@ -661,26 +661,18 @@
       "name": "Waist",
       "section": "waist",
       "section_title": "Waist",
-      "blurb": "Feralheart Cord is the pick as the fifth of six Feralheart pieces. On this slot alone the 6-piece bonus (+23 healing) is worth more than the stat gap. On stats alone Sash of Mercy scores highest (79.4), then Caretaker's Cord (24 Spirit, 75.8), and Caretaker's Cord is the pick on most lists. Elderwild Waistcord is the timesaver.gg pick. Sash of Mercy is the waist pick on the Wowhead Forever guide updated Dec 9, 2026. Worn with Grovekeeper Pauldrons in place of Feralheart Mantle, those two swaps score 1.2 above the six-piece armor total; the set tie margin keeps the six-piece (see Set bonuses).",
+      "blurb": "Sash of Mercy is the pick. On stats alone it scores 79.4, ahead of Caretaker's Cord (24 Spirit, 75.8). Caretaker's Cord is the pick on most lists. Elderwild Waistcord is the timesaver.gg pick. Sash of Mercy is the waist pick on the Wowhead Forever guide updated Dec 9, 2026. Feralheart Cord is the Tier 0.5 alternative. With Leggings of Arcana, four Feralheart pieces (Mantle, Bindings, Gauntlets, and Sandals) score 732.6 against 723.4 for the previous six-piece setup. The 9.2-point gap is outside the set tie margin of 2 (see Set bonuses).",
       "table": true,
       "group": null,
       "pick": {
-        "item": "Feralheart Cord",
-        "where": "Tier 0.5 chain, Restoration version (Mokvar, Orgrimmar)",
-        "odds": "Quest",
-        "difficulty": "Hard",
+        "item": "Sash of Mercy",
+        "where": "World drop, BoE (Auction House)",
+        "odds": "Buy",
+        "difficulty": "Medium",
         "notes": null,
-        "item_id": null
+        "item_id": 14553
       },
       "alternatives": [
-        {
-          "item": "Sash of Mercy",
-          "where": "World drop, BoE (Auction House)",
-          "odds": "Buy",
-          "difficulty": "Medium",
-          "notes": null,
-          "item_id": 14553
-        },
         {
           "item": "Caretaker's Cord",
           "where": "Pix Xizzix, Booty Bay (Druid only)",
@@ -696,6 +688,14 @@
           "difficulty": "Medium",
           "notes": null,
           "item_id": 279252
+        },
+        {
+          "item": "Feralheart Cord",
+          "where": "Tier 0.5 chain, Restoration version (Mokvar, Orgrimmar)",
+          "odds": "Quest",
+          "difficulty": "Hard",
+          "notes": null,
+          "item_id": null
         },
         {
           "item": "Wisdom of the Timbermaw",
@@ -720,16 +720,16 @@
       "name": "Legs",
       "section": "legs",
       "section_title": "Legs",
-      "blurb": "Feralheart Pants is the pick as the sixth Feralheart piece, a quest reward from the Tier 0.5 chain. On stats alone Elderwild Pants scores highest (92.8). Devout Skirt scores 89.6 (7 less healing, 5 more Spirit) and drops from Baron Rivendare at 9.40% (Wowhead Forever), but it would drop the 6-piece bonus. Grovekeeper Legguards scores 87.2 on stats alone, above Feralheart Pants (86.6), but it is Unique-Equipped: Artisan's Tier and drops the 6-piece bonus. Ghoul Skin Leggings is the wowforeverbislist pick (updated Dec 10, 2026); its Forever drop source is unconfirmed. Ironfeather Leggings, the SixtySim pick, scores 63.0 on 38 spell power, 18 Intellect, and 1% crit.",
+      "blurb": "Leggings of Arcana is the pick, a level 60 Winterspring quest reward (quest 5067, started from Malyfous's Catalogue). Forever stats are +20 Intellect, +26 Spirit, and up to 27 damage and healing, a score of 104.2. MythicSim and wow4ever list it as the legs pick. The Wowhead Forever Restoration guide calls it a strong legs option and cost-intensive. Materials are a Pristine Hide of the Beast, 5 Frayed Abomination Stitching, 5 Arcanite Bar, and 5 Frostwhisper's Embalming Fluid. Feralheart Pants, the Tier 0.5 quest reward, scores 86.6 and stays an alternative. Elderwild Pants scores 92.8, Devout Skirt scores 89.6 and drops from Baron Rivendare at 9.40% (Wowhead Forever), and Grovekeeper Legguards scores 87.2. Grovekeeper Legguards is Unique-Equipped: Artisan's Tier. Ghoul Skin Leggings is the wowforeverbislist pick (updated Dec 10, 2026); its Forever drop source is unconfirmed. Ironfeather Leggings, the SixtySim pick, scores 63.0 on 38 spell power, 18 Intellect, and 1% crit.",
       "table": true,
       "group": null,
       "pick": {
-        "item": "Feralheart Pants",
-        "where": "Tier 0.5 chain, Restoration version (Mokvar, Orgrimmar)",
+        "item": "Leggings of Arcana",
+        "where": "Quest \"Leggings of Arcana\" (5067), started from Malyfous's Catalogue in Winterspring",
         "odds": "Quest",
         "difficulty": "Hard",
-        "notes": null,
-        "item_id": null
+        "notes": "Materials: Pristine Hide of the Beast, 5 Frayed Abomination Stitching, 5 Arcanite Bar, and 5 Frostwhisper's Embalming Fluid.",
+        "item_id": 12756
       },
       "alternatives": [
         {
@@ -755,6 +755,14 @@
           "difficulty": "Medium",
           "notes": null,
           "item_id": 273892
+        },
+        {
+          "item": "Feralheart Pants",
+          "where": "Tier 0.5 chain, Restoration version (Mokvar, Orgrimmar)",
+          "odds": "Quest",
+          "difficulty": "Hard",
+          "notes": null,
+          "item_id": null
         },
         {
           "item": "Senior Designer's Pantaloons",
@@ -819,7 +827,7 @@
       "name": "Feet",
       "section": "feet",
       "section_title": "Feet",
-      "blurb": "The Restoration version at the Tier 0.5 turn-in is Feralheart Sandals. It has the most Spirit of any boots on the list and is one of the six Feralheart picks. Swarmtender's Footpads, the pick on wowforeverbislist and SixtySim, has 43 healing and no Intellect or Spirit.",
+      "blurb": "The Restoration version at the Tier 0.5 turn-in is Feralheart Sandals. It has the most Spirit of any boots on the list and is one of the four Feralheart picks. Swarmtender's Footpads, the pick on wowforeverbislist and SixtySim, has 43 healing and no Intellect or Spirit.",
       "table": true,
       "group": null,
       "pick": {
@@ -1443,8 +1451,9 @@
     "intro": "Quest rewards and the Tier 0.5 chain can start immediately. Each dungeon run can supply gear, Wildheart (Tier 0) pieces for the chain, and Tarnished Undermine Reals.",
     "steps": [
       "Quest rewards with no drop chance: Penelope's Rose (Scholomance). Fordring's Seal (Western Plaguelands) and Royal Seal of Eldre'Thalas (Dire Maul) are quest alternatives.",
-      "Tier 0.5 starts with Mokvar in Orgrimmar. Each turn-in exchanges Wildheart pieces for Feralheart. Six pieces are picks: Mantle, Bindings, Gauntlets, Cord, Pants, and Sandals. The bracers are enough to begin. Keep every Wildheart drop. The chain ends at Lord Valthalak in Upper Blackrock Spire.",
-      "Auction House: Jeweled Amulet of Cainwyn is a bind-on-equip world drop.",
+      "Leggings of Arcana is quest 5067, started from Malyfous's Catalogue in Winterspring. Materials: Pristine Hide of the Beast, 5 Frayed Abomination Stitching, 5 Arcanite Bar, and 5 Frostwhisper's Embalming Fluid.",
+      "Tier 0.5 starts with Mokvar in Orgrimmar. Each turn-in exchanges Wildheart pieces for Feralheart. Four pieces are picks: Mantle, Bindings, Gauntlets, and Sandals. The bracers are enough to begin. Keep every Wildheart drop. The chain ends at Lord Valthalak in Upper Blackrock Spire.",
+      "Auction House: Jeweled Amulet of Cainwyn and Sash of Mercy are bind-on-equip world drops.",
       "Sunken Temple: Shade of Hakkar drops Embrace of the Wind Serpent at about 1.87–2%. Stratholme Undead: Baron Rivendare drops Robes of the Exalted, the chest to wear until then, plus Devout Skirt and Wildheart Kilt for the chain.",
       "Stratholme Live: Balnazzar and trash drop Gift of the Elven Magi. Crimson Hammersmith drops the backup weapon. The Unforgiven drops Wildheart Gloves. Sothos and Jarien drop Band of Mending (requires the Brazier of Invocation), the Ring 1 pick.",
       "Dire Maul West: Prince Tortheldrin drops Emerald Flame Ring, and Magister Kalendris drops Mindtap Talisman, the Trinket 1 pick. Warpwood Treant drops the Living Crown pattern. Knot Thimblejack's Cache drops the Hide of the Wild pattern.",
@@ -1472,8 +1481,6 @@
         "Feralheart Mantle",
         "Feralheart Bindings",
         "Feralheart Gauntlets",
-        "Feralheart Cord",
-        "Feralheart Pants",
         "Feralheart Sandals"
       ],
       "bonuses": [
@@ -1498,7 +1505,7 @@
           "text": "+23 damage and healing from spells, and +40 attack power."
         }
       ],
-      "decision": "The list wears six pieces: Mantle, Bindings, Gauntlets, Cord, Pants, and Sandals. Across the eight armor slots, with Living Crown and Embrace of the Wind Serpent, that setup scores 723.4. Four Feralheart pieces (Bindings, Gauntlets, Pants, and Sandals) plus Grovekeeper Pauldrons and Sash of Mercy score 724.6. The 1.2-point gap is inside the set tie margin (2), so the complete six-piece set stays the pick: Feralheart Mantle on shoulders and Feralheart Cord at the waist. The margin is there because the 4-piece mana proc is an estimate. The Classic Era rate of 2% per spell cast is about 27 healing-equivalent at these weights, and Forever does not publish the rate. A 0.1 percentage-point error in that rate is about 1.4 points. Ironfeather Breastplate and Shoulders with four Feralheart pieces score 711.8, Grovekeeper Legguards with four Feralheart pieces score 715.6, three Feralheart pieces score 703.8, and the best armor with no Feralheart pieces scores 666.8. At a 0% rate for the unpublished proc, the best three-piece setup scores 703.8 and the six-piece setup scores 696.4. Feralheart Headdress and Feralheart Embrace stay alternatives: a seventh or eighth piece adds no bonus and both score below Living Crown and Embrace of the Wind Serpent.",
+      "decision": "The list wears four pieces: Mantle, Bindings, Gauntlets, and Sandals. Across the eight armor slots, with Living Crown, Embrace of the Wind Serpent, Sash of Mercy, and Leggings of Arcana, that setup scores 732.6. The previous six-piece setup (Mantle, Bindings, Gauntlets, Cord, Pants, and Sandals, with Living Crown and Embrace of the Wind Serpent) scores 723.4. The 9.2-point gap is outside the set tie margin (2), so the four-piece setup is the pick. Feralheart Cord and Feralheart Pants stay alternatives. The margin is there because the 4-piece mana proc is an estimate. The Classic Era rate of 2% per spell cast is about 27 healing-equivalent at these weights, and Forever does not publish the rate. A 0.1 percentage-point error in that rate is about 1.4 points. Ironfeather Breastplate and Shoulders with four Feralheart pieces score 714.8, Grovekeeper Legguards with four Feralheart pieces score 715.6, three Feralheart pieces score 715.2, and the best armor with no Feralheart pieces scores 678.2. At a 0% rate for the unpublished proc, the best three-piece setup scores 715.2 and the six-piece setup scores 696.4. Feralheart Headdress and Feralheart Embrace stay alternatives: a fifth piece turns on the 5-piece movement bonus, which is not priced, and both score below Living Crown and Embrace of the Wind Serpent.",
       "sources": [
         "https://foreverdb.net/set/1667",
         "https://us.api.blizzard.com/data/wow/item-set/1667?namespace=static-forever-us&locale=en_US",
@@ -1541,7 +1548,7 @@
           "text": "Restores 8 mana per 5 sec."
         }
       ],
-      "decision": "Not used. The four Wildheart pieces on the list carry 11 to 20 healing each. The best setup with three or more Wildheart pieces scores 661.4, below 723.4 for the six-piece Feralheart setup, and they would displace Feralheart pieces. Wildheart drops are still needed as turn-ins for the Tier 0.5 chain.",
+      "decision": "Not used. The four Wildheart pieces on the list carry 11 to 20 healing each. The best setup with three or more Wildheart pieces scores 666.4, below 732.6 for four Feralheart pieces with Leggings of Arcana and Sash of Mercy, and they would displace Feralheart pieces. Wildheart drops are still needed as turn-ins for the Tier 0.5 chain.",
       "sources": [
         "https://foreverdb.net/set/185"
       ]
@@ -1582,7 +1589,7 @@
           "text": "Restores 8 mana per 5 sec."
         }
       ],
-      "decision": "Not used. Devout Crown, Devout Mantle, Devout Gloves, and Devout Skirt are alternatives. The best setup with three Devout pieces (Mantle, Gloves, Skirt) totals 676.6, and the best with one (Skirt, beside four Feralheart pieces) 718.0, against 723.4 for six Feralheart pieces.",
+      "decision": "Not used. Devout Crown, Devout Mantle, Devout Gloves, and Devout Skirt are alternatives. The best setup with three Devout pieces (Mantle, Gloves, Skirt) totals 676.6, and the best with one (Skirt, beside four Feralheart pieces) 718.0, against 732.6 for four Feralheart pieces with Leggings of Arcana and Sash of Mercy.",
       "sources": [
         "https://foreverdb.net/set/182",
         "https://nether.wowhead.com/forever/tooltip/item/16693",
@@ -1604,7 +1611,7 @@
           "text": "+20 damage and healing from spells."
         }
       ],
-      "decision": "Not used. Breastplate and Shoulders together give 56 healing, 32 Intellect, and 36 Spirit with the bonus, a score of 167.2. Embrace of the Wind Serpent, Feralheart Mantle, and the Feralheart 6-piece bonus that the shoulders would turn off score 193.4. Both pieces are alternatives. The best full setup with the Ironfeather 2-piece bonus and four Feralheart pieces totals 711.8 against 723.4.",
+      "decision": "Not used. Breastplate and Shoulders together give 56 healing, 32 Intellect, and 36 Spirit with the bonus, a score of 167.2. Embrace of the Wind Serpent, Feralheart Mantle, and the Feralheart 4-piece mana proc that the shoulders would turn off score 197.4. Both pieces are alternatives. The best full setup with the Ironfeather 2-piece bonus and four Feralheart pieces totals 714.8 against 732.6.",
       "sources": [
         "https://foreverdb.net/set/144",
         "https://nether.wowhead.com/forever/tooltip/item/15066",
@@ -1639,7 +1646,7 @@
           "text": "Swiftmend cooldown reduced by 3 sec."
         }
       ],
-      "decision": "Not reachable. The four published pieces (Pauldrons, Handguards, Legguards, Boots) are each Unique-Equipped: Artisan's Tier (1), so only one can be worn, and the six set items named in the set tooltip are not published. Grovekeeper Legguards scores 87.2 on stats alone, above Feralheart Pants (86.6); wearing it leaves Feralheart at four pieces, a best total of 715.6 against 723.4. The 3-piece bonus is Rebirth range and Mana cost, which is not priced. Recheck when the remaining pieces are published.",
+      "decision": "Not reachable. The four published pieces (Pauldrons, Handguards, Legguards, Boots) are each Unique-Equipped: Artisan's Tier (1), so only one can be worn, and the six set items named in the set tooltip are not published. Grovekeeper Legguards scores 87.2 on stats alone, below Leggings of Arcana (104.2). Wearing Legguards in place of those leggings leaves Feralheart at four pieces, a total of 715.6 against 732.6. The 3-piece bonus is Rebirth range and Mana cost, which is not priced. Recheck when the remaining pieces are published.",
       "sources": [
         "https://foreverdb.net/set/2112",
         "https://nether.wowhead.com/forever/tooltip/item/273894",
@@ -2994,6 +3001,15 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-16",
+      "title": "Leggings of Arcana replaces the six-piece Feralheart legs and waist",
+      "changes": [
+        "Legs are Leggings of Arcana (was Feralheart Pants). It is the level 60 Winterspring quest reward from Malyfous's Catalogue (quest 5067), item 12756: +20 Intellect, +26 Spirit, and up to 27 damage and healing, a score of 104.2. Feralheart Pants stays an alternative.",
+        "Waist is Sash of Mercy (was Feralheart Cord). Feralheart Cord stays an alternative.",
+        "The list wears four Feralheart pieces: Mantle, Bindings, Gauntlets, and Sandals. That setup scores 732.6. The previous six-piece setup scores 723.4. The 9.2-point gap is outside the set tie margin of 2."
+      ]
+    },
     {
       "date": "2026-12-14",
       "title": "Raid-night consumables",

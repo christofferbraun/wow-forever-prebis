@@ -3478,5 +3478,30 @@
     "set_name": null,
     "source": "https://www.wowhead.com/forever/item=18311&xml",
     "checked": "2026-12-10"
+  },
+  "12756": {
+    "name": "Leggings of Arcana",
+    "quality": "Epic",
+    "item_level": 62,
+    "required_level": null,
+    "slot": "Legs",
+    "armor_type": "Leather",
+    "armor": 166,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 20
+      },
+      {
+        "type": "SPIRIT",
+        "value": 26
+      }
+    ],
+    "effects": [
+      "Equip: Increases damage and healing done by magical spells and effects by up to 27."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/12756",
+    "checked": "2026-12-16"
   }
 }

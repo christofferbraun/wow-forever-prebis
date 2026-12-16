@@ -46,8 +46,9 @@ test("synced gear keeps Open, Filled, and Pre-BiS, and adds the list number and 
   assert.equal(slots.shoulders.status, "Filled");
   assert.equal(slots.shoulders.hold.pick, 7);
   assert.equal(slots.shoulders.hold.item, "Ironfeather Shoulders");
-  assert.equal(slots.shoulders.hold.pct, 48);
-  assert.equal(slots.shoulders.hold.text, "#7 · 48% of pre-BiS");
+  assert.equal(slots.shoulders.hold.pct, 42);
+  assert.equal(slots.shoulders.hold.estimate, true);
+  assert.equal(slots.shoulders.hold.text, "#7 · ≈42% of pre-BiS");
 
   assert.equal(slots.wrists.status, "Pre-BiS");
   assert.equal(slots.wrists.hold, null);
@@ -77,8 +78,11 @@ test("synced gear keeps Open, Filled, and Pre-BiS, and adds the list number and 
 
   assert.equal(slots["off-hand"].status, "Pre-BiS");
   assert.equal(slots["off-hand"].hold, null);
-  assert.equal(slots.waist.status, "Pre-BiS");
-  assert.equal(slots.waist.hold, null);
+  assert.equal(slots.waist.status, "Filled");
+  assert.equal(slots.waist.hold.pick, 4);
+  assert.equal(slots.waist.hold.item, "Feralheart Cord");
+  assert.equal(slots.waist.hold.pct, 82);
+  assert.equal(slots.waist.hold.text, "#4 · 82% of pre-BiS");
   assert.equal(slots.relic.status, "Open");
   assert.equal(slots.relic.hold, null);
 });

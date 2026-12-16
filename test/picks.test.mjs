@@ -77,18 +77,66 @@ test("validation fails when trinket 2 is a lower score than an unpicked alternat
   assert.ok(errors.some((error) => /Darkmoon Card: Blue Dragon outscores Second Wind/.test(error)));
 });
 
-test("the set tie margin keeps six Feralheart pieces over a 1.2-point near-tie", () => {
+test("Leggings of Arcana makes four Feralheart pieces the armor pick", () => {
   assert.equal(guide.scoring.set_tie_margin, 2);
+  assert.equal(guide.scoring.weights.healing, 1);
+  assert.equal(guide.scoring.weights.spirit, 2.2);
+  assert.equal(guide.scoring.weights.intellect, 1);
+  assert.equal(guide.scoring.weights.mp5, 2.7);
+  assert.equal(guide.scoring.weights.crit_pct, 7);
+  assert.equal(slot(guide, "legs").pick.item, "Leggings of Arcana");
+  assert.equal(slot(guide, "legs").pick.item_id, 12756);
+  assert.equal(slot(guide, "waist").pick.item, "Sash of Mercy");
+  assert.equal(guide.at_a_glance.find((row) => row.slot_id === "legs").pick, "Leggings of Arcana");
+  assert.equal(guide.at_a_glance.find((row) => row.slot_id === "waist").pick, "Sash of Mercy");
+  const feral = guide.sets.find((set) => set.name === "Feralheart Raiment");
+  assert.deepEqual(feral.picks, [
+    "Feralheart Mantle",
+    "Feralheart Bindings",
+    "Feralheart Gauntlets",
+    "Feralheart Sandals",
+  ]);
+  const arcana = score.score(items["12756"], score.config(guide));
+  assert.equal(Math.round(arcana.value * 10) / 10, 104.2);
+  assert.equal(arcana.estimate, false);
+
   const report = scoreGuide(guide, items, score);
+  assert.equal(report.armor.current_total, 732.6);
+  assert.equal(report.armor.best_total, 732.6);
+  assert.deepEqual(report.armor.current, [
+    "Living Crown",
+    "Feralheart Mantle",
+    "Embrace of the Wind Serpent",
+    "Feralheart Bindings",
+    "Feralheart Gauntlets",
+    "Sash of Mercy",
+    "Leggings of Arcana",
+    "Feralheart Sandals",
+  ]);
+  assert.deepEqual(report.flips.filter((flip) => flip.kind === "armor_set"), []);
+});
+
+test("the set tie margin keeps six Feralheart pieces over a 1.2-point near-tie without Leggings of Arcana", () => {
+  const without = structuredClone(guide);
+  const legs = slot(without, "legs");
+  const pants = legs.alternatives.find((item) => item.item === "Feralheart Pants");
+  legs.pick = structuredClone(pants);
+  legs.alternatives = legs.alternatives.filter((item) => item.item !== "Feralheart Pants");
+  const waist = slot(without, "waist");
+  const cord = waist.alternatives.find((item) => item.item === "Feralheart Cord");
+  const sash = structuredClone(waist.pick);
+  waist.pick = structuredClone(cord);
+  waist.alternatives = [sash, ...waist.alternatives.filter((item) => item.item !== "Feralheart Cord")];
+
+  const report = scoreGuide(without, items, score);
   assert.equal(report.armor.current_total, 723.4);
   assert.equal(report.armor.best_total, 723.4);
   assert.equal(report.armor.current[1], "Feralheart Mantle");
   assert.equal(report.armor.current[5], "Feralheart Cord");
   assert.deepEqual(report.flips.filter((flip) => flip.kind === "armor_set"), []);
 
-  const open = structuredClone(guide);
-  open.scoring.set_tie_margin = 0;
-  const raw = scoreGuide(open, items, score);
+  without.scoring.set_tie_margin = 0;
+  const raw = scoreGuide(without, items, score);
   assert.equal(raw.armor.current_total, 723.4);
   assert.equal(raw.armor.best_total, 724.6);
   assert.equal(raw.armor.best[1], "Grovekeeper Pauldrons");

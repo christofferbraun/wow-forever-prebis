@@ -75,7 +75,7 @@ test("raid set bonuses do not change the pre-raid equipped percents", () => {
     JSON.stringify(before.sections.map((row) => [row.id, row.label, row.bis]))
   );
   assert.equal(before.sections.find((row) => row.id === "head").bis, "75% of BiS");
-  assert.equal(before.sections.find((row) => row.id === "feet").bis, "48% of BiS");
+  assert.equal(before.sections.find((row) => row.id === "feet").bis, "≈43% of BiS");
 });
 
 test("Grovekeeper Raiment 2-piece is priced and unpriced effects stay unpriced", () => {
