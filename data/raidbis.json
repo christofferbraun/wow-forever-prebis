@@ -4,7 +4,7 @@
     "spec": "Restoration",
     "class": "Druid",
     "race": "Tauren",
-    "updated": "2026-12-16",
+    "updated": "2026-12-17",
     "raids": [
       "Hyjal Summit",
       "Barrow Deeps",
@@ -256,7 +256,7 @@
     {
       "id": "wrists",
       "name": "Wrists",
-      "blurb": "Shackles of Lost Sisters (item level 75) scores 70.6. Moonwake Bands shows ??% because its 1% hit is not priced. Its other stats score 41.4. Manaflow Bracers from the Well of Sorrow shows ??% because its frost spell damage is not priced. Its other stats score 19.8. Bracers of the Unmade King shows ??% because its spell pierce is not priced. Its other stats score 24.0. No Raiment wrist piece exists.",
+      "blurb": "Shackles of Lost Sisters (item level 75) scores 70.6. Moonwake Bands shows ??% because its 1% hit is not priced. Its other stats score 41.4. Manaflow Bracers from the Well of Sorrow shows ??% because its frost spell damage is not priced. Its other stats score 19.8. Bracers of the Unmade King shows ??% because its spell pierce is not priced. Its other stats score 26.0. No Raiment wrist piece exists.",
       "pick": {
         "item": "Shackles of Lost Sisters",
         "item_id": 278505,
@@ -396,6 +396,12 @@
           "item": "Webwoven Sash",
           "item_id": 278659,
           "where": "Khalith the Dreadspinner, Barrow Deeps",
+          "confirmed": true
+        },
+        {
+          "item": "Moonsplitter Cord",
+          "item_id": 278308,
+          "where": "Anara Chillwind, Hyjal Summit",
           "confirmed": true
         }
       ]
@@ -865,6 +871,17 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-17",
+      "title": "Unmade King tooltip and Moonsplitter Cord",
+      "changes": [
+        "Dec 17, 2026: Bracers of the Unmade King was re-read from its Wowhead Forever tooltip. Weights are unchanged: healing 1, Spirit 2.2, Intellect 1.0, mana per 5 sec 2.7, and 1% crit 7.",
+        "Bracers of the Unmade King (wrists) was updated from that tooltip. Item level 65 → 72. It still shows ??% because its spell pierce is not priced. Its other stats score 24.0 → 26.0. It stays after Sporebloom Bracers (33) and before Manaflow Bracers (other stats 19.8).",
+        "Moonsplitter Cord (waist, leather) is added now that its tooltip names a drop: Anara Chillwind, Hyjal Summit. It was left out on Dec 15 because the tooltip listed no drop. It shows ??% because its 1% hit is not priced. Its other stats score 20.0. It is listed after Webwoven Sash (other stats 29.0).",
+        "No pick changed. Wrists stay Shackles of Lost Sisters (70.6). Waist stays Belt of Restorative Gales (107.0).",
+        "The pre-raid list was not changed."
+      ]
+    },
     {
       "date": "2026-12-16",
       "title": "Forever tooltip rescore",

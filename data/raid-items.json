@@ -691,6 +691,35 @@
     "source": "https://nether.wowhead.com/forever/tooltip/item/278307",
     "checked": "2026-12-16"
   },
+  "278308": {
+    "name": "Moonsplitter Cord",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Waist",
+    "armor_type": "Leather",
+    "armor": 111,
+    "stats": [
+      {
+        "type": "AGILITY",
+        "value": 24
+      },
+      {
+        "type": "INTELLECT",
+        "value": 13
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [
+      "Equip: Improves your chance to hit by 1.0%."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278308",
+    "checked": "2026-12-17"
+  },
   "278313": {
     "name": "Cowl of Winter's Grace",
     "quality": "Epic",
@@ -2678,23 +2707,23 @@
   "280208": {
     "name": "Bracers of the Unmade King",
     "quality": "Epic",
-    "item_level": 65,
+    "item_level": 72,
     "required_level": 60,
     "slot": "Wrist",
     "armor_type": "Cloth",
-    "armor": 44,
+    "armor": 48,
     "stats": [
       {
         "type": "STAMINA",
-        "value": 14
+        "value": 15
       },
       {
         "type": "INTELLECT",
-        "value": 11
+        "value": 12
       },
       {
         "type": "SPELL_POWER",
-        "value": 13
+        "value": 14
       }
     ],
     "effects": [
@@ -2702,7 +2731,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/280208",
-    "checked": "2026-12-16"
+    "checked": "2026-12-17"
   },
   "280213": {
     "name": "Darkened Apotheosis Signet",
