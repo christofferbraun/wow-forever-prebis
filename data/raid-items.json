@@ -72,6 +72,43 @@
     "source": "https://nether.wowhead.com/forever/tooltip/item/228166",
     "checked": "2026-12-16"
   },
+  "266151": {
+    "name": "Twisted Bough of the World Tree",
+    "quality": "Epic",
+    "item_level": 62,
+    "required_level": 60,
+    "slot": "Two-Hand",
+    "armor_type": "Staff",
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "INTELLECT",
+        "value": 36
+      },
+      {
+        "type": "SPIRIT",
+        "value": 15
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 169
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 56
+      }
+    ],
+    "effects": [
+      "Use: Commune with slumbering druids within the Stormrage Barrow Dens. (5 Sec Cooldown)"
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/266151",
+    "checked": "2026-12-18"
+  },
   "278203": {
     "name": "Moonwoven Leggings",
     "quality": "Epic",
@@ -1971,6 +2008,41 @@
     "source": "https://nether.wowhead.com/forever/tooltip/item/278551",
     "checked": "2026-12-16"
   },
+  "278556": {
+    "name": "Sayaadstep Sandals",
+    "quality": "Epic",
+    "item_level": 70,
+    "required_level": 60,
+    "slot": "Feet",
+    "armor_type": "Cloth",
+    "armor": 74,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 12
+      },
+      {
+        "type": "INTELLECT",
+        "value": 25
+      },
+      {
+        "type": "SPIRIT",
+        "value": 11
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 37
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 13
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278556",
+    "checked": "2026-12-18"
+  },
   "278607": {
     "name": "Auroral Epaulets",
     "quality": "Epic",
@@ -2195,6 +2267,41 @@
     "source": "https://nether.wowhead.com/forever/tooltip/item/278668",
     "checked": "2026-12-16"
   },
+  "278913": {
+    "name": "Umbrinoth's Heart",
+    "quality": "Epic",
+    "item_level": 72,
+    "required_level": 60,
+    "slot": "Neck",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 12
+      },
+      {
+        "type": "INTELLECT",
+        "value": 10
+      },
+      {
+        "type": "SPIRIT",
+        "value": 11
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 40
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 13
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278913",
+    "checked": "2026-12-18"
+  },
   "278921": {
     "name": "Ring of Violet Diamonds",
     "quality": "Epic",
@@ -2409,6 +2516,23 @@
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278964",
     "checked": "2026-12-16"
+  },
+  "278975": {
+    "name": "Inverted Stopwatch",
+    "quality": "Epic",
+    "item_level": 70,
+    "required_level": 60,
+    "slot": "Trinket",
+    "armor_type": null,
+    "armor": null,
+    "stats": [],
+    "effects": [
+      "Equip: Increases your attack speed and casting speed by 1.5%.",
+      "Use: Increases movement speed while walking backwards by 200% for 12 sec. (5 Min Cooldown)"
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278975",
+    "checked": "2026-12-18"
   },
   "279485": {
     "name": "Gloves of Unbound Thought",

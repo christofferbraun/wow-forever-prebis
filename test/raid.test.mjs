@@ -109,8 +109,15 @@ test("Grovekeeper Raiment 2-piece is priced and unpriced effects stay unpriced",
   assert.equal(Math.round(hood.result.ratio * 100), 84);
   assert.equal(hood.result.notes.length, 0);
   const staff = alt("main-hand", "Gallowsbough");
-  assert.equal(Math.round(staff.result.ratio * 100), 88);
-  assert.equal(staff.result.notes.length, 0);
+  assert.equal(staff.result, null);
+  const matron = raidItems["278551"];
+  const matronScore = score.score(matron, cfg);
+  const matronFloor = score.statsScore(matron, cfg);
+  assert.equal(matronScore, null);
+  assert.equal(matronFloor.floor, true);
+  assert.equal(Math.round(matronFloor.value * 10) / 10, 213.2);
+  assert.equal(slot("main-hand").pick.item, "Matron's Call");
+  assert.equal(Math.round(slot("main-hand").pickFloor.value * 10) / 10, 213.2);
 });
 
 test("priced raid alternatives stay at or under the raid pick", () => {
@@ -127,7 +134,7 @@ test("priced raid alternatives stay at or under the raid pick", () => {
 test("equipped percent of the raid pick and downgrade notes", () => {
   const expectPct = {
     head: "77% of raid pick",
-    neck: "108% of raid pick",
+    neck: "45% of raid pick",
     shoulders: "54% of raid pick",
     back: "44% of raid pick",
     chest: "93% of raid pick",
@@ -138,7 +145,7 @@ test("equipped percent of the raid pick and downgrade notes", () => {
     feet: "66% of raid pick",
     "ring-1": "55% of raid pick",
     "ring-2": "76% of raid pick",
-    "main-hand": "≈70% of raid pick",
+    "main-hand": "??% of raid pick",
     "off-hand": "120% of raid pick"
   };
   for (const [id, text] of Object.entries(expectPct)) {
@@ -148,7 +155,7 @@ test("equipped percent of the raid pick and downgrade notes", () => {
     return slot(id).summaryNotes.join("|");
   }
   assert.equal(notes("head"), "Pre-raid pick scores higher");
-  assert.equal(notes("neck"), "Pre-raid pick scores higher|Equipped item scores higher");
+  assert.equal(notes("neck"), "");
   assert.equal(notes("chest"), "");
   assert.equal(notes("wrists"), "");
   assert.equal(notes("feet"), "");
@@ -159,7 +166,8 @@ test("equipped percent of the raid pick and downgrade notes", () => {
   assert.equal(notes("waist"), "");
   assert.equal(notes("main-hand"), "");
   assert.equal(notes("off-hand"), "Pre-raid pick scores higher|Equipped item scores higher");
-  assert.equal(slot("main-hand").pick.item, "Fang of the Forlorn");
+  assert.equal(slot("main-hand").pick.item, "Matron's Call");
+  assert.equal(slot("main-hand").standing.title, "Not priced against the bonus effect. Priced stats are at least 213.2.");
   assert.equal(slot("off-hand").pick.item, "Despair's End");
   assert.equal(slot("shoulders").pick.item, "Shoulders of the First Priestess");
   assert.equal(slot("chest").pick.item, "Robe of Unseen Whispers");
@@ -173,9 +181,11 @@ test("trinket picks stay empty, the relic lists only the Balance idol, and the o
   for (const id of ["trinket-1", "trinket-2"]) {
     assert.equal(slot(id).pick, null, id);
     assert.equal(slot(id).empty, false, id);
-    assert.equal(slot(id).alternatives.length, 1, id);
+    assert.equal(slot(id).alternatives.length, 2, id);
     assert.equal(slot(id).alternatives[0].item.item, "Wild God's Blessing", id);
     assert.equal(slot(id).alternatives[0].result, null, id);
+    assert.equal(slot(id).alternatives[1].item.item, "Inverted Stopwatch", id);
+    assert.equal(slot(id).alternatives[1].result, null, id);
     assert.equal(slot(id).summaryNotes.length, 0, id);
     assert.equal(slot(id).standing.text, "", id);
   }

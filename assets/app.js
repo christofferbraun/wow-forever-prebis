@@ -3166,7 +3166,11 @@
     var held = mainHandHeld(wearing, preDb);
     var slots = (raidGuide.slots || []).map(function (slot) {
       var pick = slot.pick || null;
-      var pickScore = pick && ctx.cfg ? PrebisScore.score(lookupRecord(pick, raidDb), ctx.cfg) : null;
+      var pickRecord = pick ? lookupRecord(pick, raidDb) : null;
+      var pickScore = pick && ctx.cfg ? PrebisScore.score(pickRecord, ctx.cfg) : null;
+      var pickStats = !pickScore && pick && ctx.cfg && typeof PrebisScore.statsScore === "function"
+        ? PrebisScore.statsScore(pickRecord, ctx.cfg) : null;
+      var pickFloor = pickStats && pickStats.floor ? pickStats : null;
       var alternatives = (slot.alternatives || []).map(function (item) {
         var result = pick && ctx.cfg ? compare(item, pick, raidDb, ctx) : null;
         // A two-hand alternative replaces the main-hand pick and the off-hand pick.
@@ -3209,7 +3213,13 @@
         };
       } else if (equippedItem && pick) {
         if (!equippedScore || !pickScore) {
-          standing = { text: "??% of raid pick", kind: "none", title: "Not priced" };
+          standing = {
+            text: "??% of raid pick",
+            kind: "none",
+            title: pickFloor
+              ? "Not priced against the bonus effect. Priced stats are at least " + (Math.round(pickFloor.value * 10) / 10).toFixed(1) + "."
+              : "Not priced"
+          };
         } else {
           var pct = Math.round((equippedScore.value / pickScore.value) * 100);
           var estimate = equippedScore.estimate || pickScore.estimate;
@@ -3226,6 +3236,7 @@
         name: slot.name,
         blurb: slot.blurb || "",
         pick: pick,
+        pickFloor: pickFloor,
         alternatives: alternatives,
         equipped: equippedItem,
         covered: covered,
@@ -3249,6 +3260,13 @@
       : '<span class="tag unconfirmed">Unconfirmed</span>';
   }
 
+  function floorMark(scored) {
+    if (!scored || !scored.floor) return "";
+    var n = (Math.round(scored.value * 10) / 10).toFixed(1);
+    var title = "Bonus effect is not priced. The score is at least " + n + ".";
+    return '<span class="pct floor" title="' + esc(title) + '">' + n + "+</span>";
+  }
+
   function raidBisSpan(standing) {
     if (!standing || !standing.text) return "";
     var cls = "pct";
@@ -3268,7 +3286,7 @@
     return '<span class="pcts">' + pctHtml(result) + "</span>";
   }
 
-  function raidRow(item, owned, index, db, pickParts, isPick, result, comparable) {
+  function raidRow(item, owned, index, db, pickParts, isPick, result, comparable, floorHtml) {
     var equipped = isEquipped(item, index);
     return (
       '<div class="row raid' + (isPick ? " pick" : "") + '">' +
@@ -3276,7 +3294,7 @@
       '<div class="name">' + itemLink(item) +
       (equipped ? '<span class="tag">equipped</span>' : "") +
       setTag(item, db) +
-      (isPick ? "" : raidPct(result, comparable)) +
+      (isPick ? (floorHtml ? " " + floorHtml : "") : raidPct(result, comparable)) +
       "</div>" +
       '<div class="where">' + esc(item.where) + confirmTag(item) + "</div>" +
       '<div class="stats">' + statsHtml(item, db, isPick ? null : pickParts) + "</div></div>"
@@ -3419,10 +3437,11 @@
     });
   }
 
-  // Priced raid drops that beat the pre-raid pick for that slot.
+  // Raid drops that beat the pre-raid pick for that slot.
   // A two-hand weapon is compared with the pre-raid main hand and off hand together.
   // Rings and trinkets use the pre-raid pick of the slot the item fills.
   // An item listed on both of a pair is kept once, on the slot where it is the pick when that slot is an upgrade.
+  // A bonus effect that cannot be priced stays off unless the priced stats alone beat that pick.
   // Bosses follow the raid's encounter order. Trash, quests, and other non-boss sources come last.
   function raidUpgrades(raidGuide, prebisGuide, raidItemDb, prebisItemDb, character, owned) {
     var cfg = typeof PrebisScore === "undefined" ? null : PrebisScore.config(prebisGuide);
@@ -3440,10 +3459,11 @@
     var kept = new Map();
 
     function consider(slot, item, isPick) {
-      if (!cfg || !item) return;
+      if (!cfg || !item || typeof PrebisScore.statsScore !== "function") return;
       var record = lookupRecord(item, raidDb);
-      var scored = PrebisScore.score(record, cfg);
+      var scored = PrebisScore.statsScore(record, cfg);
       if (!scored) return;
+      var floor = !!scored.floor;
       var preSlot = preById[slot.id];
       var twoHand = !!(record && record.slot === "Two-Hand" && (slot.id === "main-hand" || slot.id === "off-hand"));
       var baseValue = null;
@@ -3473,9 +3493,13 @@
       var estimate = !!(scored.estimate || baseEstimate || adj.estimate);
       var delta = roundPoint(altRounded - baseRounded);
       var pct = Math.round((effective / baseValue) * 100);
-      var title = "Score " + scored.value.toFixed(1) +
+      var notes = [];
+      if (floor) notes.push("Bonus effect is not priced, so the score is at least " + altRounded.toFixed(1));
+      if (estimate) notes.push("Includes estimates");
+      var title = "Score " + scored.value.toFixed(1) + (floor ? "+" : "") +
         (adj.adjust ? (adj.adjust > 0 ? " + " : " − ") + Math.abs(adj.adjust).toFixed(1) + " set = " + altRounded.toFixed(1) : "") +
-        " vs " + baseValue.toFixed(1) + " for " + baseName + (estimate ? ". Includes estimates." : ".");
+        " vs " + baseValue.toFixed(1) + " for " + baseName +
+        (notes.length ? ". " + notes.join(". ") + "." : ".");
       var source = raidDropSource(item.where, raidGuide);
       var equipped = isEquipped(item, index);
       var manual = isManual(item, ownedMap);
@@ -3495,6 +3519,7 @@
         delta: delta,
         pct: pct,
         estimate: estimate,
+        floor: floor,
         notes: adj.notes,
         title: title,
         equipped: equipped,
@@ -3597,6 +3622,8 @@
 
   function upgradeRow(item, owned, db) {
     var pct = (item.estimate ? "≈" : "") + item.pct + "%";
+    var scoreText = item.score.toFixed(1) + (item.floor ? "+" : "");
+    var floorNote = item.floor ? ' <span class="up-floor">Bonus not priced.</span>' : "";
     var unconfirmed = item.item && item.item.confirmed === false ? '<span class="tag unconfirmed">Unconfirmed</span>' : "";
     return '<li class="up-row" data-status="' + esc(item.status) + '" data-slot="' + esc(item.slotId) + '" data-role="' + esc(item.role) + '">' +
       '<div class="up-check">' + checkbox(item.item, owned) + "</div>" +
@@ -3605,11 +3632,11 @@
       '<span class="state' + (item.role === "pick" ? " raidbis" : "") + '">' + esc(item.roleLabel) + "</span>" +
       upgradeStatusTag(item) + unconfirmed + setTag(item.item, db) + "</p></div>" +
       '<p class="up-delta" title="' + esc(item.title) + '">' +
-      '<span class="up-score"><span class="up-k">Score</span> ' + item.score.toFixed(1) + "</span>" +
+      '<span class="up-score"><span class="up-k">Score</span> ' + scoreText + "</span>" +
       '<span class="up-gain"><span class="up-k">Gain</span> +' + item.delta.toFixed(1) + "</span>" +
       '<span class="up-pct"><span class="up-k">Of pre-raid</span> ' + esc(pct) + "</span></p>" +
       '<p class="up-stats">' + statsHtml(item.item, db, null) + "</p>" +
-      '<p class="up-vs">vs ' + esc(item.baselineName) + (item.notes && item.notes.length ? " " : "") + upgradeNotesHtml(item.notes) + "</p>" +
+      '<p class="up-vs">vs ' + esc(item.baselineName) + (item.notes && item.notes.length ? " " : "") + upgradeNotesHtml(item.notes) + floorNote + "</p>" +
       upgradeWhere(item) + "</li>";
   }
 
@@ -3662,7 +3689,7 @@
     }).join("");
     var empty = board.total ? "" : '<p class="note">No priced raid drop scores above the pre-raid pick.</p>';
     return "<h2>Upgrades</h2>" +
-      '<p class="note">Priced raid drops that score above the pre-raid pick for that slot. A two-hand weapon is compared with the pre-raid main hand and off hand together. Rings and trinkets use the pre-raid pick of the slot they fill. Set bonuses use the same adjustment as the rest of the list. An effect the model cannot price is left off.</p>' +
+      '<p class="note">Raid drops that score above the pre-raid pick for that slot. A two-hand weapon is compared with the pre-raid main hand and off hand together. Rings and trinkets use the pre-raid pick of the slot they fill. Set bonuses use the same adjustment as the rest of the list. A bonus effect that cannot be priced is included only when the priced stats alone beat that pick. The score then shows a +.</p>' +
       tools + summary + filterNote + empty + blocks;
   }
 
@@ -3718,7 +3745,8 @@
       var pickParts = pick ? PrebisStats.parts(lookupRecord(pick, raidDb)) : [];
       var summaryPick = "No raid item known yet";
       var summaryHtml = esc(summaryPick);
-      if (pick) summaryHtml = itemLink(pick);
+      var floorHtml = floorMark(slot.pickFloor);
+      if (pick) summaryHtml = itemLink(pick) + (floorHtml ? " " + floorHtml : "");
       else if (slot.id === "off-hand") summaryHtml = esc("Covered by the staff");
       else if (slot.id === "relic") summaryHtml = esc("No Restoration pick");
       var statusHtml = "";
@@ -3751,7 +3779,7 @@
           worn +
           itemNoteHtml +
           '<div class="row head raid" aria-hidden="true"><span></span><span>Item</span><span>Source</span><span>Stats</span></div>' +
-          (pick ? raidRow(pick, owned, index, raidDb, null, true, null, false) : "") +
+          (pick ? raidRow(pick, owned, index, raidDb, null, true, null, false, floorHtml) : "") +
           (altRows
             ? '<details class="alts"><summary>' + altCountLabel(slot.alternatives.length) + '</summary><div class="alt-body">' + altRows + "</div></details>"
             : "");
@@ -3760,7 +3788,7 @@
           statusHtml +
           (slot.equipped && norm(slot.equipped.item) === norm(pick.item) ? '<span class="tag">Equipped</span>' : "") +
           checkbox(pick, owned) + "</div></div>" +
-          '<p class="pick-name">' + itemLink(pick) + setTag(pick, raidDb) + "</p>" +
+          '<p class="pick-name">' + itemLink(pick) + setTag(pick, raidDb) + (floorHtml ? " " + floorHtml : "") + "</p>" +
           '<p class="where">' + esc(pick.where) + '</p><p class="odds-line">' + confirmTag(pick) + "</p>" +
           '<p class="stats">' + statsHtml(pick, raidDb, null) + "</p>" + worn +
           (altCards
