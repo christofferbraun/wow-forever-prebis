@@ -285,9 +285,13 @@ class TrinketRuleTests(unittest.TestCase):
         self.assertEqual(by_slot["TRINKET_1"]["name"], "Carrot on a Stick")
         self.assertIn("No trinkets were recorded", note)
 
-    def test_a_scoring_failure_keeps_recorded_trinkets_and_updates_other_slots(self):
+    def test_a_scoring_failure_keeps_recorded_gear_and_accepts_an_empty_slot(self):
         old = document([row("TRINKET_1", 1, "Keep"), row("MAIN_HAND", 1, "Old")])
-        new = document([row("TRINKET_1", 2, "New"), row("MAIN_HAND", 3, "New Weapon")])
+        new = document([
+            row("TRINKET_1", 2, "New"),
+            row("MAIN_HAND", 3, "New Weapon"),
+            row("FEET", 9, "New Boots"),
+        ])
 
         def explode(_rows):
             raise RuntimeError("node missing")
@@ -295,7 +299,8 @@ class TrinketRuleTests(unittest.TestCase):
         resolved, note = sync.resolve_document(old, new, explode)
         by_slot = {entry["slot"]: entry for entry in resolved["equipped"]}
         self.assertEqual(by_slot["TRINKET_1"]["name"], "Keep")
-        self.assertEqual(by_slot["MAIN_HAND"]["name"], "New Weapon")
+        self.assertEqual(by_slot["MAIN_HAND"]["name"], "Old")
+        self.assertEqual(by_slot["FEET"]["name"], "New Boots")
         self.assertIn("node missing", note)
 
     def test_names_match_when_the_profile_has_no_item_id(self):
@@ -656,6 +661,197 @@ class BalanceSkipTests(unittest.TestCase):
         resolved, note = sync.resolve_sync(None, new, lambda _rows: (_ for _ in ()).throw(AssertionError("no score")))
         self.assertEqual(resolved["equipped"][0]["name"], "Moonshadow Stave")
         self.assertIn("no gear was recorded yet", note)
+
+
+class NoDowngradeTests(unittest.TestCase):
+    def test_a_fishing_pole_does_not_replace_main_hand_or_clear_off_hand(self):
+        weapon = {"id": 8216, "name": "Enchant Weapon - Insight", "display": "Enchanted: Insight"}
+        off = {"id": 7661, "name": "Enchant Off-Hand - Wisdom", "display": "Enchanted: +6 Intellect and +5 Spirit"}
+        chest = {"id": 1893, "name": "Enchant Chest - Major Intellect", "display": "Enchanted: Intellect +10"}
+        old = document([
+            row("CHEST", 13346, "Robes of the Exalted", chest),
+            row("MAIN_HAND", 13360, "Gift of the Elven Magi", weapon),
+            row("OFF_HAND", 15805, "Penelope's Rose", off),
+        ])
+        pole = row("MAIN_HAND", 6256, "Fishing Pole")
+        pole["_subclass"] = "Fishing Pole"
+        pole["_inventory"] = "TWOHWEAPON"
+        pole["enchant"] = {"id": 265, "name": "Flesh Eating Worm", "display": "Enchanted: Flesh Eating Worm"}
+        new = document([
+            row("CHEST", 999, "Better Robe", chest),
+            pole,
+        ])
+
+        def explode(_rows):
+            table = {
+                ("id", 13346): (40.0, False),
+                ("id", 999): (80.0, False),
+            }
+            return table
+
+        resolved, note = sync.resolve_document(old, new, explode)
+        by_slot = {entry["slot"]: entry for entry in resolved["equipped"]}
+        self.assertEqual(by_slot["MAIN_HAND"]["item_id"], 13360)
+        self.assertEqual(by_slot["MAIN_HAND"]["enchant"], weapon)
+        self.assertEqual(by_slot["OFF_HAND"]["name"], "Penelope's Rose")
+        self.assertEqual(by_slot["OFF_HAND"]["enchant"], off)
+        self.assertEqual(by_slot["CHEST"]["name"], "Better Robe")
+        self.assertNotIn("Fishing Pole", {entry["name"] for entry in resolved["equipped"]})
+        self.assertNotIn("_subclass", by_slot["CHEST"])
+        self.assertIn("fishing pole", note.lower())
+
+    def test_a_lower_score_in_armor_jewelry_rings_trinkets_and_weapons_keeps_the_recorded_gear(self):
+        old = document([
+            row("HEAD", 1, "Good Hat"),
+            row("NECK", 2, "Good Neck"),
+            row("FINGER_1", 3, "Good Ring"),
+            row("FINGER_2", 4, "Second Ring"),
+            row("TRINKET_1", 5, "Good Trinket"),
+            row("TRINKET_2", 6, "Second Trinket"),
+            row("MAIN_HAND", 7, "Good Mace"),
+            row("OFF_HAND", 8, "Good Tome"),
+        ])
+        new = document([
+            row("HEAD", 11, "Weak Hat"),
+            row("NECK", 12, "Travel Necklace"),
+            row("FINGER_1", 3, "Good Ring"),
+            row("FINGER_2", 14, "Carrot Ring"),
+            row("TRINKET_1", 15, "Desert Rose"),
+            row("TRINKET_2", 16, "Carrot on a Stick"),
+            row("MAIN_HAND", 17, "Weak Staff"),
+        ])
+        new["equipped"][6]["two_hand"] = True
+        table = {
+            ("id", 1): (40.0, False),
+            ("id", 11): (10.0, False),
+            ("id", 2): (30.0, False),
+            ("id", 12): (None, False),
+            ("id", 3): (20.0, False),
+            ("id", 4): (20.0, False),
+            ("id", 14): (None, False),
+            ("id", 5): (30.0, False),
+            ("id", 6): (30.0, False),
+            ("id", 15): (1.0, False),
+            ("id", 16): (1.0, False),
+            ("id", 7): (50.0, False),
+            ("id", 8): (40.0, False),
+            ("id", 17): (60.0, False),
+        }
+        resolved, note = sync.resolve_document(old, new, scores_for(table))
+        by_slot = {entry["slot"]: entry for entry in resolved["equipped"]}
+        self.assertEqual(by_slot["HEAD"]["name"], "Good Hat")
+        self.assertEqual(by_slot["NECK"]["name"], "Good Neck")
+        self.assertEqual(by_slot["FINGER_1"]["name"], "Good Ring")
+        self.assertEqual(by_slot["FINGER_2"]["name"], "Second Ring")
+        self.assertEqual(by_slot["TRINKET_1"]["name"], "Good Trinket")
+        self.assertEqual(by_slot["TRINKET_2"]["name"], "Second Trinket")
+        self.assertEqual(by_slot["MAIN_HAND"]["name"], "Good Mace")
+        self.assertEqual(by_slot["OFF_HAND"]["name"], "Good Tome")
+        self.assertIn("scores lower", note)
+
+    def test_a_real_upgrade_in_any_slot_is_recorded(self):
+        old = document([
+            row("CHEST", 1, "Old Robe"),
+            row("FINGER_1", 2, "Old Ring"),
+            row("FINGER_2", 3, "Old Band"),
+            row("MAIN_HAND", 4, "Old Mace"),
+            row("OFF_HAND", 5, "Old Tome"),
+        ])
+        staff = row("MAIN_HAND", 8, "Strong Staff", {"id": 1, "name": "Enchant Weapon - Healing Power", "display": "Enchanted: Healing +40"})
+        staff["two_hand"] = True
+        new = document([
+            row("CHEST", 6, "New Robe"),
+            row("FINGER_1", 9, "Better Ring"),
+            row("FINGER_2", 10, "Better Band"),
+            staff,
+        ])
+        table = {
+            ("id", 1): (20.0, False),
+            ("id", 6): (50.0, False),
+            ("id", 2): (10.0, False),
+            ("id", 3): (10.0, False),
+            ("id", 9): (30.0, False),
+            ("id", 10): (30.0, False),
+            ("id", 4): (40.0, False),
+            ("id", 5): (20.0, False),
+            ("id", 8): (90.0, False),
+        }
+        resolved, note = sync.resolve_document(old, new, scores_for(table))
+        by_slot = {entry["slot"]: entry for entry in resolved["equipped"]}
+        self.assertEqual(by_slot["CHEST"]["name"], "New Robe")
+        self.assertEqual(by_slot["FINGER_1"]["name"], "Better Ring")
+        self.assertEqual(by_slot["FINGER_2"]["name"], "Better Band")
+        self.assertEqual(by_slot["MAIN_HAND"]["name"], "Strong Staff")
+        self.assertEqual(by_slot["MAIN_HAND"]["enchant"]["name"], "Enchant Weapon - Healing Power")
+        self.assertNotIn("OFF_HAND", by_slot)
+        self.assertIn("Recording equipped", note)
+
+    def test_the_same_item_takes_a_new_enchant_and_does_not_drop_a_recorded_one(self):
+        old_enchant = {"id": 1893, "name": "Enchant Chest - Major Intellect", "display": "Enchanted: Intellect +10"}
+        new_enchant = {"id": 1891, "name": "Enchant Chest - Major Health", "display": "Enchanted: Health +100"}
+        weapon = {"id": 8216, "name": "Enchant Weapon - Insight", "display": "Enchanted: Insight"}
+        old = document([
+            row("CHEST", 13346, "Robes of the Exalted", old_enchant),
+            row("MAIN_HAND", 13360, "Gift of the Elven Magi", weapon),
+        ])
+        new = document([
+            row("CHEST", 13346, "Robes of the Exalted", new_enchant),
+            row("MAIN_HAND", 13360, "Gift of the Elven Magi"),
+        ])
+
+        def explode(_rows):
+            raise AssertionError("the same items do not need a score")
+
+        resolved, _note = sync.resolve_document(old, new, explode)
+        by_slot = {entry["slot"]: entry for entry in resolved["equipped"]}
+        self.assertEqual(by_slot["CHEST"]["enchant"], new_enchant)
+        self.assertEqual(by_slot["MAIN_HAND"]["enchant"], weapon)
+
+    def test_a_downgrade_pair_still_takes_a_new_enchant_on_the_unchanged_item(self):
+        old_enchant = {"id": 1, "name": "Enchant Ring - Healing Power", "display": "Enchanted: Healing +20"}
+        new_enchant = {"id": 2, "name": "Enchant Ring - Spell Power", "display": "Enchanted: Spell Power +12"}
+        old = document([
+            row("FINGER_1", 3, "Good Ring", old_enchant),
+            row("FINGER_2", 4, "Second Ring"),
+            row("TRINKET_1", 5, "Mindtap", old_enchant),
+            row("TRINKET_2", 6, "Blue Dragon"),
+        ])
+        new = document([
+            row("FINGER_1", 3, "Good Ring", new_enchant),
+            row("FINGER_2", 14, "Carrot Ring"),
+            row("TRINKET_2", 5, "Mindtap"),
+            row("TRINKET_1", 6, "Blue Dragon"),
+        ])
+        table = {
+            ("id", 3): (20.0, False),
+            ("id", 4): (20.0, False),
+            ("id", 14): (None, False),
+            ("id", 5): (30.0, False),
+            ("id", 6): (30.0, False),
+        }
+        resolved, _note = sync.resolve_document(old, new, scores_for(table))
+        by_slot = {entry["slot"]: entry for entry in resolved["equipped"]}
+        self.assertEqual(by_slot["FINGER_1"]["name"], "Good Ring")
+        self.assertEqual(by_slot["FINGER_1"]["enchant"], new_enchant)
+        self.assertEqual(by_slot["FINGER_2"]["name"], "Second Ring")
+        self.assertEqual(by_slot["TRINKET_1"]["name"], "Blue Dragon")
+        self.assertEqual(by_slot["TRINKET_2"]["name"], "Mindtap")
+        self.assertEqual(by_slot["TRINKET_2"]["enchant"], old_enchant)
+
+    def test_a_named_fishing_pole_without_the_classic_id_is_still_ignored(self):
+        old = document([row("MAIN_HAND", 13360, "Gift of the Elven Magi"), row("OFF_HAND", 15805, "Penelope's Rose")])
+        pole = row("MAIN_HAND", 999001, "Arcanite Fishing Pole")
+        pole["item_subclass"] = "Fishing Poles"
+        new = document([pole])
+
+        def explode(_rows):
+            raise AssertionError("a fishing pole is not scored")
+
+        resolved, note = sync.resolve_document(old, new, explode)
+        by_slot = {entry["slot"]: entry for entry in resolved["equipped"]}
+        self.assertEqual(by_slot["MAIN_HAND"]["name"], "Gift of the Elven Magi")
+        self.assertEqual(by_slot["OFF_HAND"]["name"], "Penelope's Rose")
+        self.assertIn("fishing pole", note.lower())
 
 
 if __name__ == "__main__":
