@@ -3320,11 +3320,110 @@
     return total + " " + noun + " · " + needed + " still needed";
   }
 
+  // Encounter order inside each raid. A name that is not listed sorts after these
+  // bosses and before trash, quests, and other non-boss sources.
+  var ENCOUNTER_ORDER = {
+    "barrow-deeps": [
+      "Chillhowl",
+      "Elder Tangleclaw",
+      "Khalith the Dreadspinner",
+      "Amethrax",
+      "Well of Sorrow",
+      "Del'lynar Songwood",
+      "Ravus and Darlissa",
+      "Sonya Darkhallow",
+      "Umbrinoth"
+    ],
+    "hyjal-summit": [
+      "Bandalar",
+      "Old Gloomlurker",
+      "Gharalis the Abyssal",
+      "Kathris the Haunted",
+      "Anara Chillwind",
+      "Elder Minderel",
+      "Tracker Stillwind",
+      "Ancient of Decay",
+      "Time-Lost Battalion",
+      "Sylvestris Dusksong",
+      "Council of Thorns",
+      "Nythus the Dreambound",
+      "The Wild King"
+    ],
+    "onyxias-lair": [
+      "Onyxia"
+    ]
+  };
+
+  // Another name for the same encounter step.
+  var ENCOUNTER_ALIASES = {
+    "barrow-deeps": {
+      "broodweaver arrax": "khalith the dreadspinner"
+    }
+  };
+
+  function bossMatchKey(name) {
+    return String(name || "")
+      .toLowerCase()
+      .replace(/['’`]/g, "")
+      .replace(/&/g, " and ")
+      .replace(/[^a-z0-9]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function encounterRank(raidId, bossName) {
+    var table = ENCOUNTER_ORDER[raidId] || [];
+    var key = bossMatchKey(bossName);
+    var aliases = ENCOUNTER_ALIASES[raidId] || {};
+    if (aliases[key]) key = aliases[key];
+    var fuzzy = -1;
+    var fuzzyLen = 0;
+    var i;
+    for (i = 0; i < table.length; i += 1) {
+      var known = bossMatchKey(table[i]);
+      if (!known) continue;
+      if (key === known) return i;
+      // "Council of Thorns (Lady Starsong)" still contains the encounter name.
+      if (known.length >= 4 && key.indexOf(known) !== -1 && known.length > fuzzyLen) {
+        fuzzy = i;
+        fuzzyLen = known.length;
+      }
+    }
+    return fuzzy;
+  }
+
+  // Known bosses, then any other boss name, then trash, quests, and other non-boss sources.
+  function bossSortTuple(raidId, boss) {
+    var kind = boss && boss.kind;
+    var name = boss && boss.name || "";
+    if (kind === "boss") {
+      var rank = encounterRank(raidId, name);
+      if (rank >= 0) return [0, rank, bossMatchKey(name)];
+      return [1, 0, bossMatchKey(name)];
+    }
+    if (kind === "trash") return [2, 0, bossMatchKey(name)];
+    if (kind === "quest") return [3, 0, bossMatchKey(name)];
+    return [4, 0, bossMatchKey(name)];
+  }
+
+  function orderBosses(raidId, bosses) {
+    return (bosses || []).slice().sort(function (a, b) {
+      var left = bossSortTuple(raidId, a);
+      var right = bossSortTuple(raidId, b);
+      var i;
+      for (i = 0; i < left.length; i += 1) {
+        if (left[i] < right[i]) return -1;
+        if (left[i] > right[i]) return 1;
+      }
+      return 0;
+    });
+  }
+
   // Priced raid drops that beat the pre-raid pick for that slot.
   // A two-hand weapon is compared with the pre-raid main hand and off hand together.
   // Rings and trinkets use the pre-raid pick of the slot the item fills.
   // An item listed on both of a pair is kept once, on the slot where it is the pick when that slot is an upgrade.
-  // Boss order is first appearance in raidbis.json. The file does not record a separate encounter order.
+  // Bosses follow the raid's encounter order. Trash, quests, and other non-boss sources come last.
   function raidUpgrades(raidGuide, prebisGuide, raidItemDb, prebisItemDb, character, owned) {
     var cfg = typeof PrebisScore === "undefined" ? null : PrebisScore.config(prebisGuide);
     var raidDb = indexItems(raidItemDb);
@@ -3413,7 +3512,6 @@
       (slot.alternatives || []).forEach(function (item) { consider(slot, item, false); });
     });
 
-    var kindRank = { boss: 0, trash: 1, quest: 2, unknown: 3 };
     var byRaid = new Map();
     raidCatalog(raidGuide).forEach(function (raid, order) {
       byRaid.set(raid.id, { id: raid.id, name: raid.name, order: order, bosses: new Map(), seen: 0 });
@@ -3450,9 +3548,7 @@
     var raids = Array.from(byRaid.values()).sort(function (a, b) { return a.order - b.order || a.name.localeCompare(b.name); });
     var all = [];
     raids.forEach(function (raid) {
-      raid.bosses = Array.from(raid.bosses.values()).sort(function (a, b) {
-        return (kindRank[a.kind] || 0) - (kindRank[b.kind] || 0) || a.seen - b.seen || a.name.localeCompare(b.name);
-      });
+      raid.bosses = orderBosses(raid.id, Array.from(raid.bosses.values()));
       raid.items = [];
       raid.bosses.forEach(function (boss) {
         boss.items.sort(function (a, b) {
@@ -4125,6 +4221,7 @@
       upgrades: raidUpgrades,
       upgradeMarkup: raidUpgradeMarkup,
       dropSource: raidDropSource,
+      orderBosses: orderBosses,
       navIds: RAID_NAV.map(function (item) { return item[0]; }),
       storageKey: RAID_STORAGE_KEY,
       prebisStorageKey: STORAGE_KEY

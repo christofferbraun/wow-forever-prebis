@@ -96,13 +96,13 @@ test("priced raid drops that beat the pre-raid slot are grouped by raid and boss
   assert.equal(onyxia.empty, true);
   assert.equal(several.total, 2);
   assert.deepEqual(plain(hyjal.bosses.map((boss) => boss.name)), [
+    "Bandalar",
+    "Old Gloomlurker",
+    "Gharalis the Abyssal",
     "Anara Chillwind",
     "Elder Minderel",
-    "Old Gloomlurker",
-    "Sylvestris Dusksong",
-    "Gharalis the Abyssal",
     "Time-Lost Battalion",
-    "Bandalar"
+    "Sylvestris Dusksong"
   ]);
   assert.deepEqual(
     plain(hyjal.bosses.find((boss) => boss.name === "Elder Minderel").items.map((item) => item.item.item)),
@@ -364,6 +364,14 @@ test("synthetic drops cover trash, quest, several raids, two-hand, rings, and un
   assert.equal(trash.source.boss, "Trash");
   assert.equal(trash.source.kind, "trash");
   assert.equal(raidByName(board, "Barrow Deeps").bosses.map((boss) => boss.name).join("|"), "Elder Tangleclaw|Trash");
+  assert.equal(
+    raidByName(board, "Hyjal Summit").bosses.map((boss) => boss.name).join("|"),
+    "Bandalar|Anara Chillwind|Sylvestris Dusksong"
+  );
+  assert.equal(
+    raidByName(board, "Onyxia's Lair").bosses.map((boss) => boss.name).join("|"),
+    "Onyxia|Head of Onyxia quest"
+  );
 
   const tier = byName(board, "Lone Tier");
   assert.equal(tier.delta, 30);
@@ -416,4 +424,74 @@ test("synthetic drops cover trash, quest, several raids, two-hand, rings, and un
   assert.match(markup, /href="https:\/\/www\.wowhead\.com\/forever\/item=16"/);
   assert.doesNotMatch(markup, /Mystery Robe/);
   assert.doesNotMatch(markup, /Weak Staff/);
+});
+
+test("raid bosses follow encounter order, with trash and quests after them", () => {
+  function bosses(names, kind) {
+    return names.map((name) => ({ name, kind: kind || "boss" }));
+  }
+  const barrow = raid.orderBosses("barrow-deeps", [
+    ...bosses(["Umbrinoth", "Sonya Darkhallow", "Ravus & Darlissa", "Del’lynar Songwood", "Well of Sorrow"]),
+    ...bosses(["Amethrax", "Broodweaver Arrax", "Khalith the Dreadspinner (and Broodweaver Arrax)", "Elder Tangleclaw", "Chillhowl"]),
+    { name: "A Hidden Warden", kind: "boss" },
+    { name: "Trash", kind: "trash" },
+    { name: "Moss Quest", kind: "quest" },
+    { name: "Boss not yet known", kind: "unknown" }
+  ]);
+  assert.deepEqual(barrow.map((boss) => boss.name), [
+    "Chillhowl",
+    "Elder Tangleclaw",
+    "Broodweaver Arrax",
+    "Khalith the Dreadspinner (and Broodweaver Arrax)",
+    "Amethrax",
+    "Well of Sorrow",
+    "Del’lynar Songwood",
+    "Ravus & Darlissa",
+    "Sonya Darkhallow",
+    "Umbrinoth",
+    "A Hidden Warden",
+    "Trash",
+    "Moss Quest",
+    "Boss not yet known"
+  ]);
+
+  const hyjal = raid.orderBosses("hyjal-summit", bosses([
+    "The Wild King",
+    "Nythus the Dreambound",
+    "Council of Thorns (Lady Starsong)",
+    "Sylvestris Dusksong",
+    "Time-Lost Battalion",
+    "Ancient of Decay",
+    "Tracker Stillwind",
+    "Elder Minderel",
+    "Anara Chillwind",
+    "Kathris the Haunted",
+    "Gharalis the Abyssal",
+    "Old Gloomlurker",
+    "Bandalar"
+  ]).concat([{ name: "Trash", kind: "trash" }, { name: "Unlisted Guardian", kind: "boss" }]));
+  assert.deepEqual(hyjal.map((boss) => boss.name), [
+    "Bandalar",
+    "Old Gloomlurker",
+    "Gharalis the Abyssal",
+    "Kathris the Haunted",
+    "Anara Chillwind",
+    "Elder Minderel",
+    "Tracker Stillwind",
+    "Ancient of Decay",
+    "Time-Lost Battalion",
+    "Sylvestris Dusksong",
+    "Council of Thorns (Lady Starsong)",
+    "Nythus the Dreambound",
+    "The Wild King",
+    "Unlisted Guardian",
+    "Trash"
+  ]);
+
+  const onyxia = raid.orderBosses("onyxias-lair", [
+    { name: "Head of Onyxia quest", kind: "quest" },
+    { name: "Onyxia.", kind: "boss" },
+    { name: "Someone Else", kind: "boss" }
+  ]);
+  assert.deepEqual(onyxia.map((boss) => boss.name), ["Onyxia.", "Someone Else", "Head of Onyxia quest"]);
 });

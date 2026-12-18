@@ -109,8 +109,8 @@
     },
     {
       "slot": "LEGS",
-      "item_id": 226787,
-      "name": "Feralheart Pants",
+      "item_id": 16694,
+      "name": "Devout Skirt",
       "quality": "RARE",
       "enchant": null
     },
@@ -155,10 +155,25 @@
     },
     {
       "slot": "MAIN_HAND",
-      "item_id": 6256,
-      "name": "Fishing Pole",
-      "quality": "COMMON",
-      "enchant": null
+      "item_id": 13360,
+      "name": "Gift of the Elven Magi",
+      "quality": "RARE",
+      "enchant": {
+        "id": 8216,
+        "name": "Enchant Weapon - Insight",
+        "display": "Enchanted: Insight"
+      }
+    },
+    {
+      "slot": "OFF_HAND",
+      "item_id": 15805,
+      "name": "Penelope's Rose",
+      "quality": "RARE",
+      "enchant": {
+        "id": 7661,
+        "name": "Enchant Off-Hand - Wisdom",
+        "display": "Enchanted: +6 Intellect and +5 Spirit"
+      }
     },
     {
       "slot": "RANGED",

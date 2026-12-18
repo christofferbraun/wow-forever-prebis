@@ -10,14 +10,16 @@ count, including which spec is marked active. A write still stores the latest
 level and spec info.
 
 While the active spec's talent tree with the most points is Balance, the
-recorded gear and enchants stay as they are. The trinket rule applies on
-Restoration syncs: the two slots can swap, so they are scored together with
-assets/score.js, data/prebis.json, and data/items.json. When the equipped pair
-scores lower than the pair already recorded, or the site cannot show that the
-new pair is as good, the recorded trinkets stay. An unlisted trinket shown as
-??% may be replaced by a trinket that is on the pre-BiS trinket list and has a
-numeric score. A scored or listed recorded trinket is not replaced by a worse
-or unscorable one. Every other slot, including enchants, follows the profile.
+recorded gear and enchants stay as they are. On a Restoration sync every slot
+is scored with assets/score.js, data/prebis.json, and data/items.json. A
+lower score does not overwrite the recorded item, and an unpriced or utility
+item does not replace a scored one. The same item keeps a recorded enchant
+unless a different enchant was detected. Fishing poles are ignored, so a pole
+cannot replace the main hand or clear the off hand. Weapon setups are compared
+as a whole: a two-hand score against the recorded main hand plus off hand.
+Rings and trinkets are compared as pairs. An unlisted trinket shown as ??% may
+still be replaced by a trinket that is on the pre-BiS trinket list and has a
+numeric score. A strictly higher score is recorded.
 
 Enchant data is the equipment payload's enchantments array: display_string,
 enchantment_id, and source_item.name. That is the field the guild tracker
@@ -30,6 +32,7 @@ import base64
 import copy
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -75,6 +78,26 @@ SLOT_ORDER = [
 ]
 
 TRINKET_SLOTS = ("TRINKET_1", "TRINKET_2")
+RING_SLOTS = ("FINGER_1", "FINGER_2")
+WEAPON_SLOTS = ("MAIN_HAND", "OFF_HAND")
+# Classic and later poles. A name or subclass of "Fishing Pole" is enough on its own.
+FISHING_POLE_IDS = {
+    6256,
+    6365,
+    6366,
+    6367,
+    12225,
+    19022,
+    19970,
+    25978,
+    44050,
+    45120,
+    45858,
+    45991,
+    45992,
+    52678,
+}
+FISHING_POLE_RE = re.compile(r"fishing\s*poles?", re.IGNORECASE)
 
 # Asks assets/score.js, the same function the page uses. A null value is the
 # page's ??%: no items.json row, an effect the model cannot price, or a total
@@ -224,15 +247,22 @@ def equipped_from(payload: dict) -> list[dict]:
         slot = (entry.get("slot") or {}).get("type")
         item = entry.get("item") or {}
         quality = (entry.get("quality") or {}).get("type")
-        rows.append(
-            {
-                "slot": slot,
-                "item_id": item.get("id"),
-                "name": entry.get("name"),
-                "quality": quality,
-                "enchant": enchant_from(entry),
-            }
-        )
+        subclass = entry.get("item_subclass") if isinstance(entry.get("item_subclass"), dict) else {}
+        inventory = entry.get("inventory_type") if isinstance(entry.get("inventory_type"), dict) else {}
+        row = {
+            "slot": slot,
+            "item_id": item.get("id"),
+            "name": entry.get("name"),
+            "quality": quality,
+            "enchant": enchant_from(entry),
+        }
+        subclass_name = _text(subclass.get("name"))
+        if subclass_name:
+            row["_subclass"] = subclass_name
+        inventory_type = _text(inventory.get("type")) or _text(inventory.get("name"))
+        if inventory_type:
+            row["_inventory"] = inventory_type
+        rows.append(row)
     rows.sort(key=lambda row: (order.get(row["slot"], len(order)), str(row["slot"])))
     return rows
 
@@ -357,20 +387,20 @@ def keep_recorded_gear(existing: dict | None, document: dict) -> tuple[dict, str
             if isinstance(entry, dict):
                 recorded.append(copy.deepcopy(entry))
     if not recorded:
-        return document, (
+        return _public_document(_without_fishing(document)), (
             "Balance is the active spec, and no gear was recorded yet, "
             "so the equipped list is recorded."
         )
     updated = dict(document)
     updated["equipped"] = _sort_equipped(recorded)
-    return updated, (
+    return _public_document(updated), (
         "Balance is the active spec, so recorded gear and enchants stay. "
-        "Level and spec info can still update. The trinket rule applies when Restoration is active."
+        "Level and spec info can still update. Gear is compared when Restoration is active."
     )
 
 
 def resolve_sync(existing: dict | None, document: dict, score_entries) -> tuple[dict, str]:
-    """Balance keeps recorded gear. Otherwise the trinket rule runs."""
+    """Balance keeps recorded gear. Otherwise every slot is protected from a downgrade."""
     if balance_active(document.get("specs")):
         return keep_recorded_gear(existing, document)
     return resolve_document(existing, document, score_entries)
@@ -437,8 +467,12 @@ def _same_trinkets(old: list[dict], new: list[dict]) -> bool:
     return Counter(trinket_key(entry) for entry in old) == Counter(trinket_key(entry) for entry in new)
 
 
-def listed_trinket_keys(guide: dict | None = None) -> set[tuple]:
-    """Item keys on the pre-BiS trinket lists: each pick and alternative.
+def listed_item_keys(
+    slot_ids: tuple[str, ...],
+    groups: tuple[str, ...],
+    guide: dict | None = None,
+) -> set[tuple]:
+    """Item keys on the named pre-BiS lists: each pick and alternative.
 
     A key is the same identity trinket_key uses. Both the id and the name are
     stored so a profile row matches whether or not it has an item id.
@@ -449,7 +483,7 @@ def listed_trinket_keys(guide: dict | None = None) -> set[tuple]:
     for slot in guide.get("slots") or []:
         if not isinstance(slot, dict):
             continue
-        if slot.get("id") not in ("trinket-1", "trinket-2") and slot.get("group") != "trinkets":
+        if slot.get("id") not in slot_ids and slot.get("group") not in groups:
             continue
         rows = []
         pick = slot.get("pick")
@@ -466,6 +500,16 @@ def listed_trinket_keys(guide: dict | None = None) -> set[tuple]:
             if isinstance(name, str) and name.strip():
                 keys.add(("name", " ".join(name.split()).casefold()))
     return keys
+
+
+def listed_trinket_keys(guide: dict | None = None) -> set[tuple]:
+    """Item keys on the pre-BiS trinket lists."""
+    return listed_item_keys(("trinket-1", "trinket-2"), ("trinkets",), guide)
+
+
+def listed_ring_keys(guide: dict | None = None) -> set[tuple]:
+    """Item keys on the pre-BiS ring lists."""
+    return listed_item_keys(("ring-1", "ring-2"), ("rings",), guide)
 
 
 def _pair_verdict(
@@ -498,7 +542,10 @@ def _pair_verdict(
     def value(key: tuple | None) -> float | None:
         if key is None:
             return 0.0
-        return scores[key][0]
+        scored = scores.get(key) if scores else None
+        if not scored:
+            return None
+        return scored[0]
 
     if _unlisted_upgrade(old_left, new_left, value, listed):
         return "listed-replace"
@@ -634,29 +681,418 @@ def score_with_node(
     return scored
 
 
-def resolve_document(existing: dict | None, document: dict, score_entries) -> tuple[dict, str]:
-    """Apply the trinket rule. score_entries(rows) -> key to (value, estimate).
+_ITEM_CACHE: tuple[dict, dict] | None = None
 
-    value None is unscorable. A raised exception keeps the recorded trinkets.
+
+def _item_tables() -> tuple[dict, dict]:
+    """items.json by id and by normalized name. Used to tell a two-hand weapon from a one-hand."""
+    global _ITEM_CACHE
+    if _ITEM_CACHE is None:
+        items = json.loads((ROOT / "data" / "items.json").read_text(encoding="utf-8"))
+        by_id: dict = {}
+        by_name: dict = {}
+        for key, record in items.items():
+            if not isinstance(record, dict):
+                continue
+            by_id[str(key)] = record
+            name = " ".join(str(record.get("name") or "").split()).casefold()
+            if name:
+                by_name[name] = record
+        _ITEM_CACHE = (by_id, by_name)
+    return _ITEM_CACHE
+
+
+def _item_record(entry: dict) -> dict | None:
+    by_id, by_name = _item_tables()
+    item_id = entry.get("item_id")
+    if isinstance(item_id, int) and not isinstance(item_id, bool) and str(item_id) in by_id:
+        return by_id[str(item_id)]
+    name = " ".join(str(entry.get("name") or "").split()).casefold()
+    return by_name.get(name)
+
+
+def _subclass_text(entry: dict) -> str:
+    for field in ("_subclass", "subclass", "item_subclass"):
+        value = entry.get(field)
+        if isinstance(value, dict):
+            value = value.get("name")
+        if isinstance(value, str) and value.strip():
+            return value
+    return ""
+
+
+def is_fishing_pole(entry: dict) -> bool:
+    """True for a fishing pole by subclass, name, or known item id.
+
+    A pole is a two-hand weapon in the client. It is never a Restoration weapon.
     """
-    old = trinket_entries(existing)
-    new = trinket_entries(document)
+    if not isinstance(entry, dict):
+        return False
+    if FISHING_POLE_RE.search(str(entry.get("name") or "")):
+        return True
+    if FISHING_POLE_RE.search(_subclass_text(entry)):
+        return True
+    item_id = entry.get("item_id")
+    if isinstance(item_id, int) and not isinstance(item_id, bool) and item_id in FISHING_POLE_IDS:
+        return True
+    record = _item_record(entry)
+    if not record:
+        return False
+    blob = " ".join(
+        str(record.get(field) or "")
+        for field in ("name", "slot", "subclass", "item_subclass")
+    )
+    return bool(FISHING_POLE_RE.search(blob))
+
+
+def is_two_hand(entry: dict) -> bool:
+    """True when the row is a two-hand weapon. A fishing pole counts, and is also filtered out."""
+    if not isinstance(entry, dict):
+        return False
+    if entry.get("two_hand") is True or entry.get("_two_hand") is True:
+        return True
+    inventory = str(entry.get("_inventory") or entry.get("inventory_type") or "")
+    if inventory.upper() in {"TWOHWEAPON", "TWO_HAND", "TWOHAND"} or inventory.casefold() == "two-hand":
+        return True
+    if is_fishing_pole(entry):
+        return True
+    record = _item_record(entry)
+    return bool(record and record.get("slot") == "Two-Hand")
+
+
+def _equipped_rows(document: dict | None) -> list[dict]:
+    if not document:
+        return []
+    return [entry for entry in document.get("equipped") or [] if isinstance(entry, dict)]
+
+
+def _rows_in(document: dict | None, slots: tuple[str, ...]) -> list[dict]:
+    return [entry for entry in _equipped_rows(document) if entry.get("slot") in slots]
+
+
+def weapon_entries(document: dict | None) -> list[dict]:
+    """Main hand and off hand, with fishing poles removed."""
+    return [entry for entry in _rows_in(document, WEAPON_SLOTS) if not is_fishing_pole(entry)]
+
+
+def _has_fishing_pole(document: dict | None) -> bool:
+    return any(is_fishing_pole(entry) for entry in _equipped_rows(document))
+
+
+def _without_fishing(document: dict) -> dict:
+    equipped = [
+        copy.deepcopy(entry)
+        for entry in _equipped_rows(document)
+        if not (entry.get("slot") in WEAPON_SLOTS and is_fishing_pole(entry))
+    ]
+    updated = dict(document)
+    updated["equipped"] = _sort_equipped(equipped)
+    return updated
+
+
+def _public_row(entry: dict) -> dict:
+    return {
+        "slot": entry.get("slot"),
+        "item_id": entry.get("item_id"),
+        "name": entry.get("name"),
+        "quality": entry.get("quality"),
+        "enchant": copy.deepcopy(entry.get("enchant")),
+    }
+
+
+def _public_document(document: dict) -> dict:
+    updated = dict(document)
+    updated["equipped"] = _sort_equipped([_public_row(entry) for entry in _equipped_rows(document)])
+    return updated
+
+
+def _same_item(old: dict, new: dict) -> bool:
+    return trinket_key(old) == trinket_key(new)
+
+
+def _same_items(old: list[dict], new: list[dict]) -> bool:
+    return Counter(trinket_key(entry) for entry in old) == Counter(trinket_key(entry) for entry in new)
+
+
+def _slot_key_map(rows: list[dict]) -> dict:
+    return {entry.get("slot"): trinket_key(entry) for entry in rows}
+
+
+def _merge_enchant(old: dict, new: dict) -> dict:
+    """Same item: take a detected enchant, and never clear an enchant that is still recorded."""
+    updated = copy.deepcopy(new)
+    if not new.get("enchant"):
+        updated["enchant"] = copy.deepcopy(old.get("enchant"))
+    return updated
+
+
+def _merge_same_slots(old_rows: list[dict], new_rows: list[dict]) -> list[dict]:
+    old_by = {entry.get("slot"): entry for entry in old_rows}
+    merged = []
+    for entry in new_rows:
+        previous = old_by.get(entry.get("slot"))
+        if previous and _same_item(previous, entry):
+            merged.append(_merge_enchant(previous, entry))
+        else:
+            merged.append(copy.deepcopy(entry))
+    return merged
+
+
+def _merge_by_item(old_rows: list[dict], new_rows: list[dict]) -> list[dict]:
+    """Same items, possibly swapped: keep a recorded enchant the profile did not replace."""
+    pools: dict[tuple, list[dict]] = {}
+    for entry in old_rows:
+        pools.setdefault(trinket_key(entry), []).append(entry)
+    merged = []
+    for entry in new_rows:
+        bucket = pools.get(trinket_key(entry)) or []
+        previous = bucket.pop(0) if bucket else None
+        merged.append(_merge_enchant(previous, entry) if previous else copy.deepcopy(entry))
+    return merged
+
+
+def _keep_with_enchants(old_rows: list[dict], new_rows: list[dict]) -> list[dict]:
+    """Keep the recorded items, and still take a new enchant on an item that did not change."""
+    incoming = {entry.get("slot"): entry for entry in new_rows}
+    kept = []
+    for entry in old_rows:
+        new = incoming.get(entry.get("slot"))
+        if new and _same_item(entry, new):
+            kept.append(_merge_enchant(entry, new))
+        else:
+            kept.append(copy.deepcopy(entry))
+    return kept
+
+
+def _score_value(scores: dict | None, entry: dict) -> float | None:
+    if not scores:
+        return None
+    scored = scores.get(trinket_key(entry))
+    if not scored:
+        return None
+    return scored[0]
+
+
+def _setup_value(rows: list[dict], scores: dict | None) -> float | None:
+    """Combined weapon score, or None when a worn piece cannot be priced.
+
+    A two-hand weapon is the whole setup. Empty hands are absent and add nothing.
+    """
+    if not rows:
+        return 0.0
+    considered = [entry for entry in rows if is_two_hand(entry)] or rows
+    total = 0.0
+    for entry in considered:
+        value = _score_value(scores, entry)
+        if value is None:
+            return None
+        total += value
+    return total
+
+
+def _single_slots(existing: dict | None, incoming: dict) -> list[str]:
+    skip = set(TRINKET_SLOTS) | set(RING_SLOTS) | set(WEAPON_SLOTS)
+    found: list[str] = []
+    seen: set[str] = set()
+    for document in (existing, incoming):
+        for entry in _equipped_rows(document):
+            slot = entry.get("slot")
+            if not isinstance(slot, str) or slot in skip or slot in seen:
+                continue
+            seen.add(slot)
+            found.append(slot)
+    order = {slot: index for index, slot in enumerate(SLOT_ORDER)}
+    found.sort(key=lambda slot: (order.get(slot, len(order)), slot))
+    return found
+
+
+def _slot_row(document: dict | None, slot: str) -> dict | None:
+    for entry in _equipped_rows(document):
+        if entry.get("slot") == slot:
+            return entry
+    return None
+
+
+def _choose_weapons(
+    old: list[dict],
+    new: list[dict],
+    scores: dict | None,
+    score_error: Exception | None,
+    fishing: bool,
+) -> tuple[list[dict], str]:
+    if not old and not new:
+        return [], ""
     if not old:
-        return document, "No trinkets were recorded; recording the equipped pair."
-    if _same_trinkets(old, new):
-        return document, "Equipped trinkets match the recorded pair; recording the profile copy."
-    try:
-        scores = score_entries(old + new)
-        verdict = _pair_verdict(old, new, scores, listed_trinket_keys())
-    except Exception as exc:  # noqa: BLE001 — a scoring failure must not drop recorded trinkets
-        return with_trinkets(document, old), (
-            "Keeping recorded trinkets because they could not be scored against the equipped pair "
-            f"({exc})."
+        return [copy.deepcopy(entry) for entry in new], "No weapons were recorded; recording the equipped setup."
+    if not new:
+        if fishing:
+            return [copy.deepcopy(entry) for entry in old], (
+                "Ignoring the equipped fishing pole. Recorded main hand and off hand stay."
+            )
+        return [copy.deepcopy(entry) for entry in old], (
+            "Keeping recorded weapons because the equipped setup is empty."
         )
-    message = _decision_message(verdict, old, new, scores)
+    if _slot_key_map(old) == _slot_key_map(new):
+        return _merge_same_slots(old, new), "Equipped weapons match the recorded setup."
+    if score_error is not None:
+        return _keep_with_enchants(old, new), (
+            "Keeping recorded weapons because they could not be scored against the equipped setup "
+            f"({score_error})."
+        )
+    old_value = _setup_value(old, scores)
+    new_value = _setup_value(new, scores)
+    if old_value is not None and new_value is None:
+        return _keep_with_enchants(old, new), (
+            "Keeping recorded weapons because the equipped setup is not priced."
+        )
+    if new_value is not None and (old_value is None or new_value > old_value):
+        return [copy.deepcopy(entry) for entry in new], "Recording equipped weapons."
+    if old_value is None and new_value is None:
+        return [copy.deepcopy(entry) for entry in new], "Recording equipped weapons."
+    return _keep_with_enchants(old, new), (
+        "Keeping recorded weapons because the equipped setup does not score higher."
+    )
+
+
+def _choose_pair(
+    old: list[dict],
+    new: list[dict],
+    scores: dict | None,
+    score_error: Exception | None,
+    listed: set[tuple],
+    label: str,
+) -> tuple[list[dict], str]:
+    """Rings and trinkets. Trinket messages stay the ones the existing tests expect."""
+    if not old and not new:
+        return [], ""
+    if not old:
+        return [copy.deepcopy(entry) for entry in new], f"No {label} were recorded; recording the equipped pair."
+    if _same_items(old, new):
+        noun = "trinkets" if label == "trinkets" else label
+        return _merge_by_item(old, new), (
+            f"Equipped {noun} match the recorded pair; recording the profile copy."
+        )
+    if score_error is not None:
+        kept = "trinkets" if label == "trinkets" else label
+        return _keep_with_enchants(old, new), (
+            f"Keeping recorded {kept} because they could not be scored against the equipped pair "
+            f"({score_error})."
+        )
+    verdict = _pair_verdict(old, new, scores or {}, listed)
+    message = _decision_message(verdict, old, new, scores or {})
+    if label != "trinkets":
+        message = message.replace("trinkets", label).replace("trinket", "ring")
     if verdict in ("replace", "listed-replace"):
-        return document, message
-    return with_trinkets(document, old), message
+        return [copy.deepcopy(entry) for entry in new], message
+    return _keep_with_enchants(old, new), message
+
+
+def _choose_singles(
+    existing: dict | None,
+    incoming: dict,
+    slots: list[str],
+    scores: dict | None,
+    score_error: Exception | None,
+) -> tuple[list[dict], str]:
+    rows: list[dict] = []
+    kept: list[str] = []
+    failed = False
+    for slot in slots:
+        old = _slot_row(existing, slot)
+        new = _slot_row(incoming, slot)
+        if old and new and _same_item(old, new):
+            rows.append(_merge_enchant(old, new))
+            continue
+        if old and not new:
+            rows.append(copy.deepcopy(old))
+            kept.append(str(old.get("name") or slot))
+            continue
+        if new and not old:
+            rows.append(copy.deepcopy(new))
+            continue
+        if not old or not new:
+            continue
+        if score_error is not None:
+            rows.append(copy.deepcopy(old))
+            failed = True
+            kept.append(str(old.get("name") or slot))
+            continue
+        old_value = _score_value(scores, old)
+        new_value = _score_value(scores, new)
+        if old_value is not None and (new_value is None or new_value < old_value):
+            rows.append(copy.deepcopy(old))
+            kept.append(str(old.get("name") or slot))
+            continue
+        rows.append(copy.deepcopy(new))
+    if not kept:
+        return rows, ""
+    if failed:
+        return rows, f"Keeping recorded gear because it could not be scored ({score_error})."
+    return rows, (
+        "Keeping recorded gear because the equipped item scores lower or is not priced: "
+        + ", ".join(kept)
+        + "."
+    )
+
+
+def resolve_document(existing: dict | None, document: dict, score_entries) -> tuple[dict, str]:
+    """Keep recorded gear when the equipped item is a downgrade.
+
+    score_entries(rows) -> key to (value, estimate). value None is unscorable.
+    A raised exception keeps every recorded item that still needed a comparison.
+    The same item still takes a newly detected enchant.
+    """
+    recorded = existing or {}
+    weapon_old = weapon_entries(recorded)
+    weapon_new = weapon_entries(document)
+    trinket_old = trinket_entries(recorded)
+    trinket_new = trinket_entries(document)
+    ring_old = _rows_in(recorded, RING_SLOTS)
+    ring_new = _rows_in(document, RING_SLOTS)
+    singles = _single_slots(recorded, document)
+
+    need: list[dict] = []
+    if weapon_old and weapon_new and _slot_key_map(weapon_old) != _slot_key_map(weapon_new):
+        need.extend(weapon_old + weapon_new)
+    if trinket_old and not _same_trinkets(trinket_old, trinket_new):
+        need.extend(trinket_old + trinket_new)
+    if ring_old and not _same_items(ring_old, ring_new):
+        need.extend(ring_old + ring_new)
+    for slot in singles:
+        old = _slot_row(recorded, slot)
+        new = _slot_row(document, slot)
+        if old and new and not _same_item(old, new):
+            need.extend([old, new])
+
+    scores = None
+    score_error = None
+    if need:
+        try:
+            scores = score_entries(need)
+        except Exception as exc:  # noqa: BLE001 — a scoring failure must not drop recorded gear
+            score_error = exc
+
+    notes: list[str] = []
+    weapons, weapon_note = _choose_weapons(weapon_old, weapon_new, scores, score_error, _has_fishing_pole(document))
+    if weapon_note:
+        notes.append(weapon_note)
+    trinkets, trinket_note = _choose_pair(
+        trinket_old, trinket_new, scores, score_error, listed_trinket_keys(), "trinkets"
+    )
+    if trinket_note:
+        notes.append(trinket_note)
+    rings, ring_note = _choose_pair(
+        ring_old, ring_new, scores, score_error, listed_ring_keys(), "rings"
+    )
+    if ring_note:
+        notes.append(ring_note)
+    other, single_note = _choose_singles(recorded, document, singles, scores, score_error)
+    if single_note:
+        notes.append(single_note)
+
+    updated = dict(document)
+    updated["equipped"] = other + rings + trinkets + weapons
+    return _public_document(updated), " ".join(notes)
 
 
 def main() -> int:
