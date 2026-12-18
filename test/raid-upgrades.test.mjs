@@ -1,0 +1,419 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import vm from "node:vm";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const guide = JSON.parse(readFileSync(resolve(ROOT, "data/prebis.json"), "utf8"));
+const items = JSON.parse(readFileSync(resolve(ROOT, "data/items.json"), "utf8"));
+const character = JSON.parse(readFileSync(resolve(ROOT, "test/fixtures/character.json"), "utf8"));
+const raidGuide = JSON.parse(readFileSync(resolve(ROOT, "data/raidbis.json"), "utf8"));
+const raidItems = JSON.parse(readFileSync(resolve(ROOT, "data/raid-items.json"), "utf8"));
+
+function loadPage() {
+  const context = vm.createContext({ console });
+  for (const file of ["assets/stats.js", "assets/score.js", "assets/app.js"]) {
+    vm.runInContext(readFileSync(resolve(ROOT, file), "utf8"), context);
+  }
+  return context;
+}
+
+const context = loadPage();
+const raid = context.PrebisRaid;
+const score = context.PrebisScore;
+
+function plain(value) {
+  return JSON.parse(JSON.stringify(value));
+}
+
+function byName(board, name) {
+  return board.items.find((entry) => entry.item.item === name);
+}
+
+function raidByName(board, name) {
+  return board.raids.find((entry) => entry.name === name);
+}
+
+test("every raid source parses to a raid and a boss, trash, or quest group", () => {
+  const wheres = new Set();
+  raidGuide.slots.forEach((slot) => {
+    [slot.pick, ...(slot.alternatives || [])].filter(Boolean).forEach((item) => wheres.add(item.where));
+  });
+  const kinds = new Set();
+  const raids = new Set();
+  wheres.forEach((where) => {
+    const source = raid.dropSource(where, raidGuide);
+    assert.ok(source.raidId, where);
+    assert.ok(source.raidName, where);
+    assert.ok(source.boss, where);
+    kinds.add(source.kind + ":" + source.boss);
+    raids.add(source.raidName);
+  });
+  assert.equal(raid.dropSource("Elder Minderel, Hyjal Summit", raidGuide).boss, "Elder Minderel");
+  assert.equal(raid.dropSource("Elder Minderel, Hyjal Summit", raidGuide).raidName, "Hyjal Summit");
+  assert.equal(raid.dropSource("Council of Thorns (Lady Starsong), Hyjal Summit", raidGuide).boss, "Council of Thorns (Lady Starsong)");
+  assert.equal(raid.dropSource("Tier token: Onyxia, Onyxia's Lair (Corrupted Helm of the Warden)", raidGuide).boss, "Onyxia");
+  assert.equal(raid.dropSource("Tier token: Onyxia, Onyxia's Lair (Corrupted Helm of the Warden)", raidGuide).raidName, "Onyxia's Lair");
+  assert.deepEqual(plain(raid.dropSource("Barrow Deeps trash", raidGuide)), {
+    raidId: "barrow-deeps",
+    raidName: "Barrow Deeps",
+    boss: "Trash",
+    bossId: "trash",
+    kind: "trash"
+  });
+  assert.equal(raid.dropSource("Onyxia's Lair: Head of Onyxia quest reward (choice)", raidGuide).boss, "Head of Onyxia quest");
+  assert.equal(raid.dropSource("Onyxia's Lair: Head of Onyxia quest reward (choice)", raidGuide).kind, "quest");
+  assert.equal(raid.dropSource("Onyxia's Lair: Head of Onyxia quest reward (choice)", raidGuide).raidName, "Onyxia's Lair");
+  assert.equal(raid.dropSource("Tier token (boss not yet known)", raidGuide).boss, "Boss not yet known");
+  assert.equal(raid.dropSource("Tier token (boss not yet known)", raidGuide).raidName, "Source not pinned");
+  assert.equal(raid.dropSource("Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed", raidGuide).raidName, "Several raids");
+  assert.equal(raid.dropSource("Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed", raidGuide).boss, "Boss not yet confirmed");
+  assert.equal(raid.dropSource("Valdrus Blackthorne", raidGuide).raidName, "Source not pinned");
+  assert.equal(raid.dropSource("Valdrus Blackthorne", raidGuide).boss, "Valdrus Blackthorne");
+  assert.equal(raid.dropSource("Elder Sendariel, Hyjal Summit; Council of Thorns on the Wowhead Hyjal loot guide", raidGuide).boss, "Elder Sendariel");
+  assert.ok(kinds.has("trash:Trash"));
+  assert.ok(kinds.has("quest:Head of Onyxia quest"));
+  assert.ok(raids.has("Several raids"));
+  assert.ok(raids.has("Source not pinned"));
+});
+
+test("priced raid drops that beat the pre-raid slot are grouped by raid and boss", () => {
+  const board = raid.upgrades(raidGuide, guide, raidItems, items, character, {});
+  assert.deepEqual(plain(raid.navIds), ["raid-slots", "raid-upgrades", "raid-weights", "raid-sets", "raid-changes"]);
+  assert.equal(board.total, 12);
+  assert.equal(board.needed, 12);
+  assert.equal(board.obtained, 0);
+
+  const hyjal = raidByName(board, "Hyjal Summit");
+  const barrow = raidByName(board, "Barrow Deeps");
+  const onyxia = raidByName(board, "Onyxia's Lair");
+  const several = raidByName(board, "Several raids");
+  assert.equal(hyjal.total, 8);
+  assert.equal(barrow.total, 2);
+  assert.equal(onyxia.total, 0);
+  assert.equal(onyxia.empty, true);
+  assert.equal(several.total, 2);
+  assert.deepEqual(plain(hyjal.bosses.map((boss) => boss.name)), [
+    "Anara Chillwind",
+    "Elder Minderel",
+    "Old Gloomlurker",
+    "Sylvestris Dusksong",
+    "Gharalis the Abyssal",
+    "Time-Lost Battalion",
+    "Bandalar"
+  ]);
+  assert.deepEqual(
+    plain(hyjal.bosses.find((boss) => boss.name === "Elder Minderel").items.map((item) => item.item.item)),
+    ["Shroud of Vitality", "Fang of the Forlorn"]
+  );
+  assert.deepEqual(plain(barrow.bosses.map((boss) => boss.name)), ["Elder Tangleclaw", "Khalith the Dreadspinner"]);
+  assert.equal(several.bosses[0].name, "Boss not yet confirmed");
+  assert.equal(several.bosses[0].kind, "unknown");
+  assert.deepEqual(plain(several.bosses[0].items.map((item) => item.item.item)), [
+    "Lucid Slumber Leggings",
+    "Chaps of Faded Reverie"
+  ]);
+
+  const shoulders = byName(board, "Shoulders of the First Priestess");
+  assert.equal(shoulders.role, "pick");
+  assert.equal(shoulders.roleLabel, "#1 Raid BiS");
+  assert.equal(shoulders.delta, 9.4);
+  assert.equal(shoulders.score, 70.8);
+  assert.equal(shoulders.baseline, 61.4);
+  assert.equal(shoulders.baselineName, "Feralheart Mantle");
+  assert.equal(shoulders.pct, 115);
+  assert.equal(shoulders.estimate, true);
+  assert.equal(shoulders.notes[0].text, "−4-pc");
+  assert.equal(shoulders.source.boss, "Anara Chillwind");
+
+  const hands = byName(board, "Hands of the Ancestors");
+  assert.equal(hands.delta, 2.6);
+  assert.equal(hands.notes[0].text, "−4-pc");
+  assert.equal(hands.estimate, true);
+  assert.equal(hands.source.raidName, "Barrow Deeps");
+
+  const fang = byName(board, "Fang of the Forlorn");
+  assert.equal(fang.role, "pick");
+  assert.equal(fang.twoHand, false);
+  assert.equal(fang.delta, 52.2);
+  assert.equal(fang.baselineName, "Gift of the Elven Magi");
+  assert.equal(fang.estimate, true);
+  assert.equal(fang.pct, 133);
+
+  const staff = byName(board, "Gallowsbough");
+  assert.equal(staff.role, "alt");
+  assert.equal(staff.roleLabel, "Raid upgrade");
+  assert.equal(staff.twoHand, true);
+  assert.equal(staff.slotName, "Two-hand");
+  assert.equal(staff.delta, 11.1);
+  assert.equal(staff.baselineName, "Gift of the Elven Magi + Penelope's Rose");
+  assert.equal(staff.pct, 105);
+  assert.equal(staff.source.boss, "Khalith the Dreadspinner");
+
+  const votive = board.items.filter((entry) => entry.item.item === "Votive Ring");
+  assert.equal(votive.length, 1);
+  assert.equal(votive[0].slotId, "ring-2");
+  assert.equal(votive[0].role, "pick");
+  assert.equal(votive[0].baselineName, "Ring of Nature's Cycles");
+  assert.equal(votive[0].delta, 16.4);
+  assert.equal(votive[0].pct, 132);
+
+  const astraea = byName(board, "Astraea's Promise");
+  assert.equal(astraea.slotId, "ring-1");
+  assert.equal(astraea.baselineName, "Band of Mending");
+  assert.equal(astraea.delta, 30.6);
+
+  ["Headdress of Enduring Faith", "Despair's End", "Wild God's Blessing", "Moonmist Mask", "Echoesworn Brigandine", "Dragonslayer's Signet", "Ring of Feral Hunger"].forEach((name) => {
+    assert.equal(byName(board, name), undefined, name);
+  });
+
+  board.items.forEach((entry) => {
+    assert.ok(entry.delta > 0, entry.item.item);
+    assert.ok(entry.score > entry.baseline, entry.item.item);
+    assert.ok(entry.source.raidName, entry.item.item);
+    assert.ok(entry.source.boss, entry.item.item);
+  });
+});
+
+test("upgrade markup shows the score, the gain, the slot, and owned state", () => {
+  const worn = {
+    equipped: [{ slot: "MAIN_HAND", item_id: 278223, name: "Fang of the Forlorn" }]
+  };
+  const owned = { "shroud of vitality": true };
+  const board = raid.upgrades(raidGuide, guide, raidItems, items, worn, owned);
+  assert.equal(byName(board, "Fang of the Forlorn").status, "Equipped");
+  assert.equal(byName(board, "Fang of the Forlorn").needed, false);
+  assert.equal(byName(board, "Shroud of Vitality").status, "Owned");
+  assert.equal(byName(board, "Shroud of Vitality").needed, false);
+  assert.equal(board.needed, 10);
+  assert.equal(raidByName(board, "Hyjal Summit").needed, 6);
+
+  const db = { byId: new Map(), byName: new Map() };
+  Object.keys(raidItems).forEach((id) => {
+    db.byId.set(String(id), raidItems[id]);
+    if (raidItems[id].name) db.byName.set(raidItems[id].name.toLowerCase(), raidItems[id]);
+  });
+  const markup = raid.upgradeMarkup(board, db, owned, {});
+  assert.match(markup, /href="https:\/\/www\.wowhead\.com\/forever\/item=279487"/);
+  assert.match(markup, /Shoulders of the First Priestess/);
+  assert.match(markup, /ilvl 65/);
+  assert.match(markup, /\+35 heal/);
+  assert.match(markup, /24 Spi/);
+  assert.match(markup, /\+9\.4/);
+  assert.match(markup, /≈115%/);
+  assert.match(markup, /#1 Raid BiS/);
+  assert.match(markup, /Raid upgrade/);
+  assert.match(markup, /Two-hand/);
+  assert.match(markup, /Gallowsbough/);
+  assert.match(markup, /Boss not yet confirmed/);
+  assert.match(markup, /Onyxia's Lair/);
+  assert.match(markup, /No priced upgrade over pre-raid BiS/);
+  assert.match(markup, /Equipped/);
+  assert.match(markup, /Owned/);
+  assert.match(markup, /8 upgrades · 6 still needed/);
+  assert.doesNotMatch(markup, /Headdress of Enduring Faith/);
+  assert.doesNotMatch(markup, /Wild God's Blessing/);
+  assert.doesNotMatch(markup, /Goballistic/);
+  assert.doesNotMatch(markup, /\b(I|my|you|your)\b/i);
+
+  const hidden = raid.upgradeMarkup(board, db, owned, { hideOwned: true });
+  assert.doesNotMatch(hidden, /Fang of the Forlorn/);
+  assert.doesNotMatch(hidden, /Shroud of Vitality/);
+  assert.match(hidden, /Shoulders of the First Priestess/);
+  assert.match(hidden, /Showing 10 of 12/);
+
+  const barrowOnly = raid.upgradeMarkup(board, db, owned, { raid: "barrow-deeps" });
+  assert.match(barrowOnly, /Hands of the Ancestors/);
+  assert.match(barrowOnly, /Gallowsbough/);
+  assert.doesNotMatch(barrowOnly, /Shroud of Vitality/);
+  assert.doesNotMatch(barrowOnly, /id="raid-up-onyxias-lair"/);
+});
+
+function record(name, slot, stats, effects) {
+  return {
+    name: name,
+    quality: "Rare",
+    item_level: 60,
+    slot: slot,
+    stats: stats,
+    effects: effects || [],
+    set_name: null
+  };
+}
+
+test("synthetic drops cover trash, quest, several raids, two-hand, rings, and unpriced effects", () => {
+  const preItems = {
+    1: record("Plain Cloak", "Back", [{ type: "SPELL_HEALING_DONE", value: 10 }]),
+    2: record("Plain Robe", "Chest", [{ type: "SPELL_HEALING_DONE", value: 10 }]),
+    3: record("Set Mantle", "Shoulder", [{ type: "SPIRIT", value: 10 }]),
+    4: record("Plain Mace", "Main Hand", [{ type: "SPELL_HEALING_DONE", value: 100 }]),
+    5: record("Plain Tome", "Off Hand", [{ type: "SPELL_HEALING_DONE", value: 40 }]),
+    6: record("Plain Band", "Finger", [{ type: "INTELLECT", value: 10 }]),
+    7: record("Plain Loop", "Finger", [{ type: "INTELLECT", value: 8 }]),
+    8: record("Plain Chain", "Neck", [{ type: "INTELLECT", value: 5 }]),
+    9: record("Plain Legs", "Legs", [{ type: "SPELL_HEALING_DONE", value: 10 }])
+  };
+  const raidDb = {
+    11: record("Trash Cloak", "Back", [{ type: "SPELL_HEALING_DONE", value: 50 }]),
+    12: record("Lone Tier", "Chest", [{ type: "SPELL_HEALING_DONE", value: 40 }]),
+    13: record("Mystery Robe", "Chest", [], ["Equip: You feel mysterious."]),
+    14: record("Raid Mantle", "Shoulder", [{ type: "SPIRIT", value: 30 }]),
+    15: record("Weak Staff", "Two-Hand", [{ type: "SPELL_HEALING_DONE", value: 100 }]),
+    16: record("Strong Staff", "Two-Hand", [{ type: "SPELL_HEALING_DONE", value: 200 }]),
+    17: record("Top Ring", "Finger", [{ type: "INTELLECT", value: 30 }]),
+    18: record("Quest Ring", "Finger", [{ type: "INTELLECT", value: 20 }]),
+    19: record("Unpinned Neck", "Neck", [{ type: "INTELLECT", value: 30 }]),
+    20: record("Split Legs", "Legs", [{ type: "SPELL_HEALING_DONE", value: 40 }]),
+    21: record("Sharp Dagger", "Main Hand", [{ type: "SPELL_HEALING_DONE", value: 150 }])
+  };
+  const pre = {
+    scoring: guide.scoring,
+    slots: [
+      { id: "back", name: "Back", pick: { item: "Plain Cloak", item_id: 1 } },
+      { id: "chest", name: "Chest", pick: { item: "Plain Robe", item_id: 2 } },
+      { id: "shoulders", name: "Shoulders", pick: { item: "Set Mantle", item_id: 3 } },
+      { id: "main-hand", name: "Main hand", pick: { item: "Plain Mace", item_id: 4 } },
+      { id: "off-hand", name: "Off hand", pick: { item: "Plain Tome", item_id: 5 } },
+      { id: "ring-1", name: "Ring 1", pick: { item: "Plain Band", item_id: 6 } },
+      { id: "ring-2", name: "Ring 2", pick: { item: "Plain Loop", item_id: 7 } },
+      { id: "neck", name: "Neck", pick: { item: "Plain Chain", item_id: 8 } },
+      { id: "legs", name: "Legs", pick: { item: "Plain Legs", item_id: 9 } }
+    ],
+    sets: [{
+      name: "Test Set",
+      pieces: ["Set Mantle"],
+      picks: ["Set Mantle"],
+      bonuses: [{ count: 1, text: "+10 Spirit." }]
+    }]
+  };
+  const raids = {
+    meta: { raids: ["Hyjal Summit", "Barrow Deeps", "Onyxia's Lair"] },
+    slots: [
+      {
+        id: "back",
+        name: "Back",
+        pick: { item: "Trash Cloak", item_id: 11, where: "Barrow Deeps trash", confirmed: true },
+        alternatives: []
+      },
+      {
+        id: "chest",
+        name: "Chest",
+        pick: { item: "Lone Tier", item_id: 12, where: "Onyxia, Onyxia's Lair", confirmed: true },
+        alternatives: [{ item: "Mystery Robe", item_id: 13, where: "Onyxia, Onyxia's Lair", confirmed: true }]
+      },
+      {
+        id: "shoulders",
+        name: "Shoulders",
+        pick: { item: "Raid Mantle", item_id: 14, where: "Anara Chillwind, Hyjal Summit", confirmed: true },
+        alternatives: []
+      },
+      {
+        id: "main-hand",
+        name: "Main hand",
+        pick: { item: "Weak Staff", item_id: 15, where: "Khalith the Dreadspinner, Barrow Deeps", confirmed: true },
+        alternatives: [
+          { item: "Strong Staff", item_id: 16, where: "Elder Tangleclaw, Barrow Deeps", confirmed: true },
+          { item: "Sharp Dagger", item_id: 21, where: "Sylvestris Dusksong, Hyjal Summit", confirmed: true }
+        ]
+      },
+      {
+        id: "ring-1",
+        name: "Ring 1",
+        pick: { item: "Top Ring", item_id: 17, where: "Bandalar, Hyjal Summit", confirmed: true },
+        alternatives: [{ item: "Quest Ring", item_id: 18, where: "Onyxia's Lair: Head of Onyxia quest reward (choice)", confirmed: true }]
+      },
+      {
+        id: "ring-2",
+        name: "Ring 2",
+        pick: { item: "Quest Ring", item_id: 18, where: "Onyxia's Lair: Head of Onyxia quest reward (choice)", confirmed: true },
+        alternatives: []
+      },
+      {
+        id: "neck",
+        name: "Neck",
+        pick: { item: "Unpinned Neck", item_id: 19, where: "Valdrus Blackthorne", confirmed: true },
+        alternatives: []
+      },
+      {
+        id: "legs",
+        name: "Legs",
+        pick: { item: "Split Legs", item_id: 20, where: "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed", confirmed: false },
+        alternatives: []
+      }
+    ],
+    sets: [{
+      name: "Raid Set",
+      pieces: ["Lone Tier"],
+      picks: [],
+      bonuses: [{ count: 2, text: "+10 Spirit." }]
+    }]
+  };
+  const cfg = score.config(guide);
+  assert.equal(score.score(preItems[3], cfg).value, 22);
+  assert.equal(score.bonusValue("+10 Spirit.", cfg).value, 22);
+
+  const board = raid.upgrades(raids, pre, raidDb, preItems, { equipped: [] }, {});
+  assert.equal(byName(board, "Weak Staff"), undefined);
+  assert.equal(byName(board, "Mystery Robe"), undefined);
+
+  const trash = byName(board, "Trash Cloak");
+  assert.equal(trash.delta, 40);
+  assert.equal(trash.source.raidName, "Barrow Deeps");
+  assert.equal(trash.source.boss, "Trash");
+  assert.equal(trash.source.kind, "trash");
+  assert.equal(raidByName(board, "Barrow Deeps").bosses.map((boss) => boss.name).join("|"), "Elder Tangleclaw|Trash");
+
+  const tier = byName(board, "Lone Tier");
+  assert.equal(tier.delta, 30);
+  assert.equal(tier.notes.length, 0);
+  assert.equal(tier.source.boss, "Onyxia");
+
+  const mantle = byName(board, "Raid Mantle");
+  assert.equal(mantle.delta, 22);
+  assert.equal(mantle.score, 44);
+  assert.equal(mantle.baseline, 22);
+  assert.equal(mantle.notes[0].text, "−1-pc");
+
+  const strong = byName(board, "Strong Staff");
+  assert.equal(strong.twoHand, true);
+  assert.equal(strong.delta, 60);
+  assert.equal(strong.baselineName, "Plain Mace + Plain Tome");
+  assert.equal(strong.role, "alt");
+
+  const dagger = byName(board, "Sharp Dagger");
+  assert.equal(dagger.twoHand, false);
+  assert.equal(dagger.delta, 50);
+  assert.equal(dagger.baselineName, "Plain Mace");
+
+  const quest = board.items.filter((entry) => entry.item.item === "Quest Ring");
+  assert.equal(quest.length, 1);
+  assert.equal(quest[0].slotId, "ring-2");
+  assert.equal(quest[0].role, "pick");
+  assert.equal(quest[0].baselineName, "Plain Loop");
+  assert.equal(quest[0].delta, 12);
+  assert.equal(quest[0].source.boss, "Head of Onyxia quest");
+  assert.equal(quest[0].source.kind, "quest");
+
+  assert.equal(byName(board, "Unpinned Neck").source.raidName, "Source not pinned");
+  assert.equal(byName(board, "Split Legs").source.raidName, "Several raids");
+  assert.equal(byName(board, "Split Legs").source.boss, "Boss not yet confirmed");
+
+  const db = { byId: new Map(), byName: new Map() };
+  Object.keys(raidDb).forEach((id) => {
+    db.byId.set(String(id), raidDb[id]);
+    db.byName.set(raidDb[id].name.toLowerCase(), raidDb[id]);
+  });
+  const markup = raid.upgradeMarkup(board, db, {}, {});
+  assert.match(markup, /Barrow Deeps/);
+  assert.match(markup, />Trash</);
+  assert.match(markup, /Head of Onyxia quest/);
+  assert.match(markup, /Several raids/);
+  assert.match(markup, /Source not pinned/);
+  assert.match(markup, /Valdrus Blackthorne/);
+  assert.match(markup, /Unconfirmed/);
+  assert.match(markup, /href="https:\/\/www\.wowhead\.com\/forever\/item=16"/);
+  assert.doesNotMatch(markup, /Mystery Robe/);
+  assert.doesNotMatch(markup, /Weak Staff/);
+});

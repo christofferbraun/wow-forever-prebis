@@ -14,6 +14,7 @@
   var scoring = { cfg: null, sets: new Map() };
   var glanceView = { sort: "slot", dir: "asc", location: "" };
   var glanceFocus = "";
+  var raidUpgradeView = { raid: "", hideOwned: false, focus: "" };
   var page = { guide: null, character: null, items: null, owned: null, raidGuide: null, raidItems: null, balanceGuide: null, balanceItems: null };
   var renderedView = "";
   var viewToken = 0;
@@ -40,9 +41,15 @@
   ];
   var RAID_NAV = [
     ["raid-slots", "Slots"],
+    ["raid-upgrades", "Upgrades"],
     ["raid-weights", "Weights"],
     ["raid-sets", "Sets"],
     ["raid-changes", "Changes"]
+  ];
+  var RAID_CATALOG = [
+    { id: "hyjal-summit", name: "Hyjal Summit" },
+    { id: "barrow-deeps", name: "Barrow Deeps" },
+    { id: "onyxias-lair", name: "Onyxia's Lair" }
   ];
   var BALANCE_NAV = [
     ["balance-slots", "Slots"],
@@ -525,19 +532,16 @@
     return !!set && (set.picks || []).map(norm).indexOf(norm(item.item)) !== -1;
   }
 
-  // Score of an item against a reference pick, after the set bonuses a swap would turn off or on.
-  // ctx, when passed, is a separate {cfg, sets} so another list cannot change the pre-raid scores.
-  function compare(item, ref, db, ctx) {
-    var active = ctx || scoring;
-    var base = PrebisScore.score(lookupRecord(ref, db), active.cfg);
-    var alt = PrebisScore.score(lookupRecord(item, db), active.cfg);
-    if (!base || !alt) return null;
-    var refSet = active.sets.get(norm(ref.item));
-    var altSet = active.sets.get(norm(item.item));
+  // Set bonus a swap turns off or on. itemSets and refSets can differ when the two pieces
+  // come from different lists. A set with no picks is absent from setIndex, so it adds nothing.
+  function setAdjust(item, ref, itemSets, refSets, cfg) {
+    var refSet = ref && refSets ? refSets.get(norm(ref.item)) : null;
+    var altSet = item && itemSets ? itemSets.get(norm(item.item)) : null;
     var adjust = 0;
-    var estimate = alt.estimate || base.estimate;
+    var estimate = false;
     var notes = [];
-    if (altSet !== refSet && isSetPick(refSet, ref)) {
+    var active = { cfg: cfg };
+    if (refSet && altSet !== refSet && isSetPick(refSet, ref)) {
       var have = refSet.picks.length;
       var lost = bonusSum((refSet.bonuses || []).filter(function (bonus) { return bonus.count === have; }), active);
       if (lost.value) {
@@ -558,11 +562,23 @@
         notes.push({ text: "+" + (worn + 1) + "-pc", title: "Includes the " + altSet.name + " " + (worn + 1) + "-piece bonus." });
       }
     }
+    return { adjust: adjust, estimate: estimate, notes: notes };
+  }
+
+  // Score of an item against a reference pick, after the set bonuses a swap would turn off or on.
+  // ctx, when passed, is a separate {cfg, sets} so another list cannot change the pre-raid scores.
+  function compare(item, ref, db, ctx) {
+    var active = ctx || scoring;
+    var base = PrebisScore.score(lookupRecord(ref, db), active.cfg);
+    var alt = PrebisScore.score(lookupRecord(item, db), active.cfg);
+    if (!base || !alt) return null;
+    var adj = setAdjust(item, ref, active.sets, active.sets, active.cfg);
+    var estimate = alt.estimate || base.estimate || adj.estimate;
     return {
-      ratio: (alt.value + adjust) / base.value,
+      ratio: (alt.value + adj.adjust) / base.value,
       estimate: estimate,
-      notes: notes,
-      title: "Score " + alt.value.toFixed(1) + (adjust ? (adjust > 0 ? " + " : " − ") + Math.abs(adjust).toFixed(1) + " set" : "") + " vs " + base.value.toFixed(1) + " for " + ref.item + (estimate ? ". Includes estimates." : ".")
+      notes: adj.notes,
+      title: "Score " + alt.value.toFixed(1) + (adj.adjust ? (adj.adjust > 0 ? " + " : " − ") + Math.abs(adj.adjust).toFixed(1) + " set" : "") + " vs " + base.value.toFixed(1) + " for " + ref.item + (estimate ? ". Includes estimates." : ".")
     };
   }
 
@@ -920,14 +936,96 @@
       ". Pre-BiS means that slot's pick, not an alternative. Rings and trinkets need two different items.</p></div>";
   }
 
-  function raidGroupName(where) {
+  function raidSlug(text) {
+    return String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "source";
+  }
+
+  function raidCatalog(guide) {
+    var names = guide && guide.meta && Array.isArray(guide.meta.raids) ? guide.meta.raids.filter(Boolean) : [];
+    if (!names.length) return RAID_CATALOG.slice();
+    return names.map(function (name) {
+      var known = null;
+      RAID_CATALOG.forEach(function (raid) {
+        if (raid.name === name) known = raid;
+      });
+      return known || { id: raidSlug(name), name: String(name) };
+    });
+  }
+
+  function mentionedRaids(where, catalog) {
     var text = String(where || "");
     var hits = [];
-    if (/hyjal/i.test(text)) hits.push("Hyjal Summit");
-    if (/barrow/i.test(text)) hits.push("Barrow Deeps");
-    if (/onyxia/i.test(text)) hits.push("Onyxia's Lair");
+    function add(raid) {
+      if (!raid || !raid.name) return;
+      if (hits.some(function (hit) { return hit.id === raid.id; })) return;
+      hits.push(raid);
+    }
+    (catalog || []).forEach(function (raid) {
+      if (text.toLowerCase().indexOf(String(raid.name).toLowerCase()) !== -1) add(raid);
+    });
+    function byPattern(re) {
+      return (catalog || []).filter(function (raid) { return re.test(raid.name); })[0];
+    }
+    if (/hyjal/i.test(text)) add(byPattern(/hyjal/i));
+    if (/barrow/i.test(text)) add(byPattern(/barrow/i));
+    if (/onyxia/i.test(text)) add(byPattern(/onyxia/i));
+    return hits;
+  }
+
+  function raidBucket(hits) {
+    if (hits.length > 1) return { id: "several", name: "Several raids" };
+    if (hits.length === 1) return { id: hits[0].id, name: hits[0].name };
+    return { id: "unpinned", name: "Source not pinned" };
+  }
+
+  function cleanBoss(clause, raidName) {
+    var body = String(clause || "").trim().replace(/^Tier token:\s*/i, "");
+    body = body.replace(/\s*\([^)]*\)\s*$/, "");
+    if (raidName) {
+      var escaped = raidName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      body = body.replace(new RegExp(escaped, "ig"), " ");
+    }
+    return body.replace(/^[\s,:;\-–—]+|[\s,:;\-–—]+$/g, "").replace(/\s{2,}/g, " ").trim();
+  }
+
+  // Raid and boss (or trash / quest / unknown) taken from a raidbis `where` string.
+  // The first clause is the drop. A later clause stays in the source line on the row.
+  function raidDropSource(where, guide) {
+    var text = String(where || "").trim();
+    var bucket = raidBucket(mentionedRaids(text, raidCatalog(guide)));
+    var kind = "boss";
+    var boss = "";
+    if (/\btrash\b/i.test(text)) {
+      kind = "trash";
+      boss = "Trash";
+    } else if (/quest/i.test(text)) {
+      kind = "quest";
+      var named = /:\s*(.+?)\s+quest\b/i.exec(text.split(";")[0]);
+      boss = named ? named[1].trim() + " quest" : "Quest";
+    } else if (/boss not yet known/i.test(text)) {
+      kind = "unknown";
+      boss = "Boss not yet known";
+    } else if (/boss not yet confirmed/i.test(text)) {
+      kind = "unknown";
+      boss = "Boss not yet confirmed";
+    } else {
+      var raidName = bucket.id === "several" || bucket.id === "unpinned" ? "" : bucket.name;
+      boss = cleanBoss(text.split(";")[0], raidName);
+      if (!boss) boss = "Source not named";
+    }
+    return {
+      raidId: bucket.id,
+      raidName: bucket.name,
+      boss: boss,
+      bossId: raidSlug(boss),
+      kind: kind
+    };
+  }
+
+  function raidGroupName(where) {
+    var hits = mentionedRaids(where, RAID_CATALOG);
     if (hits.length > 1) return "Several raids";
-    if (hits.length === 1) return hits[0];
+    if (hits.length === 1) return hits[0].name;
     return "Source not pinned";
   }
 
@@ -2545,6 +2643,7 @@
       if (id === "raid-sets") return "raid-sets";
       if (id === "raid-changes") return "raid-changes";
       if (id === "raid-weights") return "raid-weights";
+      if (id === "raid-upgrades" || id.indexOf("raid-up-") === 0) return "raid-upgrades";
       return "raid-slots";
     }
     if (!id || id === "prebis") return "glance";
@@ -3198,6 +3297,302 @@
     );
   }
 
+  function preWeaponPair(prebisGuide, preDb, cfg) {
+    var main = slotById(prebisGuide, "main-hand");
+    var off = slotById(prebisGuide, "off-hand");
+    if (!cfg || !main || !main.pick || !off || !off.pick) return null;
+    var mainScore = PrebisScore.score(lookupRecord(main.pick, preDb), cfg);
+    var offScore = PrebisScore.score(lookupRecord(off.pick, preDb), cfg);
+    if (!mainScore || !offScore) return null;
+    return {
+      value: mainScore.value + offScore.value,
+      estimate: !!(mainScore.estimate || offScore.estimate),
+      name: main.pick.item + " + " + off.pick.item
+    };
+  }
+
+  function roundPoint(value) {
+    return Math.round(value * 10) / 10;
+  }
+
+  function upgradeCountText(total, needed) {
+    var noun = total === 1 ? "upgrade" : "upgrades";
+    return total + " " + noun + " · " + needed + " still needed";
+  }
+
+  // Priced raid drops that beat the pre-raid pick for that slot.
+  // A two-hand weapon is compared with the pre-raid main hand and off hand together.
+  // Rings and trinkets use the pre-raid pick of the slot the item fills.
+  // An item listed on both of a pair is kept once, on the slot where it is the pick when that slot is an upgrade.
+  // Boss order is first appearance in raidbis.json. The file does not record a separate encounter order.
+  function raidUpgrades(raidGuide, prebisGuide, raidItemDb, prebisItemDb, character, owned) {
+    var cfg = typeof PrebisScore === "undefined" ? null : PrebisScore.config(prebisGuide);
+    var raidDb = indexItems(raidItemDb);
+    var preDb = indexItems(prebisItemDb);
+    var raidSets = setIndex(raidGuide || {});
+    var preSets = setIndex(prebisGuide || {});
+    var index = equippedIndex(character);
+    var ownedMap = owned || {};
+    var preById = {};
+    (prebisGuide && prebisGuide.slots || []).forEach(function (slot) { preById[slot.id] = slot; });
+    var slotOrder = {};
+    (raidGuide && raidGuide.slots || []).forEach(function (slot, order) { slotOrder[slot.id] = order; });
+    var pair = preWeaponPair(prebisGuide, preDb, cfg);
+    var kept = new Map();
+
+    function consider(slot, item, isPick) {
+      if (!cfg || !item) return;
+      var record = lookupRecord(item, raidDb);
+      var scored = PrebisScore.score(record, cfg);
+      if (!scored) return;
+      var preSlot = preById[slot.id];
+      var twoHand = !!(record && record.slot === "Two-Hand" && (slot.id === "main-hand" || slot.id === "off-hand"));
+      var baseValue = null;
+      var baseEstimate = false;
+      var baseName = "";
+      var ref = null;
+      if (twoHand) {
+        if (!pair) return;
+        baseValue = pair.value;
+        baseEstimate = pair.estimate;
+        baseName = pair.name;
+      } else {
+        if (!preSlot || !preSlot.pick) return;
+        var preScored = PrebisScore.score(lookupRecord(preSlot.pick, preDb), cfg);
+        if (!preScored) return;
+        baseValue = preScored.value;
+        baseEstimate = !!preScored.estimate;
+        baseName = preSlot.pick.item;
+        ref = preSlot.pick;
+      }
+      var adj = setAdjust(item, ref, raidSets, preSets, cfg);
+      var effective = scored.value + adj.adjust;
+      if (!(baseValue > 0)) return;
+      var altRounded = roundPoint(effective);
+      var baseRounded = roundPoint(baseValue);
+      if (!(altRounded > baseRounded)) return;
+      var estimate = !!(scored.estimate || baseEstimate || adj.estimate);
+      var delta = roundPoint(altRounded - baseRounded);
+      var pct = Math.round((effective / baseValue) * 100);
+      var title = "Score " + scored.value.toFixed(1) +
+        (adj.adjust ? (adj.adjust > 0 ? " + " : " − ") + Math.abs(adj.adjust).toFixed(1) + " set = " + altRounded.toFixed(1) : "") +
+        " vs " + baseValue.toFixed(1) + " for " + baseName + (estimate ? ". Includes estimates." : ".");
+      var source = raidDropSource(item.where, raidGuide);
+      var equipped = isEquipped(item, index);
+      var manual = isManual(item, ownedMap);
+      var obtained = equipped || manual;
+      var entry = {
+        key: norm(item.item),
+        item: item,
+        slotId: twoHand ? "two-hand" : slot.id,
+        slotName: twoHand ? "Two-hand" : slot.name,
+        slotOrder: slotOrder[slot.id] == null ? 999 : slotOrder[slot.id],
+        twoHand: twoHand,
+        role: isPick ? "pick" : "alt",
+        roleLabel: isPick ? "#1 Raid BiS" : "Raid upgrade",
+        score: altRounded,
+        baseline: baseRounded,
+        baselineName: baseName,
+        delta: delta,
+        pct: pct,
+        estimate: estimate,
+        notes: adj.notes,
+        title: title,
+        equipped: equipped,
+        obtained: obtained,
+        needed: !obtained,
+        status: equipped ? "Equipped" : (manual ? "Owned" : "Needed"),
+        source: source
+      };
+      var prev = kept.get(entry.key);
+      if (!prev || (entry.role === "pick" && prev.role !== "pick")) kept.set(entry.key, entry);
+    }
+
+    (raidGuide && raidGuide.slots || []).forEach(function (slot) {
+      if (slot.pick) consider(slot, slot.pick, true);
+      (slot.alternatives || []).forEach(function (item) { consider(slot, item, false); });
+    });
+
+    var kindRank = { boss: 0, trash: 1, quest: 2, unknown: 3 };
+    var byRaid = new Map();
+    raidCatalog(raidGuide).forEach(function (raid, order) {
+      byRaid.set(raid.id, { id: raid.id, name: raid.name, order: order, bosses: new Map(), seen: 0 });
+    });
+    function ensureRaid(source) {
+      if (!byRaid.has(source.raidId)) {
+        var order = source.raidId === "several" ? 100 : 101;
+        byRaid.set(source.raidId, { id: source.raidId, name: source.raidName, order: order, bosses: new Map(), seen: 0 });
+      }
+      return byRaid.get(source.raidId);
+    }
+    kept.forEach(function (entry) {
+      var raid = ensureRaid(entry.source);
+      var bossKey = entry.source.bossId;
+      if (!raid.bosses.has(bossKey)) {
+        raid.bosses.set(bossKey, {
+          id: bossKey,
+          name: entry.source.boss,
+          kind: entry.source.kind,
+          seen: raid.seen,
+          items: []
+        });
+        raid.seen += 1;
+      }
+      raid.bosses.get(bossKey).items.push(entry);
+    });
+
+    function tally(items) {
+      var needed = 0;
+      items.forEach(function (item) { if (item.needed) needed += 1; });
+      return { total: items.length, needed: needed, obtained: items.length - needed };
+    }
+
+    var raids = Array.from(byRaid.values()).sort(function (a, b) { return a.order - b.order || a.name.localeCompare(b.name); });
+    var all = [];
+    raids.forEach(function (raid) {
+      raid.bosses = Array.from(raid.bosses.values()).sort(function (a, b) {
+        return (kindRank[a.kind] || 0) - (kindRank[b.kind] || 0) || a.seen - b.seen || a.name.localeCompare(b.name);
+      });
+      raid.items = [];
+      raid.bosses.forEach(function (boss) {
+        boss.items.sort(function (a, b) {
+          return a.slotOrder - b.slotOrder || b.delta - a.delta || a.item.item.localeCompare(b.item.item);
+        });
+        boss.items.forEach(function (item) { raid.items.push(item); all.push(item); });
+        var bossCount = tally(boss.items);
+        boss.total = bossCount.total;
+        boss.needed = bossCount.needed;
+        boss.obtained = bossCount.obtained;
+      });
+      var raidCount = tally(raid.items);
+      raid.total = raidCount.total;
+      raid.needed = raidCount.needed;
+      raid.obtained = raidCount.obtained;
+      raid.empty = raid.total === 0;
+    });
+    var totals = tally(all);
+    return {
+      raids: raids,
+      items: all,
+      total: totals.total,
+      needed: totals.needed,
+      obtained: totals.obtained
+    };
+  }
+
+  function upgradeStatusTag(item) {
+    if (item.status === "Equipped") return '<span class="tag">Equipped</span>';
+    if (item.status === "Owned") return '<span class="state on">Owned</span>';
+    return '<span class="state">Needed</span>';
+  }
+
+  function upgradeNotesHtml(notes) {
+    return (notes || []).map(function (note) {
+      return '<span class="pct-set" title="' + esc(note.title) + '">' + esc(note.text) + "</span>";
+    }).join("");
+  }
+
+  function upgradeWhere(item) {
+    var where = String(item.item && item.item.where || "");
+    var simple = item.source.boss + ", " + item.source.raidName;
+    if (!where || where === simple) return "";
+    return '<p class="up-where">' + esc(where) + "</p>";
+  }
+
+  function upgradeRow(item, owned, db) {
+    var pct = (item.estimate ? "≈" : "") + item.pct + "%";
+    var unconfirmed = item.item && item.item.confirmed === false ? '<span class="tag unconfirmed">Unconfirmed</span>' : "";
+    return '<li class="up-row" data-status="' + esc(item.status) + '" data-slot="' + esc(item.slotId) + '" data-role="' + esc(item.role) + '">' +
+      '<div class="up-check">' + checkbox(item.item, owned) + "</div>" +
+      '<div class="up-main"><p class="up-name">' + itemLink(item.item) +
+      '<span class="tag slot-tag">' + esc(item.slotName) + "</span>" +
+      '<span class="state' + (item.role === "pick" ? " raidbis" : "") + '">' + esc(item.roleLabel) + "</span>" +
+      upgradeStatusTag(item) + unconfirmed + setTag(item.item, db) + "</p></div>" +
+      '<p class="up-delta" title="' + esc(item.title) + '">' +
+      '<span class="up-score"><span class="up-k">Score</span> ' + item.score.toFixed(1) + "</span>" +
+      '<span class="up-gain"><span class="up-k">Gain</span> +' + item.delta.toFixed(1) + "</span>" +
+      '<span class="up-pct"><span class="up-k">Of pre-raid</span> ' + esc(pct) + "</span></p>" +
+      '<p class="up-stats">' + statsHtml(item.item, db, null) + "</p>" +
+      '<p class="up-vs">vs ' + esc(item.baselineName) + (item.notes && item.notes.length ? " " : "") + upgradeNotesHtml(item.notes) + "</p>" +
+      upgradeWhere(item) + "</li>";
+  }
+
+  function upgradeMatches(item, options) {
+    if (options.raid && item.source.raidId !== options.raid) return false;
+    if (options.hideOwned && !item.needed) return false;
+    return true;
+  }
+
+  function raidUpgradeMarkup(board, raidDb, owned, options) {
+    var view = options || {};
+    linkDb = raidDb;
+    var filtered = !!(view.raid || view.hideOwned);
+    var visibleItems = (board.items || []).filter(function (item) { return upgradeMatches(item, view); });
+    var visible = visibleItems.length;
+    var visibleNeeded = 0;
+    visibleItems.forEach(function (item) { if (item.needed) visibleNeeded += 1; });
+    var chips = [{ id: "", name: "All raids" }].concat((board.raids || []).map(function (raid) {
+      return { id: raid.id, name: raid.name };
+    }));
+    var raidChips = chips.map(function (chip) {
+      var on = (view.raid || "") === chip.id;
+      var focus = "raid:" + (chip.id || "all");
+      return '<button type="button" class="loc-chip" data-up-raid="' + esc(chip.id) + '" data-up-focus="' + esc(focus) + '" aria-pressed="' +
+        (on ? "true" : "false") + '">' + esc(chip.name) + "</button>";
+    }).join("");
+    var tools = '<div class="glance-tools up-tools"><div class="tool-loc"><span class="tool-label">Raid</span>' + raidChips +
+      '<button type="button" class="loc-chip" data-up-hide="1" data-up-focus="hide" aria-pressed="' +
+      (view.hideOwned ? "true" : "false") + '">Hide obtained</button></div></div>';
+    var summary = '<div class="up-sum" aria-label="Upgrade counts"><p class="up-total"><span>Upgrades</span><strong>' +
+      visible + '</strong></p><p class="up-total"><span>Still needed</span><strong>' + visibleNeeded + "</strong></p></div>";
+    var filterNote = filtered
+      ? '<p class="note up-filter-note">Showing ' + visible + " of " + board.total + ".</p>"
+      : "";
+    var blocks = (board.raids || []).filter(function (raid) {
+      return !view.raid || raid.id === view.raid;
+    }).map(function (raid) {
+      var bosses = (raid.bosses || []).map(function (boss) {
+        var rows = boss.items.filter(function (item) { return upgradeMatches(item, view); });
+        if (!rows.length) return "";
+        return '<div class="up-boss" id="raid-up-' + esc(raid.id) + "-" + esc(boss.id) + '"><div class="up-head"><h4>' +
+          esc(boss.name) + '</h4><p class="up-count">' + esc(upgradeCountText(boss.total, boss.needed)) + "</p></div>" +
+          '<ul class="up-list">' + rows.map(function (item) { return upgradeRow(item, owned || {}, raidDb); }).join("") + "</ul></div>";
+      }).join("");
+      var body = bosses;
+      if (!raid.total) body = '<p class="note">No priced upgrade over pre-raid BiS.</p>';
+      else if (!bosses && view.hideOwned) body = '<p class="note">Every listed upgrade in this raid is obtained.</p>';
+      return '<section class="up-raid" id="raid-up-' + esc(raid.id) + '" data-raid="' + esc(raid.id) + '"><div class="up-head"><h3>' +
+        esc(raid.name) + '</h3><p class="up-count">' + esc(upgradeCountText(raid.total, raid.needed)) + "</p></div>" + body + "</section>";
+    }).join("");
+    var empty = board.total ? "" : '<p class="note">No priced raid drop scores above the pre-raid pick.</p>';
+    return "<h2>Upgrades</h2>" +
+      '<p class="note">Priced raid drops that score above the pre-raid pick for that slot. A two-hand weapon is compared with the pre-raid main hand and off hand together. Rings and trinkets use the pre-raid pick of the slot they fill. Set bonuses use the same adjustment as the rest of the list. An effect the model cannot price is left off.</p>' +
+      tools + summary + filterNote + empty + blocks;
+  }
+
+  function bindUpgradeTools(raidGuide, prebisGuide, raidItemDb, prebisItemDb, character, owned) {
+    app.querySelectorAll("[data-up-raid]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        raidUpgradeView.raid = btn.getAttribute("data-up-raid") || "";
+        raidUpgradeView.focus = btn.getAttribute("data-up-focus") || "";
+        renderRaid(raidGuide, prebisGuide, raidItemDb, prebisItemDb, character, owned);
+      });
+    });
+    var hideBtn = app.querySelector("[data-up-hide]");
+    if (hideBtn) {
+      hideBtn.addEventListener("click", function () {
+        raidUpgradeView.hideOwned = !raidUpgradeView.hideOwned;
+        raidUpgradeView.focus = "hide";
+        renderRaid(raidGuide, prebisGuide, raidItemDb, prebisItemDb, character, owned);
+      });
+    }
+    if (raidUpgradeView.focus) {
+      var focusEl = app.querySelector('[data-up-focus="' + raidUpgradeView.focus + '"]');
+      raidUpgradeView.focus = "";
+      if (focusEl) focusEl.focus();
+    }
+  }
+
   function renderRaid(raidGuide, prebisGuide, raidItemDb, prebisItemDb, character, owned) {
     var model = raidModel(raidGuide, prebisGuide, raidItemDb, prebisItemDb, character, owned);
     var raidDb = indexItems(raidItemDb);
@@ -3316,6 +3711,9 @@
       '<button type="button" class="linkish" id="toggle-slots">Open all</button>' +
       '<button type="button" class="linkish" id="clear-checks">Clear checkmarks</button></span></div>' +
       '<div class="slot-board">' + rows + "</div></div>" +
+      '<section class="block" id="raid-upgrades"' + paneAttrs("raid-upgrades") + ">" +
+      raidUpgradeMarkup(raidUpgrades(raidGuide, prebisGuide, raidItemDb, prebisItemDb, character, owned), raidDb, owned, raidUpgradeView) +
+      "</section>" +
       renderWeights(prebisGuide, prebisItemDb, "raid-weights") +
       renderSets(raidGuide, owned, index, catalog, "raid-sets") +
       '<section class="block" id="raid-changes"' + paneAttrs("raid-changes") + '><h2>Changes</h2><div class="changelog">' +
@@ -3358,6 +3756,7 @@
       });
     }
     applyWide();
+    bindUpgradeTools(raidGuide, prebisGuide, raidItemDb, prebisItemDb, character, owned);
     if (scrollY) window.scrollTo(0, scrollY);
     else if (firstPaint) {
       var deepNode = hashId() ? document.getElementById(hashId()) : null;
@@ -3723,6 +4122,10 @@
     };
     globalThis.PrebisRaid = {
       model: raidModel,
+      upgrades: raidUpgrades,
+      upgradeMarkup: raidUpgradeMarkup,
+      dropSource: raidDropSource,
+      navIds: RAID_NAV.map(function (item) { return item[0]; }),
       storageKey: RAID_STORAGE_KEY,
       prebisStorageKey: STORAGE_KEY
     };
