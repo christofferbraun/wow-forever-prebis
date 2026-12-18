@@ -123,7 +123,8 @@ summary::-webkit-details-marker { display: none; }
 
 .pct { font-variant-numeric: tabular-nums; }
 .pct.hi { color: var(--gold); font-weight: 700; }
-.pct.none { color: var(--faint); }
+.pct.none, .pct.floor { color: var(--faint); }
+.up-floor { color: var(--faint); font-size: 0.78rem; }
 .pct-set {
   margin-left: 6px;
   color: var(--sky);

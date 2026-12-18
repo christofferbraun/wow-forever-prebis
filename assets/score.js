@@ -125,8 +125,7 @@ var PrebisScore = (function () {
     return t.heal * cfg.healing + t.spi * cfg.spirit + t.int * cfg.intellect + mp5 * cfg.mp5 + t.crit * cfg.crit;
   }
 
-  // Returns {value, estimate} or null when the record is missing or has an effect the model cannot price.
-  function score(record, cfg) {
+  function tally(record, cfg) {
     if (!record || !cfg) return null;
     var t = blank();
     (record.stats || []).forEach(function (stat) {
@@ -137,10 +136,26 @@ var PrebisScore = (function () {
         .split(/\.\s+(?=(?:Equip|Use):)/)
         .forEach(function (part) { absorbEffect(t, part, cfg); });
     });
-    if (t.unscored) return null;
+    return t;
+  }
+
+  // Returns {value, estimate} or null when the record is missing or has an effect the model cannot price.
+  function score(record, cfg) {
+    var t = tally(record, cfg);
+    if (!t || t.unscored) return null;
     var value = total(t, cfg);
     if (!(value > 0)) return null;
     return { value: value, estimate: t.estimate };
+  }
+
+  // Priced stats and effects only. floor is true when an Equip or Use line was left out,
+  // so value is a floor: the real score is at least this. Null when nothing priced is positive.
+  function statsScore(record, cfg) {
+    var t = tally(record, cfg);
+    if (!t) return null;
+    var value = total(t, cfg);
+    if (!(value > 0)) return null;
+    return { value: value, estimate: t.estimate, floor: !!t.unscored };
   }
 
   // Value of one set bonus line: {value, estimate}, or null when it cannot be priced (resistances, movement, armor).
@@ -259,5 +274,5 @@ var PrebisScore = (function () {
     return { value: value, estimate: false };
   }
 
-  return { config: config, score: score, bonusValue: bonusValue, casterConfig: casterConfig, scoreCaster: scoreCaster };
+  return { config: config, score: score, statsScore: statsScore, bonusValue: bonusValue, casterConfig: casterConfig, scoreCaster: scoreCaster };
 })();

@@ -73,6 +73,15 @@ test("every raid source parses to a raid and a boss, trash, or quest group", () 
   assert.equal(raid.dropSource("Valdrus Blackthorne", raidGuide).raidName, "Source not pinned");
   assert.equal(raid.dropSource("Valdrus Blackthorne", raidGuide).boss, "Valdrus Blackthorne");
   assert.equal(raid.dropSource("Elder Sendariel, Hyjal Summit; Council of Thorns on the Wowhead Hyjal loot guide", raidGuide).boss, "Elder Sendariel");
+  assert.equal(raid.dropSource("Nythus the Dreambound, Hyjal Summit", raidGuide).boss, "Nythus the Dreambound");
+  assert.equal(raid.dropSource("Council of Thorns, Hyjal Summit", raidGuide).boss, "Council of Thorns");
+  assert.equal(raid.dropSource("Hyjal Summit trash", raidGuide).boss, "Trash");
+  assert.equal(raid.dropSource("Hyjal Summit trash", raidGuide).raidName, "Hyjal Summit");
+  assert.equal(raid.dropSource("Tier token: Ravus and Darlissa, Barrow Deeps (Corrupted Gloves of the Warden)", raidGuide).boss, "Ravus and Darlissa");
+  assert.equal(raid.dropSource("Tier token: Sonya Darkhallow, Barrow Deeps (Corrupted Leggings of the Warden)", raidGuide).boss, "Sonya Darkhallow");
+  assert.equal(raid.dropSource("The Wild King, Hyjal Summit", raidGuide).boss, "The Wild King");
+  assert.equal(raid.dropSource("Umbrinoth, Barrow Deeps", raidGuide).raidName, "Barrow Deeps");
+  assert.equal(raid.dropSource("Del'lynar Songwood, Barrow Deeps", raidGuide).boss, "Del'lynar Songwood");
   assert.ok(kinds.has("trash:Trash"));
   assert.ok(kinds.has("quest:Head of Onyxia quest"));
   assert.ok(raids.has("Several raids"));
@@ -82,19 +91,18 @@ test("every raid source parses to a raid and a boss, trash, or quest group", () 
 test("priced raid drops that beat the pre-raid slot are grouped by raid and boss", () => {
   const board = raid.upgrades(raidGuide, guide, raidItems, items, character, {});
   assert.deepEqual(plain(raid.navIds), ["raid-slots", "raid-upgrades", "raid-weights", "raid-sets", "raid-changes"]);
-  assert.equal(board.total, 12);
-  assert.equal(board.needed, 12);
+  assert.equal(board.total, 16);
+  assert.equal(board.needed, 16);
   assert.equal(board.obtained, 0);
 
   const hyjal = raidByName(board, "Hyjal Summit");
   const barrow = raidByName(board, "Barrow Deeps");
   const onyxia = raidByName(board, "Onyxia's Lair");
-  const several = raidByName(board, "Several raids");
-  assert.equal(hyjal.total, 8);
-  assert.equal(barrow.total, 2);
-  assert.equal(onyxia.total, 0);
-  assert.equal(onyxia.empty, true);
-  assert.equal(several.total, 2);
+  assert.equal(raidByName(board, "Several raids"), undefined);
+  assert.equal(hyjal.total, 12);
+  assert.equal(barrow.total, 3);
+  assert.equal(onyxia.total, 1);
+  assert.equal(onyxia.empty, false);
   assert.deepEqual(plain(hyjal.bosses.map((boss) => boss.name)), [
     "Bandalar",
     "Old Gloomlurker",
@@ -102,19 +110,58 @@ test("priced raid drops that beat the pre-raid slot are grouped by raid and boss
     "Anara Chillwind",
     "Elder Minderel",
     "Time-Lost Battalion",
-    "Sylvestris Dusksong"
+    "Sylvestris Dusksong",
+    "Council of Thorns",
+    "Nythus the Dreambound",
+    "The Wild King"
   ]);
   assert.deepEqual(
     plain(hyjal.bosses.find((boss) => boss.name === "Elder Minderel").items.map((item) => item.item.item)),
     ["Shroud of Vitality", "Fang of the Forlorn"]
   );
-  assert.deepEqual(plain(barrow.bosses.map((boss) => boss.name)), ["Elder Tangleclaw", "Khalith the Dreadspinner"]);
-  assert.equal(several.bosses[0].name, "Boss not yet confirmed");
-  assert.equal(several.bosses[0].kind, "unknown");
-  assert.deepEqual(plain(several.bosses[0].items.map((item) => item.item.item)), [
-    "Lucid Slumber Leggings",
-    "Chaps of Faded Reverie"
-  ]);
+  assert.deepEqual(plain(barrow.bosses.map((boss) => boss.name)), ["Elder Tangleclaw", "Khalith the Dreadspinner", "Umbrinoth"]);
+  assert.deepEqual(
+    plain(hyjal.bosses.find((boss) => boss.name === "Nythus the Dreambound").items.map((item) => item.item.item)),
+    ["Lucid Slumber Leggings", "Twisted Bough of the World Tree"]
+  );
+  assert.deepEqual(
+    plain(hyjal.bosses.find((boss) => boss.name === "Council of Thorns").items.map((item) => item.item.item)),
+    ["Chaps of Faded Reverie"]
+  );
+  const cloak = byName(board, "Cloak of Wild Majesty");
+  assert.equal(cloak.floor, true);
+  assert.equal(cloak.role, "alt");
+  assert.equal(cloak.score, 57.2);
+  assert.equal(cloak.delta, 5.2);
+  assert.equal(cloak.baselineName, "Hide of the Wild");
+  assert.equal(cloak.source.boss, "The Wild King");
+  assert.equal(cloak.source.raidName, "Hyjal Summit");
+  const bough = byName(board, "Twisted Bough of the World Tree");
+  assert.equal(bough.floor, true);
+  assert.equal(bough.twoHand, true);
+  assert.equal(bough.score, 238);
+  assert.equal(bough.delta, 22.6);
+  assert.equal(bough.baselineName, "Gift of the Elven Magi + Penelope's Rose");
+  assert.equal(bough.source.boss, "Nythus the Dreambound");
+  const heart = byName(board, "Umbrinoth's Heart");
+  assert.equal(heart.role, "pick");
+  assert.equal(heart.roleLabel, "#1 Raid BiS");
+  assert.equal(heart.floor, false);
+  assert.equal(heart.score, 74.2);
+  assert.equal(heart.delta, 16.2);
+  assert.equal(heart.baselineName, "Jeweled Amulet of Cainwyn");
+  assert.equal(heart.source.boss, "Umbrinoth");
+  assert.equal(heart.source.raidName, "Barrow Deeps");
+  const matron = byName(board, "Matron's Call");
+  assert.equal(matron.role, "pick");
+  assert.equal(matron.roleLabel, "#1 Raid BiS");
+  assert.equal(matron.floor, true);
+  assert.equal(matron.score, 213.2);
+  assert.equal(matron.delta, 52.8);
+  assert.equal(matron.pct, 133);
+  assert.equal(matron.baselineName, "Gift of the Elven Magi");
+  assert.equal(matron.source.raidName, "Onyxia's Lair");
+  assert.equal(matron.source.boss, "Onyxia");
 
   const shoulders = byName(board, "Shoulders of the First Priestess");
   assert.equal(shoulders.role, "pick");
@@ -135,7 +182,9 @@ test("priced raid drops that beat the pre-raid slot are grouped by raid and boss
   assert.equal(hands.source.raidName, "Barrow Deeps");
 
   const fang = byName(board, "Fang of the Forlorn");
-  assert.equal(fang.role, "pick");
+  assert.equal(fang.role, "alt");
+  assert.equal(fang.roleLabel, "Raid upgrade");
+  assert.equal(fang.floor, false);
   assert.equal(fang.twoHand, false);
   assert.equal(fang.delta, 52.2);
   assert.equal(fang.baselineName, "Gift of the Elven Magi");
@@ -165,7 +214,7 @@ test("priced raid drops that beat the pre-raid slot are grouped by raid and boss
   assert.equal(astraea.baselineName, "Band of Mending");
   assert.equal(astraea.delta, 30.6);
 
-  ["Headdress of Enduring Faith", "Despair's End", "Wild God's Blessing", "Moonmist Mask", "Echoesworn Brigandine", "Dragonslayer's Signet", "Ring of Feral Hunger"].forEach((name) => {
+  ["Headdress of Enduring Faith", "Despair's End", "Wild God's Blessing", "Moonmist Mask", "Echoesworn Brigandine", "Dragonslayer's Signet", "Ring of Feral Hunger", "Sayaadstep Sandals", "Inverted Stopwatch", "Key to the Kingdom"].forEach((name) => {
     assert.equal(byName(board, name), undefined, name);
   });
 
@@ -187,8 +236,8 @@ test("upgrade markup shows the score, the gain, the slot, and owned state", () =
   assert.equal(byName(board, "Fang of the Forlorn").needed, false);
   assert.equal(byName(board, "Shroud of Vitality").status, "Owned");
   assert.equal(byName(board, "Shroud of Vitality").needed, false);
-  assert.equal(board.needed, 10);
-  assert.equal(raidByName(board, "Hyjal Summit").needed, 6);
+  assert.equal(board.needed, 14);
+  assert.equal(raidByName(board, "Hyjal Summit").needed, 10);
 
   const db = { byId: new Map(), byName: new Map() };
   Object.keys(raidItems).forEach((id) => {
@@ -207,12 +256,16 @@ test("upgrade markup shows the score, the gain, the slot, and owned state", () =
   assert.match(markup, /Raid upgrade/);
   assert.match(markup, /Two-hand/);
   assert.match(markup, /Gallowsbough/);
-  assert.match(markup, /Boss not yet confirmed/);
   assert.match(markup, /Onyxia's Lair/);
-  assert.match(markup, /No priced upgrade over pre-raid BiS/);
+  assert.match(markup, /213\.2\+/);
+  assert.match(markup, /57\.2\+/);
+  assert.match(markup, /238\.0\+/);
+  assert.match(markup, /Bonus not priced/);
+  assert.match(markup, /Matron's Call/);
+  assert.match(markup, /Umbrinoth's Heart/);
   assert.match(markup, /Equipped/);
   assert.match(markup, /Owned/);
-  assert.match(markup, /8 upgrades · 6 still needed/);
+  assert.match(markup, /12 upgrades · 10 still needed/);
   assert.doesNotMatch(markup, /Headdress of Enduring Faith/);
   assert.doesNotMatch(markup, /Wild God's Blessing/);
   assert.doesNotMatch(markup, /Goballistic/);
@@ -222,7 +275,10 @@ test("upgrade markup shows the score, the gain, the slot, and owned state", () =
   assert.doesNotMatch(hidden, /Fang of the Forlorn/);
   assert.doesNotMatch(hidden, /Shroud of Vitality/);
   assert.match(hidden, /Shoulders of the First Priestess/);
-  assert.match(hidden, /Showing 10 of 12/);
+  assert.match(hidden, /Showing 14 of 16/);
+  assert.doesNotMatch(hidden, /Sayaadstep Sandals/);
+  assert.doesNotMatch(hidden, /Inverted Stopwatch/);
+  assert.doesNotMatch(hidden, /Moonmist Mask/);
 
   const barrowOnly = raid.upgradeMarkup(board, db, owned, { raid: "barrow-deeps" });
   assert.match(barrowOnly, /Hands of the Ancestors/);
@@ -266,7 +322,9 @@ test("synthetic drops cover trash, quest, several raids, two-hand, rings, and un
     18: record("Quest Ring", "Finger", [{ type: "INTELLECT", value: 20 }]),
     19: record("Unpinned Neck", "Neck", [{ type: "INTELLECT", value: 30 }]),
     20: record("Split Legs", "Legs", [{ type: "SPELL_HEALING_DONE", value: 40 }]),
-    21: record("Sharp Dagger", "Main Hand", [{ type: "SPELL_HEALING_DONE", value: 150 }])
+    21: record("Sharp Dagger", "Main Hand", [{ type: "SPELL_HEALING_DONE", value: 150 }]),
+    22: record("Floor Cloak", "Back", [{ type: "SPELL_HEALING_DONE", value: 80 }], ["Equip: Summons a flavor whelp."]),
+    23: record("Weak Floor", "Back", [{ type: "SPELL_HEALING_DONE", value: 5 }], ["Equip: Increases your attack speed and casting speed by 1.0%."])
   };
   const pre = {
     scoring: guide.scoring,
@@ -295,7 +353,10 @@ test("synthetic drops cover trash, quest, several raids, two-hand, rings, and un
         id: "back",
         name: "Back",
         pick: { item: "Trash Cloak", item_id: 11, where: "Barrow Deeps trash", confirmed: true },
-        alternatives: []
+        alternatives: [
+          { item: "Floor Cloak", item_id: 22, where: "Onyxia, Onyxia's Lair", confirmed: true },
+          { item: "Weak Floor", item_id: 23, where: "Onyxia, Onyxia's Lair", confirmed: true }
+        ]
       },
       {
         id: "chest",
@@ -353,10 +414,22 @@ test("synthetic drops cover trash, quest, several raids, two-hand, rings, and un
   const cfg = score.config(guide);
   assert.equal(score.score(preItems[3], cfg).value, 22);
   assert.equal(score.bonusValue("+10 Spirit.", cfg).value, 22);
+  assert.equal(score.score(raidDb[22], cfg), null);
+  assert.equal(score.statsScore(raidDb[22], cfg).floor, true);
+  assert.equal(score.statsScore(raidDb[22], cfg).value, 80);
+  assert.equal(score.score(raidDb[23], cfg), null);
+  assert.equal(score.statsScore(raidDb[23], cfg).value, 5);
 
   const board = raid.upgrades(raids, pre, raidDb, preItems, { equipped: [] }, {});
   assert.equal(byName(board, "Weak Staff"), undefined);
   assert.equal(byName(board, "Mystery Robe"), undefined);
+  assert.equal(byName(board, "Weak Floor"), undefined);
+  const floorCloak = byName(board, "Floor Cloak");
+  assert.equal(floorCloak.floor, true);
+  assert.equal(floorCloak.score, 80);
+  assert.equal(floorCloak.delta, 70);
+  assert.equal(floorCloak.role, "alt");
+  assert.equal(floorCloak.source.boss, "Onyxia");
 
   const trash = byName(board, "Trash Cloak");
   assert.equal(trash.delta, 40);
@@ -422,7 +495,10 @@ test("synthetic drops cover trash, quest, several raids, two-hand, rings, and un
   assert.match(markup, /Valdrus Blackthorne/);
   assert.match(markup, /Unconfirmed/);
   assert.match(markup, /href="https:\/\/www\.wowhead\.com\/forever\/item=16"/);
+  assert.match(markup, /80\.0\+/);
+  assert.match(markup, /Bonus not priced/);
   assert.doesNotMatch(markup, /Mystery Robe/);
+  assert.doesNotMatch(markup, /Weak Floor/);
   assert.doesNotMatch(markup, /Weak Staff/);
 });
 

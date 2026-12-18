@@ -10,7 +10,7 @@
       "Barrow Deeps",
       "Onyxia's Lair"
     ],
-    "summary": "Raid-only list. Picks are the highest score under the pre-raid list's weights after set bonuses; items whose effects cannot be priced show ??%. Pre-raid items are not included. Dec 16, 2026: Forever tooltips rechecked. No pick changed. No Raiment pieces total 650.8 across the six tier slots. Main hand stays Fang of the Forlorn plus Despair's End at 258.6 (Gallowsbough is 226.5)."
+    "summary": "Raid-only list. Picks are the highest score under the pre-raid list's weights after set bonuses. An effect that cannot be priced shows ??% unless the priced stats alone beat the pre-raid pick for that slot; those scores show a +. Pre-raid items are not included. No Raiment pieces total 650.8 across the six tier slots. Main hand is Matron's Call (priced stats 213.2+) plus Despair's End. Neck is Umbrinoth's Heart (74.2)."
   },
   "scoring_from": "data/prebis.json#scoring",
   "slots": [
@@ -78,14 +78,20 @@
     {
       "id": "neck",
       "name": "Neck",
-      "blurb": "Whisperchain Amulet is the top priced score (31.0). King's Covenant would score 33.0 if its 1.1% hit is valued at zero; that hit is not priced, so the row shows ??%. Seed of Unreason and Shockseed Amulet are also unpriced. The pre-raid pick Jeweled Amulet of Cainwyn scores 58.0.",
+      "blurb": "Umbrinoth's Heart scores 74.2, from Umbrinoth in the Barrow Deeps. It is above the pre-raid pick Jeweled Amulet of Cainwyn (58.0). Whisperchain Amulet scores 31.0. King's Covenant would score 33.0 if its 1.1% hit is valued at zero; that hit is not priced, so the row shows ??%. Seed of Unreason and Shockseed Amulet are also unpriced.",
       "pick": {
-        "item": "Whisperchain Amulet",
-        "item_id": 278453,
-        "where": "Kathris the Haunted, Hyjal Summit",
+        "item": "Umbrinoth's Heart",
+        "item_id": 278913,
+        "where": "Umbrinoth, Barrow Deeps",
         "confirmed": true
       },
       "alternatives": [
+        {
+          "item": "Whisperchain Amulet",
+          "item_id": 278453,
+          "where": "Kathris the Haunted, Hyjal Summit",
+          "confirmed": true
+        },
         {
           "item": "King's Covenant",
           "item_id": 278495,
@@ -158,7 +164,7 @@
     {
       "id": "back",
       "name": "Back",
-      "blurb": "Shroud of Vitality scores 77.0. It is not on the Rothirr image; it is in the game data per timesaver.gg. Cloak of Wild Majesty shows ??% because its 1.0% attack and casting speed is not priced. Its other stats score 57.2.",
+      "blurb": "Shroud of Vitality scores 77.0. It is not on the Rothirr image; it is in the game data per timesaver.gg. Cloak of Wild Majesty drops from The Wild King, Hyjal Summit. Its 1.0% attack and casting speed is not priced. Its other stats score 57.2, above Hide of the Wild (52.0), so the score is at least 57.2. Shroud of Vitality stays the pick.",
       "pick": {
         "item": "Shroud of Vitality",
         "item_id": 278317,
@@ -169,7 +175,7 @@
         {
           "item": "Cloak of Wild Majesty",
           "item_id": 280205,
-          "where": "Valdrus Blackthorne",
+          "where": "The Wild King, Hyjal Summit",
           "confirmed": true
         },
         {
@@ -328,8 +334,8 @@
         {
           "item": "Grovekeeper Handguards",
           "item_id": 280965,
-          "where": "Tier token (boss not yet known)",
-          "confirmed": false
+          "where": "Tier token: Ravus and Darlissa, Barrow Deeps (Corrupted Gloves of the Warden)",
+          "confirmed": true
         },
         {
           "item": "Gloves of Flourishing Grace",
@@ -383,8 +389,8 @@
         {
           "item": "Springtide Sash",
           "item_id": 279514,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Hyjal Summit trash",
+          "confirmed": true
         },
         {
           "item": "Wildkeeper's Cord",
@@ -409,25 +415,25 @@
     {
       "id": "legs",
       "name": "Legs",
-      "blurb": "Lucid Slumber Leggings scores 123.8. It is not on the Rothirr image; it is in the game data per timesaver.gg. Grovekeeper Legguards scores 100.8. Leggings of Overwhelming Power from the Well of Sorrow shows ??% because its shadow spell damage is not priced. Its other stats score 18.0.",
+      "blurb": "Lucid Slumber Leggings scores 123.8, from Nythus the Dreambound, Hyjal Summit. It is not on the Rothirr image; it is in the game data per timesaver.gg. Chaps of Faded Reverie scores 114.6, from Council of Thorns, Hyjal Summit. Grovekeeper Legguards scores 100.8, from Sonya Darkhallow, Barrow Deeps (Corrupted Leggings of the Warden). Leggings of Overwhelming Power from the Well of Sorrow shows ??% because its shadow spell damage is not priced. Its other stats score 18.0.",
       "pick": {
         "item": "Lucid Slumber Leggings",
         "item_id": 278448,
-        "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-        "confirmed": false
+        "where": "Nythus the Dreambound, Hyjal Summit",
+        "confirmed": true
       },
       "alternatives": [
         {
           "item": "Chaps of Faded Reverie",
           "item_id": 278408,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Council of Thorns, Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "Grovekeeper Legguards",
           "item_id": 280971,
-          "where": "Tier token (boss not yet known)",
-          "confirmed": false
+          "where": "Tier token: Sonya Darkhallow, Barrow Deeps (Corrupted Leggings of the Warden)",
+          "confirmed": true
         },
         {
           "item": "Grovekeeper Trousers",
@@ -482,7 +488,7 @@
     {
       "id": "feet",
       "name": "Feet",
-      "blurb": "Footpads of the Sisterhood scores 95.2. Footwraps of Serenity is the next priced score at 86.6 (91%). Blackthorne Boots shows ??% because its below-25%-health crit effect is not priced. Its other stats score 73.2, below Footwraps of Serenity, so Footwraps of Serenity is listed ahead of it. Blackthorne Boots is not the pick. Grovekeeper Boots is 53.0 (56%). Summitrider Footpads shows ??% and its other stats score 53.2, so it is listed ahead of Grovekeeper Boots. The list wears no Raiment pieces.",
+      "blurb": "Footpads of the Sisterhood scores 95.2. Footwraps of Serenity is the next priced score at 86.6 (91%). Sayaadstep Sandals scores 86.2, from Ravus and Darlissa, and is listed after Footwraps of Serenity. Replacing Feralheart Sandals drops the 4-piece bonus (about 27), which puts Sayaadstep Sandals under those sandals. Blackthorne Boots shows ??% because its below-25%-health crit effect is not priced. Its other stats score 73.2, below Footwraps of Serenity, so Footwraps of Serenity is listed ahead of it. Blackthorne Boots is not the pick. Grovekeeper Boots is 53.0 (56%). Summitrider Footpads shows ??% and its other stats score 53.2, so it is listed ahead of Grovekeeper Boots. The list wears no Raiment pieces.",
       "pick": {
         "item": "Footpads of the Sisterhood",
         "item_id": 278522,
@@ -494,6 +500,12 @@
           "item": "Footwraps of Serenity",
           "item_id": 278455,
           "where": "Council of Thorns (Lady Starsong), Hyjal Summit",
+          "confirmed": true
+        },
+        {
+          "item": "Sayaadstep Sandals",
+          "item_id": 278556,
+          "where": "Ravus and Darlissa, Barrow Deeps",
           "confirmed": true
         },
         {
@@ -535,7 +547,7 @@
         {
           "item": "Rootbinder's Boots",
           "item_id": 278456,
-          "where": "Elder Sendariel, Hyjal Summit; Council of Thorns on the Wowhead Hyjal loot guide",
+          "where": "Council of Thorns, Hyjal Summit",
           "confirmed": true
         },
         {
@@ -602,8 +614,8 @@
         {
           "item": "Band of the Bound Wyrm",
           "item_id": 278395,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Nythus the Dreambound, Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "Purified Loop",
@@ -663,8 +675,8 @@
         {
           "item": "Band of the Bound Wyrm",
           "item_id": 278395,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Nythus the Dreambound, Hyjal Summit",
+          "confirmed": true
         },
         {
           "item": "Purified Loop",
@@ -677,13 +689,19 @@
     {
       "id": "trinket-1",
       "name": "Trinket 1",
-      "blurb": "No healing trinket is known from the raids yet (Rothirr shows only Bark of the Scale, Old Gloomlurker Eye, Prism of Duality, The Hanging Thread, Seed of Eternity; none heal). Wild God's Blessing, from Valdrus Blackthorne, is nature resistance and extra damage to beasts. It shows ??% and is not a pick.",
+      "blurb": "No healing trinket is known from the raids yet (Rothirr shows only Bark of the Scale, Old Gloomlurker Eye, Prism of Duality, The Hanging Thread, Seed of Eternity; none heal). Wild God's Blessing, from Valdrus Blackthorne, is nature resistance and extra damage to beasts. It shows ??% and is not a pick. Inverted Stopwatch, from Del'lynar Songwood in the Barrow Deeps, is Unique-Equipped. Its 1.5% attack and casting speed and its backwards sprint are not priced, so it shows ??% and is not a pick.",
       "pick": null,
       "alternatives": [
         {
           "item": "Wild God's Blessing",
           "item_id": 291869,
           "where": "Valdrus Blackthorne",
+          "confirmed": true
+        },
+        {
+          "item": "Inverted Stopwatch",
+          "item_id": 278975,
+          "where": "Del'lynar Songwood, Barrow Deeps",
           "confirmed": true
         }
       ]
@@ -691,7 +709,7 @@
     {
       "id": "trinket-2",
       "name": "Trinket 2",
-      "blurb": "As Trinket 1. Wild God's Blessing is Unique-Equipped and does not fill a second trinket slot.",
+      "blurb": "As Trinket 1. Wild God's Blessing and Inverted Stopwatch are each Unique-Equipped and do not fill a second trinket slot.",
       "pick": null,
       "alternatives": [
         {
@@ -699,30 +717,42 @@
           "item_id": 291869,
           "where": "Valdrus Blackthorne",
           "confirmed": true
+        },
+        {
+          "item": "Inverted Stopwatch",
+          "item_id": 278975,
+          "where": "Del'lynar Songwood, Barrow Deeps",
+          "confirmed": true
         }
       ]
     },
     {
       "id": "main-hand",
       "name": "Main hand",
-      "blurb": "Fang of the Forlorn plus Despair's End scores 258.6. Gallowsbough, the two-hand staff, scores 226.5 (88% of that pair). Fang plus the pre-raid Penelope's Rose scores 267.6. Matron's Call shows ??% (Onyxia Whelpling proc); its other stats score 213.2. Key to the Kingdom shows ??% because its spell pierce and lock-opening use are not priced; its other stats score 167.6. Soulrip Staff shows ??% (shadow-damage mana drain); its other stats score 131.0.",
+      "blurb": "Matron's Call is the pick. Its priced stats score 213.2. The Onyxia Whelpling proc is not priced, so the score is at least 213.2. Fang of the Forlorn scores 212.6 and shows ??% on this row because the pick's proc is not priced. Matron's Call plus Despair's End is at least 259.2. Fang of the Forlorn plus Despair's End scores 258.6. Fang plus the pre-raid Penelope's Rose scores 267.6. Twisted Bough of the World Tree scores 238.0 before its quest use, which is not priced. Gallowsbough scores 226.5. Key to the Kingdom shows ??% because its spell pierce and lock-opening use are not priced; its other stats score 167.6. Soulrip Staff shows ??% (shadow-damage mana drain); its other stats score 131.0.",
       "pick": {
-        "item": "Fang of the Forlorn",
-        "item_id": 278223,
-        "where": "Elder Minderel, Hyjal Summit",
+        "item": "Matron's Call",
+        "item_id": 278551,
+        "where": "Onyxia, Onyxia's Lair",
         "confirmed": true
       },
       "alternatives": [
         {
-          "item": "Gallowsbough",
-          "item_id": 278664,
-          "where": "Khalith the Dreadspinner, Barrow Deeps",
+          "item": "Fang of the Forlorn",
+          "item_id": 278223,
+          "where": "Elder Minderel, Hyjal Summit",
           "confirmed": true
         },
         {
-          "item": "Matron's Call",
-          "item_id": 278551,
-          "where": "Onyxia, Onyxia's Lair",
+          "item": "Twisted Bough of the World Tree",
+          "item_id": 266151,
+          "where": "Nythus the Dreambound, Hyjal Summit",
+          "confirmed": true
+        },
+        {
+          "item": "Gallowsbough",
+          "item_id": 278664,
+          "where": "Khalith the Dreadspinner, Barrow Deeps",
           "confirmed": true
         },
         {
@@ -758,15 +788,15 @@
         {
           "item": "Dream's Divide",
           "item_id": 279513,
-          "where": "Hyjal Summit / Barrow Deeps / Onyxia, boss not yet confirmed",
-          "confirmed": false
+          "where": "Hyjal Summit trash",
+          "confirmed": true
         }
       ]
     },
     {
       "id": "off-hand",
       "name": "Off hand",
-      "blurb": "Despair's End scores 46.0 and is worn with Fang of the Forlorn. It is the only raid off-hand a Druid can use.",
+      "blurb": "Despair's End scores 46.0 and is worn with Matron's Call. It is the only raid off-hand a Druid can use.",
       "pick": {
         "item": "Despair's End",
         "item_id": 278405,
@@ -871,6 +901,22 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-18",
+      "title": "Raid loot audit",
+      "changes": [
+        "Dec 18, 2026: Barrow Deeps, Onyxia's Lair, and Hyjal Summit drops were checked against Wowhead Forever tooltips. Weights are unchanged: healing 1, Spirit 2.2, Intellect 1.0, mana per 5 sec 2.7, and 1% crit 7.",
+        "Neck pick: Umbrinoth's Heart (Umbrinoth, Barrow Deeps) scores 74.2, above Jeweled Amulet of Cainwyn (58.0) and Whisperchain Amulet (31.0).",
+        "Main hand pick: Matron's Call. Priced stats score 213.2. The Onyxia Whelpling proc is not priced, so the score is at least 213.2, above Fang of the Forlorn (212.6). Matron's Call plus Despair's End is at least 259.2. Fang of the Forlorn plus Despair's End stays 258.6.",
+        "Twisted Bough of the World Tree (Nythus the Dreambound, Hyjal Summit) is a two-hand alternative. Priced stats score 238.0, above the pre-raid main hand and off hand (215.4). Its quest use is not priced.",
+        "Cloak of Wild Majesty priced stats score 57.2, above Hide of the Wild (52.0). The 1% attack and casting speed is not priced. Shroud of Vitality (77.0) stays the back pick. The drop is The Wild King, Hyjal Summit.",
+        "Sayaadstep Sandals (Ravus and Darlissa, Barrow Deeps) scores 86.2 and is a feet alternative. Replacing Feralheart Sandals drops the 4-piece bonus, about 27, so it is not ahead of the pre-raid sandals.",
+        "Inverted Stopwatch (Del'lynar Songwood, Barrow Deeps) is a Unique-Equipped trinket. The 1.5% attack and casting speed and the backwards sprint are not priced, so it is not a pick.",
+        "Sources: Lucid Slumber Leggings and Band of the Bound Wyrm from Nythus the Dreambound, Hyjal Summit. Chaps of Faded Reverie and Rootbinder's Boots from Council of Thorns, Hyjal Summit. Dream's Divide and Springtide Sash from Hyjal Summit trash. Grovekeeper Handguards from Ravus and Darlissa, Barrow Deeps. Grovekeeper Legguards from Sonya Darkhallow, Barrow Deeps.",
+        "A raid row whose bonus effect is not priced is listed as an upgrade only when the priced stats alone beat the pre-raid pick. The score shows a +.",
+        "The pre-raid list was not changed."
+      ]
+    },
     {
       "date": "2026-12-18",
       "title": "Unmade King tooltip",
