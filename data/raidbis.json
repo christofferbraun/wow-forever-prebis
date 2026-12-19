@@ -4,7 +4,7 @@
     "spec": "Restoration",
     "class": "Druid",
     "race": "Tauren",
-    "updated": "2026-12-18",
+    "updated": "2026-12-19",
     "raids": [
       "Hyjal Summit",
       "Barrow Deeps",
@@ -366,7 +366,7 @@
     {
       "id": "waist",
       "name": "Waist",
-      "blurb": "Belt of Restorative Gales scores 107.0. It is not on the Rothirr image; it is in the game data per timesaver.gg. Stagspeaker Sash is the next score (89.4).",
+      "blurb": "Belt of Restorative Gales scores 107.0. It is not on the Rothirr image; it is in the game data per timesaver.gg. Defiance Waistcord scores 93.8, from Umbrinoth in the Barrow Deeps, and is the next score after Belt of Restorative Gales (107.0), ahead of Stagspeaker Sash (89.4).",
       "pick": {
         "item": "Belt of Restorative Gales",
         "item_id": 278272,
@@ -374,6 +374,12 @@
         "confirmed": true
       },
       "alternatives": [
+        {
+          "item": "Defiance Waistcord",
+          "item_id": 278986,
+          "where": "Umbrinoth, Barrow Deeps",
+          "confirmed": true
+        },
         {
           "item": "Stagspeaker Sash",
           "item_id": 279491,
@@ -415,7 +421,7 @@
     {
       "id": "legs",
       "name": "Legs",
-      "blurb": "Lucid Slumber Leggings scores 123.8, from Nythus the Dreambound, Hyjal Summit. It is not on the Rothirr image; it is in the game data per timesaver.gg. Chaps of Faded Reverie scores 114.6, from Council of Thorns, Hyjal Summit. Grovekeeper Legguards scores 100.8, from Sonya Darkhallow, Barrow Deeps (Corrupted Leggings of the Warden). Leggings of Overwhelming Power from the Well of Sorrow shows ??% because its shadow spell damage is not priced. Its other stats score 18.0.",
+      "blurb": "Lucid Slumber Leggings scores 123.8, from Nythus the Dreambound, Hyjal Summit. It is not on the Rothirr image; it is in the game data per timesaver.gg. Chaps of Faded Reverie scores 114.6, from Council of Thorns, Hyjal Summit. Grovekeeper Legguards scores 100.8, from Sonya Darkhallow, Barrow Deeps (Corrupted Leggings of the Warden). Legwraps of Gathering Flame priced stats score 68.0, from Umbrinoth. The stationary doubling is not priced. Leggings of Overwhelming Power from the Well of Sorrow shows ??% because its shadow spell damage is not priced. Its other stats score 18.0.",
       "pick": {
         "item": "Lucid Slumber Leggings",
         "item_id": 278448,
@@ -445,6 +451,12 @@
           "item": "Moonwoven Leggings",
           "item_id": 278203,
           "where": "Bandalar, Hyjal Summit",
+          "confirmed": true
+        },
+        {
+          "item": "Legwraps of Gathering Flame",
+          "item_id": 278970,
+          "where": "Umbrinoth, Barrow Deeps",
           "confirmed": true
         },
         {
@@ -488,7 +500,7 @@
     {
       "id": "feet",
       "name": "Feet",
-      "blurb": "Footpads of the Sisterhood scores 95.2. Footwraps of Serenity is the next priced score at 86.6 (91%). Sayaadstep Sandals scores 86.2, from Ravus and Darlissa, and is listed after Footwraps of Serenity. Replacing Feralheart Sandals drops the 4-piece bonus (about 27), which puts Sayaadstep Sandals under those sandals. Blackthorne Boots shows ??% because its below-25%-health crit effect is not priced. Its other stats score 73.2, below Footwraps of Serenity, so Footwraps of Serenity is listed ahead of it. Blackthorne Boots is not the pick. Grovekeeper Boots is 53.0 (56%). Summitrider Footpads shows ??% and its other stats score 53.2, so it is listed ahead of Grovekeeper Boots. The list wears no Raiment pieces.",
+      "blurb": "Footpads of the Sisterhood scores 95.2. Footwraps of Serenity is the next priced score at 86.6 (91%). Sayaadstep Sandals scores 86.2, from Ravus and Darlissa, and is listed after Footwraps of Serenity. Replacing Feralheart Sandals drops the 4-piece bonus (about 27), which puts Sayaadstep Sandals under those sandals. Footpads of Secret Trysts scores 80.0, from Darlissa, and ranks after Sayaadstep Sandals (86.2). Blackthorne Boots shows ??% because its below-25%-health crit effect is not priced. Its other stats score 73.2, below Footwraps of Serenity, so Footwraps of Serenity is listed ahead of it. Blackthorne Boots is not the pick. Grovekeeper Boots is 53.0 (56%). Summitrider Footpads shows ??% and its other stats score 53.2, so it is listed ahead of Grovekeeper Boots. The list wears no Raiment pieces.",
       "pick": {
         "item": "Footpads of the Sisterhood",
         "item_id": 278522,
@@ -506,6 +518,12 @@
           "item": "Sayaadstep Sandals",
           "item_id": 278556,
           "where": "Ravus and Darlissa, Barrow Deeps",
+          "confirmed": true
+        },
+        {
+          "item": "Footpads of Secret Trysts",
+          "item_id": 278966,
+          "where": "Ravus and Darlissa (Darlissa), Barrow Deeps",
           "confirmed": true
         },
         {
@@ -729,7 +747,7 @@
     {
       "id": "main-hand",
       "name": "Main hand",
-      "blurb": "Matron's Call is the pick. Its priced stats score 213.2. The Onyxia Whelpling proc is not priced, so the score is at least 213.2. Fang of the Forlorn scores 212.6 and shows ??% on this row because the pick's proc is not priced. Matron's Call plus Despair's End is at least 259.2. Fang of the Forlorn plus Despair's End scores 258.6. Fang plus the pre-raid Penelope's Rose scores 267.6. Twisted Bough of the World Tree scores 238.0 before its quest use, which is not priced. Gallowsbough scores 226.5. Key to the Kingdom shows ??% because its spell pierce and lock-opening use are not priced; its other stats score 167.6. Soulrip Staff shows ??% (shadow-damage mana drain); its other stats score 131.0.",
+      "blurb": "Matron's Call is the pick. Its priced stats score 213.2. The Onyxia Whelpling proc is not priced, so the score is at least 213.2. Fang of the Forlorn scores 212.6 and shows ??% on this row because the pick's proc is not priced. Matron's Call plus Despair's End is at least 259.2. Fang of the Forlorn plus Despair's End scores 258.6. Fang plus the pre-raid Penelope's Rose scores 267.6. Twisted Bough of the World Tree scores 247.0 before its quest use, which is not priced. Gallowsbough scores 226.5. Key to the Kingdom shows ??% because its spell pierce and lock-opening use are not priced; its other stats score 167.6. Soulrip Staff shows ??% (shadow-damage mana drain); its other stats score 131.0.",
       "pick": {
         "item": "Matron's Call",
         "item_id": 278551,
@@ -901,6 +919,19 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-19",
+      "title": "Dec 19 tooltip updates",
+      "changes": [
+        "Dec 19, 2026: Twisted Bough of the World Tree, Defiance Waistcord, Footpads of Secret Trysts, and Legwraps of Gathering Flame were read from Wowhead Forever tooltips. Weights are unchanged: healing 1, Spirit 2.2, Intellect 1.0, mana per 5 sec 2.7, and 1% crit 7.",
+        "Twisted Bough of the World Tree (Nythus the Dreambound, Hyjal Summit) was updated from that tooltip. Item level 62 → 65. Intellect 36 → 38. Healing 169 → 176. Spell damage 56 → 58. Priced stats score 238.0 → 247.0. Its quest use is not priced. It stays a two-hand alternative.",
+        "Defiance Waistcord (waist, cloth) is added. It scores 93.8 and drops from Umbrinoth, Barrow Deeps. It is listed after Belt of Restorative Gales (107.0) and before Stagspeaker Sash (89.4).",
+        "Footpads of Secret Trysts (feet, leather) is added now that its tooltip names a drop: Darlissa, Barrow Deeps. It was left out on Dec 16 because the tooltip listed no drop. It scores 80.0. It is listed after Sayaadstep Sandals (86.2).",
+        "Legwraps of Gathering Flame (legs, cloth) is added. Priced stats score 68.0. It drops from Umbrinoth, Barrow Deeps. The stationary doubling is not priced. It is listed after Moonwoven Leggings (69.4) and before Miststalker Leggings (62.0).",
+        "No pick changed. Waist stays Belt of Restorative Gales (107.0). Legs stay Lucid Slumber Leggings (123.8). Feet stay Footpads of the Sisterhood (95.2). Main hand stays Matron's Call plus Despair's End (at least 259.2).",
+        "The pre-raid list was not changed."
+      ]
+    },
     {
       "date": "2026-12-18",
       "title": "Raid loot audit",

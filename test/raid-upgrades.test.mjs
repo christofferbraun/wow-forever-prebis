@@ -91,8 +91,8 @@ test("every raid source parses to a raid and a boss, trash, or quest group", () 
 test("priced raid drops that beat the pre-raid slot are grouped by raid and boss", () => {
   const board = raid.upgrades(raidGuide, guide, raidItems, items, character, {});
   assert.deepEqual(plain(raid.navIds), ["raid-slots", "raid-upgrades", "raid-weights", "raid-sets", "raid-changes"]);
-  assert.equal(board.total, 16);
-  assert.equal(board.needed, 16);
+  assert.equal(board.total, 17);
+  assert.equal(board.needed, 17);
   assert.equal(board.obtained, 0);
 
   const hyjal = raidByName(board, "Hyjal Summit");
@@ -100,7 +100,7 @@ test("priced raid drops that beat the pre-raid slot are grouped by raid and boss
   const onyxia = raidByName(board, "Onyxia's Lair");
   assert.equal(raidByName(board, "Several raids"), undefined);
   assert.equal(hyjal.total, 12);
-  assert.equal(barrow.total, 3);
+  assert.equal(barrow.total, 4);
   assert.equal(onyxia.total, 1);
   assert.equal(onyxia.empty, false);
   assert.deepEqual(plain(hyjal.bosses.map((boss) => boss.name)), [
@@ -139,8 +139,8 @@ test("priced raid drops that beat the pre-raid slot are grouped by raid and boss
   const bough = byName(board, "Twisted Bough of the World Tree");
   assert.equal(bough.floor, true);
   assert.equal(bough.twoHand, true);
-  assert.equal(bough.score, 238);
-  assert.equal(bough.delta, 22.6);
+  assert.equal(bough.score, 247);
+  assert.equal(bough.delta, 31.6);
   assert.equal(bough.baselineName, "Gift of the Elven Magi + Penelope's Rose");
   assert.equal(bough.source.boss, "Nythus the Dreambound");
   const heart = byName(board, "Umbrinoth's Heart");
@@ -236,7 +236,7 @@ test("upgrade markup shows the score, the gain, the slot, and owned state", () =
   assert.equal(byName(board, "Fang of the Forlorn").needed, false);
   assert.equal(byName(board, "Shroud of Vitality").status, "Owned");
   assert.equal(byName(board, "Shroud of Vitality").needed, false);
-  assert.equal(board.needed, 14);
+  assert.equal(board.needed, 15);
   assert.equal(raidByName(board, "Hyjal Summit").needed, 10);
 
   const db = { byId: new Map(), byName: new Map() };
@@ -259,7 +259,7 @@ test("upgrade markup shows the score, the gain, the slot, and owned state", () =
   assert.match(markup, /Onyxia's Lair/);
   assert.match(markup, /213\.2\+/);
   assert.match(markup, /57\.2\+/);
-  assert.match(markup, /238\.0\+/);
+  assert.match(markup, /247\.0\+/);
   assert.match(markup, /Bonus not priced/);
   assert.match(markup, /Matron's Call/);
   assert.match(markup, /Umbrinoth's Heart/);
@@ -275,7 +275,7 @@ test("upgrade markup shows the score, the gain, the slot, and owned state", () =
   assert.doesNotMatch(hidden, /Fang of the Forlorn/);
   assert.doesNotMatch(hidden, /Shroud of Vitality/);
   assert.match(hidden, /Shoulders of the First Priestess/);
-  assert.match(hidden, /Showing 14 of 16/);
+  assert.match(hidden, /Showing 15 of 17/);
   assert.doesNotMatch(hidden, /Sayaadstep Sandals/);
   assert.doesNotMatch(hidden, /Inverted Stopwatch/);
   assert.doesNotMatch(hidden, /Moonmist Mask/);

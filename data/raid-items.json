@@ -75,7 +75,7 @@
   "266151": {
     "name": "Twisted Bough of the World Tree",
     "quality": "Epic",
-    "item_level": 62,
+    "item_level": 65,
     "required_level": 60,
     "slot": "Two-Hand",
     "armor_type": "Staff",
@@ -87,7 +87,7 @@
       },
       {
         "type": "INTELLECT",
-        "value": 36
+        "value": 38
       },
       {
         "type": "SPIRIT",
@@ -95,11 +95,11 @@
       },
       {
         "type": "SPELL_HEALING_DONE",
-        "value": 169
+        "value": 176
       },
       {
         "type": "SPELL_DAMAGE_DONE",
-        "value": 56
+        "value": 58
       }
     ],
     "effects": [
@@ -107,7 +107,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/266151",
-    "checked": "2026-12-18"
+    "checked": "2026-12-19"
   },
   "278203": {
     "name": "Moonwoven Leggings",
@@ -2517,6 +2517,78 @@
     "source": "https://nether.wowhead.com/forever/tooltip/item/278964",
     "checked": "2026-12-16"
   },
+  "278966": {
+    "name": "Footpads of Secret Trysts",
+    "quality": "Epic",
+    "item_level": 70,
+    "required_level": 60,
+    "slot": "Feet",
+    "armor_type": "Leather",
+    "armor": 144,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 11
+      },
+      {
+        "type": "INTELLECT",
+        "value": 10
+      },
+      {
+        "type": "SPIRIT",
+        "value": 20
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 19
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278966",
+    "checked": "2026-12-19"
+  },
+  "278970": {
+    "name": "Legwraps of Gathering Flame",
+    "quality": "Epic",
+    "item_level": 72,
+    "required_level": 60,
+    "slot": "Legs",
+    "armor_type": "Cloth",
+    "armor": 97,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 25
+      },
+      {
+        "type": "INTELLECT",
+        "value": 17
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 44
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 15
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [
+      "Equip: Increases healing done by up to 44 and damage done by up to 15 for all magical spells and effects. When you have not moved for 5 sec, this effect is doubled."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278970",
+    "checked": "2026-12-19"
+  },
   "278975": {
     "name": "Inverted Stopwatch",
     "quality": "Epic",
@@ -2533,6 +2605,45 @@
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278975",
     "checked": "2026-12-18"
+  },
+  "278986": {
+    "name": "Defiance Waistcord",
+    "quality": "Epic",
+    "item_level": 72,
+    "required_level": 60,
+    "slot": "Waist",
+    "armor_type": "Cloth",
+    "armor": 62,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 11
+      },
+      {
+        "type": "INTELLECT",
+        "value": 12
+      },
+      {
+        "type": "SPIRIT",
+        "value": 19
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 33
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 11
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278986",
+    "checked": "2026-12-19"
   },
   "279485": {
     "name": "Gloves of Unbound Thought",
