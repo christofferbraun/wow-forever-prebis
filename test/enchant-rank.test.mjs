@@ -54,7 +54,7 @@ test("chest BiS is Greater Stats, ahead of Major Intellect and Stats", () => {
   assert.equal(chest.top[2].pct, 75);
   assert.ok(Math.abs(chest.top[0].score - 12.8) < 0.001);
   assert.ok(Math.abs(chest.top[1].score - 10) < 0.001);
-  assert.equal(chest.top[0].copper, 4 * 19200 + 15 * 1408 + 10 * 31900);
+  assert.equal(chest.top[0].copper, 4 * 21800 + 15 * 1559 + 10 * 31900);
   assert.equal(chest.top[0].missing.length, 0);
   assert.equal(chest.all.find((entry) => entry.enchant === "Enchant Chest - Superior Intellect").pct < 80, true);
 });
@@ -126,7 +126,7 @@ test("the weapon slot ranks one-hand and two-hand enchants in separate groups", 
   assert.ok(Math.abs(two.top[0].score - 100) < 0.001);
   assert.ok(Math.abs(two.top[1].score - 55) < 0.02);
   assert.ok(Math.abs(two.top[2].score - 19.8) < 0.001);
-  assert.equal(two.top[0].copper, 4 * 160000 + 6 * 31900 + 4 * 3224 + 4 * 455 + 4 * 489900 + 4 * 17800);
+  assert.equal(two.top[0].copper, 4 * 199900 + 6 * 31900 + 4 * 3499 + 4 * 496 + 4 * 449100 + 4 * 19800);
   assert.equal(two.top[0].missing.length, 0);
 
   // The card's primary list is the one-hand group, not the two-hand score.

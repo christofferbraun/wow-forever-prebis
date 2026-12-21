@@ -4,7 +4,7 @@
   "updated": "2026-12-14",
   "prices": {
     "source": "thott.bot, US Normal Horde",
-    "as_of": "2026-12-14T12:29:00-08:00",
+    "as_of": "2026-12-21T06:32:00-08:00",
     "note": "A blank price means that item was not listed on that house in this snapshot. Morning Glory Dew is the Wowhead Forever vendor price, because it was not listed."
   },
   "raids": [
@@ -43,7 +43,7 @@
       "duration_min": 120,
       "persists": true,
       "count": { "basis": "duration" },
-      "unit_copper": 334800
+      "unit_copper": 204900
     },
     {
       "id": "greater-mageblood-elixir",
@@ -59,7 +59,7 @@
       "duration_min": 60,
       "duration_note": "Wowhead Forever's tooltip still says 30 minutes (read December 14, 2026). The December 11, 2026 hotfix raised every stat elixir that lasted 30 minutes to 1 hour. This count uses 1 hour.",
       "count": { "basis": "duration" },
-      "unit_copper": 14500,
+      "unit_copper": 7458,
       "economy": {
         "id": "lesser-mageblood-elixir",
         "name": "Lesser Mageblood Elixir",
@@ -69,7 +69,7 @@
         "kind": "ah",
         "effect": "Regenerates 6 mana every 5 seconds for 1 hour.",
         "when": "The priced step down. Mageblood Elixir regenerates 12 mana every 5 seconds for 1 hour, and it was not listed on the US Normal Horde auction house in this snapshot.",
-        "unit_copper": 1359
+        "unit_copper": 450
       }
     },
     {
@@ -86,7 +86,7 @@
       "duration_min": 60,
       "duration_note": "Wowhead Forever's tooltip still says 30 minutes (read December 14, 2026). The December 11, 2026 hotfix raised every stat elixir that lasted 30 minutes to 1 hour. This count uses 1 hour.",
       "count": { "basis": "duration" },
-      "unit_copper": 9998
+      "unit_copper": 4799
     },
     {
       "id": "sages-tea",
@@ -104,7 +104,7 @@
         "per_hour": 10,
         "why": "Ten an hour is one seated drink about every 6 minutes, which also refreshes the 15-minute well-fed buff."
       },
-      "unit_copper": 2544,
+      "unit_copper": 996,
       "economy": {
         "id": "wicked-smoothie",
         "name": "Wicked Smoothie",
@@ -114,7 +114,7 @@
         "kind": "ah",
         "effect": "Restores 3525 mana over 30 seconds while seated. Eating for at least 10 seconds also grants 20 Spirit for 15 minutes.",
         "when": "The cheaper drink. It replaces Sage's Tea, so the well-fed buff is Spirit instead of healing.",
-        "unit_copper": 1450
+        "unit_copper": 1498
       },
       "vendor_drink": {
         "name": "Morning Glory Dew",
@@ -150,7 +150,7 @@
         "kind": "ah",
         "effect": "While applied to a weapon, restores 10 mana every 5 seconds and increases healing by up to 20. Lasts 30 minutes. 5 charges.",
         "when": "The cheaper oil. It replaces Brilliant Mana Oil.",
-        "unit_copper": 1366
+        "unit_copper": 1522
       }
     },
     {
@@ -170,7 +170,7 @@
         "raid_per_boss": { "barrow-deeps": 1 },
         "why": "Two uses per boss on the shared 2-minute potion cooldown. On Barrow Deeps one of those uses is Greater Frost Protection Potion, so this is one per boss there."
       },
-      "unit_copper": 17500,
+      "unit_copper": 9729,
       "economy": {
         "id": "greater-mana-potion",
         "name": "Greater Mana Potion",
@@ -180,7 +180,7 @@
         "kind": "ah",
         "effect": "Restores 700 to 900 mana. The 2-minute cooldown is shared with other potions.",
         "when": "The cheaper potion. Superior Mana Potion restores 900 to 1500 mana, and it was not listed on the US Normal Horde auction house in this snapshot.",
-        "unit_copper": 531
+        "unit_copper": 198
       }
     },
     {
@@ -199,7 +199,7 @@
         "per_boss": 2,
         "why": "Two per boss. The rune cooldown is separate from the potion cooldown."
       },
-      "unit_copper": 13800,
+      "unit_copper": 15300,
       "economy": {
         "id": "demonic-rune",
         "name": "Demonic Rune",
@@ -228,7 +228,7 @@
         "raids": ["barrow-deeps"],
         "why": "One per Barrow Deeps boss. It shares the potion cooldown, so the mana potion count on that raid is one per boss instead of two."
       },
-      "unit_copper": 9694
+      "unit_copper": 6962
     },
     {
       "id": "elixir-of-sages",
@@ -244,7 +244,7 @@
       "duration_min": 60,
       "duration_note": "Wowhead Forever's tooltip still says 30 minutes (read December 14, 2026). The December 11, 2026 hotfix raised every stat elixir that lasted 30 minutes to 1 hour. This count uses 1 hour.",
       "count": { "basis": "duration" },
-      "unit_copper": 23500,
+      "unit_copper": 17000,
       "economy": {
         "id": "elixir-of-the-whale",
         "name": "Elixir of the Whale",
@@ -255,7 +255,7 @@
         "effect": "Increases Spirit by 25 and critical strike chance by 2%.",
         "when": "The same effect as Elixir of Sages, at a lower price. It replaces it.",
         "duration_note": "Wowhead Forever's tooltip still says 30 minutes (read December 14, 2026). The December 11, 2026 hotfix raised every stat elixir that lasted 30 minutes to 1 hour. This count uses 1 hour.",
-        "unit_copper": 22600
+        "unit_copper": 14700
       }
     }
   ]
