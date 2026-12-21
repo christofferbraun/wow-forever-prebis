@@ -5,7 +5,7 @@
     "class": "Druid",
     "spec": "Restoration",
     "race": "Tauren",
-    "updated": "2026-12-16",
+    "updated": "2026-12-21",
     "raid_open": "2026-12-09",
     "summary": "Compiled from Forever guides dated Nov 9 – Dec 10, 2026. Each slot's pick is its highest score under the % of BiS weights after set bonuses; the guides' own picks are noted in the slot text. Eight slots come from the Tier 0.5 chain or Pix Xizzix."
   },
@@ -188,10 +188,10 @@
     {
       "slot": "Relic",
       "slot_id": "relic",
-      "pick": "Idol of Synthesis",
-      "where": "Pix Xizzix, Booty Bay",
-      "odds": "50 Tarnished Undermine Real",
-      "difficulty": "Easy"
+      "pick": "Idol of Swiftness",
+      "where": "Enchanting 300 / BoE Auction House",
+      "odds": "Buy",
+      "difficulty": "Medium"
     }
   ],
   "slots": [
@@ -1416,18 +1416,26 @@
       "name": "Relic",
       "section": "relic",
       "section_title": "Relic",
-      "blurb": "Idol of Synthesis reduces Swiftmend's cooldown by 2 seconds when Swiftmend is cast on a target that has Rejuvenation and Regrowth.",
+      "blurb": "Idol of Swiftness reduces the cooldown of Swiftmend by 3 seconds on every cast. Idol of Synthesis reduces the remaining cooldown by 1 second for each heal over time on the target, which is 2 seconds when Rejuvenation and Regrowth are both present. ConquestCapped (updated Dec 20, 2026; relic changed Dec 14, 2026) and wow4ever.quest list Idol of Swiftness as the Restoration Druid pre-raid relic. Idol of Synthesis is the budget alternative.",
       "table": true,
       "group": null,
       "pick": {
-        "item": "Idol of Synthesis",
-        "where": "Pix Xizzix, Booty Bay",
-        "odds": "50 Reals",
-        "difficulty": "Easy",
-        "notes": null,
-        "item_id": 272429
+        "item": "Idol of Swiftness",
+        "where": "Enchanting 300, BoE (Auction House)",
+        "odds": "Buy",
+        "difficulty": "Medium",
+        "notes": "Formula: Idol of Swiftness (279299); uses Malleable Essence of Nature, Nexus Crystal, 2 Greater Eternal Essence, and 12 Illusion Dust.",
+        "item_id": 279250
       },
       "alternatives": [
+        {
+          "item": "Idol of Synthesis",
+          "where": "Pix Xizzix, Booty Bay",
+          "odds": "50 Reals",
+          "difficulty": "Easy",
+          "notes": null,
+          "item_id": 272429
+        },
         {
           "item": "Idol of Rejuvenation",
           "where": "Mor Grayhoof, Lower Blackrock Spire (summoned)",
@@ -1459,7 +1467,7 @@
       "Dire Maul West: Prince Tortheldrin drops Emerald Flame Ring, and Magister Kalendris drops Mindtap Talisman, the Trinket 1 pick. Warpwood Treant drops the Living Crown pattern. Knot Thimblejack's Cache drops the Hide of the Wild pattern.",
       "Blackrock Depths: Ambassador Flamelash drops Burst of Knowledge, and Golem Lord Argelmach drops Second Wind. Those are the next scored trinkets after Mindtap Talisman and Darkmoon Card: Blue Dragon. Princess Moira Bronzebeard drops the backup gloves, and Emperor Dagran Thaurissan drops the backup off-hand.",
       "Blackrock Spire: Gizrul the Slavener and Mother Smolderweb drop Wildheart pieces and close alternatives. Upper Blackrock Spire finishes the chain.",
-      "Tarnished Undermine Real order: Idol of Synthesis (50), then Serenity Field (125), a trinket alternative. Caretaker's Cord (100) and Blessed Band of Light (75) are alternatives. The cap is 250."
+      "Tarnished Undermine Real order: Idol of Synthesis (50 Reals) is the budget idol alternative before Idol of Swiftness, then Serenity Field (125), a trinket alternative. Caretaker's Cord (100) and Blessed Band of Light (75) are alternatives. The cap is 250."
     ]
   },
   "sets_intro": "Set bonuses are counted before a pick is made: every combination of set and non-set items in the armor slots is scored, bonuses included. The highest total sets the picks. When two totals are within the set tie margin (2), the setup that reaches the higher priced set-bonus count is preferred, which keeps a complete set. Each set below lists its pieces, its Forever bonuses, and whether the list uses it. Pieces that are picks are marked.",
@@ -2834,14 +2842,14 @@
     {
       "name": "ConquestCapped, Resto Druid pre-raid BiS",
       "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-druid-bis/",
-      "updated": "Dec 1, 2026",
-      "read_on": "2026-12-05"
+      "updated": "Dec 20, 2026",
+      "read_on": "2026-12-21"
     },
     {
       "name": "ConquestCapped, Tarnished Undermine Real",
       "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-tarnished-undermine-real/",
-      "updated": "Nov 27, 2026",
-      "read_on": "2026-12-10"
+      "updated": "Dec 16, 2026",
+      "read_on": "2026-12-21"
     },
     {
       "name": "ConquestCapped, Tier 0.5 questline",
@@ -2923,15 +2931,15 @@
     },
     {
       "name": "Blizzard, WoW: Forever hotfixes",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-4-2026",
-      "updated": "Dec 4, 2026",
-      "read_on": "2026-12-05"
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-18-2026",
+      "updated": "Dec 18, 2026",
+      "read_on": "2026-12-21"
     },
     {
       "name": "ForeverDB, Feralheart Raiment set and item pages",
       "url": "https://foreverdb.net/set/1667",
-      "updated": "client build 1.60.1.71346, read Dec 10, 2026",
-      "read_on": "2026-12-10"
+      "updated": "client build 1.60.1.71542, read Dec 21, 2026",
+      "read_on": "2026-12-21"
     },
     {
       "name": "Blizzard Game Data API, static-forever-us item sets",
@@ -2998,9 +3006,29 @@
       "url": "https://foreverdb.net/article/hotfix-1-60-1-71139-relentless-strikes-set-bonuses",
       "updated": "Dec 4, 2026",
       "read_on": "2026-12-10"
+    },
+    {
+      "name": "ForeverDB, Idol of Swiftness",
+      "url": "https://foreverdb.net/item/279250-idol-of-swiftness",
+      "updated": "client build 1.60.1.71542, read Dec 21, 2026",
+      "read_on": "2026-12-21"
+    },
+    {
+      "name": "Warperia, Resto Druid pre-raid BiS",
+      "url": "https://warperia.com/guides/forever-restoration-druid-pre-raid-bis/",
+      "updated": "Dec 17, 2026",
+      "read_on": "2026-12-21"
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-21",
+      "title": "Relic pick is Idol of Swiftness",
+      "changes": [
+        "Relic is Idol of Swiftness (was Idol of Synthesis). It is crafted with Enchanting 300 from Formula: Idol of Swiftness (279299) and binds when equipped, so it can be bought on the Auction House. The equip effect reduces Swiftmend's cooldown by 3 seconds on every cast. Idol of Synthesis reduces the remaining cooldown by 1 second for each heal over time on the target, which is 2 seconds with Rejuvenation and Regrowth, and is the first alternative.",
+        "ConquestCapped (updated Dec 20, 2026; relic changed Dec 14, 2026) and wow4ever.quest list Idol of Swiftness as the Restoration Druid pre-raid relic. Idol of Synthesis remains the Pix Xizzix idol at 50 Tarnished Undermine Reals."
+      ]
+    },
     {
       "date": "2026-12-16",
       "title": "Leggings of Arcana replaces the six-piece Feralheart legs and waist",

@@ -1551,6 +1551,22 @@
     "source": "https://us.api.blizzard.com/data/wow/item/272429?namespace=static-forever-us&locale=en_US",
     "checked": "2026-11-30"
   },
+  "279250": {
+    "name": "Idol of Swiftness",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Relic",
+    "armor_type": "Idol",
+    "armor": null,
+    "stats": [],
+    "effects": [
+      "Equip: Reduces the cooldown of your Swiftmend spell by 3 sec."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/279250",
+    "checked": "2026-12-21"
+  },
   "272439": {
     "name": "Serenity Field",
     "quality": "Rare",
