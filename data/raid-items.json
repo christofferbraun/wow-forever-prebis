@@ -1084,6 +1084,37 @@
     "source": "https://nether.wowhead.com/forever/tooltip/item/278420",
     "checked": "2026-12-16"
   },
+  "278427": {
+    "name": "Worldspine Maul",
+    "quality": "Epic",
+    "item_level": 70,
+    "required_level": 60,
+    "slot": "Two-Hand",
+    "armor_type": "Mace",
+    "armor": null,
+    "stats": [
+      {
+        "type": "STRENGTH",
+        "value": 22
+      },
+      {
+        "type": "STAMINA",
+        "value": 32
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 20
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278427",
+    "checked": "2026-12-22"
+  },
   "278430": {
     "name": "Rothide Handguards",
     "quality": "Epic",
@@ -2068,6 +2099,45 @@
     "source": "https://nether.wowhead.com/forever/tooltip/item/278607",
     "checked": "2026-12-16"
   },
+  "278608": {
+    "name": "Demonhide Harness",
+    "quality": "Epic",
+    "item_level": 72,
+    "required_level": 60,
+    "slot": "Chest",
+    "armor_type": "Leather",
+    "armor": 215,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 23
+      },
+      {
+        "type": "INTELLECT",
+        "value": 13
+      },
+      {
+        "type": "SPIRIT",
+        "value": 20
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 44
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 15
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278608",
+    "checked": "2026-12-22"
+  },
   "278615": {
     "name": "Crown of the Hollow Queen",
     "quality": "Epic",
@@ -2330,6 +2400,76 @@
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278921",
     "checked": "2026-12-16"
+  },
+  "278922": {
+    "name": "Legion Commander Mantle",
+    "quality": "Epic",
+    "item_level": 72,
+    "required_level": 60,
+    "slot": "Shoulder",
+    "armor_type": "Cloth",
+    "armor": 83,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 15
+      },
+      {
+        "type": "INTELLECT",
+        "value": 19
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 48
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 16
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278922",
+    "checked": "2026-12-22"
+  },
+  "278923": {
+    "name": "Grips of Tortured Worlds",
+    "quality": "Epic",
+    "item_level": 72,
+    "required_level": 60,
+    "slot": "Hands",
+    "armor_type": "Cloth",
+    "armor": 69,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 15
+      },
+      {
+        "type": "INTELLECT",
+        "value": 23
+      },
+      {
+        "type": "SPIRIT",
+        "value": -15
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 33
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 11
+      },
+      {
+        "type": "CRIT",
+        "value": 1.5
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278923",
+    "checked": "2026-12-22"
   },
   "278927": {
     "name": "Purified Loop",

@@ -4,7 +4,7 @@
     "spec": "Restoration",
     "class": "Druid",
     "race": "Tauren",
-    "updated": "2026-12-19",
+    "updated": "2026-12-22",
     "raids": [
       "Hyjal Summit",
       "Barrow Deeps",
@@ -115,7 +115,7 @@
     {
       "id": "shoulders",
       "name": "Shoulders",
-      "blurb": "Shoulders of the First Priestess is the top priced score (97.8), from Anara Chillwind. Grovekeeper Pauldrons scores 82.4. Pauldrons plus Grovekeeper Chestguard, with the 2-piece bonus, total 647.4 across the six tier slots, against 650.8 for no set pieces.",
+      "blurb": "Shoulders of the First Priestess is the top priced score (97.8), from Anara Chillwind. Grovekeeper Pauldrons scores 82.4. Legion Commander Mantle scores 67, from Umbrinoth, Barrow Deeps, and is listed after Grovekeeper Pauldrons (82.4) and before Spritewing Mantle (64). Pauldrons plus Grovekeeper Chestguard, with the 2-piece bonus, total 647.4 across the six tier slots, against 650.8 for no set pieces.",
       "pick": {
         "item": "Shoulders of the First Priestess",
         "item_id": 279487,
@@ -127,6 +127,12 @@
           "item": "Grovekeeper Pauldrons",
           "item_id": 280976,
           "where": "Tier token: Kathris the Haunted, Hyjal Summit (Corrupted Pauldrons of the Warden)",
+          "confirmed": true
+        },
+        {
+          "item": "Legion Commander Mantle",
+          "item_id": 278922,
+          "where": "Umbrinoth, Barrow Deeps",
           "confirmed": true
         },
         {
@@ -195,7 +201,7 @@
     {
       "id": "chest",
       "name": "Chest",
-      "blurb": "Robe of Unseen Whispers is the top priced score (110.8). Grovekeeper Chestguard scores 100.8 and is not worn. The token for that chest is Corrupted Chestguard of the Warden from The Wild King, Hyjal Summit. Vest of Unshackled Beasts shows ??% (spell pierce and extra damage to Humanoids). Darlissa's Embrace shows ??% (spell pierce and extra damage to Demons); its other stats score 30.0.",
+      "blurb": "Robe of Unseen Whispers is the top priced score (110.8). Echoesworn Brigandine and Demonhide Harness both score 108. Demonhide Harness drops from Umbrinoth, Barrow Deeps, and is listed after Echoesworn Brigandine. Grovekeeper Chestguard scores 100.8 and is not worn. The token for that chest is Corrupted Chestguard of the Warden from The Wild King, Hyjal Summit. Vest of Unshackled Beasts shows ??% (spell pierce and extra damage to Humanoids). Darlissa's Embrace shows ??% (spell pierce and extra damage to Demons); its other stats score 30.0.",
       "pick": {
         "item": "Robe of Unseen Whispers",
         "item_id": 278420,
@@ -207,6 +213,12 @@
           "item": "Echoesworn Brigandine",
           "item_id": 278255,
           "where": "Time-Lost Battalion, Hyjal Summit",
+          "confirmed": true
+        },
+        {
+          "item": "Demonhide Harness",
+          "item_id": 278608,
+          "where": "Umbrinoth, Barrow Deeps",
           "confirmed": true
         },
         {
@@ -317,7 +329,7 @@
     {
       "id": "hands",
       "name": "Hands",
-      "blurb": "Hands of the Ancestors scores 104.2. Grovekeeper Handguards scores 60.6. Gloves of Flourishing Grace (52.0) ranks above Rothide Handguards (51.0).",
+      "blurb": "Hands of the Ancestors scores 104.2. Grovekeeper Handguards scores 60.6. Gloves of Flourishing Grace (52.0) ranks above Rothide Handguards (51.0). Grips of Tortured Worlds scores 33.5, from Umbrinoth, Barrow Deeps. The tooltip prints -15 Spirit. It is listed after Grovekeeper Grips (39).",
       "pick": {
         "item": "Hands of the Ancestors",
         "item_id": 278947,
@@ -360,6 +372,12 @@
           "item_id": 281003,
           "where": "Tier token (boss not yet known)",
           "confirmed": false
+        },
+        {
+          "item": "Grips of Tortured Worlds",
+          "item_id": 278923,
+          "where": "Umbrinoth, Barrow Deeps",
+          "confirmed": true
         }
       ]
     },
@@ -747,7 +765,7 @@
     {
       "id": "main-hand",
       "name": "Main hand",
-      "blurb": "Matron's Call is the pick. Its priced stats score 213.2. The Onyxia Whelpling proc is not priced, so the score is at least 213.2. Fang of the Forlorn scores 212.6 and shows ??% on this row because the pick's proc is not priced. Matron's Call plus Despair's End is at least 259.2. Fang of the Forlorn plus Despair's End scores 258.6. Fang plus the pre-raid Penelope's Rose scores 267.6. Twisted Bough of the World Tree scores 247.0 before its quest use, which is not priced. Gallowsbough scores 226.5. Key to the Kingdom shows ??% because its spell pierce and lock-opening use are not priced; its other stats score 167.6. Soulrip Staff shows ??% (shadow-damage mana drain); its other stats score 131.0.",
+      "blurb": "Matron's Call is the pick. Its priced stats score 213.2. The Onyxia Whelpling proc is not priced, so the score is at least 213.2. Fang of the Forlorn scores 212.6 and shows ??% on this row because the pick's proc is not priced. Matron's Call plus Despair's End is at least 259.2. Fang of the Forlorn plus Despair's End scores 258.6. Fang plus the pre-raid Penelope's Rose scores 267.6. Twisted Bough of the World Tree scores 247.0 before its quest use, which is not priced. Gallowsbough scores 226.5. Key to the Kingdom shows ??% because its spell pierce and lock-opening use are not priced; its other stats score 167.6. Soulrip Staff shows ??% (shadow-damage mana drain); its other stats score 131.0. Worldspine Maul scores 27, from Valdrus Blackthorne, and is listed after Dream's Divide.",
       "pick": {
         "item": "Matron's Call",
         "item_id": 278551,
@@ -807,6 +825,12 @@
           "item": "Dream's Divide",
           "item_id": 279513,
           "where": "Hyjal Summit trash",
+          "confirmed": true
+        },
+        {
+          "item": "Worldspine Maul",
+          "item_id": 278427,
+          "where": "Valdrus Blackthorne",
           "confirmed": true
         }
       ]
@@ -919,6 +943,19 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-22",
+      "title": "Dec 22 raid drops",
+      "changes": [
+        "Dec 22, 2026: Demonhide Harness, Legion Commander Mantle, Grips of Tortured Worlds, and Worldspine Maul were read from Wowhead Forever tooltips. Weights are unchanged: healing 1, Spirit 2.2, Intellect 1.0, mana per 5 sec 2.7, and 1% crit 7.",
+        "Demonhide Harness (chest, leather) is added. It scores 108 and drops from Umbrinoth, Barrow Deeps. It is listed after Echoesworn Brigandine (108) and before Grovekeeper Chestguard (100.8).",
+        "Legion Commander Mantle (shoulders, cloth) is added. It scores 67 and drops from Umbrinoth, Barrow Deeps. It is listed after Grovekeeper Pauldrons (82.4) and before Spritewing Mantle (64).",
+        "Grips of Tortured Worlds (hands, cloth) is added. The tooltip prints -15 Spirit. It scores 33.5 and drops from Umbrinoth, Barrow Deeps. It is listed after Grovekeeper Grips (39).",
+        "Worldspine Maul (two-hand mace) is added. It scores 27 and drops from Valdrus Blackthorne. Strength and Stamina are not scored. It is listed after Dream's Divide.",
+        "No pick changed. Chest stays Robe of Unseen Whispers (110.8). Shoulders stay Shoulders of the First Priestess (97.8). Hands stay Hands of the Ancestors (104.2). Main hand stays Matron's Call plus Despair's End (at least 259.2). The list still wears no Grovekeeper Raiment.",
+        "The pre-raid list was not changed."
+      ]
+    },
     {
       "date": "2026-12-19",
       "title": "Dec 19 tooltip updates",
