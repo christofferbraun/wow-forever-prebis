@@ -11,15 +11,17 @@ level and spec info.
 
 While the active spec's talent tree with the most points is Balance, the
 recorded gear and enchants stay as they are. On a Restoration sync every slot
-is scored with assets/score.js, data/prebis.json, and data/items.json. A
-lower score does not overwrite the recorded item, and an unpriced or utility
-item does not replace a scored one. The same item keeps a recorded enchant
-unless a different enchant was detected. Fishing poles are ignored, so a pole
-cannot replace the main hand or clear the off hand. Weapon setups are compared
-as a whole: a two-hand score against the recorded main hand plus off hand.
-Rings and trinkets are compared as pairs. An unlisted trinket shown as ??% may
-still be replaced by a trinket that is on the pre-BiS trinket list and has a
-numeric score. A strictly higher score is recorded.
+is scored with assets/score.js, data/prebis.json, data/items.json, and
+data/raid-items.json. Armor slots also count priced set bonuses from the
+pre-raid and raid set lists, so a piece that completes a bonus can replace a
+higher raw item score. A lower score does not overwrite the recorded item, and
+an unpriced or utility item does not replace a scored one. The same item keeps
+a recorded enchant unless a different enchant was detected. Fishing poles are
+ignored, so a pole cannot replace the main hand or clear the off hand. Weapon
+setups are compared as a whole: a two-hand score against the recorded main
+hand plus off hand. Rings and trinkets are compared as pairs. An unlisted
+trinket shown as ??% may still be replaced by a trinket that is on the pre-BiS
+trinket list and has a numeric score. A strictly higher score is recorded.
 
 Enchant data is the equipment payload's enchantments array: display_string,
 enchantment_id, and source_item.name. That is the field the guild tracker
@@ -80,6 +82,7 @@ SLOT_ORDER = [
 TRINKET_SLOTS = ("TRINKET_1", "TRINKET_2")
 RING_SLOTS = ("FINGER_1", "FINGER_2")
 WEAPON_SLOTS = ("MAIN_HAND", "OFF_HAND")
+ARMOR_SLOTS = ("HEAD", "SHOULDER", "CHEST", "WRIST", "HANDS", "WAIST", "LEGS", "FEET")
 # Classic and later poles. A name or subclass of "Fishing Pole" is enough on its own.
 FISHING_POLE_IDS = {
     6256,
@@ -100,9 +103,9 @@ FISHING_POLE_IDS = {
 FISHING_POLE_RE = re.compile(r"fishing\s*poles?", re.IGNORECASE)
 
 # Asks assets/score.js, the same function the page uses. A null value is the
-# page's ??%: no items.json row, an effect the model cannot price, or a total
-# that is not positive. SCORE_ROOT is the repo root. Optional request.records
-# overrides items.json for tests and is keyed by item id.
+# page's ??%: no items.json or raid-items.json row, an effect the model cannot
+# price, or a total that is not positive. SCORE_ROOT is the repo root. Optional
+# request.records overrides both item files for tests and is keyed by item id.
 SCORE_PROGRAM = r"""
 import fs from "node:fs";
 import vm from "node:vm";
@@ -113,16 +116,22 @@ vm.runInContext(fs.readFileSync(root + "/assets/score.js", "utf8"), context);
 const scoreApi = context.PrebisScore;
 const guide = JSON.parse(fs.readFileSync(root + "/data/prebis.json", "utf8"));
 const items = JSON.parse(fs.readFileSync(root + "/data/items.json", "utf8"));
+const raidItems = JSON.parse(fs.readFileSync(root + "/data/raid-items.json", "utf8"));
 const cfg = scoreApi.config(guide);
 
 function norm(name) {
   return String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
 }
 
-const byName = new Map();
-for (const record of Object.values(items)) {
-  if (record && record.name) byName.set(norm(record.name), record);
+function indexNames(table, byName) {
+  for (const record of Object.values(table)) {
+    if (record && record.name && !byName.has(norm(record.name))) byName.set(norm(record.name), record);
+  }
 }
+
+const byName = new Map();
+indexNames(items, byName);
+indexNames(raidItems, byName);
 
 const request = JSON.parse(fs.readFileSync(0, "utf8"));
 const extra = request.records || {};
@@ -135,6 +144,7 @@ function lookup(entry) {
   const id = entry.item_id == null ? null : String(entry.item_id);
   if (id && Object.prototype.hasOwnProperty.call(extra, id)) return extra[id];
   if (id && Object.prototype.hasOwnProperty.call(items, id)) return items[id];
+  if (id && Object.prototype.hasOwnProperty.call(raidItems, id)) return raidItems[id];
   const name = norm(entry.name);
   if (name && extraByName.has(name)) return extraByName.get(name);
   if (name && byName.has(name)) return byName.get(name);
@@ -147,6 +157,25 @@ const results = (request.entries || []).map((entry) => {
     value: scored ? scored.value : null,
     estimate: scored ? !!scored.estimate : false,
   };
+});
+process.stdout.write(JSON.stringify({ results }));
+"""
+
+# Prices set-bonus lines with the same score.js helper the page uses.
+BONUS_PROGRAM = r"""
+import fs from "node:fs";
+import vm from "node:vm";
+
+const root = process.env.SCORE_ROOT;
+const context = vm.createContext({});
+vm.runInContext(fs.readFileSync(root + "/assets/score.js", "utf8"), context);
+const scoreApi = context.PrebisScore;
+const guide = JSON.parse(fs.readFileSync(root + "/data/prebis.json", "utf8"));
+const cfg = scoreApi.config(guide);
+const request = JSON.parse(fs.readFileSync(0, "utf8"));
+const results = (request.texts || []).map((text) => {
+  const scored = scoreApi.bonusValue(text, cfg);
+  return scored ? scored.value : null;
 });
 process.stdout.write(JSON.stringify({ results }));
 """
@@ -682,22 +711,41 @@ def score_with_node(
 
 
 _ITEM_CACHE: tuple[dict, dict] | None = None
+_SET_CACHE: list[dict] | None = None
+_BONUS_CACHE: dict[str, float | None] | None = None
+
+
+def _norm_name(value: object) -> str:
+    return " ".join(str(value or "").split()).casefold()
+
+
+def _index_item_file(path: Path, by_id: dict, by_name: dict, overwrite: bool) -> None:
+    items = json.loads(path.read_text(encoding="utf-8"))
+    for key, record in items.items():
+        if not isinstance(record, dict):
+            continue
+        item_id = str(key)
+        if overwrite or item_id not in by_id:
+            by_id[item_id] = record
+        name = _norm_name(record.get("name"))
+        if name and (overwrite or name not in by_name):
+            by_name[name] = record
 
 
 def _item_tables() -> tuple[dict, dict]:
-    """items.json by id and by normalized name. Used to tell a two-hand weapon from a one-hand."""
+    """Pre-raid and raid item rows by id and by normalized name.
+
+    items.json wins when both files have the same id or name. Used for scoring
+    context, set membership, and telling a two-hand weapon from a one-hand.
+    """
     global _ITEM_CACHE
     if _ITEM_CACHE is None:
-        items = json.loads((ROOT / "data" / "items.json").read_text(encoding="utf-8"))
         by_id: dict = {}
         by_name: dict = {}
-        for key, record in items.items():
-            if not isinstance(record, dict):
-                continue
-            by_id[str(key)] = record
-            name = " ".join(str(record.get("name") or "").split()).casefold()
-            if name:
-                by_name[name] = record
+        _index_item_file(ROOT / "data" / "items.json", by_id, by_name, True)
+        raid_path = ROOT / "data" / "raid-items.json"
+        if raid_path.exists():
+            _index_item_file(raid_path, by_id, by_name, False)
         _ITEM_CACHE = (by_id, by_name)
     return _ITEM_CACHE
 
@@ -707,8 +755,148 @@ def _item_record(entry: dict) -> dict | None:
     item_id = entry.get("item_id")
     if isinstance(item_id, int) and not isinstance(item_id, bool) and str(item_id) in by_id:
         return by_id[str(item_id)]
-    name = " ".join(str(entry.get("name") or "").split()).casefold()
+    name = _norm_name(entry.get("name"))
     return by_name.get(name)
+
+
+def _set_defs() -> list[dict]:
+    """Set lists from the raid guide, then the pre-raid guide.
+
+    Raid Grovekeeper Raiment names the full tier. The pre-raid file keeps the
+    crafted Artisan subset under the same name, so the raid list wins.
+    """
+    global _SET_CACHE
+    if _SET_CACHE is None:
+        found: list[dict] = []
+        seen: set[str] = set()
+        for path in (ROOT / "data" / "raidbis.json", ROOT / "data" / "prebis.json"):
+            if not path.exists():
+                continue
+            guide = json.loads(path.read_text(encoding="utf-8"))
+            for row in guide.get("sets") or []:
+                if not isinstance(row, dict):
+                    continue
+                name = row.get("name")
+                if not isinstance(name, str) or not name or name in seen:
+                    continue
+                seen.add(name)
+                found.append(row)
+        _SET_CACHE = found
+    return _SET_CACHE
+
+
+def _set_name_for(entry: dict) -> str | None:
+    record = _item_record(entry)
+    if record and isinstance(record.get("set_name"), str) and record.get("set_name").strip():
+        return record["set_name"].strip()
+    name = _norm_name(entry.get("name"))
+    if not name:
+        return None
+    for set_def in _set_defs():
+        for piece in set_def.get("pieces") or []:
+            if _norm_name(piece) == name:
+                set_name = set_def.get("name")
+                return set_name if isinstance(set_name, str) else None
+    return None
+
+
+def _bonus_values(texts: list[str]) -> dict[str, float | None]:
+    """Price unique set-bonus lines. None means the model does not count that line."""
+    global _BONUS_CACHE
+    if _BONUS_CACHE is None:
+        _BONUS_CACHE = {}
+    missing = [text for text in texts if text not in _BONUS_CACHE]
+    if missing:
+        node = shutil.which("node")
+        if not node:
+            raise RuntimeError("node is not installed; set bonuses cannot be scored")
+        env = {"PATH": os.environ.get("PATH", ""), "SCORE_ROOT": str(ROOT)}
+        try:
+            completed = subprocess.run(
+                [node, "--input-type=module", "-e", BONUS_PROGRAM],
+                input=json.dumps({"texts": missing}),
+                capture_output=True,
+                text=True,
+                timeout=60,
+                check=False,
+                env=env,
+                cwd=ROOT,
+            )
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise RuntimeError(f"set-bonus scorer did not finish: {exc}") from exc
+        if completed.returncode != 0:
+            detail = (completed.stderr or completed.stdout or "").strip()[:300]
+            raise RuntimeError(f"set-bonus scorer exited {completed.returncode}: {detail}")
+        try:
+            parsed = json.loads(completed.stdout)
+            results = parsed["results"]
+        except (json.JSONDecodeError, KeyError, TypeError) as exc:
+            raise RuntimeError("set-bonus scorer returned unexpected output") from exc
+        if not isinstance(results, list) or len(results) != len(missing):
+            raise RuntimeError("set-bonus scorer returned the wrong number of rows")
+        for text, value in zip(missing, results):
+            _BONUS_CACHE[text] = None if value is None else float(value)
+    return {text: _BONUS_CACHE[text] for text in texts}
+
+
+def _priced_set_bonus(rows: list[dict]) -> float:
+    """Healing-equivalent of priced set bonuses on the worn armor."""
+    counts: Counter = Counter()
+    seen: set[tuple] = set()
+    for entry in rows:
+        if not isinstance(entry, dict) or entry.get("slot") not in ARMOR_SLOTS:
+            continue
+        key = trinket_key(entry)
+        if key in seen:
+            continue
+        seen.add(key)
+        set_name = _set_name_for(entry)
+        if set_name:
+            counts[set_name] += 1
+    texts: list[str] = []
+    active: list[str] = []
+    for set_def in _set_defs():
+        worn = counts.get(set_def.get("name"), 0)
+        for bonus in set_def.get("bonuses") or []:
+            if not isinstance(bonus, dict):
+                continue
+            count = bonus.get("count")
+            text = bonus.get("text")
+            if not isinstance(count, int) or isinstance(count, bool) or count > worn:
+                continue
+            if not isinstance(text, str) or not text:
+                continue
+            texts.append(text)
+            active.append(text)
+    if not active:
+        return 0.0
+    priced = _bonus_values(texts)
+    total = 0.0
+    for text in active:
+        value = priced.get(text)
+        if value:
+            total += value
+    return total
+
+
+def _armor_swap_values(
+    old: dict,
+    new: dict,
+    recorded_rows: list[dict],
+    old_value: float,
+    new_value: float,
+) -> tuple[float, float]:
+    """Item scores plus the priced set bonuses of that one armor swap."""
+    slot = old.get("slot")
+    others = [
+        row
+        for row in recorded_rows
+        if isinstance(row, dict) and row.get("slot") in ARMOR_SLOTS and row.get("slot") != slot
+    ]
+    return (
+        old_value + _priced_set_bonus(others + [old]),
+        new_value + _priced_set_bonus(others + [new]),
+    )
 
 
 def _subclass_text(entry: dict) -> str:
@@ -1019,6 +1207,18 @@ def _choose_singles(
             continue
         old_value = _score_value(scores, old)
         new_value = _score_value(scores, new)
+        if slot in ARMOR_SLOTS and old_value is not None and new_value is not None:
+            try:
+                old_value, new_value = _armor_swap_values(
+                    old, new, _equipped_rows(existing), old_value, new_value
+                )
+            except Exception as exc:  # noqa: BLE001 — a set-bonus failure must not drop recorded gear
+                rows.append(copy.deepcopy(old))
+                failed = True
+                kept.append(str(old.get("name") or slot))
+                if score_error is None:
+                    score_error = exc
+                continue
         if old_value is not None and (new_value is None or new_value < old_value):
             rows.append(copy.deepcopy(old))
             kept.append(str(old.get("name") or slot))
