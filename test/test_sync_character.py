@@ -854,5 +854,111 @@ class NoDowngradeTests(unittest.TestCase):
         self.assertIn("fishing pole", note.lower())
 
 
+def feralheart_restoration_rows(chest_id, chest_name, legs_id, legs_name):
+    return [
+        row("HEAD", 260212, "Bad Hat"),
+        row("SHOULDER", 226785, "Feralheart Mantle"),
+        row("CHEST", chest_id, chest_name),
+        row("WRIST", 226782, "Feralheart Bindings"),
+        row("HANDS", 226784, "Feralheart Gauntlets"),
+        row("WAIST", 226780, "Feralheart Cord"),
+        row("LEGS", legs_id, legs_name),
+        row("FEET", 226781, "Feralheart Sandals"),
+    ]
+
+
+class RaidAndSetSyncTests(unittest.TestCase):
+    def test_raid_chest_is_priced_from_raid_items(self):
+        scored = sync.score_with_node(
+            [
+                {"item_id": 278420, "name": "Robe of Unseen Whispers"},
+                {"item_id": 13346, "name": "Robes of the Exalted"},
+                {"item_id": 226787, "name": "Feralheart Pants"},
+                {"item_id": 16694, "name": "Devout Skirt"},
+            ]
+        )
+        self.assertAlmostEqual(scored[("id", 278420)][0], 110.8, places=6)
+        self.assertAlmostEqual(scored[("id", 13346)][0], 103.0, places=6)
+        self.assertAlmostEqual(scored[("id", 226787)][0], 86.6, places=6)
+        self.assertAlmostEqual(scored[("id", 16694)][0], 89.6, places=6)
+
+    def test_restoration_records_the_raid_chest_and_the_sixth_feralheart_piece(self):
+        old = document(
+            feralheart_restoration_rows(13346, "Robes of the Exalted", 16694, "Devout Skirt")
+        )
+        old["specs"] = spec_groups(trees(("Balance", 11), ("Restoration", 40)))
+        new = document(
+            feralheart_restoration_rows(278420, "Robe of Unseen Whispers", 226787, "Feralheart Pants")
+        )
+        new["specs"] = spec_groups(trees(("Balance", 11), ("Restoration", 40)))
+        resolved, note = sync.resolve_sync(old, new, sync.score_with_node)
+        by_slot = {entry["slot"]: entry for entry in resolved["equipped"]}
+        self.assertEqual(by_slot["CHEST"]["item_id"], 278420)
+        self.assertEqual(by_slot["CHEST"]["name"], "Robe of Unseen Whispers")
+        self.assertEqual(by_slot["LEGS"]["item_id"], 226787)
+        self.assertEqual(by_slot["LEGS"]["name"], "Feralheart Pants")
+        self.assertNotIn("Keeping recorded gear", note)
+
+    def test_feralheart_pants_alone_do_not_replace_a_higher_scoring_skirt(self):
+        old = document(
+            [
+                row("HEAD", 260212, "Bad Hat"),
+                row("CHEST", 13346, "Robes of the Exalted"),
+                row("LEGS", 16694, "Devout Skirt"),
+            ]
+        )
+        new = document(
+            [
+                row("HEAD", 260212, "Bad Hat"),
+                row("CHEST", 13346, "Robes of the Exalted"),
+                row("LEGS", 226787, "Feralheart Pants"),
+            ]
+        )
+        resolved, note = sync.resolve_document(old, new, sync.score_with_node)
+        by_slot = {entry["slot"]: entry for entry in resolved["equipped"]}
+        self.assertEqual(by_slot["LEGS"]["name"], "Devout Skirt")
+        self.assertIn("Devout Skirt", note)
+        self.assertIn("scores lower or is not priced", note)
+
+    def test_dropping_the_sixth_feralheart_piece_keeps_the_pants(self):
+        old = document(
+            feralheart_restoration_rows(278420, "Robe of Unseen Whispers", 226787, "Feralheart Pants")
+        )
+        new = document(
+            feralheart_restoration_rows(278420, "Robe of Unseen Whispers", 16694, "Devout Skirt")
+        )
+        resolved, note = sync.resolve_document(old, new, sync.score_with_node)
+        by_slot = {entry["slot"]: entry for entry in resolved["equipped"]}
+        self.assertEqual(by_slot["LEGS"]["name"], "Feralheart Pants")
+        self.assertIn("Feralheart Pants", note)
+
+    def test_a_lower_raid_chest_does_not_replace_the_raid_bis_robe(self):
+        old = document([row("CHEST", 278420, "Robe of Unseen Whispers")])
+        new = document([row("CHEST", 278255, "Echoesworn Brigandine")])
+        resolved, note = sync.resolve_document(old, new, sync.score_with_node)
+        by_slot = {entry["slot"]: entry for entry in resolved["equipped"]}
+        self.assertEqual(by_slot["CHEST"]["name"], "Robe of Unseen Whispers")
+        self.assertIn("Robe of Unseen Whispers", note)
+
+    def test_balance_keeps_recorded_restoration_gear_even_when_raid_upgrades_are_worn(self):
+        old = document(
+            feralheart_restoration_rows(13346, "Robes of the Exalted", 16694, "Devout Skirt")
+        )
+        old["specs"] = spec_groups(trees(("Balance", 11), ("Restoration", 40)))
+        new = document(
+            feralheart_restoration_rows(278420, "Robe of Unseen Whispers", 226787, "Feralheart Pants")
+        )
+        new["specs"] = spec_groups(trees(("Balance", 38), ("Restoration", 13)))
+
+        def refuse(_rows):
+            raise AssertionError("Balance does not score equipped gear")
+
+        resolved, note = sync.resolve_sync(old, new, refuse)
+        by_slot = {entry["slot"]: entry for entry in resolved["equipped"]}
+        self.assertEqual(by_slot["CHEST"]["name"], "Robes of the Exalted")
+        self.assertEqual(by_slot["LEGS"]["name"], "Devout Skirt")
+        self.assertIn("Balance is the active spec", note)
+
+
 if __name__ == "__main__":
     unittest.main()
