@@ -203,6 +203,471 @@
     "source": "https://nether.wowhead.com/forever/tooltip/item/266151",
     "checked": "2026-12-28"
   },
+  "266152": {
+    "name": "Bough of the World Tree",
+    "quality": "Epic",
+    "item_level": 70,
+    "required_level": 60,
+    "slot": "Two-Hand",
+    "armor_type": "Staff",
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 11
+      },
+      {
+        "type": "INTELLECT",
+        "value": 39
+      },
+      {
+        "type": "SPIRIT",
+        "value": 16
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 184
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 61
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/266152",
+    "checked": "2026-12-28"
+  },
+  "266153": {
+    "name": "Taldramir, the Whispering Wood",
+    "quality": "Legendary",
+    "item_level": 72,
+    "required_level": 60,
+    "slot": "Two-Hand",
+    "armor_type": "Staff",
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 11
+      },
+      {
+        "type": "INTELLECT",
+        "value": 40
+      },
+      {
+        "type": "SPIRIT",
+        "value": 16
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 188
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 62
+      }
+    ],
+    "effects": [
+      "Equip: Your healing spells have a chance to bestow a wisp onto your target which heals them for 720 health over 18 sec.",
+      "If brought below 20% health, it flourishes to instantly heal for its remaining potential. (10s cooldown)"
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/266153",
+    "checked": "2026-12-28"
+  },
+  "273892": {
+    "name": "Grovekeeper Legguards",
+    "quality": "Epic",
+    "item_level": 60,
+    "required_level": 60,
+    "slot": "Legs",
+    "armor_type": "Leather",
+    "armor": 162,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 20
+      },
+      {
+        "type": "INTELLECT",
+        "value": 19
+      },
+      {
+        "type": "SPIRIT",
+        "value": 16
+      },
+      {
+        "type": "NATURE_RESISTANCE",
+        "value": 9
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 33
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 11
+      }
+    ],
+    "effects": [],
+    "set_name": "Grovekeeper Raiment",
+    "source": "https://nether.wowhead.com/forever/tooltip/item/273892",
+    "checked": "2026-12-28"
+  },
+  "273893": {
+    "name": "Grovekeeper Handguards",
+    "quality": "Epic",
+    "item_level": 60,
+    "required_level": 60,
+    "slot": "Hands",
+    "armor_type": "Leather",
+    "armor": 115,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 15
+      },
+      {
+        "type": "INTELLECT",
+        "value": 13
+      },
+      {
+        "type": "SPIRIT",
+        "value": 7
+      },
+      {
+        "type": "NATURE_RESISTANCE",
+        "value": 7
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 14
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 5
+      }
+    ],
+    "effects": [],
+    "set_name": "Grovekeeper Raiment",
+    "source": "https://nether.wowhead.com/forever/tooltip/item/273893",
+    "checked": "2026-12-28"
+  },
+  "273894": {
+    "name": "Grovekeeper Pauldrons",
+    "quality": "Epic",
+    "item_level": 60,
+    "required_level": 60,
+    "slot": "Shoulder",
+    "armor_type": "Leather",
+    "armor": 138,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 14
+      },
+      {
+        "type": "INTELLECT",
+        "value": 12
+      },
+      {
+        "type": "SPIRIT",
+        "value": 11
+      },
+      {
+        "type": "MANA_REGEN",
+        "value": 4
+      },
+      {
+        "type": "NATURE_RESISTANCE",
+        "value": 7
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 24
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 8
+      }
+    ],
+    "effects": [],
+    "set_name": "Grovekeeper Raiment",
+    "source": "https://nether.wowhead.com/forever/tooltip/item/273894",
+    "checked": "2026-12-28"
+  },
+  "273895": {
+    "name": "Grovekeeper Boots",
+    "quality": "Epic",
+    "item_level": 60,
+    "required_level": 60,
+    "slot": "Feet",
+    "armor_type": "Leather",
+    "armor": 127,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 14
+      },
+      {
+        "type": "INTELLECT",
+        "value": 21
+      },
+      {
+        "type": "NATURE_RESISTANCE",
+        "value": 7
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 24
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 8
+      }
+    ],
+    "effects": [],
+    "set_name": "Grovekeeper Raiment",
+    "source": "https://nether.wowhead.com/forever/tooltip/item/273895",
+    "checked": "2026-12-28"
+  },
+  "275969": {
+    "name": "Initiate's Signet of Brilliance",
+    "quality": "Rare",
+    "item_level": 63,
+    "required_level": 60,
+    "slot": "Finger",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 6
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 8
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/275969",
+    "checked": "2026-12-28"
+  },
+  "275970": {
+    "name": "Initiate's Signet of Resolve",
+    "quality": "Rare",
+    "item_level": 63,
+    "required_level": 60,
+    "slot": "Finger",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "SPIRIT",
+        "value": 10
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 22
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 7
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/275970",
+    "checked": "2026-12-28"
+  },
+  "275973": {
+    "name": "Tracker's Signet of Brilliance",
+    "quality": "Rare",
+    "item_level": 68,
+    "required_level": 60,
+    "slot": "Finger",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 8
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 10
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/275973",
+    "checked": "2026-12-28"
+  },
+  "275974": {
+    "name": "Tracker's Signet of Resolve",
+    "quality": "Rare",
+    "item_level": 68,
+    "required_level": 60,
+    "slot": "Finger",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "SPIRIT",
+        "value": 11
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 26
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 9
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/275974",
+    "checked": "2026-12-28"
+  },
+  "275977": {
+    "name": "Watcher's Signet of Brilliance",
+    "quality": "Epic",
+    "item_level": 60,
+    "required_level": 60,
+    "slot": "Finger",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 15
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/275977",
+    "checked": "2026-12-28"
+  },
+  "275979": {
+    "name": "Watcher's Signet of Resolve",
+    "quality": "Epic",
+    "item_level": 60,
+    "required_level": 60,
+    "slot": "Finger",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "SPIRIT",
+        "value": 13
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 33
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 11
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/275979",
+    "checked": "2026-12-28"
+  },
+  "275982": {
+    "name": "Warden's Signet of Brilliance",
+    "quality": "Epic",
+    "item_level": 70,
+    "required_level": 60,
+    "slot": "Finger",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 13
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 18
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/275982",
+    "checked": "2026-12-28"
+  },
+  "275983": {
+    "name": "Warden's Signet of Resolve",
+    "quality": "Epic",
+    "item_level": 70,
+    "required_level": 60,
+    "slot": "Finger",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "SPIRIT",
+        "value": 15
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 39
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 13
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/275983",
+    "checked": "2026-12-28"
+  },
   "278203": {
     "name": "Moonwoven Leggings",
     "quality": "Epic",
@@ -3264,6 +3729,84 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278986",
+    "checked": "2026-12-28"
+  },
+  "279250": {
+    "name": "Idol of Swiftness",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Relic",
+    "armor_type": "Idol",
+    "armor": null,
+    "stats": [],
+    "effects": [
+      "Equip: Reduces the cooldown of your Swiftmend spell by 3 sec."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/279250",
+    "checked": "2026-12-28"
+  },
+  "279252": {
+    "name": "Elderwild Waistcord",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Waist",
+    "armor_type": "Leather",
+    "armor": 111,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 21
+      },
+      {
+        "type": "SPIRIT",
+        "value": 18
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 30
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 10
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/279252",
+    "checked": "2026-12-28"
+  },
+  "279254": {
+    "name": "Elderwild Pants",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Legs",
+    "armor_type": "Leather",
+    "armor": 173,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 27
+      },
+      {
+        "type": "SPIRIT",
+        "value": 24
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 40
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 13
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/279254",
     "checked": "2026-12-28"
   },
   "279482": {

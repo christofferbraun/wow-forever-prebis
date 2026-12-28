@@ -106,7 +106,8 @@ class RaidLootAuditTests(unittest.TestCase):
             ("waist", "Springtide Sash", "alt", "Hyjal Summit trash"),
             ("feet", "Rootbinder's Boots", "alt", "Council of Thorns, Hyjal Summit"),
             ("back", "Cloak of Wild Majesty", "alt", "The Wild King, Hyjal Summit"),
-            ("main-hand", "Matron's Call", "pick", "Onyxia, Onyxia's Lair"),
+            ("main-hand", "Taldramir, the Whispering Wood", "pick", "Legendary quest: chain starting from Twisted Bough of the World Tree (Nythus the Dreambound, Hyjal Summit)"),
+            ("main-hand", "Matron's Call", "alt", "Onyxia, Onyxia's Lair"),
         ]
         for slot_id, name, role, where in expectations:
             row, found_role = find(slot_id, name)
@@ -139,7 +140,8 @@ class RaidLootAuditTests(unittest.TestCase):
 
         self.assertGreater(matron, 160.4)
         self.assertGreater(matron, fang)
-        self.assertEqual(find("main-hand", "Matron's Call")[1], "pick")
+        self.assertEqual(find("main-hand", "Taldramir, the Whispering Wood")[1], "pick")
+        self.assertEqual(find("main-hand", "Matron's Call")[1], "alt")
         self.assertEqual(find("main-hand", "Fang of the Forlorn")[1], "alt")
         self.assertTrue(any("Whelpling" in line for line in RAID_ITEMS["278551"]["effects"]))
 

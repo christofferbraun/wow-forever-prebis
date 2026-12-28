@@ -46,7 +46,9 @@ test("raid data is a separate file and the boot load does not fetch it", () => {
   assert.doesNotMatch(boot, /raidbis|raid-items/);
   assert.match(appSource, /data\/raidbis\.json/);
   assert.match(appSource, /data\/raid-items\.json/);
-  assert.equal(Object.keys(raidItems).some((id) => Object.prototype.hasOwnProperty.call(items, id)), false);
+  const sharedIds = Object.keys(raidItems).filter((id) => Object.prototype.hasOwnProperty.call(items, id));
+  assert.deepEqual(sharedIds.sort(), ["273892", "273894", "273895", "279250", "279252", "279254"]);
+  sharedIds.forEach((id) => assert.equal(raidItems[id].name, items[id].name, id));
   const preByName = new Map();
   guide.slots.forEach((entry) => {
     [entry.pick, ...(entry.alternatives || [])].forEach((item) => {
@@ -58,10 +60,24 @@ test("raid data is a separate file and the boot load does not fetch it", () => {
     [entry.pick, ...(entry.alternatives || [])].filter(Boolean).forEach((item) => {
       if (!preByName.has(item.item)) return;
       shared.push(item.item);
-      assert.notEqual(preByName.get(item.item), item.item_id, item.item);
+      if (preByName.get(item.item) === item.item_id) {
+        assert.ok(["273892", "273893", "273894", "273895", "279250", "279252", "279254"].includes(String(item.item_id)), item.item);
+      } else {
+        assert.notEqual(preByName.get(item.item), item.item_id, item.item);
+      }
     });
   });
-  assert.deepEqual(shared.sort(), ["Grovekeeper Boots", "Grovekeeper Legguards", "Grovekeeper Pauldrons"]);
+  assert.deepEqual(shared.sort(), [
+    "Elderwild Pants",
+    "Elderwild Waistcord",
+    "Grovekeeper Boots",
+    "Grovekeeper Boots",
+    "Grovekeeper Legguards",
+    "Grovekeeper Legguards",
+    "Grovekeeper Pauldrons",
+    "Grovekeeper Pauldrons",
+    "Idol of Swiftness"
+  ]);
 });
 
 test("raid set bonuses do not change the pre-raid equipped percents", () => {
@@ -116,8 +132,8 @@ test("Grovekeeper Raiment 2-piece is priced and unpriced effects stay unpriced",
   assert.equal(matronScore, null);
   assert.equal(matronFloor.floor, true);
   assert.equal(Math.round(matronFloor.value * 10) / 10, 213.2);
-  assert.equal(slot("main-hand").pick.item, "Matron's Call");
-  assert.equal(Math.round(slot("main-hand").pickFloor.value * 10) / 10, 213.2);
+  assert.equal(slot("main-hand").pick.item, "Taldramir, the Whispering Wood");
+  assert.equal(Math.round(slot("main-hand").pickFloor.value * 10) / 10, 263.2);
 });
 
 test("priced raid alternatives stay at or under the raid pick", () => {
@@ -144,9 +160,9 @@ test("equipped percent of the raid pick and downgrade notes", () => {
     legs: "65% of raid pick",
     feet: "66% of raid pick",
     "ring-1": "55% of raid pick",
-    "ring-2": "76% of raid pick",
+    "ring-2": "71% of raid pick",
     "main-hand": "??% of raid pick",
-    "off-hand": "120% of raid pick"
+    "off-hand": ""
   };
   for (const [id, text] of Object.entries(expectPct)) {
     assert.equal(slot(id).standing.text, text, id);
@@ -165,19 +181,19 @@ test("equipped percent of the raid pick and downgrade notes", () => {
   assert.equal(notes("hands"), "");
   assert.equal(notes("waist"), "");
   assert.equal(notes("main-hand"), "");
-  assert.equal(notes("off-hand"), "Pre-raid pick scores higher|Equipped item scores higher");
-  assert.equal(slot("main-hand").pick.item, "Matron's Call");
-  assert.equal(slot("main-hand").standing.title, "Not priced against the bonus effect. Priced stats are at least 213.2.");
-  assert.equal(slot("off-hand").pick.item, "Despair's End");
+  assert.equal(notes("off-hand"), "");
+  assert.equal(slot("main-hand").pick.item, "Taldramir, the Whispering Wood");
+  assert.equal(slot("main-hand").standing.title, "Not priced against the bonus effect. Priced stats are at least 263.2.");
+  assert.equal(slot("off-hand").pick, null);
   assert.equal(slot("shoulders").pick.item, "Shoulders of the First Priestess");
   assert.equal(slot("chest").pick.item, "Robe of Unseen Whispers");
   assert.equal(slot("ring-1").pick.item, "Astraea's Promise");
-  assert.equal(slot("ring-2").pick.item, "Votive Ring");
+  assert.equal(slot("ring-2").pick.item, "Warden's Signet of Resolve");
   assert.equal(slot("feet").pick.item, "Footpads of the Sisterhood");
   assert.equal(slot("wrists").pick.item, "Shackles of Lost Sisters");
 });
 
-test("trinket picks stay empty, the relic lists only the Balance idol, and the off hand is Despair's End", () => {
+test("trinket picks stay empty, the relic pick is Idol of Swiftness, and the off hand is covered by the staff", () => {
   for (const id of ["trinket-1", "trinket-2"]) {
     assert.equal(slot(id).pick, null, id);
     assert.equal(slot(id).empty, false, id);
@@ -192,19 +208,19 @@ test("trinket picks stay empty, the relic lists only the Balance idol, and the o
     assert.equal(slot(id).standing.text, "", id);
   }
   const relic = slot("relic");
-  assert.equal(relic.pick, null);
+  assert.equal(relic.pick.item, "Idol of Swiftness");
   assert.equal(relic.empty, false);
   assert.equal(relic.alternatives[0].item.item, "Idol of the Wild Court");
   assert.equal(relic.alternatives[0].result, null);
   assert.equal(relic.summaryNotes.length, 0);
-  assert.equal(relic.standing.text, "");
-  assert.equal(slot("off-hand").pick.item, "Despair's End");
+  assert.equal(relic.standing.text, "??% of raid pick");
+  assert.equal(slot("off-hand").pick, null);
   assert.equal(slot("off-hand").empty, false);
   assert.equal(slot("off-hand").covered, false);
-  assert.equal(slot("off-hand").alternatives.length, 1);
-  assert.equal(slot("off-hand").alternatives[0].item.item, "Ancient Cornerstone Grimoire");
-  assert.equal(slot("off-hand").alternatives[0].result, null);
-  assert.equal(slot("off-hand").itemNotes.length, 0);
+  assert.equal(slot("off-hand").alternatives.length, 2);
+  assert.equal(slot("off-hand").alternatives[0].item.item, "Despair's End");
+  assert.equal(slot("off-hand").alternatives[1].item.item, "Ancient Cornerstone Grimoire");
+  assert.equal(slot("off-hand").alternatives[1].result, null);
 });
 
 test("decimal spell-crit lines score at 7 per 1 percent", () => {
@@ -237,9 +253,9 @@ test("a checked or equipped raid pick counts only toward the raid list", () => {
   const head = worn.slots.find((entry) => entry.id === "head");
   assert.equal(head.status.word, "Raid BiS");
   assert.equal(worn.obtained, 1);
-  const checked = raid.model(raidGuide, guide, raidItems, items, { equipped: [] }, { "votive ring": true });
+  const checked = raid.model(raidGuide, guide, raidItems, items, { equipped: [] }, { "warden's signet of resolve": true });
   const ring = checked.slots.find((entry) => entry.id === "ring-2");
   assert.equal(ring.status.word, "Raid BiS");
-  const pre = page.summarize(guide, character, items, { "votive ring": true });
+  const pre = page.summarize(guide, character, items, { "warden's signet of resolve": true });
   assert.equal(pre.slots.find((entry) => entry.id === "head").bis, "75% of BiS");
 });
