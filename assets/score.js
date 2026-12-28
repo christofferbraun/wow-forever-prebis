@@ -99,7 +99,10 @@ var PrebisScore = (function () {
       t.mp5 += num(m[1]);
       return;
     }
-    if ((m = /critical strike[^.%]*?by (\d+)%/i.exec(line))) {
+    // Forever prints whole and decimal percents: "by 1%", "by 1.0%", "by 1.5%".
+    // Conditional lines ("against targets below 25% Health", "or heal") stay unpriced.
+    if (!/against|or heal|below \d+%|\bfor \d+ sec/i.test(line) &&
+        (m = /critical strike[^.]*?by (\d+(?:\.\d+)?)%/i.exec(line))) {
       t.crit += num(m[1]);
       return;
     }

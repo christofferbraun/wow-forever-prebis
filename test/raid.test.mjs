@@ -181,11 +181,13 @@ test("trinket picks stay empty, the relic lists only the Balance idol, and the o
   for (const id of ["trinket-1", "trinket-2"]) {
     assert.equal(slot(id).pick, null, id);
     assert.equal(slot(id).empty, false, id);
-    assert.equal(slot(id).alternatives.length, 2, id);
+    assert.equal(slot(id).alternatives.length, 3, id);
     assert.equal(slot(id).alternatives[0].item.item, "Wild God's Blessing", id);
     assert.equal(slot(id).alternatives[0].result, null, id);
     assert.equal(slot(id).alternatives[1].item.item, "Inverted Stopwatch", id);
     assert.equal(slot(id).alternatives[1].result, null, id);
+    assert.equal(slot(id).alternatives[2].item.item, "Shard of the Scale", id);
+    assert.equal(slot(id).alternatives[2].result, null, id);
     assert.equal(slot(id).summaryNotes.length, 0, id);
     assert.equal(slot(id).standing.text, "", id);
   }
@@ -199,8 +201,33 @@ test("trinket picks stay empty, the relic lists only the Balance idol, and the o
   assert.equal(slot("off-hand").pick.item, "Despair's End");
   assert.equal(slot("off-hand").empty, false);
   assert.equal(slot("off-hand").covered, false);
-  assert.equal(slot("off-hand").alternatives.length, 0);
+  assert.equal(slot("off-hand").alternatives.length, 1);
+  assert.equal(slot("off-hand").alternatives[0].item.item, "Ancient Cornerstone Grimoire");
+  assert.equal(slot("off-hand").alternatives[0].result, null);
   assert.equal(slot("off-hand").itemNotes.length, 0);
+});
+
+test("decimal spell-crit lines score at 7 per 1 percent", () => {
+  const score = context.PrebisScore;
+  const cfg = score.config(guide);
+  const one = score.score({
+    stats: [],
+    effects: ["Equip: Improves your chance to get a critical strike with spells by 1.0%."]
+  }, cfg);
+  const oneHalf = score.score({
+    stats: [],
+    effects: ["Equip: Improves your chance to get a critical strike by 1.5%."]
+  }, cfg);
+  const whole = score.score({
+    stats: [],
+    effects: ["Equip: Improves your chance to get a critical strike by 1%."]
+  }, cfg);
+  assert.equal(one.value, 7);
+  assert.equal(oneHalf.value, 10.5);
+  assert.equal(whole.value, 7);
+  const blackthorne = raidItems["278501"];
+  assert.equal(score.score(blackthorne, cfg), null);
+  assert.equal(Math.round(score.statsScore(blackthorne, cfg).value * 10) / 10, 73.2);
 });
 
 test("a checked or equipped raid pick counts only toward the raid list", () => {

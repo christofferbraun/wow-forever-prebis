@@ -1,4 +1,98 @@
 {
+  "17064": {
+    "name": "Shard of the Scale",
+    "quality": "Epic",
+    "item_level": 68,
+    "required_level": 60,
+    "slot": "Trinket",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "MANA_REGEN",
+        "value": 8
+      }
+    ],
+    "effects": [
+      "Equip: Increases damage done to Dragonkin by magical spells and effects by up to 33.",
+      "Equip: Restores 235 Mana when you kill a Dragonkin that gives experience. This effect cannot occur more than once every 10 sec. (10s cooldown)"
+    ],
+    "set_name": "Scale of the Gods",
+    "source": "https://nether.wowhead.com/forever/tooltip/item/17064",
+    "checked": "2026-12-28"
+  },
+  "17067": {
+    "name": "Ancient Cornerstone Grimoire",
+    "quality": "Epic",
+    "item_level": 70,
+    "required_level": 60,
+    "slot": "Off Hand",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 8
+      },
+      {
+        "type": "INTELLECT",
+        "value": 14
+      },
+      {
+        "type": "SPIRIT",
+        "value": 7
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 21
+      }
+    ],
+    "effects": [
+      "Use: Summons a Skeleton that will protect you for 1 min. (15 Min Cooldown)"
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/17067",
+    "checked": "2026-12-28"
+  },
+  "17078": {
+    "name": "Sapphiron Drape",
+    "quality": "Epic",
+    "item_level": 68,
+    "required_level": 60,
+    "slot": "Back",
+    "armor_type": null,
+    "armor": 52,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 9
+      },
+      {
+        "type": "INTELLECT",
+        "value": 11
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 18
+      },
+      {
+        "type": "CRIT",
+        "value": 0.5
+      },
+      {
+        "type": "FROST_RESISTANCE",
+        "value": 6
+      },
+      {
+        "type": "ARCANE_RESISTANCE",
+        "value": 6
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/17078",
+    "checked": "2026-12-28"
+  },
   "18403": {
     "name": "Dragonslayer's Signet",
     "quality": "Epic",
@@ -32,7 +126,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/18403",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "228166": {
     "name": "Key to the Kingdom",
@@ -70,7 +164,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/228166",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "266151": {
     "name": "Twisted Bough of the World Tree",
@@ -107,7 +201,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/266151",
-    "checked": "2026-12-19"
+    "checked": "2026-12-28"
   },
   "278203": {
     "name": "Moonwoven Leggings",
@@ -144,7 +238,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278203",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278204": {
     "name": "Wildkeeper's Cord",
@@ -177,7 +271,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278204",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278209": {
     "name": "Bandalar's Grasp",
@@ -203,7 +297,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278209",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278210": {
     "name": "Moonwake Bands",
@@ -232,7 +326,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278210",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278223": {
     "name": "Fang of the Forlorn",
@@ -265,7 +359,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278223",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278229": {
     "name": "Soulrip Staff",
@@ -298,7 +392,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278229",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278236": {
     "name": "Robe of Withered Boughs",
@@ -328,7 +422,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278236",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278247": {
     "name": "Hood of Twisted Renewal",
@@ -363,7 +457,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278247",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278250": {
     "name": "Sporebloom Bracers",
@@ -400,7 +494,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278250",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278254": {
     "name": "Footwraps of the Fallen Watch",
@@ -433,7 +527,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278254",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278255": {
     "name": "Echoesworn Brigandine",
@@ -468,7 +562,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278255",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278263": {
     "name": "Spritewing Mantle",
@@ -503,7 +597,33 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278263",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
+  },
+  "278270": {
+    "name": "Decayer's Drape",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Back",
+    "armor_type": null,
+    "armor": 50,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 8
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 16
+      }
+    ],
+    "effects": [
+      "Equip: Improves your chance to hit by 1.0%.",
+      "Equip: Your spells pierce 5 Magical Resistance."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278270",
+    "checked": "2026-12-28"
   },
   "278271": {
     "name": "Seed of Unreason",
@@ -528,7 +648,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278271",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278272": {
     "name": "Belt of Restorative Gales",
@@ -559,7 +679,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278272",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278274": {
     "name": "Summitrider Footpads",
@@ -592,7 +712,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278274",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278280": {
     "name": "Tempestwing Circlet",
@@ -627,7 +747,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278280",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278299": {
     "name": "Robe of Veiled Stars",
@@ -660,7 +780,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278299",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278306": {
     "name": "Moonstep Slippers",
@@ -695,7 +815,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278306",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278307": {
     "name": "Starshaper Vestments",
@@ -726,7 +846,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278307",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278308": {
     "name": "Moonsplitter Cord",
@@ -755,7 +875,36 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278308",
-    "checked": "2026-12-17"
+    "checked": "2026-12-28"
+  },
+  "278312": {
+    "name": "Frozen Shoulderpads",
+    "quality": "Epic",
+    "item_level": 68,
+    "required_level": 60,
+    "slot": "Shoulder",
+    "armor_type": "Cloth",
+    "armor": 78,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 17
+      },
+      {
+        "type": "INTELLECT",
+        "value": 23
+      },
+      {
+        "type": "FROST_RESISTANCE",
+        "value": 10
+      }
+    ],
+    "effects": [
+      "Equip: Increases damage done by Frost spells and effects by up to 27."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278312",
+    "checked": "2026-12-28"
   },
   "278313": {
     "name": "Cowl of Winter's Grace",
@@ -794,7 +943,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278313",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278317": {
     "name": "Shroud of Vitality",
@@ -829,7 +978,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278317",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278318": {
     "name": "Headdress of Enduring Faith",
@@ -864,7 +1013,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278318",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278389": {
     "name": "Wildweave Pants",
@@ -897,7 +1046,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278389",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278395": {
     "name": "Band of the Bound Wyrm",
@@ -923,7 +1072,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278395",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278405": {
     "name": "Despair's End",
@@ -954,7 +1103,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278405",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278407": {
     "name": "Gloves of Flourishing Grace",
@@ -989,7 +1138,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278407",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278408": {
     "name": "Chaps of Faded Reverie",
@@ -1020,7 +1169,37 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278408",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
+  },
+  "278413": {
+    "name": "Mirewoven Mitts",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Hands",
+    "armor_type": "Cloth",
+    "armor": 63,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 12
+      },
+      {
+        "type": "INTELLECT",
+        "value": 12
+      },
+      {
+        "type": "SPIRIT",
+        "value": 12
+      }
+    ],
+    "effects": [
+      "Equip: Improves your chance to hit by 1.2%.",
+      "Equip: Increases damage done by Shadow spells and effects by up to 26."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278413",
+    "checked": "2026-12-28"
   },
   "278414": {
     "name": "Miststalker Leggings",
@@ -1047,7 +1226,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278414",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278420": {
     "name": "Robe of Unseen Whispers",
@@ -1082,7 +1261,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278420",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278427": {
     "name": "Worldspine Maul",
@@ -1113,7 +1292,36 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278427",
-    "checked": "2026-12-22"
+    "checked": "2026-12-28"
+  },
+  "278428": {
+    "name": "Cincture of Possession",
+    "quality": "Epic",
+    "item_level": 68,
+    "required_level": 60,
+    "slot": "Waist",
+    "armor_type": "Cloth",
+    "armor": 59,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 6
+      },
+      {
+        "type": "INTELLECT",
+        "value": 16
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 15
+      }
+    ],
+    "effects": [
+      "Equip: Your spells pierce 5 Magical Resistance."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278428",
+    "checked": "2026-12-28"
   },
   "278430": {
     "name": "Rothide Handguards",
@@ -1148,7 +1356,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278430",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278433": {
     "name": "Loop of Lingering Echoes",
@@ -1173,7 +1381,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278433",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278434": {
     "name": "Specterskin Bracers",
@@ -1212,7 +1420,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278434",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278441": {
     "name": "Dreamless Sky Epaulets",
@@ -1241,7 +1449,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278441",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278442": {
     "name": "Sunken Spaulders",
@@ -1276,7 +1484,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278442",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278448": {
     "name": "Lucid Slumber Leggings",
@@ -1311,7 +1519,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278448",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278453": {
     "name": "Whisperchain Amulet",
@@ -1346,7 +1554,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278453",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278454": {
     "name": "Astralthorn Dagger",
@@ -1372,7 +1580,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278454",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278455": {
     "name": "Footwraps of Serenity",
@@ -1411,7 +1619,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278455",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278456": {
     "name": "Rootbinder's Boots",
@@ -1444,7 +1652,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278456",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278457": {
     "name": "Starsong Circlet",
@@ -1474,7 +1682,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278457",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278460": {
     "name": "Idol of the Wild Court",
@@ -1490,7 +1698,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278460",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278463": {
     "name": "Shriekstep Slippers",
@@ -1512,7 +1720,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278463",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278495": {
     "name": "King's Covenant",
@@ -1537,7 +1745,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278495",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278498": {
     "name": "Astraea's Promise",
@@ -1572,7 +1780,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278498",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278501": {
     "name": "Blackthorne Boots",
@@ -1609,7 +1817,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278501",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278505": {
     "name": "Shackles of Lost Sisters",
@@ -1640,7 +1848,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278505",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278508": {
     "name": "Last Seer's Handwraps",
@@ -1675,7 +1883,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278508",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278514": {
     "name": "Shroud of Bygone Thrones",
@@ -1706,7 +1914,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278514",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278519": {
     "name": "Votive Ring",
@@ -1741,7 +1949,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278519",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278520": {
     "name": "Moonscribe Trousers",
@@ -1770,7 +1978,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278520",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278522": {
     "name": "Footpads of the Sisterhood",
@@ -1805,7 +2013,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278522",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278539": {
     "name": "Astral Veil",
@@ -1834,7 +2042,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278539",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278541": {
     "name": "Vest of Unshackled Beasts",
@@ -1864,7 +2072,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278541",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278542": {
     "name": "Dreamsap Wristguards",
@@ -1897,7 +2105,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278542",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278546": {
     "name": "Shockseed Amulet",
@@ -1926,7 +2134,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278546",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278547": {
     "name": "Nighthunt Signet",
@@ -1961,7 +2169,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278547",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278548": {
     "name": "Sash of the Broodmother",
@@ -2000,7 +2208,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278548",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278551": {
     "name": "Matron's Call",
@@ -2037,7 +2245,40 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278551",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
+  },
+  "278552": {
+    "name": "Grips of Influence",
+    "quality": "Epic",
+    "item_level": 68,
+    "required_level": 60,
+    "slot": "Hands",
+    "armor_type": "Leather",
+    "armor": 128,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 8
+      },
+      {
+        "type": "INTELLECT",
+        "value": 14
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 18
+      },
+      {
+        "type": "SHADOW_RESISTANCE",
+        "value": 5
+      }
+    ],
+    "effects": [
+      "Equip: Your spells pierce 8 Magical Resistance."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278552",
+    "checked": "2026-12-28"
   },
   "278556": {
     "name": "Sayaadstep Sandals",
@@ -2072,7 +2313,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278556",
-    "checked": "2026-12-18"
+    "checked": "2026-12-28"
   },
   "278607": {
     "name": "Auroral Epaulets",
@@ -2097,7 +2338,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278607",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278608": {
     "name": "Demonhide Harness",
@@ -2136,7 +2377,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278608",
-    "checked": "2026-12-22"
+    "checked": "2026-12-28"
   },
   "278615": {
     "name": "Crown of the Hollow Queen",
@@ -2166,7 +2407,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278615",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278659": {
     "name": "Webwoven Sash",
@@ -2196,7 +2437,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278659",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278662": {
     "name": "Garb of Endless Gleam",
@@ -2235,7 +2476,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278662",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278663": {
     "name": "Cabochon-Stitched Leggings",
@@ -2270,7 +2511,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278663",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278664": {
     "name": "Gallowsbough",
@@ -2305,7 +2546,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278664",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278668": {
     "name": "The Tangleclaw",
@@ -2335,7 +2576,40 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278668",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
+  },
+  "278671": {
+    "name": "Parallax",
+    "quality": "Epic",
+    "item_level": 70,
+    "required_level": 60,
+    "slot": "Two-Hand",
+    "armor_type": "Staff",
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 27
+      },
+      {
+        "type": "INTELLECT",
+        "value": 25
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 98
+      },
+      {
+        "type": "MANA_REGEN",
+        "value": 4
+      }
+    ],
+    "effects": [
+      "Equip: Increases your attack speed and casting speed by 2.0%."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278671",
+    "checked": "2026-12-28"
   },
   "278913": {
     "name": "Umbrinoth's Heart",
@@ -2370,7 +2644,42 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278913",
-    "checked": "2026-12-18"
+    "checked": "2026-12-28"
+  },
+  "278917": {
+    "name": "Drape of the Black March",
+    "quality": "Epic",
+    "item_level": 72,
+    "required_level": 60,
+    "slot": "Back",
+    "armor_type": null,
+    "armor": 55,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 8
+      },
+      {
+        "type": "INTELLECT",
+        "value": 6
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 26
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 9
+      },
+      {
+        "type": "CRIT",
+        "value": 1.5
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278917",
+    "checked": "2026-12-28"
   },
   "278921": {
     "name": "Ring of Violet Diamonds",
@@ -2399,7 +2708,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278921",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278922": {
     "name": "Legion Commander Mantle",
@@ -2430,7 +2739,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278922",
-    "checked": "2026-12-22"
+    "checked": "2026-12-28"
   },
   "278923": {
     "name": "Grips of Tortured Worlds",
@@ -2469,7 +2778,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278923",
-    "checked": "2026-12-22"
+    "checked": "2026-12-28"
   },
   "278927": {
     "name": "Purified Loop",
@@ -2495,7 +2804,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278927",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278928": {
     "name": "Manaflow Bracers",
@@ -2524,7 +2833,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278928",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278929": {
     "name": "Moonmist Mask",
@@ -2561,7 +2870,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278929",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278934": {
     "name": "Dreadspun Legwraps",
@@ -2598,7 +2907,93 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278934",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
+  },
+  "278940": {
+    "name": "Circlet of Preserved Moments",
+    "quality": "Epic",
+    "item_level": 70,
+    "required_level": 60,
+    "slot": "Head",
+    "armor_type": "Cloth",
+    "armor": 87,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 26
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 86
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 29
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278940",
+    "checked": "2026-12-28"
+  },
+  "278941": {
+    "name": "Songwood Grasps",
+    "quality": "Epic",
+    "item_level": 70,
+    "required_level": 60,
+    "slot": "Hands",
+    "armor_type": "Leather",
+    "armor": 131,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 12
+      },
+      {
+        "type": "INTELLECT",
+        "value": 12
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 19
+      }
+    ],
+    "effects": [
+      "Equip: Improves your chance to hit by 1.9%.",
+      "Equip: Increases your attack speed and casting speed by 1.0%."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278941",
+    "checked": "2026-12-28"
+  },
+  "278946": {
+    "name": "Deepburn Mantle",
+    "quality": "Epic",
+    "item_level": 72,
+    "required_level": 60,
+    "slot": "Shoulder",
+    "armor_type": "Cloth",
+    "armor": 83,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 11
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 26
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [
+      "Equip: Improves your chance to hit by 1.5%."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278946",
+    "checked": "2026-12-28"
   },
   "278947": {
     "name": "Hands of the Ancestors",
@@ -2629,7 +3024,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278947",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278964": {
     "name": "Darlissa's Embrace",
@@ -2655,7 +3050,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278964",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "278966": {
     "name": "Footpads of Secret Trysts",
@@ -2690,7 +3085,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278966",
-    "checked": "2026-12-19"
+    "checked": "2026-12-28"
   },
   "278970": {
     "name": "Legwraps of Gathering Flame",
@@ -2727,7 +3122,34 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278970",
-    "checked": "2026-12-19"
+    "checked": "2026-12-28"
+  },
+  "278971": {
+    "name": "Gloves of Distant Self",
+    "quality": "Epic",
+    "item_level": 70,
+    "required_level": 60,
+    "slot": "Hands",
+    "armor_type": "Cloth",
+    "armor": 67,
+    "stats": [
+      {
+        "type": "INTELLECT",
+        "value": 16
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 25
+      },
+      {
+        "type": "CRIT",
+        "value": 1.5
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278971",
+    "checked": "2026-12-28"
   },
   "278975": {
     "name": "Inverted Stopwatch",
@@ -2744,7 +3166,66 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278975",
-    "checked": "2026-12-18"
+    "checked": "2026-12-28"
+  },
+  "278976": {
+    "name": "Footpads of Final Judgment",
+    "quality": "Epic",
+    "item_level": 72,
+    "required_level": 60,
+    "slot": "Feet",
+    "armor_type": "Cloth",
+    "armor": 76,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 8
+      },
+      {
+        "type": "INTELLECT",
+        "value": 19
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 21
+      }
+    ],
+    "effects": [
+      "Equip: Increases damage done to Humanoids by magical spells and effects by up to 30."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278976",
+    "checked": "2026-12-28"
+  },
+  "278981": {
+    "name": "Signet of Darkhallow",
+    "quality": "Epic",
+    "item_level": 72,
+    "required_level": 60,
+    "slot": "Finger",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 9
+      },
+      {
+        "type": "INTELLECT",
+        "value": 9
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 16
+      }
+    ],
+    "effects": [
+      "Equip: Improves your chance to hit by 1.2%.",
+      "Equip: Your spells pierce 3 Magical Resistance."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/278981",
+    "checked": "2026-12-28"
   },
   "278986": {
     "name": "Defiance Waistcord",
@@ -2783,7 +3264,64 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/278986",
-    "checked": "2026-12-19"
+    "checked": "2026-12-28"
+  },
+  "279482": {
+    "name": "Mantle of Malignant Ascension",
+    "quality": "Epic",
+    "item_level": 72,
+    "required_level": 60,
+    "slot": "Shoulder",
+    "armor_type": "Leather",
+    "armor": 161,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 12
+      },
+      {
+        "type": "INTELLECT",
+        "value": 16
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 27
+      },
+      {
+        "type": "CRIT",
+        "value": 1
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/279482",
+    "checked": "2026-12-28"
+  },
+  "279484": {
+    "name": "Shawl of the Seventh Vision",
+    "quality": "Epic",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Head",
+    "armor_type": "Cloth",
+    "armor": 81,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 26
+      },
+      {
+        "type": "SPIRIT",
+        "value": 15
+      }
+    ],
+    "effects": [
+      "Equip: Improves your chance to hit by 1.0%.",
+      "Equip: Increases damage done by Shadow spells and effects by up to 37."
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/279484",
+    "checked": "2026-12-28"
   },
   "279485": {
     "name": "Gloves of Unbound Thought",
@@ -2814,7 +3352,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/279485",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "279487": {
     "name": "Shoulders of the First Priestess",
@@ -2849,7 +3387,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/279487",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "279491": {
     "name": "Stagspeaker Sash",
@@ -2884,7 +3422,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/279491",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "279495": {
     "name": "Leggings of Overwhelming Power",
@@ -2910,7 +3448,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/279495",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "279511": {
     "name": "Rootsilk Cuffs",
@@ -2945,7 +3483,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/279511",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "279512": {
     "name": "Ring of Feral Hunger",
@@ -2976,7 +3514,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/279512",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "279513": {
     "name": "Dream's Divide",
@@ -3005,7 +3543,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/279513",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "279514": {
     "name": "Springtide Sash",
@@ -3040,7 +3578,7 @@
     "effects": [],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/279514",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "280205": {
     "name": "Cloak of Wild Majesty",
@@ -3077,7 +3615,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/280205",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "280208": {
     "name": "Bracers of the Unmade King",
@@ -3106,7 +3644,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/280208",
-    "checked": "2026-12-18"
+    "checked": "2026-12-28"
   },
   "280213": {
     "name": "Darkened Apotheosis Signet",
@@ -3139,7 +3677,7 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/280213",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "280965": {
     "name": "Grovekeeper Handguards",
@@ -3182,7 +3720,7 @@
     "effects": [],
     "set_name": "Grovekeeper Raiment",
     "source": "https://nether.wowhead.com/forever/tooltip/item/280965",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "280967": {
     "name": "Grovekeeper Boots",
@@ -3217,7 +3755,7 @@
     "effects": [],
     "set_name": "Grovekeeper Raiment",
     "source": "https://nether.wowhead.com/forever/tooltip/item/280967",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "280971": {
     "name": "Grovekeeper Legguards",
@@ -3256,7 +3794,7 @@
     "effects": [],
     "set_name": "Grovekeeper Raiment",
     "source": "https://nether.wowhead.com/forever/tooltip/item/280971",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "280974": {
     "name": "Grovekeeper Chestguard",
@@ -3295,7 +3833,7 @@
     "effects": [],
     "set_name": "Grovekeeper Raiment",
     "source": "https://nether.wowhead.com/forever/tooltip/item/280974",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "280976": {
     "name": "Grovekeeper Pauldrons",
@@ -3338,7 +3876,7 @@
     "effects": [],
     "set_name": "Grovekeeper Raiment",
     "source": "https://nether.wowhead.com/forever/tooltip/item/280976",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "280977": {
     "name": "Grovekeeper Cover",
@@ -3381,217 +3919,7 @@
     "effects": [],
     "set_name": "Grovekeeper Raiment",
     "source": "https://nether.wowhead.com/forever/tooltip/item/280977",
-    "checked": "2026-12-16"
-  },
-  "280998": {
-    "name": "Grovekeeper Cowl",
-    "quality": "Epic",
-    "item_level": 70,
-    "required_level": 60,
-    "slot": "Head",
-    "armor_type": "Leather",
-    "armor": 171,
-    "stats": [
-      {
-        "type": "STAMINA",
-        "value": 24
-      },
-      {
-        "type": "INTELLECT",
-        "value": 21
-      },
-      {
-        "type": "SPIRIT",
-        "value": 14
-      },
-      {
-        "type": "SPELL_POWER",
-        "value": 19
-      },
-      {
-        "type": "NATURE_RESISTANCE",
-        "value": 10
-      }
-    ],
-    "effects": [
-      "Equip: Improves your chance to hit by 1.0%."
-    ],
-    "set_name": "Grovekeeper Eclipse",
-    "source": "https://nether.wowhead.com/forever/tooltip/item/280998",
-    "checked": "2026-12-16"
-  },
-  "280999": {
-    "name": "Grovekeeper Shoulderpads",
-    "quality": "Epic",
-    "item_level": 70,
-    "required_level": 60,
-    "slot": "Shoulder",
-    "armor_type": "Leather",
-    "armor": 157,
-    "stats": [
-      {
-        "type": "STAMINA",
-        "value": 16
-      },
-      {
-        "type": "INTELLECT",
-        "value": 18
-      },
-      {
-        "type": "SPELL_POWER",
-        "value": 16
-      },
-      {
-        "type": "NATURE_RESISTANCE",
-        "value": 8
-      }
-    ],
-    "effects": [
-      "Equip: Your spells pierce 5 Magical Resistance."
-    ],
-    "set_name": "Grovekeeper Eclipse",
-    "source": "https://nether.wowhead.com/forever/tooltip/item/280999",
-    "checked": "2026-12-16"
-  },
-  "281000": {
-    "name": "Grovekeeper Vest",
-    "quality": "Epic",
-    "item_level": 72,
-    "required_level": 60,
-    "slot": "Chest",
-    "armor_type": "Leather",
-    "armor": 215,
-    "stats": [
-      {
-        "type": "STAMINA",
-        "value": 22
-      },
-      {
-        "type": "INTELLECT",
-        "value": 19
-      },
-      {
-        "type": "SPIRIT",
-        "value": 17
-      },
-      {
-        "type": "SPELL_POWER",
-        "value": 19
-      },
-      {
-        "type": "NATURE_RESISTANCE",
-        "value": 10
-      }
-    ],
-    "effects": [
-      "Equip: Improves your chance to hit by 1.3%."
-    ],
-    "set_name": "Grovekeeper Eclipse",
-    "source": "https://nether.wowhead.com/forever/tooltip/item/281000",
-    "checked": "2026-12-16"
-  },
-  "281001": {
-    "name": "Grovekeeper Trousers",
-    "quality": "Epic",
-    "item_level": 72,
-    "required_level": 60,
-    "slot": "Legs",
-    "armor_type": "Leather",
-    "armor": 188,
-    "stats": [
-      {
-        "type": "STAMINA",
-        "value": 23
-      },
-      {
-        "type": "INTELLECT",
-        "value": 22
-      },
-      {
-        "type": "SPIRIT",
-        "value": 15
-      },
-      {
-        "type": "SPELL_POWER",
-        "value": 23
-      },
-      {
-        "type": "NATURE_RESISTANCE",
-        "value": 10
-      }
-    ],
-    "effects": [],
-    "set_name": "Grovekeeper Eclipse",
-    "source": "https://nether.wowhead.com/forever/tooltip/item/281001",
-    "checked": "2026-12-16"
-  },
-  "281002": {
-    "name": "Grovekeeper Stompers",
-    "quality": "Epic",
-    "item_level": 70,
-    "required_level": 60,
-    "slot": "Feet",
-    "armor_type": "Leather",
-    "armor": 144,
-    "stats": [
-      {
-        "type": "STAMINA",
-        "value": 16
-      },
-      {
-        "type": "INTELLECT",
-        "value": 14
-      },
-      {
-        "type": "SPIRIT",
-        "value": 13
-      },
-      {
-        "type": "SPELL_POWER",
-        "value": 15
-      },
-      {
-        "type": "NATURE_RESISTANCE",
-        "value": 8
-      }
-    ],
-    "effects": [
-      "Equip: Improves your chance to hit by 1.0%."
-    ],
-    "set_name": "Grovekeeper Eclipse",
-    "source": "https://nether.wowhead.com/forever/tooltip/item/281002",
-    "checked": "2026-12-16"
-  },
-  "281003": {
-    "name": "Grovekeeper Grips",
-    "quality": "Epic",
-    "item_level": 70,
-    "required_level": 60,
-    "slot": "Hands",
-    "armor_type": "Leather",
-    "armor": 131,
-    "stats": [
-      {
-        "type": "STAMINA",
-        "value": 17
-      },
-      {
-        "type": "INTELLECT",
-        "value": 16
-      },
-      {
-        "type": "SPELL_POWER",
-        "value": 23
-      },
-      {
-        "type": "NATURE_RESISTANCE",
-        "value": 8
-      }
-    ],
-    "effects": [],
-    "set_name": "Grovekeeper Eclipse",
-    "source": "https://nether.wowhead.com/forever/tooltip/item/281003",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   },
   "291869": {
     "name": "Wild God's Blessing",
@@ -3612,6 +3940,6 @@
     ],
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/291869",
-    "checked": "2026-12-16"
+    "checked": "2026-12-28"
   }
 }

@@ -75,11 +75,11 @@ class RaidLootAuditTests(unittest.TestCase):
         self.assertEqual(bough["name"], "Twisted Bough of the World Tree")
         self.assertEqual(bough["slot"], "Two-Hand")
         self.assertEqual(bough["armor_type"], "Staff")
-        self.assertEqual(stat(bough, "SPELL_HEALING_DONE"), 169)
+        self.assertEqual(stat(bough, "SPELL_HEALING_DONE"), 176)
         self.assertEqual(stat(bough, "SPIRIT"), 15)
-        self.assertEqual(stat(bough, "INTELLECT"), 36)
+        self.assertEqual(stat(bough, "INTELLECT"), 38)
         self.assertTrue(any(line.startswith("Use:") for line in bough["effects"]))
-        self.assertEqual(rounds(priced_score(bough)), 238.0)
+        self.assertEqual(rounds(priced_score(bough)), 247.0)
 
         watch = RAID_ITEMS["278975"]
         self.assertEqual(watch["name"], "Inverted Stopwatch")
