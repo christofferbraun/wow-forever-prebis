@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /**
  * Daily pre-BiS refresh: watch sources, fill missing Forever item stats,
- * and re-score the list with assets/score.js.
+ * and re-score the pre-raid list and the raid list with assets/score.js.
+ * The raid list includes dungeon, quest, crafted, reputation, Alterac Valley,
+ * PvP rank, world-drop, and world-boss sources as well as raid drops.
  *
  *   node scripts/refresh.mjs           report only
  *   node scripts/refresh.mjs --apply   write safe mechanical updates
@@ -24,6 +26,8 @@ import vm from "node:vm";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PREBIS_PATH = resolve(ROOT, "data/prebis.json");
 const ITEMS_PATH = resolve(ROOT, "data/items.json");
+const RAIDBIS_PATH = resolve(ROOT, "data/raidbis.json");
+const RAID_ITEMS_PATH = resolve(ROOT, "data/raid-items.json");
 const STATE_PATH = resolve(ROOT, "data/source-state.json");
 const SCORE_PATH = resolve(ROOT, "assets/score.js");
 
@@ -1339,6 +1343,147 @@ function human(report) {
   return lines.join("\n");
 }
 
+function mergedItemDb(raidItems, items) {
+  return Object.assign({}, items || {}, raidItems || {});
+}
+
+function raidScoreValue(record, cfg, PrebisScore) {
+  if (!record || !cfg) return null;
+  const full = PrebisScore.score(record, cfg);
+  if (full) return full.value;
+  if (typeof PrebisScore.statsScore !== "function") return null;
+  const stats = PrebisScore.statsScore(record, cfg);
+  return stats ? stats.value : null;
+}
+
+function scoreRaidGuide(raidGuide, prebisGuide, raidItems, items, PrebisScore) {
+  const cfg = PrebisScore.config(prebisGuide);
+  const db = mergedItemDb(raidItems, items);
+  const index = indexItems(db);
+  const flips = [];
+  const unpriceable = [];
+  const slots = raidGuide.slots || [];
+  const off = slots.find((slot) => slot.id === "off-hand");
+  const main = slots.find((slot) => slot.id === "main-hand");
+  const offScore = off && off.pick ? raidScoreValue(lookupRecord(off.pick, index), cfg, PrebisScore) : null;
+  const mainScore = main && main.pick ? raidScoreValue(lookupRecord(main.pick, index), cfg, PrebisScore) : null;
+  for (const slot of slots) {
+    const pick = slot.pick;
+    const pickScore = pick ? raidScoreValue(lookupRecord(pick, index), cfg, PrebisScore) : null;
+    if (pick && pickScore == null) unpriceable.push(pick.item);
+    for (const item of slot.alternatives || []) {
+      const record = lookupRecord(item, index);
+      const value = raidScoreValue(record, cfg, PrebisScore);
+      if (value == null) {
+        unpriceable.push(item.item);
+        continue;
+      }
+      if (!pick || pickScore == null) continue;
+      let itemScore = value;
+      let base = pickScore;
+      if (slot.id === "main-hand" && record && record.slot === "Two-Hand" && offScore != null && mainScore != null) {
+        base = mainScore + offScore;
+      } else if (slot.id === "main-hand" && record && record.slot === "Two-Hand") {
+        continue;
+      }
+      if (itemScore > base + 0.05) {
+        flips.push({
+          kind: "slot",
+          slot_id: slot.id,
+          item: item.item,
+          pick: pick.item,
+          pct: Math.round((itemScore / base) * 100),
+        });
+      }
+    }
+  }
+  return { flips, unpriceable: [...new Set(unpriceable)] };
+}
+
+async function refreshRaid(prebisGuide, items, prior, token, apply, date) {
+  const judgment = [];
+  const mechanical = [];
+  const filled = [];
+  const itemFailures = [];
+  let raidRaw;
+  let raidItemsRaw;
+  let raidGuide;
+  let raidItems;
+  try {
+    raidRaw = readFileSync(RAIDBIS_PATH, "utf8");
+    raidItemsRaw = readFileSync(RAID_ITEMS_PATH, "utf8");
+    raidGuide = JSON.parse(raidRaw);
+    raidItems = JSON.parse(raidItemsRaw);
+  } catch (error) {
+    return { judgment: ["raid list could not be read: " + redact(error.message || error)], mechanical, filled, itemFailures, watched: { results: [], sources: {} }, wrote: [] };
+  }
+  const watched = await watchSources(raidGuide, prior, token);
+  const index = indexItems(mergedItemDb(raidItems, items));
+  const missing = [];
+  for (const entry of listedItems(raidGuide)) {
+    const record = lookupRecord(entry.item, index);
+    if (recordUsable(record)) continue;
+    if (entry.item.item_id == null) judgment.push("raid item has no id and no stats: " + entry.item.item);
+    else missing.push(entry);
+  }
+  let nextRaidItemsRaw = raidItemsRaw;
+  for (const entry of missing) {
+    const id = entry.item.item_id;
+    const name = entry.item.item;
+    let result = null;
+    try {
+      result = await fetchWowheadItem(id, name);
+    } catch (error) {
+      result = { error: redact(error.message || error).slice(0, 200) };
+    }
+    if (result && result.record) {
+      raidItems[String(id)] = result.record;
+      nextRaidItemsRaw = appendItem(nextRaidItemsRaw, id, result.record);
+      filled.push({ id: String(id), name: result.record.name, source: result.record.source });
+      continue;
+    }
+    itemFailures.push({ id, name, error: (result && result.error) || "no stats" });
+  }
+  const readOn = [];
+  for (const row of watched.results) {
+    if (!row.read) continue;
+    const source = (raidGuide.sources || []).find((entry) => entry.url === row.url);
+    if (source && source.read_on !== date) {
+      readOn.push(source.name);
+      source.read_on = date;
+    }
+  }
+  for (const row of watched.results) {
+    if (row.status === "changed") judgment.push("raid source changed: " + row.name);
+    if (row.status === "new") judgment.push("new raid source: " + row.name);
+  }
+  const scored = scoreRaidGuide(raidGuide, prebisGuide, raidItems, items, loadScore());
+  for (const flip of scored.flips) {
+    judgment.push("raid " + flip.item + " outscores " + flip.pick + " (" + flip.pct + "%)");
+  }
+  for (const failure of itemFailures) judgment.push("raid item " + failure.id + " " + failure.name + ": " + failure.error);
+  const baselined = watched.results.filter((row) => row.status === "baseline");
+  if (baselined.length) mechanical.push("raid source baseline (" + baselined.length + " hashes)");
+  if (readOn.length) mechanical.push("raid read_on for " + readOn.length + " source" + (readOn.length === 1 ? "" : "s"));
+  if (filled.length) mechanical.push("filled " + filled.length + " raid item stat " + (filled.length === 1 ? "row" : "rows"));
+  const wrote = [];
+  if (apply) {
+    if (readOn.length) {
+      const nextGuide = JSON.stringify(raidGuide, null, 2) + "\n";
+      if (nextGuide !== raidRaw) {
+        writeFileSync(RAIDBIS_PATH, nextGuide);
+        wrote.push("data/raidbis.json");
+      }
+    }
+    if (filled.length && nextRaidItemsRaw !== raidItemsRaw) {
+      JSON.parse(nextRaidItemsRaw);
+      writeFileSync(RAID_ITEMS_PATH, nextRaidItemsRaw);
+      wrote.push("data/raid-items.json");
+    }
+  }
+  return { judgment, mechanical, filled, itemFailures, watched, wrote, scored, missing: missing.length };
+}
+
 async function main() {
   const apply = process.argv.includes("--apply");
   const args = process.argv.slice(2).filter((arg) => arg !== "--apply");
@@ -1466,17 +1611,22 @@ async function main() {
   if (baselined.length) mechanical.push("source baseline (" + baselined.length + " hashes)");
   if (readOn.length) mechanical.push("read_on for " + readOn.length + " source" + (readOn.length === 1 ? "" : "s") + ": " + readOn.join(", "));
   if (filled.length) mechanical.push("filled " + filled.length + " item stat " + (filled.length === 1 ? "row" : "rows"));
-  const nextState = stateDocument(watched.sources, scored.unpriceable);
+  const wrote = [];
+  const raid = await refreshRaid(guide, items, prior, token, apply, date);
+  for (const line of raid.judgment) judgment.push(line);
+  for (const line of raid.mechanical) mechanical.push(line);
+  wrote.push(...raid.wrote);
+  const mergedSources = Object.assign({}, watched.sources, raid.watched.sources);
+  const nextState = stateDocument(mergedSources, scored.unpriceable.concat((raid.scored && raid.scored.unpriceable) || []));
   const stateText = JSON.stringify(nextState, null, 2) + "\n";
   let priorText = null;
   try { priorText = readFileSync(STATE_PATH, "utf8"); } catch { priorText = null; }
   const stateChanged = stateText !== priorText;
-  if (prior && stateChanged && !mechanical.some((line) => line.startsWith("source baseline"))) {
-    const hashesChanged = watched.results.some((row) => row.status === "changed" || row.status === "new");
+  if (prior && stateChanged && !mechanical.some((line) => line.startsWith("source baseline") || line.startsWith("raid source baseline"))) {
+    const hashesChanged = watched.results.concat(raid.watched.results).some((row) => row.status === "changed" || row.status === "new");
     if (!hashesChanged && stateChanged) mechanical.push("refreshed source validators");
   }
 
-  const wrote = [];
   if (apply) {
     if (readOn.length) {
       const nextGuide = JSON.stringify(guide, null, 2) + "\n";
@@ -1532,6 +1682,13 @@ async function main() {
       rank_flips: scored.flips,
       unpriceable: scored.unpriceable,
       unpriceable_new: unpriceableNew,
+    },
+    raid: {
+      sources_checked: raid.watched.results.length,
+      missing: raid.missing || 0,
+      filled: raid.filled,
+      failed: raid.itemFailures,
+      rank_flips: raid.scored ? raid.scored.flips : [],
     },
     validation: { ok: validationErrors.length === 0, errors: validationErrors },
   };

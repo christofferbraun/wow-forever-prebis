@@ -978,6 +978,50 @@
     return { id: "unpinned", name: "Source not pinned" };
   }
 
+  // Non-raid sources named on the all-sources list. Raid names win when both appear.
+  function outsideSource(where) {
+    var text = String(where || "");
+    if (/alterac valley|frostwolf|stormpike/i.test(text)) {
+      return { id: "alterac-valley", name: "Alterac Valley", kind: "reputation", boss: "Alterac Valley" };
+    }
+    if (/rank 14|high warlord|grand marshal/i.test(text)) {
+      return { id: "pvp-rank", name: "PvP rank", kind: "pvp", boss: "Rank 14" };
+    }
+    if (/rank \d+|emboldened|warlord's refuge|kodohide/i.test(text)) {
+      return { id: "pvp-rank", name: "PvP rank", kind: "pvp", boss: "PvP rank" };
+    }
+    if (/warsong|arathi|darkspear islands/i.test(text)) {
+      return { id: "battleground", name: "Battleground reputation", kind: "reputation", boss: "Battleground reputation" };
+    }
+    if (/world drop/i.test(text)) {
+      return { id: "world-drop", name: "World drop", kind: "world", boss: "World drop" };
+    }
+    if (/leatherworking|tailoring|enchanting|blacksmithing|\bcrafted\b|\bpattern:/i.test(text)) {
+      return { id: "crafted", name: "Crafted", kind: "craft", boss: "Crafted" };
+    }
+    if (/darkmoon/i.test(text)) {
+      return { id: "darkmoon", name: "Darkmoon Faire", kind: "quest", boss: "Darkmoon Faire" };
+    }
+    if (/scholomance|stratholme|dire maul|blackrock|sunken temple|maraudon|blackmaw|zul'farrak|scarlet|drowned city/i.test(text)) {
+      return { id: "dungeon", name: "Dungeon", kind: "dungeon", boss: "Dungeon" };
+    }
+    if (/quest/i.test(text)) {
+      return { id: "quest", name: "Quest", kind: "quest", boss: "Quest" };
+    }
+    if (/reputation|exalted|revered|honored|pix xizzix/i.test(text)) {
+      return { id: "reputation", name: "Reputation", kind: "reputation", boss: "Reputation" };
+    }
+    return null;
+  }
+
+  function mergeItemDb(primary, secondary) {
+    var merged = indexItems(secondary);
+    var top = indexItems(primary);
+    top.byId.forEach(function (record, id) { merged.byId.set(id, record); });
+    top.byName.forEach(function (record, name) { merged.byName.set(name, record); });
+    return merged;
+  }
+
   function cleanBoss(clause, raidName) {
     var body = String(clause || "").trim().replace(/^Tier token:\s*/i, "");
     body = body.replace(/\s*\([^)]*\)\s*$/, "");
@@ -992,9 +1036,11 @@
   // The first clause is the drop. A later clause stays in the source line on the row.
   function raidDropSource(where, guide) {
     var text = String(where || "").trim();
-    var bucket = raidBucket(mentionedRaids(text, raidCatalog(guide)));
-    var kind = "boss";
-    var boss = "";
+    var hits = mentionedRaids(text, raidCatalog(guide));
+    var outside = hits.length ? null : outsideSource(text);
+    var bucket = outside ? { id: outside.id, name: outside.name } : raidBucket(hits);
+    var kind = outside ? outside.kind : "boss";
+    var boss = outside ? outside.boss : "";
     if (/\btrash\b/i.test(text)) {
       kind = "trash";
       boss = "Trash";
@@ -1026,6 +1072,8 @@
     var hits = mentionedRaids(where, RAID_CATALOG);
     if (hits.length > 1) return "Several raids";
     if (hits.length === 1) return hits[0].name;
+    var outside = outsideSource(where);
+    if (outside) return outside.name;
     return "Source not pinned";
   }
 
@@ -3134,6 +3182,17 @@
     };
   }
 
+  // Full score when every line is priced; otherwise the priced-stat floor.
+  function raidPriced(record, cfg) {
+    if (!record || !cfg || typeof PrebisScore === "undefined") return null;
+    var full = PrebisScore.score(record, cfg);
+    if (full) return { value: full.value, estimate: !!full.estimate, floor: false };
+    if (typeof PrebisScore.statsScore !== "function") return null;
+    var stats = PrebisScore.statsScore(record, cfg);
+    if (!stats) return null;
+    return { value: stats.value, estimate: !!stats.estimate, floor: !!stats.floor };
+  }
+
   function lookupEither(item, primary, secondary) {
     return lookupRecord(item, primary) || lookupRecord(item, secondary);
   }
@@ -3156,7 +3215,7 @@
   // Raid list scored with the pre-raid weights. Set bonuses come only from the raid guide.
   function raidModel(raidGuide, prebisGuide, raidItemDb, prebisItemDb, character, owned) {
     var ctx = raidContext(prebisGuide, raidGuide);
-    var raidDb = indexItems(raidItemDb);
+    var raidDb = mergeItemDb(raidItemDb, prebisItemDb);
     var preDb = indexItems(prebisItemDb);
     var wearing = wearingBySlot(character);
     var index = equippedIndex(character);
@@ -3174,21 +3233,24 @@
       var alternatives = (slot.alternatives || []).map(function (item) {
         var result = pick && ctx.cfg ? compare(item, pick, raidDb, ctx) : null;
         // A two-hand alternative replaces the main-hand pick and the off-hand pick.
-        if (result && slot.id === "main-hand") {
+        if (slot.id === "main-hand" && pick && ctx.cfg) {
           var itemRec = lookupRecord(item, raidDb);
           var pickRec = lookupRecord(pick, raidDb);
           var offSlot = (raidGuide.slots || []).filter(function (row) { return row.id === "off-hand"; })[0];
           var offPick = offSlot && offSlot.pick;
-          var offScore = offPick ? PrebisScore.score(lookupRecord(offPick, raidDb), ctx.cfg) : null;
-          var base = pickRec ? PrebisScore.score(pickRec, ctx.cfg) : null;
-          var alt = itemRec ? PrebisScore.score(itemRec, ctx.cfg) : null;
+          var offScore = offPick ? raidPriced(lookupRecord(offPick, raidDb), ctx.cfg) : null;
+          var base = pickRec ? raidPriced(pickRec, ctx.cfg) : null;
+          var alt = itemRec ? raidPriced(itemRec, ctx.cfg) : null;
           if (itemRec && pickRec && itemRec.slot === "Two-Hand" && pickRec.slot !== "Two-Hand" && offScore && base && alt) {
             var pair = base.value + offScore.value;
+            var estimate = !!(alt.estimate || offScore.estimate || base.estimate || alt.floor || offScore.floor || base.floor);
             result = {
               ratio: alt.value / pair,
-              estimate: result.estimate || offScore.estimate || base.estimate,
-              notes: result.notes,
-              title: "Score " + alt.value.toFixed(1) + " vs " + pair.toFixed(1) + " for " + pick.item + " plus " + offPick.item + (result.estimate || offScore.estimate ? ". Includes estimates." : ".")
+              estimate: estimate,
+              notes: result && result.notes ? result.notes : [],
+              title: "Score " + alt.value.toFixed(1) + (alt.floor ? "+" : "") + " vs " + pair.toFixed(1) +
+                (base.floor || offScore.floor ? "+" : "") + " for " + pick.item + " plus " + offPick.item +
+                (estimate ? ". Includes estimates." : ".")
             };
           }
         }
@@ -3201,7 +3263,7 @@
       var prePick = preSlot && preSlot.pick ? preSlot.pick : null;
       var preScore = prePick && ctx.cfg ? PrebisScore.score(lookupRecord(prePick, preDb), ctx.cfg) : null;
       var best = pick || (slot.alternatives || [])[0] || null;
-      var bestScore = best && ctx.cfg ? PrebisScore.score(lookupRecord(best, raidDb), ctx.cfg) : null;
+      var bestScore = best && ctx.cfg ? raidPriced(lookupRecord(best, raidDb), ctx.cfg) : null;
       var notes = bestScore ? downgradeNotes(bestScore, preScore, equippedScore) : [];
       var covered = slot.id === "off-hand" && held && held.twoHand;
       var standing = { text: "", kind: "empty", title: "" };
@@ -3445,7 +3507,7 @@
   // Bosses follow the raid's encounter order. Trash, quests, and other non-boss sources come last.
   function raidUpgrades(raidGuide, prebisGuide, raidItemDb, prebisItemDb, character, owned) {
     var cfg = typeof PrebisScore === "undefined" ? null : PrebisScore.config(prebisGuide);
-    var raidDb = indexItems(raidItemDb);
+    var raidDb = mergeItemDb(raidItemDb, prebisItemDb);
     var preDb = indexItems(prebisItemDb);
     var raidSets = setIndex(raidGuide || {});
     var preSets = setIndex(prebisGuide || {});
@@ -3718,7 +3780,7 @@
 
   function renderRaid(raidGuide, prebisGuide, raidItemDb, prebisItemDb, character, owned) {
     var model = raidModel(raidGuide, prebisGuide, raidItemDb, prebisItemDb, character, owned);
-    var raidDb = indexItems(raidItemDb);
+    var raidDb = mergeItemDb(raidItemDb, prebisItemDb);
     linkDb = raidDb;
     linkDb2 = indexItems(prebisItemDb);
     var raidProgress = buildRaidProgress(model);
@@ -3743,11 +3805,19 @@
     var rows = model.slots.map(function (slot) {
       var pick = slot.pick;
       var pickParts = pick ? PrebisStats.parts(lookupRecord(pick, raidDb)) : [];
-      var summaryPick = "No raid item known yet";
+      var summaryPick = slot.empty
+        ? "No raid item known yet"
+        : (slot.alternatives[0] ? slot.alternatives[0].item.item : "No raid pick");
       var summaryHtml = esc(summaryPick);
       var floorHtml = floorMark(slot.pickFloor);
       if (pick) summaryHtml = itemLink(pick) + (floorHtml ? " " + floorHtml : "");
-      else if (slot.id === "off-hand") summaryHtml = esc("Covered by the staff");
+      else if (slot.id === "off-hand") {
+        var mainSlot = model.slots.filter(function (row) { return row.id === "main-hand"; })[0];
+        var mainRec = mainSlot && mainSlot.pick ? lookupRecord(mainSlot.pick, raidDb) : null;
+        summaryHtml = mainRec && mainRec.slot === "Two-Hand"
+          ? esc("Covered by the staff")
+          : esc(slot.alternatives[0] ? slot.alternatives[0].item.item : "No raid off-hand pick");
+      }
       else if (slot.id === "relic") summaryHtml = esc("No Restoration pick");
       var statusHtml = "";
       if (slot.status && slot.status.rank === "raid") {
@@ -3842,7 +3912,7 @@
       renderSets(raidGuide, owned, index, catalog, "raid-sets") +
       '<section class="block" id="raid-changes"' + paneAttrs("raid-changes") + '><h2>Changes</h2><div class="changelog">' +
       (changeBody || '<p class="note">No changes yet.</p>') + "</div></section>" +
-      '<p class="foot">Raid checkmarks stay in this browser and are separate from the pre-raid list. Item stats come from data/raid-items.json.</p></div></div>';
+      '<p class="foot">Raid checkmarks stay in this browser and are separate from the pre-raid list. Item stats come from data/raid-items.json, then data/items.json.</p></div></div>';
 
     openIds.forEach(function (id) {
       var node = document.getElementById(id);

@@ -91,8 +91,8 @@ test("every raid source parses to a raid and a boss, trash, or quest group", () 
 test("priced raid drops that beat the pre-raid slot are grouped by raid and boss", () => {
   const board = raid.upgrades(raidGuide, guide, raidItems, items, character, {});
   assert.deepEqual(plain(raid.navIds), ["raid-slots", "raid-upgrades", "raid-weights", "raid-sets", "raid-changes"]);
-  assert.equal(board.total, 21);
-  assert.equal(board.needed, 21);
+  assert.equal(board.total, 24);
+  assert.equal(board.needed, 24);
   assert.equal(board.obtained, 0);
 
   const hyjal = raidByName(board, "Hyjal Summit");
@@ -102,6 +102,12 @@ test("priced raid drops that beat the pre-raid slot are grouped by raid and boss
   assert.equal(hyjal.total, 14);
   assert.equal(barrow.total, 6);
   assert.equal(onyxia.total, 1);
+  assert.equal(raidByName(board, "Dungeon").total, 1);
+  assert.equal(raidByName(board, "PvP rank").total, 2);
+  assert.equal(byName(board, "Premier High Warlord's Tome of Mending").role, "pick");
+  assert.equal(byName(board, "Premier High Warlord's Battle Mace").role, "alt");
+  assert.equal(byName(board, "Band of Mending").source.raidName, "Dungeon");
+  assert.equal(byName(board, "Lei of the Lifegiver"), undefined);
   assert.equal(onyxia.empty, false);
   assert.deepEqual(plain(hyjal.bosses.map((boss) => boss.name)), [
     "Bandalar",
@@ -116,6 +122,10 @@ test("priced raid drops that beat the pre-raid slot are grouped by raid and boss
     "The Wild King",
     "Quest"
   ]);
+  assert.deepEqual(
+    plain(hyjal.bosses.find((boss) => boss.name === "Quest").items.map((item) => item.item.item)),
+    ["Taldramir, the Whispering Wood", "Bough of the World Tree"]
+  );
   assert.deepEqual(
     plain(hyjal.bosses.find((boss) => boss.name === "Elder Minderel").items.map((item) => item.item.item)),
     ["Shroud of Vitality", "Fang of the Forlorn"]
@@ -160,8 +170,8 @@ test("priced raid drops that beat the pre-raid slot are grouped by raid and boss
   assert.equal(heart.source.boss, "Umbrinoth");
   assert.equal(heart.source.raidName, "Barrow Deeps");
   const matron = byName(board, "Matron's Call");
-  assert.equal(matron.role, "alt");
-  assert.equal(matron.roleLabel, "Raid upgrade");
+  assert.equal(matron.role, "pick");
+  assert.equal(matron.roleLabel, "#1 Raid BiS");
   assert.equal(matron.floor, true);
   assert.equal(matron.score, 213.2);
   assert.equal(matron.delta, 52.8);
@@ -218,7 +228,7 @@ test("priced raid drops that beat the pre-raid slot are grouped by raid and boss
   assert.equal(warden.score, 72);
   assert.equal(warden.source.boss, "Reputation: The Watchers Exalted");
   const taldramir = byName(board, "Taldramir, the Whispering Wood");
-  assert.equal(taldramir.role, "pick");
+  assert.equal(taldramir.role, "alt");
   assert.equal(taldramir.twoHand, true);
   assert.equal(taldramir.score, 263.2);
   assert.equal(taldramir.source.boss, "Quest");
@@ -256,7 +266,7 @@ test("upgrade markup shows the score, the gain, the slot, and owned state", () =
   assert.equal(byName(board, "Fang of the Forlorn").needed, false);
   assert.equal(byName(board, "Shroud of Vitality").status, "Owned");
   assert.equal(byName(board, "Shroud of Vitality").needed, false);
-  assert.equal(board.needed, 19);
+  assert.equal(board.needed, 22);
   assert.equal(raidByName(board, "Hyjal Summit").needed, 12);
 
   const db = { byId: new Map(), byName: new Map() };
@@ -295,7 +305,7 @@ test("upgrade markup shows the score, the gain, the slot, and owned state", () =
   assert.doesNotMatch(hidden, /Fang of the Forlorn/);
   assert.doesNotMatch(hidden, /Shroud of Vitality/);
   assert.match(hidden, /Shoulders of the First Priestess/);
-  assert.match(hidden, /Showing 19 of 21/);
+  assert.match(hidden, /Showing 22 of 24/);
   assert.doesNotMatch(hidden, /Sayaadstep Sandals/);
   assert.doesNotMatch(hidden, /Inverted Stopwatch/);
   assert.doesNotMatch(hidden, /Moonmist Mask/);

@@ -106,8 +106,15 @@ class RaidLootAuditTests(unittest.TestCase):
             ("waist", "Springtide Sash", "alt", "Hyjal Summit trash"),
             ("feet", "Rootbinder's Boots", "alt", "Council of Thorns, Hyjal Summit"),
             ("back", "Cloak of Wild Majesty", "alt", "The Wild King, Hyjal Summit"),
-            ("main-hand", "Taldramir, the Whispering Wood", "pick", "Legendary quest: chain starting from Twisted Bough of the World Tree (Nythus the Dreambound, Hyjal Summit)"),
-            ("main-hand", "Matron's Call", "alt", "Onyxia, Onyxia's Lair"),
+            ("main-hand", "Taldramir, the Whispering Wood", "alt", "Legendary quest: chain starting from Twisted Bough of the World Tree (Nythus the Dreambound, Hyjal Summit)"),
+            ("main-hand", "Matron's Call", "pick", "Onyxia, Onyxia's Lair"),
+            ("head", "Living Crown", "pick", "Crafted: Leatherworking 300; pattern from Warpwood Treant, Dire Maul. Bind on equip."),
+            ("off-hand", "Premier High Warlord's Tome of Mending", "pick", "PvP rank 14 (High Warlord): Sergeant Thunderhorn, Orgrimmar. Requires High Warlord."),
+            ("off-hand", "Lei of the Lifegiver", "alt", "Alterac Valley reputation: Frostwolf Clan Exalted (Horde) or Stormpike Guard Exalted (Alliance). Jekyll Flandring or Thanthaldis Snowgleam."),
+            ("off-hand", "Ancient Cornerstone Grimoire", "alt", "Onyxia, Onyxia's Lair"),
+            ("off-hand", "Despair's End", "alt", "Nythus the Dreambound, Hyjal Summit"),
+            ("trinket-1", "Mindtap Talisman", "pick", "Magister Kalendris, Dire Maul West"),
+            ("trinket-2", "Darkmoon Card: Blue Dragon", "pick", "Darkmoon Faire, Beasts Deck turn-in"),
         ]
         for slot_id, name, role, where in expectations:
             row, found_role = find(slot_id, name)
@@ -140,8 +147,13 @@ class RaidLootAuditTests(unittest.TestCase):
 
         self.assertGreater(matron, 160.4)
         self.assertGreater(matron, fang)
-        self.assertEqual(find("main-hand", "Taldramir, the Whispering Wood")[1], "pick")
-        self.assertEqual(find("main-hand", "Matron's Call")[1], "alt")
+        self.assertEqual(find("main-hand", "Taldramir, the Whispering Wood")[1], "alt")
+        self.assertEqual(find("main-hand", "Matron's Call")[1], "pick")
+        self.assertEqual(find("off-hand", "Premier High Warlord's Tome of Mending")[1], "pick")
+        self.assertEqual(find("off-hand", "Lei of the Lifegiver")[1], "alt")
+        self.assertEqual(find("off-hand", "Ancient Cornerstone Grimoire")[1], "alt")
+        self.assertEqual(find("off-hand", "Despair's End")[1], "alt")
+        self.assertEqual(find("head", "Living Crown")[1], "pick")
         self.assertEqual(find("main-hand", "Fang of the Forlorn")[1], "alt")
         self.assertTrue(any("Whelpling" in line for line in RAID_ITEMS["278551"]["effects"]))
 
@@ -157,7 +169,13 @@ class RaidLootAuditTests(unittest.TestCase):
         # Haste with no priced stats is not a guaranteed stat upgrade.
         self.assertEqual(priced_score(RAID_ITEMS["278975"]), 0)
         self.assertEqual(find("trinket-1", "Inverted Stopwatch")[1], "alt")
-        self.assertIsNone(next(row for row in RAIDBIS["slots"] if row["id"] == "trinket-1")["pick"])
+        self.assertEqual(next(row for row in RAIDBIS["slots"] if row["id"] == "trinket-1")["pick"]["item"], "Mindtap Talisman")
+        lei = RAID_ITEMS["19312"]
+        self.assertEqual(lei["name"], "Lei of the Lifegiver")
+        self.assertEqual(lei["item_level"], 60)
+        self.assertEqual(stat(lei, "SPELL_HEALING_DONE"), 37)
+        self.assertEqual(stat(lei, "MANA_REGEN"), 5)
+        self.assertEqual(stat(lei, "STAMINA"), 11)
 
 
 if __name__ == "__main__":
