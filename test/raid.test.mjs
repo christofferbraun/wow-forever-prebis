@@ -55,29 +55,31 @@ test("raid data is a separate file and the boot load does not fetch it", () => {
       if (!preByName.has(item.item)) preByName.set(item.item, item.item_id);
     });
   });
-  const shared = [];
-  raidGuide.slots.forEach((entry) => {
-    [entry.pick, ...(entry.alternatives || [])].filter(Boolean).forEach((item) => {
-      if (!preByName.has(item.item)) return;
-      shared.push(item.item);
-      if (preByName.get(item.item) === item.item_id) {
-        assert.ok(["273892", "273893", "273894", "273895", "279250", "279252", "279254"].includes(String(item.item_id)), item.item);
-      } else {
-        assert.notEqual(preByName.get(item.item), item.item_id, item.item);
-      }
-    });
-  });
-  assert.deepEqual(shared.sort(), [
+  const craftedSameName = new Set([
     "Elderwild Pants",
     "Elderwild Waistcord",
     "Grovekeeper Boots",
-    "Grovekeeper Boots",
     "Grovekeeper Legguards",
-    "Grovekeeper Legguards",
-    "Grovekeeper Pauldrons",
     "Grovekeeper Pauldrons",
     "Idol of Swiftness"
   ]);
+  raidGuide.slots.forEach((entry) => {
+    [entry.pick, ...(entry.alternatives || [])].filter(Boolean).forEach((item) => {
+      if (!preByName.has(item.item)) return;
+      if (craftedSameName.has(item.item) && preByName.get(item.item) !== item.item_id) {
+        assert.notEqual(preByName.get(item.item), item.item_id, item.item);
+        return;
+      }
+      assert.equal(preByName.get(item.item), item.item_id, item.item);
+    });
+  });
+  const names = new Set();
+  raidGuide.slots.forEach((entry) => {
+    [entry.pick, ...(entry.alternatives || [])].filter(Boolean).forEach((item) => names.add(item.item));
+  });
+  ["Living Crown", "Lei of the Lifegiver", "Mindtap Talisman", "Darkmoon Card: Blue Dragon", "Frostwolf Advisor's Cloak", "Whiteout Staff"].forEach((name) => {
+    assert.ok(names.has(name), name);
+  });
 });
 
 test("raid set bonuses do not change the pre-raid equipped percents", () => {
@@ -122,18 +124,22 @@ test("Grovekeeper Raiment 2-piece is priced and unpriced effects stay unpriced",
   assert.equal(Math.round(wraps.result.ratio * 100), 91);
   assert.equal(wraps.result.notes.length, 0);
   const hood = alt("head", "Hood of Twisted Renewal");
-  assert.equal(Math.round(hood.result.ratio * 100), 84);
+  assert.equal(Math.round(hood.result.ratio * 100), 82);
   assert.equal(hood.result.notes.length, 0);
-  const staff = alt("main-hand", "Gallowsbough");
-  assert.equal(staff.result, null);
+  const gallowsbough = alt("main-hand", "Gallowsbough");
+  assert.ok(gallowsbough.result);
+  assert.equal(Math.round(gallowsbough.result.ratio * 100), 84);
   const matron = raidItems["278551"];
   const matronScore = score.score(matron, cfg);
   const matronFloor = score.statsScore(matron, cfg);
   assert.equal(matronScore, null);
   assert.equal(matronFloor.floor, true);
   assert.equal(Math.round(matronFloor.value * 10) / 10, 213.2);
-  assert.equal(slot("main-hand").pick.item, "Taldramir, the Whispering Wood");
-  assert.equal(Math.round(slot("main-hand").pickFloor.value * 10) / 10, 263.2);
+  assert.equal(slot("main-hand").pick.item, "Matron's Call");
+  assert.equal(Math.round(slot("main-hand").pickFloor.value * 10) / 10, 213.2);
+  const taldramir = alt("main-hand", "Taldramir, the Whispering Wood");
+  assert.ok(taldramir.result);
+  assert.equal(Math.round(taldramir.result.ratio * 1000) / 10, 97.6);
 });
 
 test("priced raid alternatives stay at or under the raid pick", () => {
@@ -149,7 +155,7 @@ test("priced raid alternatives stay at or under the raid pick", () => {
 
 test("equipped percent of the raid pick and downgrade notes", () => {
   const expectPct = {
-    head: "77% of raid pick",
+    head: "75% of raid pick",
     neck: "45% of raid pick",
     shoulders: "54% of raid pick",
     back: "44% of raid pick",
@@ -162,7 +168,9 @@ test("equipped percent of the raid pick and downgrade notes", () => {
     "ring-1": "55% of raid pick",
     "ring-2": "71% of raid pick",
     "main-hand": "??% of raid pick",
-    "off-hand": ""
+    "off-hand": "98% of raid pick",
+    "trinket-1": "≈42% of raid pick",
+    "trinket-2": "≈100% of raid pick"
   };
   for (const [id, text] of Object.entries(expectPct)) {
     assert.equal(slot(id).standing.text, text, id);
@@ -170,7 +178,7 @@ test("equipped percent of the raid pick and downgrade notes", () => {
   function notes(id) {
     return slot(id).summaryNotes.join("|");
   }
-  assert.equal(notes("head"), "Pre-raid pick scores higher");
+  assert.equal(notes("head"), "");
   assert.equal(notes("neck"), "");
   assert.equal(notes("chest"), "");
   assert.equal(notes("wrists"), "");
@@ -182,9 +190,10 @@ test("equipped percent of the raid pick and downgrade notes", () => {
   assert.equal(notes("waist"), "");
   assert.equal(notes("main-hand"), "");
   assert.equal(notes("off-hand"), "");
-  assert.equal(slot("main-hand").pick.item, "Taldramir, the Whispering Wood");
-  assert.equal(slot("main-hand").standing.title, "Not priced against the bonus effect. Priced stats are at least 263.2.");
-  assert.equal(slot("off-hand").pick, null);
+  assert.equal(slot("main-hand").pick.item, "Matron's Call");
+  assert.equal(slot("main-hand").standing.title, "Not priced against the bonus effect. Priced stats are at least 213.2.");
+  assert.equal(slot("off-hand").pick.item, "Premier High Warlord's Tome of Mending");
+  assert.equal(slot("head").pick.item, "Living Crown");
   assert.equal(slot("shoulders").pick.item, "Shoulders of the First Priestess");
   assert.equal(slot("chest").pick.item, "Robe of Unseen Whispers");
   assert.equal(slot("ring-1").pick.item, "Astraea's Promise");
@@ -193,20 +202,37 @@ test("equipped percent of the raid pick and downgrade notes", () => {
   assert.equal(slot("wrists").pick.item, "Shackles of Lost Sisters");
 });
 
-test("trinket picks stay empty, the relic pick is Idol of Swiftness, and the off hand is covered by the staff", () => {
-  for (const id of ["trinket-1", "trinket-2"]) {
-    assert.equal(slot(id).pick, null, id);
-    assert.equal(slot(id).empty, false, id);
-    assert.equal(slot(id).alternatives.length, 3, id);
-    assert.equal(slot(id).alternatives[0].item.item, "Wild God's Blessing", id);
-    assert.equal(slot(id).alternatives[0].result, null, id);
-    assert.equal(slot(id).alternatives[1].item.item, "Inverted Stopwatch", id);
-    assert.equal(slot(id).alternatives[1].result, null, id);
-    assert.equal(slot(id).alternatives[2].item.item, "Shard of the Scale", id);
-    assert.equal(slot(id).alternatives[2].result, null, id);
-    assert.equal(slot(id).summaryNotes.length, 0, id);
-    assert.equal(slot(id).standing.text, "", id);
-  }
+test("raid list keeps an off-hand slot with ranked held-in-off-hand items", () => {
+  const ids = raidGuide.slots.map((entry) => entry.id);
+  assert.deepEqual(ids, [
+    "head", "neck", "shoulders", "back", "chest", "wrists", "hands", "waist",
+    "legs", "feet", "ring-1", "ring-2", "trinket-1", "trinket-2", "main-hand",
+    "off-hand", "relic"
+  ]);
+  assert.equal(raidGuide.slots.filter((entry) => entry.id === "off-hand").length, 1);
+  assert.equal(slot("off-hand").pick.item, "Premier High Warlord's Tome of Mending");
+  assert.equal(slot("off-hand").pick.item_id, 272686);
+  assert.equal(Math.round(context.PrebisScore.score(raidItems["272686"], context.PrebisScore.config(guide)).value * 10) / 10, 56.4);
+  assert.equal(slot("off-hand").alternatives[0].item.item, "Penelope's Rose");
+  assert.equal(Math.round(slot("off-hand").alternatives[0].result.ratio * 100), 98);
+  const lei = alt("off-hand", "Lei of the Lifegiver");
+  assert.equal(lei.item.item_id, 19312);
+  assert.equal(Math.round(context.PrebisScore.score(raidItems["19312"], context.PrebisScore.config(guide)).value * 10) / 10, 50.5);
+  assert.equal(Math.round(lei.result.ratio * 100), 90);
+  assert.match(raidGuide.slots.find((entry) => entry.id === "off-hand").alternatives.find((item) => item.item === "Lei of the Lifegiver").where, /Frostwolf Clan Exalted/);
+  const cfg = context.PrebisScore.config(guide);
+  assert.equal(Math.round(context.PrebisScore.score(raidItems["278405"], cfg).value * 10) / 10, 46);
+  assert.equal(raidItems["17067"].slot, "Off Hand");
+  assert.equal(raidItems["278405"].slot, "Off Hand");
+  assert.equal(raidItems["19312"].slot, "Off Hand");
+});
+
+test("trinket picks are Mindtap Talisman and Darkmoon Card: Blue Dragon, and the relic pick is Idol of Swiftness", () => {
+  assert.equal(slot("trinket-1").pick.item, "Mindtap Talisman");
+  assert.equal(slot("trinket-2").pick.item, "Darkmoon Card: Blue Dragon");
+  assert.equal(Math.round(slot("trinket-1").alternatives[0].result.ratio * 100), 95);
+  assert.equal(slot("trinket-1").alternatives[0].item.item, "Darkmoon Card: Blue Dragon");
+  assert.equal(slot("trinket-2").alternatives.some((entry) => entry.item.item === "Mindtap Talisman"), false);
   const relic = slot("relic");
   assert.equal(relic.pick.item, "Idol of Swiftness");
   assert.equal(relic.empty, false);
@@ -214,13 +240,10 @@ test("trinket picks stay empty, the relic pick is Idol of Swiftness, and the off
   assert.equal(relic.alternatives[0].result, null);
   assert.equal(relic.summaryNotes.length, 0);
   assert.equal(relic.standing.text, "??% of raid pick");
-  assert.equal(slot("off-hand").pick, null);
+  assert.equal(slot("off-hand").pick.item, "Premier High Warlord's Tome of Mending");
   assert.equal(slot("off-hand").empty, false);
   assert.equal(slot("off-hand").covered, false);
-  assert.equal(slot("off-hand").alternatives.length, 2);
-  assert.equal(slot("off-hand").alternatives[0].item.item, "Despair's End");
-  assert.equal(slot("off-hand").alternatives[1].item.item, "Ancient Cornerstone Grimoire");
-  assert.equal(slot("off-hand").alternatives[1].result, null);
+  assert.equal(slot("head").pick.item, "Living Crown");
 });
 
 test("decimal spell-crit lines score at 7 per 1 percent", () => {
@@ -248,7 +271,7 @@ test("decimal spell-crit lines score at 7 per 1 percent", () => {
 
 test("a checked or equipped raid pick counts only toward the raid list", () => {
   const worn = raid.model(raidGuide, guide, raidItems, items, {
-    equipped: [{ slot: "HEAD", item_id: 278318, name: "Headdress of Enduring Faith" }]
+    equipped: [{ slot: "HEAD", item_id: 252561, name: "Living Crown" }]
   }, {});
   const head = worn.slots.find((entry) => entry.id === "head");
   assert.equal(head.status.word, "Raid BiS");

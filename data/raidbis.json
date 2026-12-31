@@ -1,30 +1,36 @@
 {
   "meta": {
-    "title": "Restoration Druid Raid BiS \u2014 WoW Forever",
+    "title": "Restoration Druid Raid BiS — WoW Forever",
     "spec": "Restoration",
     "class": "Druid",
     "race": "Tauren",
-    "updated": "2026-12-28",
+    "updated": "2026-12-31",
     "raids": [
       "Hyjal Summit",
       "Barrow Deeps",
       "Onyxia's Lair"
     ],
-    "summary": "Raid list. It counts boss drops, trash, reputation rewards, the legendary quest staff chain, and crafted raid items. Picks are the highest score under the pre-raid list's weights after set bonuses. An effect that cannot be priced shows ??% unless the priced stats alone beat the current pick for that slot; those scores show a +. Pre-raid items are not included except where the same crafted item is also a raid craft. No Raiment pieces total 650.8 across the six tier slots. Main hand is Taldramir, the Whispering Wood (priced stats 263.2+), which fills both weapon slots. Matron's Call plus Despair's End is at least 259.2. Ring 2 is Warden's Signet of Resolve (72.0). Neck is Umbrinoth's Heart (74.2)."
+    "summary": "All-sources list. It counts raid and dungeon drops, Alterac Valley and other battleground reputation, PvP rank and honor rewards, reputation vendors, quest rewards, crafted items including bind-on-equip crafts, world drops, and world bosses. No world boss is live in Forever as of Dec 31, 2026. Picks are the highest score under the pre-raid list's weights after set bonuses. An effect that cannot be priced shows ??% unless the priced stats alone beat the current pick for that slot; those scores show a +. No Raiment pieces total 653.6 across the six tier slots. Head is Living Crown (121.8). Main hand is Matron's Call (priced stats 213.2+) plus Premier High Warlord's Tome of Mending (56.4), at least 269.6. Taldramir, the Whispering Wood is at least 263.2 and is the next weapon setup. Off hand Lei of the Lifegiver scores 50.5 and requires Alterac Valley Exalted. Trinkets are Mindtap Talisman (69.7) and Darkmoon Card: Blue Dragon (66.5). Ring 2 is Warden's Signet of Resolve (72.0). Neck is Umbrinoth's Heart (74.2)."
   },
   "scoring_from": "data/prebis.json#scoring",
   "slots": [
     {
       "id": "head",
       "name": "Head",
-      "blurb": "Headdress of Enduring Faith is the top priced score (119.0). Circlet of Preserved Moments scores 112.0 and ranks second, from Del'lynar Songwood, Barrow Deeps. Moonmist Mask's other stats, with its 2% threat reduction valued at zero, score 98.8. The site shows Moonmist Mask as ??% because that effect cannot be priced, so it is not the pick. Grovekeeper Cover scores 102.9 and ranks above Hood of Twisted Renewal (100.2). Cover is the Raiment helm (Corrupted Helm of the Warden token, Onyxia) and is not part of the best set setup. Starsong Circlet shows ??% because its spell pierce is not priced. Shawl of the Seventh Vision shows ??% because its hit chance and shadow spell damage are not priced. Its other stats score 33.0. It drops from Ancient of Decay, Hyjal Summit.",
+      "blurb": "Living Crown is the top priced score (121.8). It is crafted with Leatherworking 300; the pattern drops from Warpwood Treant in Dire Maul, and the crown binds when equipped. Headdress of Enduring Faith scores 119.0 and ranks second, from Elder Minderel, Hyjal Summit. Circlet of Preserved Moments scores 112.0, from Del'lynar Songwood, Barrow Deeps. Moonmist Mask's other stats, with its 2% threat reduction valued at zero, score 98.8. The site shows Moonmist Mask as ??% because that effect cannot be priced, so it is not the pick. Grovekeeper Cover scores 102.9. Cover is the Raiment helm (Corrupted Helm of the Warden token, Onyxia) and is not part of the best set setup. Premier Warlord's Kodohide Helmet scores 76.6 and requires PvP rank 13. Starsong Circlet shows ??% because its spell pierce is not priced. Shawl of the Seventh Vision shows ??% because its hit chance and shadow spell damage are not priced. Its other stats score 33.0. It drops from Ancient of Decay, Hyjal Summit.",
       "pick": {
-        "item": "Headdress of Enduring Faith",
-        "item_id": 278318,
-        "where": "Elder Minderel, Hyjal Summit",
+        "item": "Living Crown",
+        "item_id": 252561,
+        "where": "Crafted: Leatherworking 300; pattern from Warpwood Treant, Dire Maul. Bind on equip.",
         "confirmed": true
       },
       "alternatives": [
+        {
+          "item": "Headdress of Enduring Faith",
+          "item_id": 278318,
+          "where": "Elder Minderel, Hyjal Summit",
+          "confirmed": true
+        },
         {
           "item": "Circlet of Preserved Moments",
           "item_id": 278940,
@@ -50,9 +56,63 @@
           "confirmed": true
         },
         {
+          "item": "Feralheart Headdress",
+          "item_id": null,
+          "where": "Quest: Tier 0.5 chain, Restoration version (Mokvar, Orgrimmar)",
+          "confirmed": true
+        },
+        {
+          "item": "Bad Hat",
+          "item_id": 260212,
+          "where": "Quest \"Deadliest Catch\", Azshara",
+          "confirmed": true
+        },
+        {
+          "item": "Mooncloth Circlet",
+          "item_id": 14140,
+          "where": "Tailoring 280",
+          "confirmed": true
+        },
+        {
+          "item": "Earthenweave Crown",
+          "item_id": 254137,
+          "where": "Pattern: Earthenweave Crown (Wowhead Forever guide)",
+          "confirmed": true
+        },
+        {
+          "item": "Wildheart Cowl",
+          "item_id": 16720,
+          "where": "Darkmaster Gandling, Scholomance",
+          "confirmed": true
+        },
+        {
           "item": "Tempestwing Circlet",
           "item_id": 278280,
           "where": "Sylvestris Dusksong, Hyjal Summit",
+          "confirmed": true
+        },
+        {
+          "item": "Engineer's Guild Headpiece",
+          "item_id": 9534,
+          "where": "Quest \"Divino-matic Rod\" (Zul'Farrak), both factions",
+          "confirmed": true
+        },
+        {
+          "item": "Devout Crown",
+          "item_id": 16693,
+          "where": "Darkmaster Gandling, Scholomance",
+          "confirmed": true
+        },
+        {
+          "item": "Premier Warlord's Kodohide Helmet",
+          "item_id": 273414,
+          "where": "PvP rank 13 (Warlord): Emboldened Head Seal and Premier Kodohide Headguard. Warlord's Refuge.",
+          "confirmed": true
+        },
+        {
+          "item": "Insightful Hood",
+          "item_id": 18490,
+          "where": "Cho'Rush the Observer, Dire Maul North",
           "confirmed": true
         },
         {
@@ -84,7 +144,7 @@
     {
       "id": "neck",
       "name": "Neck",
-      "blurb": "Umbrinoth's Heart scores 74.2, from Umbrinoth in the Barrow Deeps. It is above the pre-raid pick Jeweled Amulet of Cainwyn (58.0). Whisperchain Amulet scores 31.0. King's Covenant would score 33.0 if its 1.1% hit is valued at zero; that hit is not priced, so the row shows ??%. Seed of Unreason and Shockseed Amulet are also unpriced.",
+      "blurb": "Umbrinoth's Heart scores 74.2, from Umbrinoth in the Barrow Deeps. Jeweled Amulet of Cainwyn scores 58.0 and is a bind-on-equip world drop. Animated Chain Necklace scores 48.4, from Ramstein the Gorger, Stratholme. Whisperchain Amulet scores 31.0. King's Covenant would score 33.0 if its 1.1% hit is valued at zero; that hit is not priced, so the row shows ??%. Seed of Unreason and Shockseed Amulet are also unpriced.",
       "pick": {
         "item": "Umbrinoth's Heart",
         "item_id": 278913,
@@ -93,9 +153,27 @@
       },
       "alternatives": [
         {
-          "item": "Whisperchain Amulet",
-          "item_id": 278453,
-          "where": "Kathris the Haunted, Hyjal Summit",
+          "item": "Jeweled Amulet of Cainwyn",
+          "item_id": 1443,
+          "where": "World drop, BoE (Auction House)",
+          "confirmed": true
+        },
+        {
+          "item": "Animated Chain Necklace",
+          "item_id": 18723,
+          "where": "Ramstein the Gorger, Stratholme (Undead)",
+          "confirmed": true
+        },
+        {
+          "item": "Dragon's Eye",
+          "item_id": 10829,
+          "where": "Shade of Eranikus, Sunken Temple",
+          "confirmed": true
+        },
+        {
+          "item": "Heart of the Fiend",
+          "item_id": 13960,
+          "where": "Kirtonos the Herald, Scholomance",
           "confirmed": true
         },
         {
@@ -105,9 +183,21 @@
           "confirmed": true
         },
         {
+          "item": "Whisperchain Amulet",
+          "item_id": 278453,
+          "where": "Kathris the Haunted, Hyjal Summit",
+          "confirmed": true
+        },
+        {
           "item": "Shockseed Amulet",
           "item_id": 278546,
           "where": "Sylvestris Dusksong, Hyjal Summit",
+          "confirmed": true
+        },
+        {
+          "item": "Frostwolf Advisor's Pendant",
+          "item_id": 19096,
+          "where": "Alterac Valley reputation: Frostwolf Clan Honored. Jekyll Flandring, Alterac Mountains. Alliance equivalent: Stormpike Sage's Pendant.",
           "confirmed": true
         },
         {
@@ -121,7 +211,7 @@
     {
       "id": "shoulders",
       "name": "Shoulders",
-      "blurb": "Shoulders of the First Priestess is the top priced score (97.8), from Anara Chillwind. Grovekeeper Pauldrons scores 82.4. The crafted Grovekeeper Pauldrons scores 71.0. Legion Commander Mantle scores 67, from Umbrinoth, Barrow Deeps, and is listed after Grovekeeper Pauldrons (82.4) and before Spritewing Mantle (64). Mantle of Malignant Ascension scores 50.0. The tooltip names Valdrus Blackthorne; the list records The Wild King, Hyjal Summit. Deepburn Mantle shows ??% because its 1.5% hit is not priced. Its other stats score 33.0. The tooltip names Umbrinoth, an optional Barrow Deeps boss. Frozen Shoulderpads shows ??% because its frost spell damage is not priced. Its other stats score 23.0. Dreamless Sky Epaulets is a Hyjal Summit drop. The boss is disputed: wowforeverraid names Gharalis the Abyssal; the Wowhead guide, timesaver.gg, and wowtbc name Nythus. The row is not moved. Pauldrons plus Grovekeeper Chestguard, with the 2-piece bonus, total 647.4 across the six tier slots, against 650.8 for no set pieces.",
+      "blurb": "Shoulders of the First Priestess is the top priced score (97.8), from Anara Chillwind. Grovekeeper Pauldrons scores 82.4. The crafted Grovekeeper Pauldrons scores 71.0. Legion Commander Mantle scores 67, from Umbrinoth, Barrow Deeps, and is listed after Grovekeeper Pauldrons (82.4) and before Spritewing Mantle (64). Mantle of Malignant Ascension scores 50.0. The tooltip names Valdrus Blackthorne; the list records The Wild King, Hyjal Summit. Deepburn Mantle shows ??% because its 1.5% hit is not priced. Its other stats score 33.0. The tooltip names Umbrinoth, an optional Barrow Deeps boss. Frozen Shoulderpads shows ??% because its frost spell damage is not priced. Its other stats score 23.0. Dreamless Sky Epaulets is a Hyjal Summit drop. The boss is disputed: wowforeverraid names Gharalis the Abyssal; the Wowhead guide, timesaver.gg, and wowtbc name Nythus. The row is not moved. Pauldrons plus Grovekeeper Chestguard, with the 2-piece bonus, total 650.2 across the six tier slots, against 653.6 for no set pieces.",
       "pick": {
         "item": "Shoulders of the First Priestess",
         "item_id": 279487,
@@ -154,15 +244,63 @@
           "confirmed": true
         },
         {
+          "item": "Feralheart Mantle",
+          "item_id": null,
+          "where": "Quest: Tier 0.5 chain, Restoration version (Mokvar, Orgrimmar)",
+          "confirmed": true
+        },
+        {
+          "item": "Mooncloth Shoulders",
+          "item_id": 14139,
+          "where": "Crafted: Tailoring 275",
+          "confirmed": true
+        },
+        {
+          "item": "Living Shoulders",
+          "item_id": 15061,
+          "where": "Crafted: Leatherworking",
+          "confirmed": true
+        },
+        {
+          "item": "Mantle of the Scarlet Crusade",
+          "item_id": 22405,
+          "where": "Cannon Master Willey, Stratholme (Live)",
+          "confirmed": true
+        },
+        {
+          "item": "Wildheart Spaulders",
+          "item_id": 16718,
+          "where": "Gizrul the Slavener, Lower Blackrock Spire",
+          "confirmed": true
+        },
+        {
           "item": "Sunken Spaulders",
           "item_id": 278442,
           "where": "Gharalis the Abyssal, Hyjal Summit",
           "confirmed": true
         },
         {
+          "item": "Ironfeather Shoulders",
+          "item_id": 15067,
+          "where": "Leatherworking (Ironfeather Armor), BoE",
+          "confirmed": true
+        },
+        {
+          "item": "Devout Mantle",
+          "item_id": 16695,
+          "where": "Solakar Flamewreath, Upper Blackrock Spire",
+          "confirmed": true
+        },
+        {
           "item": "Mantle of Malignant Ascension",
           "item_id": 279482,
           "where": "The Wild King, Hyjal Summit",
+          "confirmed": true
+        },
+        {
+          "item": "Premier General's Kodohide Epaulets",
+          "item_id": 273415,
+          "where": "PvP rank 12 (General): Emboldened Shoulder Seal and Premier Kodohide Shoulders. Warlord's Refuge.",
           "confirmed": true
         },
         {
@@ -194,7 +332,7 @@
     {
       "id": "back",
       "name": "Back",
-      "blurb": "Shroud of Vitality scores 77.0. It is not on the Rothirr image; it is in the game data per timesaver.gg. Cloak of Wild Majesty drops from The Wild King, Hyjal Summit. Its 1.0% attack and casting speed is not priced. Its other stats score 57.2, above Hide of the Wild (52.0), so the score is at least 57.2. Drape of the Black March scores 42.5. Wowforeverraid and zockify report Umbrinoth; the tooltip lists no drop, so that source is recorded as reported. Sapphiron Drape scores 32.5, from Onyxia. Decayer's Drape shows ??% because its hit chance and spell pierce are not priced. Its other stats score 16.0. Shroud of Vitality stays the pick.",
+      "blurb": "Shroud of Vitality scores 77.0, from Elder Minderel, Hyjal Summit. Cloak of Wild Majesty drops from The Wild King, Hyjal Summit. Its 1.0% attack and casting speed is not priced. Its other stats score 57.2, so the score is at least 57.2. Hide of the Wild scores 52.0. It is crafted with Leatherworking 300 and binds when equipped. Battle Healer's Cloak scores 43.6 and requires Honored with Warsong Outriders. Drape of the Black March scores 42.5. Sapphiron Drape scores 32.5, from Onyxia.",
       "pick": {
         "item": "Shroud of Vitality",
         "item_id": 278317,
@@ -209,10 +347,52 @@
           "confirmed": true
         },
         {
+          "item": "Hide of the Wild",
+          "item_id": 18510,
+          "where": "Crafted: Leatherworking 300; pattern from Knot Thimblejack's Cache, Dire Maul North. Bind on equip.",
+          "confirmed": true
+        },
+        {
+          "item": "Soulwoven Drape",
+          "item_id": 276072,
+          "where": "Vectus, Scholomance",
+          "confirmed": true
+        },
+        {
+          "item": "Amplifying Cloak",
+          "item_id": 18350,
+          "where": "Magister Kalendris, Dire Maul West",
+          "confirmed": true
+        },
+        {
+          "item": "Battle Healer's Cloak",
+          "item_id": 19526,
+          "where": "Warsong Outriders (Horde WSG rep), Honored",
+          "confirmed": true
+        },
+        {
           "item": "Drape of the Black March",
           "item_id": 278917,
           "where": "Umbrinoth, Barrow Deeps",
           "confirmed": false
+        },
+        {
+          "item": "Butcher's Apron",
+          "item_id": 12608,
+          "where": "Spirestone Butcher (rare spawn), Lower Blackrock Spire",
+          "confirmed": true
+        },
+        {
+          "item": "Drape of Recovery",
+          "item_id": 272413,
+          "where": "Pix Xizzix, Booty Bay",
+          "confirmed": true
+        },
+        {
+          "item": "Cloak of the Cosmos",
+          "item_id": 18389,
+          "where": "Immol'thar, Dire Maul East",
+          "confirmed": true
         },
         {
           "item": "Sapphiron Drape",
@@ -233,9 +413,21 @@
           "confirmed": true
         },
         {
+          "item": "Frostwolf Advisor's Cloak",
+          "item_id": 19085,
+          "where": "Alterac Valley reputation: Frostwolf Clan Honored. Jekyll Flandring, Alterac Mountains. Alliance equivalent: Stormpike Sage's Cloak.",
+          "confirmed": true
+        },
+        {
           "item": "Shroud of Bygone Thrones",
           "item_id": 278514,
           "where": "Old Gloomlurker, Hyjal Summit",
+          "confirmed": true
+        },
+        {
+          "item": "Archivist Cape",
+          "item_id": 13386,
+          "where": "Archivist Galford, Stratholme (Live)",
           "confirmed": true
         }
       ]
@@ -243,7 +435,7 @@
     {
       "id": "chest",
       "name": "Chest",
-      "blurb": "Robe of Unseen Whispers is the top priced score (110.8). Echoesworn Brigandine and Demonhide Harness both score 108. Demonhide Harness drops from Umbrinoth, Barrow Deeps, and is listed after Echoesworn Brigandine. Grovekeeper Chestguard scores 100.8 and is not worn. The token for that chest is Corrupted Chestguard of the Warden from The Wild King, Hyjal Summit. Vest of Unshackled Beasts shows ??% (spell pierce and extra damage to Humanoids). Darlissa's Embrace shows ??% (spell pierce and extra damage to Demons); its other stats score 30.0.",
+      "blurb": "Robe of Unseen Whispers is the top priced score (110.8), from Old Gloomlurker, Hyjal Summit. Embrace of the Wind Serpent scores 109.0, from Shade of Hakkar, Sunken Temple. Echoesworn Brigandine and Demonhide Harness both score 108. Demonhide Harness drops from Umbrinoth, Barrow Deeps, and is listed after Echoesworn Brigandine. Grovekeeper Chestguard scores 100.8 and is not worn. The token for that chest is Corrupted Chestguard of the Warden from The Wild King, Hyjal Summit. Premier Warlord's Kodohide Hauberk scores 76.6 and requires PvP rank 13. Vest of Unshackled Beasts shows ??% (spell pierce and extra damage to Humanoids). Darlissa's Embrace shows ??% (spell pierce and extra damage to Demons); its other stats score 30.0.",
       "pick": {
         "item": "Robe of Unseen Whispers",
         "item_id": 278420,
@@ -252,9 +444,9 @@
       },
       "alternatives": [
         {
-          "item": "Echoesworn Brigandine",
-          "item_id": 278255,
-          "where": "Time-Lost Battalion, Hyjal Summit",
+          "item": "Embrace of the Wind Serpent",
+          "item_id": 12462,
+          "where": "Shade of Hakkar, Sunken Temple",
           "confirmed": true
         },
         {
@@ -264,9 +456,51 @@
           "confirmed": true
         },
         {
+          "item": "Echoesworn Brigandine",
+          "item_id": 278255,
+          "where": "Time-Lost Battalion, Hyjal Summit",
+          "confirmed": true
+        },
+        {
+          "item": "Robes of the Exalted",
+          "item_id": 13346,
+          "where": "Baron Rivendare, Stratholme (Undead)",
+          "confirmed": true
+        },
+        {
           "item": "Grovekeeper Chestguard",
           "item_id": 280974,
           "where": "Tier token: The Wild King, Hyjal Summit (Corrupted Chestguard of the Warden)",
+          "confirmed": true
+        },
+        {
+          "item": "Ironfeather Breastplate",
+          "item_id": 15066,
+          "where": "Crafted: Leatherworking (Ironfeather Armor), BoE",
+          "confirmed": true
+        },
+        {
+          "item": "Mooncloth Vest",
+          "item_id": 14138,
+          "where": "Tailoring (Pattern: Mooncloth Vest)",
+          "confirmed": true
+        },
+        {
+          "item": "Forest's Embrace",
+          "item_id": 22272,
+          "where": "Quest \"A Better Ingredient\"",
+          "confirmed": true
+        },
+        {
+          "item": "Feralheart Embrace",
+          "item_id": null,
+          "where": "Quest: Tier 0.5 chain, Restoration version (Mokvar, Orgrimmar)",
+          "confirmed": true
+        },
+        {
+          "item": "Premier Warlord's Kodohide Hauberk",
+          "item_id": 273413,
+          "where": "PvP rank 13 (Warlord): Emboldened Chest Seal and Premier Kodohide Chestpiece. Warlord's Refuge.",
           "confirmed": true
         },
         {
@@ -319,6 +553,30 @@
       },
       "alternatives": [
         {
+          "item": "Bleak Howler Armguards",
+          "item_id": 13208,
+          "where": "Gizrul the Slavener, Lower Blackrock Spire",
+          "confirmed": true
+        },
+        {
+          "item": "Wyrmthalak's Shackles",
+          "item_id": 13958,
+          "where": "Quest \"Warlord's Command\", Lower Blackrock Spire",
+          "confirmed": true
+        },
+        {
+          "item": "Feralheart Bindings",
+          "item_id": null,
+          "where": "Quest: Tier 0.5 chain, Restoration version (Mokvar, Orgrimmar)",
+          "confirmed": true
+        },
+        {
+          "item": "Verek's Loyal Wraps",
+          "item_id": 276884,
+          "where": "Verek, Blackrock Depths",
+          "confirmed": true
+        },
+        {
           "item": "Specterskin Bracers",
           "item_id": 278434,
           "where": "Gharalis the Abyssal, Hyjal Summit",
@@ -328,6 +586,18 @@
           "item": "Dreamsap Wristguards",
           "item_id": 278542,
           "where": "Elder Minderel, Hyjal Summit",
+          "confirmed": true
+        },
+        {
+          "item": "Dryad's Wrist Bindings",
+          "item_id": 19595,
+          "where": "Warsong Outriders (Horde WSG rep), Exalted; Kelm Hargunth, The Barrens",
+          "confirmed": true
+        },
+        {
+          "item": "Bracers of Prosperity",
+          "item_id": 18525,
+          "where": "King Gordok, Dire Maul North",
           "confirmed": true
         },
         {
@@ -346,6 +616,12 @@
           "item": "Sporebloom Bracers",
           "item_id": 278250,
           "where": "Ancient of Decay, Hyjal Summit",
+          "confirmed": true
+        },
+        {
+          "item": "Premier Legionnaire's Kodohide Bracers",
+          "item_id": 273417,
+          "where": "PvP rank 8 (Legionnaire): Emboldened Wrist Seal and Premier Kodohide Armguards",
           "confirmed": true
         },
         {
@@ -380,9 +656,51 @@
           "confirmed": true
         },
         {
+          "item": "Feralheart Gauntlets",
+          "item_id": null,
+          "where": "Quest: Tier 0.5 chain, Restoration version (Mokvar, Orgrimmar)",
+          "confirmed": true
+        },
+        {
+          "item": "Hands of the Exalted Herald",
+          "item_id": 12554,
+          "where": "Princess Moira Bronzebeard, Blackrock Depths",
+          "confirmed": true
+        },
+        {
+          "item": "Wildheart Gloves",
+          "item_id": 16717,
+          "where": "The Unforgiven, Stratholme (Live); BoE",
+          "confirmed": true
+        },
+        {
+          "item": "Devout Gloves",
+          "item_id": 16692,
+          "where": "Archivist Galford, Stratholme (Live)",
+          "confirmed": true
+        },
+        {
           "item": "Grovekeeper Handguards",
           "item_id": 280965,
           "where": "Tier token: Ravus and Darlissa, Barrow Deeps (Corrupted Gloves of the Warden)",
+          "confirmed": true
+        },
+        {
+          "item": "Swarmtender's Gloves",
+          "item_id": 275607,
+          "where": "Tailoring, BoE",
+          "confirmed": true
+        },
+        {
+          "item": "Mender's Leather Gauntlets",
+          "item_id": 252551,
+          "where": "Leatherworking",
+          "confirmed": true
+        },
+        {
+          "item": "Premier Champion's Kodohide Gloves",
+          "item_id": 273419,
+          "where": "PvP rank 10 (Champion): Emboldened Hand Seal and Premier Kodohide Gauntlets. Warlord's Refuge.",
           "confirmed": true
         },
         {
@@ -407,6 +725,12 @@
           "item": "Grovekeeper Handguards",
           "item_id": 273893,
           "where": "Crafted: Grovekeeper Raiment; Guardians of Hyjal recipe, Hyjal Summit",
+          "confirmed": true
+        },
+        {
+          "item": "Mooncloth Gloves",
+          "item_id": 18409,
+          "where": "Tailoring 280 (Pattern: Mooncloth Gloves), BoE",
           "confirmed": true
         },
         {
@@ -465,9 +789,21 @@
           "confirmed": true
         },
         {
+          "item": "Sash of Mercy",
+          "item_id": 14553,
+          "where": "World drop, BoE (Auction House)",
+          "confirmed": true
+        },
+        {
           "item": "Sash of the Broodmother",
           "item_id": 278548,
           "where": "Onyxia, Onyxia's Lair",
+          "confirmed": true
+        },
+        {
+          "item": "Caretaker's Cord",
+          "item_id": 272398,
+          "where": "Pix Xizzix, Booty Bay (Druid only)",
           "confirmed": true
         },
         {
@@ -477,9 +813,33 @@
           "confirmed": true
         },
         {
+          "item": "Feralheart Cord",
+          "item_id": null,
+          "where": "Quest: Tier 0.5 chain, Restoration version (Mokvar, Orgrimmar)",
+          "confirmed": true
+        },
+        {
+          "item": "Wisdom of the Timbermaw",
+          "item_id": 19047,
+          "where": "Crafted: Tailoring 255",
+          "confirmed": true
+        },
+        {
           "item": "Springtide Sash",
           "item_id": 279514,
           "where": "Hyjal Summit trash",
+          "confirmed": true
+        },
+        {
+          "item": "Premier Legionnaire's Kodohide Belt",
+          "item_id": 273420,
+          "where": "PvP rank 8 (Legionnaire): Emboldened Waist Seal and Premier Kodohide Waistband",
+          "confirmed": true
+        },
+        {
+          "item": "Eyestalk Cord",
+          "item_id": 18391,
+          "where": "Immol'thar, Dire Maul West",
           "confirmed": true
         },
         {
@@ -498,6 +858,12 @@
           "item": "Webwoven Sash",
           "item_id": 278659,
           "where": "Khalith the Dreadspinner, Barrow Deeps",
+          "confirmed": true
+        },
+        {
+          "item": "Frostwolf Cloth Belt",
+          "item_id": 19090,
+          "where": "Alterac Valley reputation: Frostwolf Clan Honored. Jekyll Flandring, Alterac Mountains. Alliance equivalent: Stormpike Cloth Girdle.",
           "confirmed": true
         },
         {
@@ -526,6 +892,12 @@
           "confirmed": true
         },
         {
+          "item": "Leggings of Arcana",
+          "item_id": 12756,
+          "where": "Quest \"Leggings of Arcana\" (5067), started from Malyfous's Catalogue in Winterspring",
+          "confirmed": true
+        },
+        {
           "item": "Grovekeeper Legguards",
           "item_id": 280971,
           "where": "Tier token: Sonya Darkhallow, Barrow Deeps (Corrupted Leggings of the Warden)",
@@ -538,9 +910,57 @@
           "confirmed": true
         },
         {
+          "item": "Devout Skirt",
+          "item_id": 16694,
+          "where": "Baron Rivendare, Stratholme (Undead)",
+          "confirmed": true
+        },
+        {
           "item": "Grovekeeper Legguards",
           "item_id": 273892,
           "where": "Crafted: Grovekeeper Raiment; Guardians of Hyjal recipe, Hyjal Summit",
+          "confirmed": true
+        },
+        {
+          "item": "Feralheart Pants",
+          "item_id": null,
+          "where": "Quest: Tier 0.5 chain, Restoration version (Mokvar, Orgrimmar)",
+          "confirmed": true
+        },
+        {
+          "item": "Senior Designer's Pantaloons",
+          "item_id": 11841,
+          "where": "Fineous Darkvire, Blackrock Depths",
+          "confirmed": true
+        },
+        {
+          "item": "Living Leggings",
+          "item_id": 15060,
+          "where": "Leatherworking",
+          "confirmed": true
+        },
+        {
+          "item": "Wolfshear Leggings",
+          "item_id": 13206,
+          "where": "Gizrul the Slavener, Lower Blackrock Spire",
+          "confirmed": true
+        },
+        {
+          "item": "Tanglemoss Leggings",
+          "item_id": 18390,
+          "where": "Tendris Warpwood, Dire Maul West",
+          "confirmed": true
+        },
+        {
+          "item": "Padre's Trousers",
+          "item_id": 18386,
+          "where": "Illyanna Ravenoak, Dire Maul East",
+          "confirmed": true
+        },
+        {
+          "item": "Ghoul Skin Leggings",
+          "item_id": 18682,
+          "where": "Lord Alexei Barov, Scholomance (The Forever Era, Classic data)",
           "confirmed": true
         },
         {
@@ -556,9 +976,21 @@
           "confirmed": true
         },
         {
+          "item": "Ironfeather Leggings",
+          "item_id": 252486,
+          "where": "Leatherworking, BoE (Auction House)",
+          "confirmed": true
+        },
+        {
           "item": "Miststalker Leggings",
           "item_id": 278414,
           "where": "Old Gloomlurker, Hyjal Summit",
+          "confirmed": true
+        },
+        {
+          "item": "Premier General's Kodohide Leggings",
+          "item_id": 273416,
+          "where": "PvP rank 12 (General): Emboldened Leg Seal and Premier Kodohide Leggings. Warlord's Refuge.",
           "confirmed": true
         },
         {
@@ -617,6 +1049,12 @@
           "confirmed": true
         },
         {
+          "item": "Feralheart Sandals",
+          "item_id": null,
+          "where": "Quest: Tier 0.5 chain, Restoration version (Mokvar, Orgrimmar)",
+          "confirmed": true
+        },
+        {
           "item": "Footpads of Secret Trysts",
           "item_id": 278966,
           "where": "Ravus and Darlissa (Darlissa), Barrow Deeps",
@@ -629,15 +1067,57 @@
           "confirmed": true
         },
         {
+          "item": "Ogreseer Tower Boots",
+          "item_id": 13282,
+          "where": "Spirestone Lord Magus (rare spawn), Lower Blackrock Spire",
+          "confirmed": true
+        },
+        {
+          "item": "Mooncloth Boots",
+          "item_id": 15802,
+          "where": "Crafted: Tailoring",
+          "confirmed": true
+        },
+        {
           "item": "Moonstep Slippers",
           "item_id": 278306,
           "where": "Anara Chillwind, Hyjal Summit",
           "confirmed": true
         },
         {
+          "item": "Faith Healer's Boots",
+          "item_id": 22247,
+          "where": "Warchief Rend Blackhand, Upper Blackrock Spire",
+          "confirmed": true
+        },
+        {
+          "item": "Boots of the Full Moon",
+          "item_id": 18507,
+          "where": "Captain Kromcrush, Dire Maul North",
+          "confirmed": true
+        },
+        {
+          "item": "Soot Encrusted Footwear",
+          "item_id": 22245,
+          "where": "Panzor the Invincible, Blackrock Depths",
+          "confirmed": true
+        },
+        {
           "item": "Footwraps of the Fallen Watch",
           "item_id": 278254,
           "where": "Time-Lost Battalion, Hyjal Summit",
+          "confirmed": true
+        },
+        {
+          "item": "Wildheart Boots",
+          "item_id": 16715,
+          "where": "Mother Smolderweb, Lower Blackrock Spire",
+          "confirmed": true
+        },
+        {
+          "item": "Premier Centurion's Kodohide Boots",
+          "item_id": 273418,
+          "where": "PvP rank 9 (Centurion): Emboldened Boot Seal and Premier Kodohide Treads. Warlord's Refuge.",
           "confirmed": true
         },
         {
@@ -653,9 +1133,21 @@
           "confirmed": true
         },
         {
+          "item": "Verdant Footpads",
+          "item_id": 13954,
+          "where": "Stonespine (rare spawn), Stratholme (Live)",
+          "confirmed": true
+        },
+        {
           "item": "Grovekeeper Boots",
           "item_id": 273895,
           "where": "Crafted: Grovekeeper Raiment; Guardians of Hyjal recipe, Hyjal Summit",
+          "confirmed": true
+        },
+        {
+          "item": "Swarmtender's Footpads",
+          "item_id": 275609,
+          "where": "Tailoring (Pattern: Swarmtender's Footpads)",
           "confirmed": true
         },
         {
@@ -708,6 +1200,18 @@
           "confirmed": true
         },
         {
+          "item": "Band of Mending",
+          "item_id": 22334,
+          "where": "Sothos and Jarien, Stratholme (Live), requires Brazier of Invocation",
+          "confirmed": true
+        },
+        {
+          "item": "Ring of Nature's Cycles",
+          "item_id": 275740,
+          "where": "Quest \"Work Well Done\" (Ketharas, Mount Hyjal)",
+          "confirmed": true
+        },
+        {
           "item": "Tracker's Signet of Resolve",
           "item_id": 275974,
           "where": "Reputation: The Watchers Honored; Nelanna Keeneye, Winterspring; Barrow Deeps",
@@ -720,9 +1224,51 @@
           "confirmed": true
         },
         {
+          "item": "Blessed Band of Light",
+          "item_id": 272407,
+          "where": "Pix Xizzix, Booty Bay",
+          "confirmed": true
+        },
+        {
+          "item": "High Clerist's Seal",
+          "item_id": 284079,
+          "where": "Scarlet High Clerist (rare elite), Western Plaguelands",
+          "confirmed": true
+        },
+        {
+          "item": "Emerald Flame Ring",
+          "item_id": 18395,
+          "where": "Prince Tortheldrin, Dire Maul West",
+          "confirmed": true
+        },
+        {
           "item": "Initiate's Signet of Resolve",
           "item_id": 275970,
           "where": "Reputation: The Watchers Friendly; Nelanna Keeneye, Winterspring; Barrow Deeps",
+          "confirmed": true
+        },
+        {
+          "item": "Fordring's Seal",
+          "item_id": 16058,
+          "where": "Quest \"In Dreams\", Western Plaguelands",
+          "confirmed": true
+        },
+        {
+          "item": "The Postmaster's Seal",
+          "item_id": 13392,
+          "where": "Postmaster Malown, Stratholme",
+          "confirmed": true
+        },
+        {
+          "item": "Jereman's Bauble",
+          "item_id": 275738,
+          "where": "Quest \"Return to Jereman\", Mount Hyjal",
+          "confirmed": true
+        },
+        {
+          "item": "Rosewine Circle",
+          "item_id": 13178,
+          "where": "Urok Doomhowl, Lower Blackrock Spire",
           "confirmed": true
         },
         {
@@ -732,15 +1278,15 @@
           "confirmed": true
         },
         {
-          "item": "Signet of Darkhallow",
-          "item_id": 278981,
-          "where": "Sonya Darkhallow, Barrow Deeps",
-          "confirmed": true
-        },
-        {
           "item": "Dragonslayer's Signet",
           "item_id": 18403,
           "where": "Onyxia's Lair: Head of Onyxia quest reward (choice)",
+          "confirmed": true
+        },
+        {
+          "item": "Signet of Darkhallow",
+          "item_id": 278981,
+          "where": "Sonya Darkhallow, Barrow Deeps",
           "confirmed": true
         },
         {
@@ -756,15 +1302,15 @@
           "confirmed": true
         },
         {
-          "item": "Watcher's Signet of Brilliance",
-          "item_id": 275977,
-          "where": "Reputation: The Watchers Revered; Nelanna Keeneye, Winterspring; Barrow Deeps",
-          "confirmed": true
-        },
-        {
           "item": "Nighthunt Signet",
           "item_id": 278547,
           "where": "Sylvestris Dusksong, Hyjal Summit",
+          "confirmed": true
+        },
+        {
+          "item": "Watcher's Signet of Brilliance",
+          "item_id": 275977,
+          "where": "Reputation: The Watchers Revered; Nelanna Keeneye, Winterspring; Barrow Deeps",
           "confirmed": true
         },
         {
@@ -780,21 +1326,27 @@
           "confirmed": true
         },
         {
-          "item": "Initiate's Signet of Brilliance",
-          "item_id": 275969,
-          "where": "Reputation: The Watchers Friendly; Nelanna Keeneye, Winterspring; Barrow Deeps",
-          "confirmed": true
-        },
-        {
           "item": "Band of the Bound Wyrm",
           "item_id": 278395,
           "where": "Nythus the Dreambound, Hyjal Summit",
           "confirmed": true
         },
         {
+          "item": "Initiate's Signet of Brilliance",
+          "item_id": 275969,
+          "where": "Reputation: The Watchers Friendly; Nelanna Keeneye, Winterspring; Barrow Deeps",
+          "confirmed": true
+        },
+        {
           "item": "Purified Loop",
           "item_id": 278927,
           "where": "Well of Sorrow, Barrow Deeps",
+          "confirmed": true
+        },
+        {
+          "item": "Don Rodrigo's Band",
+          "item_id": 21563,
+          "where": "Alterac Valley reputation: Frostwolf Clan Exalted (Horde) or Stormpike Guard Exalted (Alliance). Jekyll Flandring or Thanthaldis Snowgleam. Unique-Equipped: Band of Don.",
           "confirmed": true
         }
       ]
@@ -823,6 +1375,18 @@
           "confirmed": true
         },
         {
+          "item": "Band of Mending",
+          "item_id": 22334,
+          "where": "Sothos and Jarien, Stratholme (Live), requires Brazier of Invocation",
+          "confirmed": true
+        },
+        {
+          "item": "Ring of Nature's Cycles",
+          "item_id": 275740,
+          "where": "Quest \"Work Well Done\" (Ketharas, Mount Hyjal)",
+          "confirmed": true
+        },
+        {
           "item": "Tracker's Signet of Resolve",
           "item_id": 275974,
           "where": "Reputation: The Watchers Honored; Nelanna Keeneye, Winterspring; Barrow Deeps",
@@ -835,9 +1399,51 @@
           "confirmed": true
         },
         {
+          "item": "Blessed Band of Light",
+          "item_id": 272407,
+          "where": "Pix Xizzix, Booty Bay",
+          "confirmed": true
+        },
+        {
+          "item": "High Clerist's Seal",
+          "item_id": 284079,
+          "where": "Scarlet High Clerist (rare elite), Western Plaguelands",
+          "confirmed": true
+        },
+        {
+          "item": "Emerald Flame Ring",
+          "item_id": 18395,
+          "where": "Prince Tortheldrin, Dire Maul West",
+          "confirmed": true
+        },
+        {
           "item": "Initiate's Signet of Resolve",
           "item_id": 275970,
           "where": "Reputation: The Watchers Friendly; Nelanna Keeneye, Winterspring; Barrow Deeps",
+          "confirmed": true
+        },
+        {
+          "item": "Fordring's Seal",
+          "item_id": 16058,
+          "where": "Quest \"In Dreams\", Western Plaguelands",
+          "confirmed": true
+        },
+        {
+          "item": "The Postmaster's Seal",
+          "item_id": 13392,
+          "where": "Postmaster Malown, Stratholme",
+          "confirmed": true
+        },
+        {
+          "item": "Jereman's Bauble",
+          "item_id": 275738,
+          "where": "Quest \"Return to Jereman\", Mount Hyjal",
+          "confirmed": true
+        },
+        {
+          "item": "Rosewine Circle",
+          "item_id": 13178,
+          "where": "Urok Doomhowl, Lower Blackrock Spire",
           "confirmed": true
         },
         {
@@ -847,15 +1453,15 @@
           "confirmed": true
         },
         {
-          "item": "Signet of Darkhallow",
-          "item_id": 278981,
-          "where": "Sonya Darkhallow, Barrow Deeps",
-          "confirmed": true
-        },
-        {
           "item": "Dragonslayer's Signet",
           "item_id": 18403,
           "where": "Onyxia's Lair: Head of Onyxia quest reward (choice)",
+          "confirmed": true
+        },
+        {
+          "item": "Signet of Darkhallow",
+          "item_id": 278981,
+          "where": "Sonya Darkhallow, Barrow Deeps",
           "confirmed": true
         },
         {
@@ -871,15 +1477,15 @@
           "confirmed": true
         },
         {
-          "item": "Watcher's Signet of Brilliance",
-          "item_id": 275977,
-          "where": "Reputation: The Watchers Revered; Nelanna Keeneye, Winterspring; Barrow Deeps",
-          "confirmed": true
-        },
-        {
           "item": "Nighthunt Signet",
           "item_id": 278547,
           "where": "Sylvestris Dusksong, Hyjal Summit",
+          "confirmed": true
+        },
+        {
+          "item": "Watcher's Signet of Brilliance",
+          "item_id": 275977,
+          "where": "Reputation: The Watchers Revered; Nelanna Keeneye, Winterspring; Barrow Deeps",
           "confirmed": true
         },
         {
@@ -895,15 +1501,15 @@
           "confirmed": true
         },
         {
-          "item": "Initiate's Signet of Brilliance",
-          "item_id": 275969,
-          "where": "Reputation: The Watchers Friendly; Nelanna Keeneye, Winterspring; Barrow Deeps",
-          "confirmed": true
-        },
-        {
           "item": "Band of the Bound Wyrm",
           "item_id": 278395,
           "where": "Nythus the Dreambound, Hyjal Summit",
+          "confirmed": true
+        },
+        {
+          "item": "Initiate's Signet of Brilliance",
+          "item_id": 275969,
+          "where": "Reputation: The Watchers Friendly; Nelanna Keeneye, Winterspring; Barrow Deeps",
           "confirmed": true
         },
         {
@@ -911,19 +1517,96 @@
           "item_id": 278927,
           "where": "Well of Sorrow, Barrow Deeps",
           "confirmed": true
+        },
+        {
+          "item": "Don Rodrigo's Band",
+          "item_id": 21563,
+          "where": "Alterac Valley reputation: Frostwolf Clan Exalted (Horde) or Stormpike Guard Exalted (Alliance). Jekyll Flandring or Thanthaldis Snowgleam. Unique-Equipped: Band of Don.",
+          "confirmed": true
         }
       ]
     },
     {
       "id": "trinket-1",
       "name": "Trinket 1",
-      "blurb": "No healing trinket is known from the raids yet (Rothirr shows only Bark of the Scale, Old Gloomlurker Eye, Prism of Duality, The Hanging Thread, Seed of Eternity; none heal). Wild God's Blessing, from Valdrus Blackthorne, is nature resistance and extra damage to beasts. It shows ??% and is not a pick. Inverted Stopwatch, from Del'lynar Songwood in the Barrow Deeps, is Unique-Equipped. Its 1.5% attack and casting speed and its backwards sprint are not priced, so it shows ??% and is not a pick. Shard of the Scale, from Onyxia, restores 8 mana per 5 sec. Its Dragonkin damage and kill proc are not priced, so it shows ??%. Its other stats score 21.6. It is not a pick.",
-      "pick": null,
+      "blurb": "Mindtap Talisman is the top score (69.7), from Magister Kalendris, Dire Maul West. The use restores 1250 mana over 10 sec and is averaged over one use in a 5-minute fight. Darkmoon Card: Blue Dragon scores 66.5 and is the Trinket 2 pick. Burst of Knowledge scores 55.4. Second Wind scores 43.4. Serenity Field scores 28.9. No raid trinket scores above those. Shard of the Scale restores 8 mana per 5 sec; its Dragonkin lines are not priced, so it shows ??%. Its other stats score 21.6. Wild God's Blessing and Inverted Stopwatch show ??% and are not picks.",
+      "pick": {
+        "item": "Mindtap Talisman",
+        "item_id": 18371,
+        "where": "Magister Kalendris, Dire Maul West",
+        "confirmed": true
+      },
       "alternatives": [
         {
-          "item": "Wild God's Blessing",
-          "item_id": 291869,
-          "where": "Valdrus Blackthorne",
+          "item": "Darkmoon Card: Blue Dragon",
+          "item_id": 19288,
+          "where": "Darkmoon Faire, Beasts Deck turn-in",
+          "confirmed": true
+        },
+        {
+          "item": "Burst of Knowledge",
+          "item_id": 11832,
+          "where": "Ambassador Flamelash, Blackrock Depths",
+          "confirmed": true
+        },
+        {
+          "item": "Second Wind",
+          "item_id": 11819,
+          "where": "Golem Lord Argelmach, Blackrock Depths",
+          "confirmed": true
+        },
+        {
+          "item": "Serenity Field",
+          "item_id": 272439,
+          "where": "Pix Xizzix, Booty Bay",
+          "confirmed": true
+        },
+        {
+          "item": "Ankh of Life",
+          "item_id": 1713,
+          "where": "World drop, BoE (Auction House)",
+          "confirmed": true
+        },
+        {
+          "item": "Lucky Shovelnose Tuft",
+          "item_id": 280060,
+          "where": "Bonesnout the Unbroken, Blackmaw Hold",
+          "confirmed": true
+        },
+        {
+          "item": "Royal Seal of Eldre'Thalas",
+          "item_id": 18470,
+          "where": "Druid quest \"The Emerald Dream...\", Dire Maul",
+          "confirmed": true
+        },
+        {
+          "item": "Shard of the Scale",
+          "item_id": 17064,
+          "where": "Onyxia, Onyxia's Lair",
+          "confirmed": true
+        },
+        {
+          "item": "Uther's Strength",
+          "item_id": 11302,
+          "where": "World drop, BoE (Auction House)",
+          "confirmed": true
+        },
+        {
+          "item": "Weakness Analyzer",
+          "item_id": 272438,
+          "where": "Pix Xizzix, Booty Bay",
+          "confirmed": true
+        },
+        {
+          "item": "Heart of the Primeval",
+          "item_id": 274615,
+          "where": "Primeval Elemental, The Drowned City",
+          "confirmed": true
+        },
+        {
+          "item": "Dormant Heart of the Mountain",
+          "item_id": 249473,
+          "where": "Enchanting 265 (Wowhead Forever) / 260 (wow4ever); Formula: Dormant Heart of the Mountain from Mother Smolderweb, Lower Blackrock Spire. Binds when picked up, so it requires Enchanting.",
           "confirmed": true
         },
         {
@@ -933,9 +1616,9 @@
           "confirmed": true
         },
         {
-          "item": "Shard of the Scale",
-          "item_id": 17064,
-          "where": "Onyxia, Onyxia's Lair",
+          "item": "Wild God's Blessing",
+          "item_id": 291869,
+          "where": "Valdrus Blackthorne",
           "confirmed": true
         }
       ]
@@ -943,13 +1626,78 @@
     {
       "id": "trinket-2",
       "name": "Trinket 2",
-      "blurb": "As Trinket 1. Wild God's Blessing, Inverted Stopwatch, and Shard of the Scale are each Unique-Equipped and do not fill a second trinket slot.",
-      "pick": null,
+      "blurb": "Darkmoon Card: Blue Dragon scores 66.5. It comes from the Beasts Deck turn-in at the Darkmoon Faire. Its Forever effect is a 3% chance on spellcast to gain 150 Spirit for 15 seconds. Burst of Knowledge scores 55.4 and is the next trinket that is not Mindtap Talisman. Raid trinkets stay alternatives and do not fill this slot.",
+      "pick": {
+        "item": "Darkmoon Card: Blue Dragon",
+        "item_id": 19288,
+        "where": "Darkmoon Faire, Beasts Deck turn-in",
+        "confirmed": true
+      },
       "alternatives": [
         {
-          "item": "Wild God's Blessing",
-          "item_id": 291869,
-          "where": "Valdrus Blackthorne",
+          "item": "Burst of Knowledge",
+          "item_id": 11832,
+          "where": "Ambassador Flamelash, Blackrock Depths",
+          "confirmed": true
+        },
+        {
+          "item": "Second Wind",
+          "item_id": 11819,
+          "where": "Golem Lord Argelmach, Blackrock Depths",
+          "confirmed": true
+        },
+        {
+          "item": "Serenity Field",
+          "item_id": 272439,
+          "where": "Pix Xizzix, Booty Bay",
+          "confirmed": true
+        },
+        {
+          "item": "Ankh of Life",
+          "item_id": 1713,
+          "where": "World drop, BoE (Auction House)",
+          "confirmed": true
+        },
+        {
+          "item": "Lucky Shovelnose Tuft",
+          "item_id": 280060,
+          "where": "Bonesnout the Unbroken, Blackmaw Hold",
+          "confirmed": true
+        },
+        {
+          "item": "Royal Seal of Eldre'Thalas",
+          "item_id": 18470,
+          "where": "Druid quest \"The Emerald Dream...\", Dire Maul",
+          "confirmed": true
+        },
+        {
+          "item": "Shard of the Scale",
+          "item_id": 17064,
+          "where": "Onyxia, Onyxia's Lair",
+          "confirmed": true
+        },
+        {
+          "item": "Uther's Strength",
+          "item_id": 11302,
+          "where": "World drop, BoE (Auction House)",
+          "confirmed": true
+        },
+        {
+          "item": "Weakness Analyzer",
+          "item_id": 272438,
+          "where": "Pix Xizzix, Booty Bay",
+          "confirmed": true
+        },
+        {
+          "item": "Heart of the Primeval",
+          "item_id": 274615,
+          "where": "Primeval Elemental, The Drowned City",
+          "confirmed": true
+        },
+        {
+          "item": "Dormant Heart of the Mountain",
+          "item_id": 249473,
+          "where": "Enchanting 265 (Wowhead Forever) / 260 (wow4ever); Formula: Dormant Heart of the Mountain from Mother Smolderweb, Lower Blackrock Spire. Binds when picked up, so it requires Enchanting.",
           "confirmed": true
         },
         {
@@ -959,9 +1707,9 @@
           "confirmed": true
         },
         {
-          "item": "Shard of the Scale",
-          "item_id": 17064,
-          "where": "Onyxia, Onyxia's Lair",
+          "item": "Wild God's Blessing",
+          "item_id": 291869,
+          "where": "Valdrus Blackthorne",
           "confirmed": true
         }
       ]
@@ -969,18 +1717,36 @@
     {
       "id": "main-hand",
       "name": "Main hand",
-      "blurb": "Taldramir, the Whispering Wood is the pick. Priced stats score 263.2. The wisp heal is not priced, so the score is at least 263.2. A two-hand staff is compared with the main-hand pick plus the off-hand pick. Matron's Call plus Despair's End is at least 259.2, so Taldramir's priced stats alone beat that pair. Bough of the World Tree scores 258.2 and is the next two-hand staff. Twisted Bough of the World Tree scores 247.0 before its quest use, which is not priced. Guides disagree on whether the final chain step can be completed on live yet. Matron's Call priced stats score 213.2; the Onyxia Whelpling proc is not priced. Fang of the Forlorn scores 212.6. Gallowsbough scores 226.5. Key to the Kingdom shows ??% because its spell pierce and lock-opening use are not priced; its other stats score 167.6. Parallax shows ??% because its 2.0% attack and casting speed is not priced. Its other stats score 133.8. It drops from Del'lynar Songwood, Barrow Deeps. Soulrip Staff shows ??% (shadow-damage mana drain); its other stats score 131.0. Worldspine Maul scores 27, from Valdrus Blackthorne, and is listed after Dream's Divide.",
+      "blurb": "Matron's Call is the pick. Priced stats score 213.2. The Onyxia Whelpling proc is not priced, so the score is at least 213.2. A two-hand staff is compared with the main-hand pick plus the off-hand pick. Matron's Call plus Premier High Warlord's Tome of Mending is at least 269.6. Taldramir, the Whispering Wood priced stats score 263.2; the wisp heal is not priced, so the score is at least 263.2, and the staff is the next setup. Fang of the Forlorn scores 212.6. Premier High Warlord's Battle Mace scores 197.8 and requires Rank 14. Gift of the Elven Magi scores 160.4, from Balnazzar, Stratholme. Glowing Brightwood Staff scores 198.8 and is a bind-on-equip world drop. Bough of the World Tree scores 258.2. Gallowsbough scores 226.5.",
       "pick": {
-        "item": "Taldramir, the Whispering Wood",
-        "item_id": 266153,
-        "where": "Legendary quest: chain starting from Twisted Bough of the World Tree (Nythus the Dreambound, Hyjal Summit)",
+        "item": "Matron's Call",
+        "item_id": 278551,
+        "where": "Onyxia, Onyxia's Lair",
         "confirmed": true
       },
       "alternatives": [
         {
+          "item": "Fang of the Forlorn",
+          "item_id": 278223,
+          "where": "Elder Minderel, Hyjal Summit",
+          "confirmed": true
+        },
+        {
+          "item": "Taldramir, the Whispering Wood",
+          "item_id": 266153,
+          "where": "Legendary quest: chain starting from Twisted Bough of the World Tree (Nythus the Dreambound, Hyjal Summit)",
+          "confirmed": true
+        },
+        {
           "item": "Bough of the World Tree",
           "item_id": 266152,
           "where": "Legendary quest: chain starting from Twisted Bough of the World Tree (Nythus the Dreambound, Hyjal Summit)",
+          "confirmed": true
+        },
+        {
+          "item": "Premier High Warlord's Battle Mace",
+          "item_id": 272681,
+          "where": "PvP rank 14 (High Warlord): Sergeant Thunderhorn, Orgrimmar. Requires High Warlord.",
           "confirmed": true
         },
         {
@@ -996,21 +1762,63 @@
           "confirmed": true
         },
         {
-          "item": "Matron's Call",
-          "item_id": 278551,
-          "where": "Onyxia, Onyxia's Lair",
+          "item": "Gift of the Elven Magi",
+          "item_id": 13360,
+          "where": "Balnazzar, Stratholme (Live); also trash",
           "confirmed": true
         },
         {
-          "item": "Fang of the Forlorn",
-          "item_id": 278223,
-          "where": "Elder Minderel, Hyjal Summit",
+          "item": "Glowing Brightwood Staff",
+          "item_id": 812,
+          "where": "World drop, BoE (Auction House)",
+          "confirmed": true
+        },
+        {
+          "item": "Lorespinner",
+          "item_id": 18491,
+          "where": "Quest \"Lethtendris's Web\", Dire Maul",
+          "confirmed": true
+        },
+        {
+          "item": "Masterwork Crimson Hammer",
+          "item_id": 276404,
+          "where": "Crimson Hammersmith, Stratholme (Live)",
+          "confirmed": true
+        },
+        {
+          "item": "Hammer of Revitalization",
+          "item_id": 22315,
+          "where": "Isalien, Dire Maul East (summoned)",
+          "confirmed": true
+        },
+        {
+          "item": "Fist of Revelation",
+          "item_id": 280077,
+          "where": "Gortek the Apprentice (rare spawn), Blackmaw Hold",
           "confirmed": true
         },
         {
           "item": "Key to the Kingdom",
           "item_id": 228166,
           "where": "Onyxia, Onyxia's Lair",
+          "confirmed": true
+        },
+        {
+          "item": "Charstone Dirk",
+          "item_id": 17710,
+          "where": "Princess Theradras, Maraudon",
+          "confirmed": true
+        },
+        {
+          "item": "Hand of Edward the Odd",
+          "item_id": 2243,
+          "where": "World drop, BoE (Auction House)",
+          "confirmed": true
+        },
+        {
+          "item": "The Tangleclaw",
+          "item_id": 278668,
+          "where": "Elder Tangleclaw, Barrow Deeps",
           "confirmed": true
         },
         {
@@ -1023,12 +1831,6 @@
           "item": "Soulrip Staff",
           "item_id": 278229,
           "where": "Kathris the Haunted, Hyjal Summit",
-          "confirmed": true
-        },
-        {
-          "item": "The Tangleclaw",
-          "item_id": 278668,
-          "where": "Elder Tangleclaw, Barrow Deeps",
           "confirmed": true
         },
         {
@@ -1050,6 +1852,12 @@
           "confirmed": true
         },
         {
+          "item": "Whiteout Staff",
+          "item_id": 19101,
+          "where": "Alterac Valley reputation: Frostwolf Clan Revered. Jekyll Flandring, Alterac Mountains. Alliance equivalent: Crackling Staff.",
+          "confirmed": true
+        },
+        {
           "item": "Worldspine Maul",
           "item_id": 278427,
           "where": "Valdrus Blackthorne",
@@ -1060,9 +1868,38 @@
     {
       "id": "off-hand",
       "name": "Off hand",
-      "blurb": "Taldramir, the Whispering Wood fills both weapon slots, so the off hand is covered by the staff. Despair's End scores 46.0 and is the off-hand for the one-hand setup with Matron's Call. Ancient Cornerstone Grimoire, from Onyxia, is the other raid off-hand a Druid can use. Its priced stats score 50.4. The skeleton summon is not priced, so the row shows ??%. That floor is below the pre-raid Penelope's Rose (55.0).",
-      "pick": null,
+      "blurb": "Premier High Warlord's Tome of Mending is the top score (56.4). It requires High Warlord (Rank 14) and is sold by Sergeant Thunderhorn in Orgrimmar. Wowhead Forever tooltip, Dec 31, 2026: item level 68, +12 Stamina, +12 Intellect, +12 Spirit, and 18 healing. The US rank cap was still 13 on Dec 31, 2026; the Americas Rank 14 opening is projected for Jan 5, 2027. Penelope's Rose scores 55.0 and is the highest off-hand that does not need Rank 14. Quest \"Kirtonos the Herald\", Scholomance. Lei of the Lifegiver scores 50.5. Alterac Valley Exalted: Frostwolf Clan for Horde, Stormpike Guard for Alliance. Wowhead Forever tooltip: item level 60, +11 Stamina, 5 mana per 5 sec, and 37 healing. Ancient Cornerstone Grimoire priced stats score 50.4; the skeleton summon is not priced. The listed weapon setup is Matron's Call plus this off-hand, at least 269.6, ahead of Taldramir, the Whispering Wood (at least 263.2).",
+      "pick": {
+        "item": "Premier High Warlord's Tome of Mending",
+        "item_id": 272686,
+        "where": "PvP rank 14 (High Warlord): Sergeant Thunderhorn, Orgrimmar. Requires High Warlord.",
+        "confirmed": true
+      },
       "alternatives": [
+        {
+          "item": "Penelope's Rose",
+          "item_id": 15805,
+          "where": "Quest \"Kirtonos the Herald\", Scholomance",
+          "confirmed": true
+        },
+        {
+          "item": "Lei of the Lifegiver",
+          "item_id": 19312,
+          "where": "Alterac Valley reputation: Frostwolf Clan Exalted (Horde) or Stormpike Guard Exalted (Alliance). Jekyll Flandring or Thanthaldis Snowgleam.",
+          "confirmed": true
+        },
+        {
+          "item": "Ancient Cornerstone Grimoire",
+          "item_id": 17067,
+          "where": "Onyxia, Onyxia's Lair",
+          "confirmed": true
+        },
+        {
+          "item": "Thaurissan's Royal Scepter",
+          "item_id": 11928,
+          "where": "Emperor Dagran Thaurissan, Blackrock Depths",
+          "confirmed": true
+        },
         {
           "item": "Despair's End",
           "item_id": 278405,
@@ -1070,9 +1907,21 @@
           "confirmed": true
         },
         {
-          "item": "Ancient Cornerstone Grimoire",
-          "item_id": 17067,
-          "where": "Onyxia, Onyxia's Lair",
+          "item": "Tome of Divine Right",
+          "item_id": 22319,
+          "where": "Mor Grayhoof, Lower Blackrock Spire (summoned)",
+          "confirmed": true
+        },
+        {
+          "item": "Lapidis Tankard of Tidesippe",
+          "item_id": 4696,
+          "where": "World drop, BoE (Auction House)",
+          "confirmed": true
+        },
+        {
+          "item": "Brightly Glowing Stone",
+          "item_id": 18523,
+          "where": "King Gordok, Dire Maul North",
           "confirmed": true
         }
       ]
@@ -1092,6 +1941,24 @@
           "item": "Idol of the Wild Court",
           "item_id": 278460,
           "where": "Council of Thorns (Lady Starsong), Hyjal Summit",
+          "confirmed": true
+        },
+        {
+          "item": "Idol of Rejuvenation",
+          "item_id": 22398,
+          "where": "Mor Grayhoof, Lower Blackrock Spire (summoned)",
+          "confirmed": true
+        },
+        {
+          "item": "Idol of Synthesis",
+          "item_id": 272429,
+          "where": "Pix Xizzix, Booty Bay",
+          "confirmed": true
+        },
+        {
+          "item": "Mystic Mushroom",
+          "item_id": 249396,
+          "where": "Crafted: Enchanting",
           "confirmed": true
         }
       ]
@@ -1128,7 +1995,7 @@
           "text": "Swiftmend cooldown reduced by 3 sec."
         }
       ],
-      "decision": "No pieces total 650.8 across the six tier slots against 647.4 for two (Pauldrons and Chestguard), 646.7 for Cover and Chestguard, 640.8 for one (Chestguard), 634.3 for four (Cover, Pauldrons, Chestguard, and Legguards) and 631.3 for three (Cover, Pauldrons, and Chestguard)."
+      "decision": "No pieces total 653.6 across the six tier slots against 650.2 for two (Pauldrons and Chestguard), 646.7 for Cover and Chestguard, 643.6 for one (Chestguard), 634.3 for four (Cover, Pauldrons, Chestguard, and Legguards) and 631.3 for three (Cover, Pauldrons, and Chestguard). Cover and Chestguard, the four-piece setup, and the three-piece setup wear Grovekeeper Cover, so those totals do not include Living Crown. The head in the no-piece total is Living Crown (121.8). Warlord's Refuge is not worn: its priced 6-piece bonus is +44 healing, and the six Refuge pieces still score under the listed armor picks."
     }
   ],
   "sources": [
@@ -1187,9 +2054,66 @@
     {
       "name": "Wowhead Forever Taldramir walkthrough",
       "url": "https://www.wowhead.com/forever/guide/raids/taldramir-the-whispering-wood-legendary-walkthrough"
+    },
+    {
+      "name": "Wowhead Forever Restoration Druid BiS guide",
+      "url": "https://www.wowhead.com/forever/guide/classes/druid/restoration/bis-gear"
+    },
+    {
+      "name": "Wowhead Forever Lei of the Lifegiver",
+      "url": "https://www.wowhead.com/forever/item=19312/lei-of-the-lifegiver"
+    },
+    {
+      "name": "Wowhead Forever Alterac Valley overview",
+      "url": "https://www.wowhead.com/forever/guide/pvp/alterac-valley-overview-guide"
+    },
+    {
+      "name": "Wowhead Forever Premier High Warlord's Tome of Mending",
+      "url": "https://www.wowhead.com/forever/item=272686/premier-high-warlords-tome-of-mending"
+    },
+    {
+      "name": "Wowhead Forever Living Crown",
+      "url": "https://www.wowhead.com/forever/item=252561/living-crown"
+    },
+    {
+      "name": "Wowhead Forever Frostwolf Advisor's Cloak",
+      "url": "https://www.wowhead.com/forever/item=19085/frostwolf-advisors-cloak"
+    },
+    {
+      "name": "Wowhead Forever Frostwolf Advisor's Pendant",
+      "url": "https://www.wowhead.com/forever/item=19096/frostwolf-advisors-pendant"
+    },
+    {
+      "name": "Wowhead Forever Frostwolf Cloth Belt",
+      "url": "https://www.wowhead.com/forever/item=19090/frostwolf-cloth-belt"
+    },
+    {
+      "name": "Wowhead Forever Whiteout Staff",
+      "url": "https://www.wowhead.com/forever/item=19101/whiteout-staff"
+    },
+    {
+      "name": "Wowhead Forever Don Rodrigo's Band",
+      "url": "https://www.wowhead.com/forever/item=21563/don-rodrigos-band"
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-31",
+      "title": "All obtainable sources on the raid list",
+      "changes": [
+        "Dec 31, 2026: the Raid BiS list counts every obtainable Forever source, not only raid drops. Weights are unchanged: healing 1, Spirit 2.2, Intellect 1.0, mana per 5 sec 2.7, and 1% crit 7. New records were read from Wowhead Forever tooltips.",
+        "Head pick: Living Crown (Crafted: Leatherworking 300; pattern from Warpwood Treant, Dire Maul). Item level 61. +18 Intellect, +14 Spirit, 73 healing, and 25 spell damage. Score 121.8. Headdress of Enduring Faith (119.0) is the next head.",
+        "Off hand pick: Premier High Warlord's Tome of Mending (PvP rank 14, Sergeant Thunderhorn, Orgrimmar). Item level 68. +12 Stamina, +12 Intellect, +12 Spirit, and 18 healing. Score 56.4. Requires High Warlord. The US rank cap was still 13 on Dec 31, 2026.",
+        "Lei of the Lifegiver scores 50.5. Alterac Valley Exalted with Frostwolf Clan or Stormpike Guard. Item level 60. +11 Stamina, 5 mana per 5 sec, and 37 healing. Penelope's Rose scores 55.0 and is the next off-hand that does not need Rank 14.",
+        "Trinket picks: Mindtap Talisman (69.7, Magister Kalendris, Dire Maul West) and Darkmoon Card: Blue Dragon (66.5, Darkmoon Faire Beasts Deck).",
+        "Main hand stays Matron's Call. With the Rank 14 tome the pair is at least 269.6, ahead of Taldramir, the Whispering Wood (at least 263.2).",
+        "Other slot picks are unchanged. Each slot now also lists dungeon, quest, crafted, world-drop, reputation, and PvP alternatives that were scored. No live world boss is in Forever.",
+        "No Raiment pieces total 653.6 across the six tier slots, against 650.2 for Pauldrons and Chestguard. The list still wears no Raiment. The Balance list was not changed.",
+        "Alterac Valley rows added from Wowhead Forever tooltips: Frostwolf Advisor's Cloak (Honored, 14 spell power), Frostwolf Advisor's Pendant (Honored, +10 Intellect and 4 mana per 5 sec), Frostwolf Cloth Belt (Honored, +10 Intellect and 18 spell power), Whiteout Staff (Revered, +25 Intellect and 74 spell power), and Don Rodrigo's Band (Exalted, 1% spell crit; spell pierce is not priced). None of those scores beat the slot pick. Lei of the Lifegiver stays the Alterac Valley off-hand, at 50.5, Exalted. Don Julio's Band has no Restoration stats. Frostwolf Leather Belt has Strength, Agility, and Stamina only.",
+        "Pre-raid dungeon, quest, crafted, reputation, and world-drop rows that were not already on the raid list are listed as alternatives. None of those scores beat the slot pick.",
+        "The pre-raid list was not changed."
+      ]
+    },
     {
       "date": "2026-12-28",
       "title": "Reputation, legendary, and crafted raid items",
@@ -1237,7 +2161,7 @@
       "title": "Dec 19 tooltip updates",
       "changes": [
         "Dec 19, 2026: Twisted Bough of the World Tree, Defiance Waistcord, Footpads of Secret Trysts, and Legwraps of Gathering Flame were read from Wowhead Forever tooltips. Weights are unchanged: healing 1, Spirit 2.2, Intellect 1.0, mana per 5 sec 2.7, and 1% crit 7.",
-        "Twisted Bough of the World Tree (Nythus the Dreambound, Hyjal Summit) was updated from that tooltip. Item level 62 \u2192 65. Intellect 36 \u2192 38. Healing 169 \u2192 176. Spell damage 56 \u2192 58. Priced stats score 238.0 \u2192 247.0. Its quest use is not priced. It stays a two-hand alternative.",
+        "Twisted Bough of the World Tree (Nythus the Dreambound, Hyjal Summit) was updated from that tooltip. Item level 62 → 65. Intellect 36 → 38. Healing 169 → 176. Spell damage 56 → 58. Priced stats score 238.0 → 247.0. Its quest use is not priced. It stays a two-hand alternative.",
         "Defiance Waistcord (waist, cloth) is added. It scores 93.8 and drops from Umbrinoth, Barrow Deeps. It is listed after Belt of Restorative Gales (107.0) and before Stagspeaker Sash (89.4).",
         "Footpads of Secret Trysts (feet, leather) is added now that its tooltip names a drop: Darlissa, Barrow Deeps. It was left out on Dec 16 because the tooltip listed no drop. It scores 80.0. It is listed after Sayaadstep Sandals (86.2).",
         "Legwraps of Gathering Flame (legs, cloth) is added. Priced stats score 68.0. It drops from Umbrinoth, Barrow Deeps. The stationary doubling is not priced. It is listed after Moonwoven Leggings (69.4) and before Miststalker Leggings (62.0).",
@@ -1266,7 +2190,7 @@
       "title": "Unmade King tooltip",
       "changes": [
         "Dec 18, 2026: Bracers of the Unmade King was re-read from its Wowhead Forever tooltip. Weights are unchanged: healing 1, Spirit 2.2, Intellect 1.0, mana per 5 sec 2.7, and 1% crit 7.",
-        "Bracers of the Unmade King (wrists) was updated from that tooltip. Stamina 15 \u2192 13. Spell power 14 \u2192 18. It still shows ??% because its spell pierce is not priced. Its other stats score 26.0 \u2192 30.0. It stays after Sporebloom Bracers (33) and before Manaflow Bracers (other stats 19.8).",
+        "Bracers of the Unmade King (wrists) was updated from that tooltip. Stamina 15 → 13. Spell power 14 → 18. It still shows ??% because its spell pierce is not priced. Its other stats score 26.0 → 30.0. It stays after Sporebloom Bracers (33) and before Manaflow Bracers (other stats 19.8).",
         "No pick changed. Wrists stay Shackles of Lost Sisters (70.6).",
         "The pre-raid list was not changed."
       ]
@@ -1276,7 +2200,7 @@
       "title": "Unmade King tooltip and Moonsplitter Cord",
       "changes": [
         "Dec 17, 2026: Bracers of the Unmade King was re-read from its Wowhead Forever tooltip. Weights are unchanged: healing 1, Spirit 2.2, Intellect 1.0, mana per 5 sec 2.7, and 1% crit 7.",
-        "Bracers of the Unmade King (wrists) was updated from that tooltip. Item level 65 \u2192 72. It still shows ??% because its spell pierce is not priced. Its other stats score 24.0 \u2192 26.0. It stays after Sporebloom Bracers (33) and before Manaflow Bracers (other stats 19.8).",
+        "Bracers of the Unmade King (wrists) was updated from that tooltip. Item level 65 → 72. It still shows ??% because its spell pierce is not priced. Its other stats score 24.0 → 26.0. It stays after Sporebloom Bracers (33) and before Manaflow Bracers (other stats 19.8).",
         "Moonsplitter Cord (waist, leather) is added now that its tooltip names a drop: Anara Chillwind, Hyjal Summit. It was left out on Dec 15 because the tooltip listed no drop. It shows ??% because its 1% hit is not priced. Its other stats score 20.0. It is listed after Webwoven Sash (other stats 29.0).",
         "No pick changed. Wrists stay Shackles of Lost Sisters (70.6). Waist stays Belt of Restorative Gales (107.0).",
         "The pre-raid list was not changed."
@@ -1288,21 +2212,21 @@
       "changes": [
         "Dec 16, 2026: every listed raid item was re-read from its Wowhead Forever tooltip. Stats, item levels, and effect lines that differed were updated. Weights are unchanged: healing 1, Spirit 2.2, Intellect 1.0, mana per 5 sec 2.7, and 1% crit 7.",
         "No pick changed. The list still wears no Grovekeeper Raiment. No set pieces total 650.8 across the six tier slots, against 647.4 for Pauldrons and Chestguard, 646.7 for Cover and Chestguard, 640.8 for Chestguard alone, 634.3 for four pieces, and 631.3 for three.",
-        "Head: Headdress of Enduring Faith 115.8 \u2192 119.0. Grovekeeper Cover 97.7 \u2192 102.9. Moonmist Mask other stats 96.8 \u2192 98.8 (??%). Tempestwing Circlet 75.6 \u2192 78.3. Grovekeeper Cowl other stats 66.6 \u2192 70.8 (??%). Cowl of Winter's Grace 62.0 \u2192 63.0. Starsong Circlet other stats 44.0 \u2192 42.0 (??%). Grovekeeper Cover (102.9) now ranks above Hood of Twisted Renewal (100.2).",
-        "Neck: Whisperchain Amulet 30.0 \u2192 31.0. King's Covenant other stats 35.0 \u2192 33.0 (??%). Its hit chance on the tooltip is 1.1%. Shockseed Amulet other stats 17.0 \u2192 22.0 (??%).",
-        "Shoulders: Grovekeeper Pauldrons 77.2 \u2192 82.4. Spritewing Mantle 62.0 \u2192 64.0. Sunken Spaulders 51.0 \u2192 53.0. Dreamless Sky Epaulets other stats 38.0 \u2192 40.0 (??%). Grovekeeper Shoulderpads other stats 32.0 \u2192 34.0 (??%). Shoulders of the First Priestess stays 97.8.",
-        "Back: Shroud of Vitality 72.8 \u2192 77.0. Cloak of Wild Majesty other stats 54.2 \u2192 57.2 (??%). Its attack and casting speed on the tooltip is 1.0%. Astral Veil other stats 28.0 \u2192 29.0 (??%).",
-        "Chest: Echoesworn Brigandine 106.0 \u2192 108.0. Grovekeeper Chestguard 92.4 \u2192 100.8. Grovekeeper Vest other stats 70.2 \u2192 75.4 (??%). Robe of Unseen Whispers stays 110.8.",
-        "Wrists: Specterskin Bracers 48.2 \u2192 49.2. Shackles of Lost Sisters stays 70.6.",
-        "Hands: Grovekeeper Handguards 58.9 \u2192 60.6. Gloves of Flourishing Grace 46.0 \u2192 52.0. Rothide Handguards 50.0 \u2192 51.0. Grovekeeper Grips 38.0 \u2192 39.0. Gloves of Flourishing Grace (52.0) now ranks above Rothide Handguards (51.0). Hands of the Ancestors stays 104.2.",
-        "Waist: Belt of Restorative Gales 101.8 \u2192 107.0. Stagspeaker Sash 86.2 \u2192 89.4. Sash of the Broodmother 75.0 \u2192 76.0.",
-        "Legs: Lucid Slumber Leggings 111.4 \u2192 123.8. Chaps of Faded Reverie 108.0 \u2192 114.6. Grovekeeper Legguards 92.4 \u2192 100.8. Grovekeeper Trousers 72.8 \u2192 78.0. Moonscribe Trousers other stats 56.0 \u2192 58.0 (??%). Wildweave Pants other stats 46.0 \u2192 48.0 (??%).",
-        "Feet: Footpads of the Sisterhood 90.2 \u2192 95.2. Footwraps of Serenity 64.4 \u2192 86.6. Grovekeeper Stompers other stats 53.4 \u2192 57.6 (??%). Summitrider Footpads other stats 49.0 \u2192 53.2 (??%). Grovekeeper Boots 50.0 \u2192 53.0. Rootbinder's Boots other stats 32.0 \u2192 35.0 (??%). Shriekstep Slippers other stats 18.0 \u2192 19.0 (??%). Blackthorne Boots stays ??%. Its other stats stay 73.2. Footwraps of Serenity (86.6) is listed ahead of Blackthorne Boots. Summitrider Footpads is listed ahead of Grovekeeper Boots.",
-        "Ring 1: Astraea's Promise stays 81.8. The tooltip lists 11 Intellect and 14 Spirit. Darkened Apotheosis Signet other stats 45.0 \u2192 49.0 (??%). Nighthunt Signet is priced at 22.0. The spell pierce line is no longer on the tooltip.",
-        "Ring 2: Votive Ring stays 67.2. Darkened Apotheosis Signet other stats 45.0 \u2192 49.0 (??%). Nighthunt Signet is priced at 22.0.",
-        "Main hand: Fang of the Forlorn 202.4 \u2192 212.6. Gallowsbough 216.8 \u2192 226.5. Matron's Call other stats 203.0 \u2192 213.2 (??%). Key to the Kingdom other stats 159.7 \u2192 167.6 (??%). Soulrip Staff other stats 125.3 \u2192 131.0 (??%).",
+        "Head: Headdress of Enduring Faith 115.8 → 119.0. Grovekeeper Cover 97.7 → 102.9. Moonmist Mask other stats 96.8 → 98.8 (??%). Tempestwing Circlet 75.6 → 78.3. Grovekeeper Cowl other stats 66.6 → 70.8 (??%). Cowl of Winter's Grace 62.0 → 63.0. Starsong Circlet other stats 44.0 → 42.0 (??%). Grovekeeper Cover (102.9) now ranks above Hood of Twisted Renewal (100.2).",
+        "Neck: Whisperchain Amulet 30.0 → 31.0. King's Covenant other stats 35.0 → 33.0 (??%). Its hit chance on the tooltip is 1.1%. Shockseed Amulet other stats 17.0 → 22.0 (??%).",
+        "Shoulders: Grovekeeper Pauldrons 77.2 → 82.4. Spritewing Mantle 62.0 → 64.0. Sunken Spaulders 51.0 → 53.0. Dreamless Sky Epaulets other stats 38.0 → 40.0 (??%). Grovekeeper Shoulderpads other stats 32.0 → 34.0 (??%). Shoulders of the First Priestess stays 97.8.",
+        "Back: Shroud of Vitality 72.8 → 77.0. Cloak of Wild Majesty other stats 54.2 → 57.2 (??%). Its attack and casting speed on the tooltip is 1.0%. Astral Veil other stats 28.0 → 29.0 (??%).",
+        "Chest: Echoesworn Brigandine 106.0 → 108.0. Grovekeeper Chestguard 92.4 → 100.8. Grovekeeper Vest other stats 70.2 → 75.4 (??%). Robe of Unseen Whispers stays 110.8.",
+        "Wrists: Specterskin Bracers 48.2 → 49.2. Shackles of Lost Sisters stays 70.6.",
+        "Hands: Grovekeeper Handguards 58.9 → 60.6. Gloves of Flourishing Grace 46.0 → 52.0. Rothide Handguards 50.0 → 51.0. Grovekeeper Grips 38.0 → 39.0. Gloves of Flourishing Grace (52.0) now ranks above Rothide Handguards (51.0). Hands of the Ancestors stays 104.2.",
+        "Waist: Belt of Restorative Gales 101.8 → 107.0. Stagspeaker Sash 86.2 → 89.4. Sash of the Broodmother 75.0 → 76.0.",
+        "Legs: Lucid Slumber Leggings 111.4 → 123.8. Chaps of Faded Reverie 108.0 → 114.6. Grovekeeper Legguards 92.4 → 100.8. Grovekeeper Trousers 72.8 → 78.0. Moonscribe Trousers other stats 56.0 → 58.0 (??%). Wildweave Pants other stats 46.0 → 48.0 (??%).",
+        "Feet: Footpads of the Sisterhood 90.2 → 95.2. Footwraps of Serenity 64.4 → 86.6. Grovekeeper Stompers other stats 53.4 → 57.6 (??%). Summitrider Footpads other stats 49.0 → 53.2 (??%). Grovekeeper Boots 50.0 → 53.0. Rootbinder's Boots other stats 32.0 → 35.0 (??%). Shriekstep Slippers other stats 18.0 → 19.0 (??%). Blackthorne Boots stays ??%. Its other stats stay 73.2. Footwraps of Serenity (86.6) is listed ahead of Blackthorne Boots. Summitrider Footpads is listed ahead of Grovekeeper Boots.",
+        "Ring 1: Astraea's Promise stays 81.8. The tooltip lists 11 Intellect and 14 Spirit. Darkened Apotheosis Signet other stats 45.0 → 49.0 (??%). Nighthunt Signet is priced at 22.0. The spell pierce line is no longer on the tooltip.",
+        "Ring 2: Votive Ring stays 67.2. Darkened Apotheosis Signet other stats 45.0 → 49.0 (??%). Nighthunt Signet is priced at 22.0.",
+        "Main hand: Fang of the Forlorn 202.4 → 212.6. Gallowsbough 216.8 → 226.5. Matron's Call other stats 203.0 → 213.2 (??%). Key to the Kingdom other stats 159.7 → 167.6 (??%). Soulrip Staff other stats 125.3 → 131.0 (??%).",
         "Off hand: Despair's End stays 46.0. Item level is 70 and Stamina is 15.",
-        "Main hand pair: Fang of the Forlorn plus Despair's End 248.4 \u2192 258.6. Gallowsbough is 226.5 (88% of that pair). The one-hand plus off-hand pair stays the pick.",
+        "Main hand pair: Fang of the Forlorn plus Despair's End 248.4 → 258.6. Gallowsbough is 226.5 (88% of that pair). The one-hand plus off-hand pair stays the pick.",
         "Drop sources named on the tooltip: Fang of the Forlorn from Elder Minderel, Hyjal Summit. Footpads of the Sisterhood from Mave Whisperwind, Council of Thorns, Hyjal Summit. King's Covenant and Cloak of Wild Majesty from Valdrus Blackthorne. Idol of the Wild Court and Footwraps of Serenity from Lady Starsong, Council of Thorns, Hyjal Summit. Shriekstep Slippers from Kathris the Haunted, Hyjal Summit. Astraea's Promise from the Time-Lost Battalion, Hyjal Summit (loot NPC Vaelorian).",
         "Added where a Restoration Druid can use the item and the tooltip names a drop. Darlissa's Embrace (chest, cloth) shows ??% because of spell pierce and extra damage to Demons; its other stats score 30.0. It drops from Darlissa in the Ravus and Darlissa encounter, Barrow Deeps. Bracers of the Unmade King (wrists, cloth) shows ??% because of spell pierce; its other stats score 24.0. It drops from Valdrus Blackthorne. It was left out on Dec 15 because the tooltip listed no drop.",
         "Not added, because the tooltip lists no drop: Circlet of Preserved Moments, Deepburn Mantle, Footpads of Secret Trysts, Idol of Primal Attraction, Gloves of Distant Self, Inverted Stopwatch, and Footpads of Final Judgment.",
@@ -1315,21 +2239,21 @@
       "changes": [
         "Dec 15, 2026: every listed raid item was re-read from its Wowhead Forever tooltip. Stats, item levels, and effect lines that differed were updated. Weights are unchanged: healing 1, Spirit 2.2, Intellect 1.0, mana per 5 sec 2.7, and 1% crit 7.",
         "No pick changed. The list still wears no Grovekeeper Raiment. No set pieces total 630.2 across the six tier slots, against 613.2 for Pauldrons and Chestguard, 611.8 for Chestguard alone, 602.1 for four pieces, and 595.1 for three.",
-        "Head: Headdress of Enduring Faith 119.0 \u2192 115.8. Grovekeeper Cover 99.7 \u2192 97.7. Moonmist Mask other stats 98.8 \u2192 96.8 (??%). Tempestwing Circlet 78.3 \u2192 75.6. Grovekeeper Cowl other stats 67.6 \u2192 66.6 (??%). Cowl of Winter's Grace 63.0 \u2192 62.0. Starsong Circlet other stats 42.0 \u2192 44.0 (??%).",
-        "Neck: Whisperchain Amulet 31.0 \u2192 30.0. King's Covenant other stats 33.0 \u2192 35.0 (??%). Shockseed Amulet other stats 22.0 \u2192 17.0 (??%).",
-        "Shoulders: Grovekeeper Pauldrons 82.4 \u2192 77.2. Spritewing Mantle 64.0 \u2192 62.0. Sunken Spaulders 53.0 \u2192 51.0. Dreamless Sky Epaulets other stats 40.0 \u2192 38.0 (??%). Grovekeeper Shoulderpads other stats 34.0 \u2192 32.0 (??%).",
-        "Back: Shroud of Vitality 77.0 \u2192 72.8. Cloak of Wild Majesty other stats 57.2 \u2192 54.2 (??%). Astral Veil other stats 29.0 \u2192 28.0 (??%).",
-        "Chest: Echoesworn Brigandine 108.0 \u2192 106.0. Grovekeeper Chestguard 100.8 \u2192 92.4. Grovekeeper Vest other stats 75.4 \u2192 70.2 (??%).",
-        "Wrists: Specterskin Bracers 49.2 \u2192 48.2.",
-        "Hands: Grovekeeper Handguards 60.6 \u2192 58.9. Rothide Handguards 51.0 \u2192 50.0. Gloves of Flourishing Grace 52.0 \u2192 46.0. Grovekeeper Grips 39.0 \u2192 38.0.",
-        "Waist: Belt of Restorative Gales 107.0 \u2192 101.8. Stagspeaker Sash 89.4 \u2192 86.2. Sash of the Broodmother 76.0 \u2192 75.0.",
-        "Legs: Lucid Slumber Leggings 123.8 \u2192 111.4. Chaps of Faded Reverie 114.6 \u2192 108.0. Grovekeeper Legguards 100.8 \u2192 92.4. Grovekeeper Trousers 78.0 \u2192 72.8. Moonscribe Trousers other stats 58.0 \u2192 56.0 (??%). Wildweave Pants other stats 48.0 \u2192 46.0 (??%).",
-        "Feet: Footpads of the Sisterhood 95.2 \u2192 90.2. Footwraps of Serenity 86.6 \u2192 64.4. Grovekeeper Stompers other stats 57.6 \u2192 53.4 (??%). Grovekeeper Boots 53.0 \u2192 50.0. Summitrider Footpads other stats 53.2 \u2192 49.0 (??%). Rootbinder's Boots other stats 35.0 \u2192 32.0 (??%). Shriekstep Slippers other stats 19.0 \u2192 18.0 (??%).",
-        "Ring 1: Astraea's Promise stays 81.8. Darkened Apotheosis Signet other stats 49.0 \u2192 45.0 (??%). Nighthunt Signet other stats 22.0 \u2192 18.0 (??%).",
-        "Ring 2: Darkened Apotheosis Signet other stats 49.0 \u2192 45.0 (??%). Nighthunt Signet other stats 22.0 \u2192 18.0 (??%).",
-        "Main hand: Fang of the Forlorn 212.6 \u2192 202.4. Gallowsbough 226.5 \u2192 216.8. Matron's Call other stats 213.2 \u2192 203.0 (??%). Key to the Kingdom other stats 167.6 \u2192 159.7 (??%). Soulrip Staff other stats 131.0 \u2192 125.3 (??%).",
+        "Head: Headdress of Enduring Faith 119.0 → 115.8. Grovekeeper Cover 99.7 → 97.7. Moonmist Mask other stats 98.8 → 96.8 (??%). Tempestwing Circlet 78.3 → 75.6. Grovekeeper Cowl other stats 67.6 → 66.6 (??%). Cowl of Winter's Grace 63.0 → 62.0. Starsong Circlet other stats 42.0 → 44.0 (??%).",
+        "Neck: Whisperchain Amulet 31.0 → 30.0. King's Covenant other stats 33.0 → 35.0 (??%). Shockseed Amulet other stats 22.0 → 17.0 (??%).",
+        "Shoulders: Grovekeeper Pauldrons 82.4 → 77.2. Spritewing Mantle 64.0 → 62.0. Sunken Spaulders 53.0 → 51.0. Dreamless Sky Epaulets other stats 40.0 → 38.0 (??%). Grovekeeper Shoulderpads other stats 34.0 → 32.0 (??%).",
+        "Back: Shroud of Vitality 77.0 → 72.8. Cloak of Wild Majesty other stats 57.2 → 54.2 (??%). Astral Veil other stats 29.0 → 28.0 (??%).",
+        "Chest: Echoesworn Brigandine 108.0 → 106.0. Grovekeeper Chestguard 100.8 → 92.4. Grovekeeper Vest other stats 75.4 → 70.2 (??%).",
+        "Wrists: Specterskin Bracers 49.2 → 48.2.",
+        "Hands: Grovekeeper Handguards 60.6 → 58.9. Rothide Handguards 51.0 → 50.0. Gloves of Flourishing Grace 52.0 → 46.0. Grovekeeper Grips 39.0 → 38.0.",
+        "Waist: Belt of Restorative Gales 107.0 → 101.8. Stagspeaker Sash 89.4 → 86.2. Sash of the Broodmother 76.0 → 75.0.",
+        "Legs: Lucid Slumber Leggings 123.8 → 111.4. Chaps of Faded Reverie 114.6 → 108.0. Grovekeeper Legguards 100.8 → 92.4. Grovekeeper Trousers 78.0 → 72.8. Moonscribe Trousers other stats 58.0 → 56.0 (??%). Wildweave Pants other stats 48.0 → 46.0 (??%).",
+        "Feet: Footpads of the Sisterhood 95.2 → 90.2. Footwraps of Serenity 86.6 → 64.4. Grovekeeper Stompers other stats 57.6 → 53.4 (??%). Grovekeeper Boots 53.0 → 50.0. Summitrider Footpads other stats 53.2 → 49.0 (??%). Rootbinder's Boots other stats 35.0 → 32.0 (??%). Shriekstep Slippers other stats 19.0 → 18.0 (??%).",
+        "Ring 1: Astraea's Promise stays 81.8. Darkened Apotheosis Signet other stats 49.0 → 45.0 (??%). Nighthunt Signet other stats 22.0 → 18.0 (??%).",
+        "Ring 2: Darkened Apotheosis Signet other stats 49.0 → 45.0 (??%). Nighthunt Signet other stats 22.0 → 18.0 (??%).",
+        "Main hand: Fang of the Forlorn 212.6 → 202.4. Gallowsbough 226.5 → 216.8. Matron's Call other stats 213.2 → 203.0 (??%). Key to the Kingdom other stats 167.6 → 159.7 (??%). Soulrip Staff other stats 131.0 → 125.3 (??%).",
         "Off hand: Despair's End stays 46.0.",
-        "Main hand pair: Fang of the Forlorn plus Despair's End 258.6 \u2192 248.4. Gallowsbough 226.5 \u2192 216.8 (88% \u2192 87% of that pair). Key to the Kingdom stays ??% because its spell pierce and lock-opening use are not priced. The one-hand plus off-hand pair stays the pick.",
+        "Main hand pair: Fang of the Forlorn plus Despair's End 258.6 → 248.4. Gallowsbough 226.5 → 216.8 (88% → 87% of that pair). Key to the Kingdom stays ??% because its spell pierce and lock-opening use are not priced. The one-hand plus off-hand pair stays the pick.",
         "Added where a Restoration Druid can use the item and the tooltip names a drop. Loop of Lingering Echoes (Gharalis the Abyssal) scores 16.0, an estimate, because its attack power is not priced. Purified Loop (Well of Sorrow) shows ??%. Manaflow Bracers (Well of Sorrow) shows ??%; its other stats score 19.8. Leggings of Overwhelming Power (Well of Sorrow) shows ??%; its other stats score 18.0. Wild God's Blessing (Valdrus Blackthorne) is nature resistance and extra damage to beasts, so it shows ??% and is not a trinket pick.",
         "Not added, because the tooltip lists no drop: Twisted Bough of the World Tree (two-hand staff a Druid can use; its use effect is not priced), Moonsplitter Cord (leather waist a Druid can use; its hit chance is not priced), and Bracers of the Unmade King (cloth bracers a Druid can use; their spell pierce is not priced).",
         "Hands and feet alternatives were reordered to the new scores. Blackthorne Boots stays ??%. Its other stats still score higher than Footwraps of Serenity, so it is listed ahead of that priced alternative and is not the pick. Rothide Handguards now ranks above Gloves of Flourishing Grace.",
@@ -1341,8 +2265,8 @@
       "title": "Blizzard raid item buffs applied",
       "changes": [
         "Dec 14, 2026: Blizzard raid item buffs applied. Item stats and item levels on the Restoration raid list follow the Wowhead Forever list of the Onyxia, Barrow Deeps, and Hyjal Summit changes, including removals and reductions.",
-        "Shoulders: Grovekeeper Pauldrons 76.2 \u2192 Shoulders of the First Priestess 97.8. Chest: Grovekeeper Chestguard 92.4 \u2192 Robe of Unseen Whispers 110.8. The list wears no Raiment pieces. No set pieces total 650.8 across the six tier slots, against 647.4 for Pauldrons and Chestguard.",
-        "Main hand: Gallowsbough 253.2 \u2192 Fang of the Forlorn plus Despair's End 258.6. Gallowsbough now scores 226.5. Off hand: no pick \u2192 Despair's End 46.0.",
+        "Shoulders: Grovekeeper Pauldrons 76.2 → Shoulders of the First Priestess 97.8. Chest: Grovekeeper Chestguard 92.4 → Robe of Unseen Whispers 110.8. The list wears no Raiment pieces. No set pieces total 650.8 across the six tier slots, against 647.4 for Pauldrons and Chestguard.",
+        "Main hand: Gallowsbough 253.2 → Fang of the Forlorn plus Despair's End 258.6. Gallowsbough now scores 226.5. Off hand: no pick → Despair's End 46.0.",
         "Key to the Kingdom (Onyxia) is a new main-hand alternative. Its changed stats are from the buff list. Spell pierce and the lock-opening use are the unchanged lines on its Wowhead Forever tooltip, so the row shows ??%.",
         "The pre-raid Grovekeeper pieces are the crafted item level 60 versions. Their stats do not match the raid lines in the buff list, so the pre-raid list is unchanged. There is no Balance raid list."
       ]
@@ -1435,5 +2359,5 @@
       "title": "List created"
     }
   ],
-  "sets_intro": "The list wears no Grovekeeper Raiment pieces. No set pieces total 650.8 across the six tier slots, against 647.4 for two (Pauldrons and Chestguard). The 2-piece bonus is +10 Spirit and the 4-piece bonus is +26 healing. The 3-piece and 5-piece bonuses are not priced."
+  "sets_intro": "The list wears no Grovekeeper Raiment pieces. No set pieces total 653.6 across the six tier slots, against 650.2 for two (Pauldrons and Chestguard). The 2-piece bonus is +10 Spirit and the 4-piece bonus is +26 healing. The 3-piece and 5-piece bonuses are not priced. Warlord's Refuge is scored and not worn."
 }

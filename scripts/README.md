@@ -1,13 +1,13 @@
 # Refresh
 
-`scripts/refresh.mjs` does the mechanical part of the daily pre-BiS pass. It uses Node's standard library and `assets/score.js`. An AI still has to read the summary when the exit code is 10.
+`scripts/refresh.mjs` does the mechanical part of the daily pre-BiS pass and the raid-list pass. It uses Node's standard library and `assets/score.js`. An AI still has to read the summary when the exit code is 10. The raid pass watches `data/raidbis.json` sources, fills missing Forever stats into `data/raid-items.json`, and flags a raid pick that an alternative outscores. Raid scoring looks up `data/raid-items.json`, then `data/items.json`, so dungeon, quest, crafted, reputation, Alterac Valley, PvP, and world-drop rows can use the pre-raid item records. A two-hand staff is compared with the raid main-hand pick plus the raid off-hand pick. The script does not rewrite raid picks.
 
 ```bash
 node scripts/refresh.mjs
 node scripts/refresh.mjs --apply
 ```
 
-The report is a short text summary, a `---` line, then one JSON object. `--apply` writes only safe updates: `sources[].read_on` after a successful fetch, new `data/items.json` rows for listed items that had no stats, and `data/source-state.json`. It does not change picks, blurbs, the changelog, or `data/character.json`.
+The report is a short text summary, a `---` line, then one JSON object. `--apply` writes only safe updates: `sources[].read_on` after a successful fetch, new `data/items.json` rows for listed pre-raid items that had no stats, new `data/raid-items.json` rows for listed raid items that had no stats in either item file, and `data/source-state.json`. It does not change picks, blurbs, the changelog, or `data/character.json`.
 
 ## Exit codes
 
@@ -16,7 +16,7 @@ The report is a short text summary, a `---` line, then one JSON object. `--apply
 | 0 | No material change. |
 | 10 | Someone should read the summary. A source's text is new or changed, an alternative scores above 100% of its pick, a pick is outscored by an unpicked alternative (including the second ring or trinket), the armor-set total is no longer the best, the ??% list gained an item, a listed item has no id and no stats, or `at_a_glance` does not match the slots. |
 | 20 | Only safe mechanical updates. With `--apply` they are already written. Without it they are listed and the files are left unchanged. |
-| 1 | `data/prebis.json` or `data/items.json` could not be read, or the arguments are wrong. |
+| 1 | `data/prebis.json`, `data/items.json`, `data/raidbis.json`, or `data/raid-items.json` could not be read, or the arguments are wrong. |
 
 The first successful read of a source stores a baseline hash and does not count as a change. Later runs compare against that hash. A fetch that fails is listed and does not stop the run.
 
@@ -40,7 +40,7 @@ There is no workflow for this script. The hourly gear sync is `.github/workflows
 node scripts/refresh.mjs --apply
 ```
 
-Commit `data/prebis.json`, `data/items.json`, and `data/source-state.json` when the exit code is 20 and those files changed. On exit 10, read the summary first. `--apply` still records the new source hashes, so the same text is not flagged again on the next run.
+Commit `data/prebis.json`, `data/items.json`, `data/raidbis.json`, `data/raid-items.json`, and `data/source-state.json` when the exit code is 20 and those files changed. On exit 10, read the summary first. `--apply` still records the new source hashes, so the same text is not flagged again on the next run.
 
 Finding a guide that is not already in `sources[]` is still a web search. Weekly is enough.
 

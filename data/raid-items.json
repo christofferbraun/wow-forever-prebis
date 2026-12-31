@@ -4484,5 +4484,558 @@
     "set_name": null,
     "source": "https://nether.wowhead.com/forever/tooltip/item/291869",
     "checked": "2026-12-28"
+  },
+  "19312": {
+    "name": "Lei of the Lifegiver",
+    "quality": "Epic",
+    "item_level": 60,
+    "required_level": 55,
+    "slot": "Off Hand",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 11
+      },
+      {
+        "type": "MANA_REGEN",
+        "value": 5
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 37
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 12
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/19312",
+    "checked": "2026-12-31"
+  },
+  "272686": {
+    "name": "Premier High Warlord's Tome of Mending",
+    "quality": "Epic",
+    "item_level": 68,
+    "required_level": 60,
+    "slot": "Off Hand",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 12
+      },
+      {
+        "type": "INTELLECT",
+        "value": 12
+      },
+      {
+        "type": "SPIRIT",
+        "value": 12
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 18
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 6
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/272686",
+    "checked": "2026-12-31"
+  },
+  "272681": {
+    "name": "Premier High Warlord's Battle Mace",
+    "quality": "Epic",
+    "item_level": 68,
+    "required_level": 60,
+    "slot": "Main Hand",
+    "armor_type": "Mace",
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 14
+      },
+      {
+        "type": "INTELLECT",
+        "value": 7
+      },
+      {
+        "type": "MANA_REGEN",
+        "value": 4
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 180
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 60
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/272681",
+    "checked": "2026-12-31"
+  },
+  "812": {
+    "name": "Glowing Brightwood Staff",
+    "quality": "Epic",
+    "item_level": 54,
+    "required_level": 49,
+    "slot": "Two-Hand",
+    "armor_type": "Staff",
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 15
+      },
+      {
+        "type": "INTELLECT",
+        "value": 29
+      },
+      {
+        "type": "SPIRIT",
+        "value": 9
+      },
+      {
+        "type": "NATURE_RESISTANCE",
+        "value": 15
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 150
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 50
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/812",
+    "checked": "2026-12-31"
+  },
+  "273414": {
+    "name": "Premier Warlord's Kodohide Helmet",
+    "quality": "Epic",
+    "item_level": 68,
+    "required_level": 60,
+    "slot": "Head",
+    "armor_type": "Leather",
+    "armor": 167,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 35
+      },
+      {
+        "type": "INTELLECT",
+        "value": 14
+      },
+      {
+        "type": "SPIRIT",
+        "value": 13
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 34
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 11
+      }
+    ],
+    "effects": [],
+    "set_name": "Warlord's Refuge",
+    "source": "https://nether.wowhead.com/forever/tooltip/item/273414",
+    "checked": "2026-12-31"
+  },
+  "273415": {
+    "name": "Premier General's Kodohide Epaulets",
+    "quality": "Epic",
+    "item_level": 68,
+    "required_level": 60,
+    "slot": "Shoulder",
+    "armor_type": "Leather",
+    "armor": 154,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 29
+      },
+      {
+        "type": "INTELLECT",
+        "value": 10
+      },
+      {
+        "type": "SPIRIT",
+        "value": 7
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 23
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 7
+      }
+    ],
+    "effects": [],
+    "set_name": "Warlord's Refuge",
+    "source": "https://nether.wowhead.com/forever/tooltip/item/273415",
+    "checked": "2026-12-31"
+  },
+  "273413": {
+    "name": "Premier Warlord's Kodohide Hauberk",
+    "quality": "Epic",
+    "item_level": 70,
+    "required_level": 60,
+    "slot": "Chest",
+    "armor_type": "Leather",
+    "armor": 210,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 35
+      },
+      {
+        "type": "INTELLECT",
+        "value": 13
+      },
+      {
+        "type": "SPIRIT",
+        "value": 8
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 46
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 16
+      }
+    ],
+    "effects": [],
+    "set_name": "Warlord's Refuge",
+    "source": "https://nether.wowhead.com/forever/tooltip/item/273413",
+    "checked": "2026-12-31"
+  },
+  "273417": {
+    "name": "Premier Legionnaire's Kodohide Bracers",
+    "quality": "Epic",
+    "item_level": 68,
+    "required_level": 60,
+    "slot": "Wrist",
+    "armor_type": "Leather",
+    "armor": 90,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 21
+      },
+      {
+        "type": "INTELLECT",
+        "value": 12
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 19
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 6
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/273417",
+    "checked": "2026-12-31"
+  },
+  "273419": {
+    "name": "Premier Champion's Kodohide Gloves",
+    "quality": "Epic",
+    "item_level": 68,
+    "required_level": 60,
+    "slot": "Hands",
+    "armor_type": "Leather",
+    "armor": 128,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 27
+      },
+      {
+        "type": "INTELLECT",
+        "value": 14
+      },
+      {
+        "type": "SPIRIT",
+        "value": 8
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 23
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 7
+      }
+    ],
+    "effects": [
+      "Equip: Increases your effective stealth detection level by 2."
+    ],
+    "set_name": "Warlord's Refuge",
+    "source": "https://nether.wowhead.com/forever/tooltip/item/273419",
+    "checked": "2026-12-31"
+  },
+  "273420": {
+    "name": "Premier Legionnaire's Kodohide Belt",
+    "quality": "Epic",
+    "item_level": 68,
+    "required_level": 60,
+    "slot": "Waist",
+    "armor_type": "Leather",
+    "armor": 115,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 27
+      },
+      {
+        "type": "INTELLECT",
+        "value": 12
+      },
+      {
+        "type": "SPIRIT",
+        "value": 12
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 19
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 6
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/273420",
+    "checked": "2026-12-31"
+  },
+  "273416": {
+    "name": "Premier General's Kodohide Leggings",
+    "quality": "Epic",
+    "item_level": 70,
+    "required_level": 60,
+    "slot": "Legs",
+    "armor_type": "Leather",
+    "armor": 184,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 39
+      },
+      {
+        "type": "INTELLECT",
+        "value": 15
+      },
+      {
+        "type": "SPIRIT",
+        "value": 5
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 34
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 11
+      }
+    ],
+    "effects": [],
+    "set_name": "Warlord's Refuge",
+    "source": "https://nether.wowhead.com/forever/tooltip/item/273416",
+    "checked": "2026-12-31"
+  },
+  "273418": {
+    "name": "Premier Centurion's Kodohide Boots",
+    "quality": "Epic",
+    "item_level": 68,
+    "required_level": 60,
+    "slot": "Feet",
+    "armor_type": "Leather",
+    "armor": 141,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 27
+      },
+      {
+        "type": "INTELLECT",
+        "value": 14
+      },
+      {
+        "type": "SPIRIT",
+        "value": 8
+      },
+      {
+        "type": "SPELL_HEALING_DONE",
+        "value": 23
+      },
+      {
+        "type": "SPELL_DAMAGE_DONE",
+        "value": 7
+      }
+    ],
+    "effects": [],
+    "set_name": "Warlord's Refuge",
+    "source": "https://nether.wowhead.com/forever/tooltip/item/273418",
+    "checked": "2026-12-31"
+  },
+  "19085": {
+    "name": "Frostwolf Advisor's Cloak",
+    "quality": "Rare",
+    "item_level": 60,
+    "required_level": 55,
+    "slot": "Back",
+    "armor_type": null,
+    "armor": 43,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 11
+      },
+      {
+        "type": "FROST_RESISTANCE",
+        "value": 5
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 14
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/19085",
+    "checked": "2026-12-31"
+  },
+  "19096": {
+    "name": "Frostwolf Advisor's Pendant",
+    "quality": "Rare",
+    "item_level": 60,
+    "required_level": 55,
+    "slot": "Neck",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 10
+      },
+      {
+        "type": "INTELLECT",
+        "value": 10
+      },
+      {
+        "type": "MANA_REGEN",
+        "value": 4
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/19096",
+    "checked": "2026-12-31"
+  },
+  "19090": {
+    "name": "Frostwolf Cloth Belt",
+    "quality": "Rare",
+    "item_level": 60,
+    "required_level": 55,
+    "slot": "Waist",
+    "armor_type": "Cloth",
+    "armor": 48,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 11
+      },
+      {
+        "type": "INTELLECT",
+        "value": 10
+      },
+      {
+        "type": "FROST_RESISTANCE",
+        "value": 5
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 18
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/19090",
+    "checked": "2026-12-31"
+  },
+  "19101": {
+    "name": "Whiteout Staff",
+    "quality": "Rare",
+    "item_level": 65,
+    "required_level": 60,
+    "slot": "Two-Hand",
+    "armor_type": "Staff",
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 25
+      },
+      {
+        "type": "INTELLECT",
+        "value": 25
+      },
+      {
+        "type": "SPELL_POWER",
+        "value": 74
+      }
+    ],
+    "effects": [],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/19101",
+    "checked": "2026-12-31"
+  },
+  "21563": {
+    "name": "Don Rodrigo's Band",
+    "quality": "Epic",
+    "item_level": 60,
+    "required_level": 60,
+    "slot": "Finger",
+    "armor_type": null,
+    "armor": null,
+    "stats": [
+      {
+        "type": "STAMINA",
+        "value": 6
+      }
+    ],
+    "effects": [
+      "Equip: Improves your chance to get a critical strike by 1.0%.",
+      "Equip: Your spells pierce 5 Magical Resistance.",
+      "Unique-Equipped: Band of Don (1)"
+    ],
+    "set_name": null,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/21563",
+    "checked": "2026-12-31"
   }
 }
